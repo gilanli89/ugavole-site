@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import Link from "next/link";
+import { useState, useMemo, useCallback, useEffect } from "react";
+import { trackEngagement } from "@/lib/analytics/client";
 import { sozlukData } from "@/lib/sozluk-data";
 import ShareButtons from "@/components/ShareButtons";
 import { RotateCcw, Trophy } from "lucide-react";
@@ -41,12 +43,18 @@ const RESULT_MESSAGES = [
 const LABELS = ["A", "B", "C", "D"];
 
 export default function KibrislicaQuiz() {
-  const [questions] = useState<Question[]>(() => buildQuestions());
+  const [questions, setQuestions] = useState<Question[]>([]);
   const [current, setCurrent] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [transitioning, setTransitioning] = useState(false);
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    // Randomize only after hydration so the server and browser render the same initial view.
+    const frame = requestAnimationFrame(() => setQuestions(buildQuestions()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const q = questions[current];
   const result = useMemo(
@@ -55,7 +63,9 @@ export default function KibrislicaQuiz() {
   );
 
   const pick = useCallback((idx: number) => {
-    if (selected !== null || transitioning) return;
+    if (!q || selected !== null || transitioning) return;
+    if (current === 0) trackEngagement("word_game_start", { placement: "word_game" });
+    if (current + 1 === TOTAL) trackEngagement("word_game_complete", { placement: "word_game" });
     setSelected(idx);
     if (q.options[idx].correct) setScore((s) => s + 1);
     setTransitioning(true);
@@ -77,6 +87,10 @@ export default function KibrislicaQuiz() {
     setTransitioning(false);
     setDone(false);
   };
+
+  if (!q) {
+    return <p role="status" className="mx-auto max-w-xl px-4 py-12 text-center text-ugavole-muted">Kelimeler hazırlanıyor…</p>;
+  }
 
   if (done) {
     return (
@@ -108,6 +122,22 @@ export default function KibrislicaQuiz() {
           >
             <RotateCcw className="w-4 h-4" /> Tekrar dene
           </button>
+          <div className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-3 border-t border-ugavole-border pt-5 text-sm font-bold">
+            <Link
+              href="/sozluk"
+              onClick={() => trackEngagement("related_content_click", { placement: "quiz_result", destination: "/sozluk" })}
+              className="text-ugavole-text underline decoration-ugavole-yellow underline-offset-4"
+            >
+              Kıbrıslıca sözlüğe bak
+            </Link>
+            <Link
+              href="/haberler"
+              onClick={() => trackEngagement("related_content_click", { placement: "quiz_result", destination: "/haberler" })}
+              className="text-ugavole-text underline decoration-ugavole-yellow underline-offset-4"
+            >
+              Son yazıları keşfet
+            </Link>
+          </div>
         </div>
       </div>
     );

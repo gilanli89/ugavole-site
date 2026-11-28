@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import SozlukSubmissionForm from "@/components/sozluk/SozlukSubmissionForm";
+import { trackEngagement } from "@/lib/analytics/client";
 import { kategoriler, type SozlukEntry } from "@/lib/sozluk-data";
 import {
   compareSozlukEntries,
@@ -292,6 +293,7 @@ export default function SozlukExplorer({ entries }: { entries: SozlukEntry[] }) 
           <div className="flex flex-wrap gap-2">
             <Link
               href="/quiz/kibrislica"
+              onClick={() => trackEngagement("related_content_click", { placement: "dictionary", destination: "/quiz/kibrislica" })}
               className="inline-flex items-center rounded-full border border-ugavole-yellow/50 px-4 py-2.5 text-sm font-black text-ugavole-yellow-dark transition-colors hover:bg-ugavole-yellow hover:text-black dark:text-ugavole-yellow"
             >
               Bilgini quizde dene →

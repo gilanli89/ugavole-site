@@ -4,7 +4,11 @@ import Script from "next/script";
 import Link from "next/link";
 import { createContext, useContext, useSyncExternalStore } from "react";
 
-type Consent = "granted" | "denied" | null;
+import {
+  GA_MEASUREMENT_ID,
+  readAnalyticsConsent,
+  type AnalyticsConsent as Consent,
+} from "@/lib/analytics/client";
 
 type GoogleFundingChoices = {
   callbackQueue?: Array<Record<string, () => void>>;
@@ -20,15 +24,8 @@ declare global {
 const EVENT_NAME = "ugavole-consent-change";
 // Google serves the shared tag by its GT ID. Configure only the Ugavole web stream.
 const GOOGLE_TAG_ID = "GT-T5MFBKQR";
-const GA_MEASUREMENT_ID = "G-X2NG67BW7Y";
 const OTHER_GA_DESTINATIONS = ["G-C0DE2ZY5WD", "G-TYKXS76TVB"];
 const ConsentContext = createContext<Consent>(null);
-
-function readConsent(): Consent {
-  if (typeof document === "undefined") return null;
-  const match = document.cookie.match(/(?:^|; )ugavole_consent=(granted|denied)(?:;|$)/);
-  return (match?.[1] as Consent) ?? null;
-}
 
 function subscribe(callback: () => void) {
   window.addEventListener(EVENT_NAME, callback);
@@ -36,7 +33,7 @@ function subscribe(callback: () => void) {
 }
 
 function saveConsent(value: Exclude<Consent, null>) {
-  const previous = readConsent();
+  const previous = readAnalyticsConsent();
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `ugavole_consent=${value}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
   if (previous === "granted" && value === "denied") {
@@ -47,7 +44,7 @@ function saveConsent(value: Exclude<Consent, null>) {
 }
 
 function clearConsent() {
-  const hadAnalyticsConsent = readConsent() === "granted";
+  const hadAnalyticsConsent = readAnalyticsConsent() === "granted";
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `ugavole_consent=; Max-Age=0; Path=/; SameSite=Lax${secure}`;
   if (hadAnalyticsConsent) {
@@ -105,7 +102,7 @@ gtag('config', '${GA_MEASUREMENT_ID}', {
 }
 
 export function ConsentProvider({ children }: { children: React.ReactNode }) {
-  const consent = useSyncExternalStore(subscribe, readConsent, () => null);
+  const consent = useSyncExternalStore(subscribe, readAnalyticsConsent, () => null);
   return (
     <ConsentContext.Provider value={consent}>
       {children}

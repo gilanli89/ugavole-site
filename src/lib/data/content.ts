@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 import type { Article } from "@/lib/api/news";
 import { LOCAL_ARTICLES } from "@/lib/api/local-articles";
+import { categorySlug } from "@/lib/content";
 import type { ContentBlock } from "@/lib/content/ugc";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -137,18 +138,64 @@ export const listPublishedArticles = cache(async (): Promise<Article[]> => {
     );
 });
 
+const ARTICLE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export async function getPublishedArticle(slug: string): Promise<Article | undefined> {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return undefined;
+  if (!ARTICLE_SLUG.test(slug)) return undefined;
   const articles = await listPublishedArticles();
   return articles.find((article) => article.slug === slug);
 }
 
+const COMMON_ARTICLE_WORDS = new Set([
+  "adada", "aralik", "bugun", "etkinlik", "etkinligi", "hafta", "haber", "haberleri",
+  "icinde", "icin", "kadar", "kasim", "kibris", "kibrista", "kibrisin", "nasil",
+  "program", "programi", "rehber", "rehberi", "saat", "saatler", "tarih", "tarihleri",
+  "tarihi", "yeni",
+]);
+
+const ARTICLE_TOPICS = [
+  /^(?:aile|cocuk|kukla|masal)/,
+  /^(?:noel|christmas|yilbasi)/,
+  /^(?:kahve|hellim|meze|kebap|gastronomi|lezzet|mutfak|yemek|corba|tatli|sofra)/,
+  /^(?:kibrislica|kibrisca|sozluk|kelime|agzinda|turkcesi)/,
+  /^(?:tiyatro|kukla|muzikal)/,
+];
+
+const CYPRUS_LOCATION = /(?:^|-)(?:kibris[a-z]*|kktc|lefkosa|girne|magusa|gazimagusa|limasol|larnaka|baf|iskele|guzelyurt|trodos)(?:-|$)/;
+
+function articleKeywords(article: Article): Set<string> {
+  return new Set(
+    categorySlug(`${article.title} ${article.slug ?? ""}`)
+      .split("-")
+      .filter((word) => word.length >= 4 && /[a-z]/.test(word) && !COMMON_ARTICLE_WORDS.has(word))
+  );
+}
+
 export async function getRelatedArticles(article: Article, limit = 3): Promise<Article[]> {
   const articles = await listPublishedArticles();
-  return articles
-    .filter(
-      (candidate) =>
-        candidate.category === article.category && candidate.id !== article.id
+  const keywords = articleKeywords(article);
+  const terms = [...keywords];
+  const topics = ARTICLE_TOPICS.filter((topic) => terms.some((word) => topic.test(word)));
+  const local = CYPRUS_LOCATION.test(article.slug ?? categorySlug(article.title));
+  const linkedSlugs = new Set(
+    Array.from(
+      (article.content ?? "").matchAll(/\bhref\s*=\s*["'](?:https?:\/\/(?:www\.)?ugavole\.com)?\/haber\/([a-z0-9-]+)(?=[\/?#"'\s])/gi),
+      (match) => match[1]
     )
-    .slice(0, limit);
+  );
+  return articles
+    .flatMap((candidate) => {
+      if (!candidate.slug || !ARTICLE_SLUG.test(candidate.slug) || candidate.id === article.id || candidate.slug === article.slug) return [];
+
+      const candidateKeywords = [...articleKeywords(candidate)];
+      const shared = candidateKeywords.filter((word) => keywords.has(word)).length;
+      const sharedTopics = topics.filter((topic) => candidateKeywords.some((word) => topic.test(word))).length;
+      const sameCategory = candidate.category === article.category;
+      const localContext = local && CYPRUS_LOCATION.test(candidate.slug);
+      const score = sharedTopics * 8 + shared * 2 + (sameCategory ? 3 : 0) + (localContext ? 4 : 0);
+      return [{ candidate, score, alreadyLinked: linkedSlugs.has(candidate.slug) }];
+    })
+    .sort((a, b) => Number(a.alreadyLinked) - Number(b.alreadyLinked) || b.score - a.score)
+    .slice(0, limit)
+    .map(({ candidate }) => candidate);
 }
