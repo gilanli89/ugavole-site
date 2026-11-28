@@ -1,4 +1,5 @@
 import { Gamepad2 } from "lucide-react";
+import AdBanner from "@/components/AdBanner";
 import CukurRallisi from "@/components/games/cukur-rallisi/CukurRallisi";
 import { buildMetadata } from "@/lib/seo";
 
@@ -19,6 +20,7 @@ export default function GamesPage() {
         <p className="text-sm text-ugavole-muted">Biraz oyun, biraz memleket meselesi.</p>
       </div>
       <CukurRallisi />
+      <AdBanner placement="game" eligible className="mx-auto mt-40 max-w-3xl" />
     </div>
   );
 }

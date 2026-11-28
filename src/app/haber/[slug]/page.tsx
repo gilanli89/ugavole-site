@@ -203,6 +203,13 @@ export default async function HaberDetayPage({ params }: Props) {
           <p className="text-lg text-ugavole-body leading-relaxed">{post.excerpt}</p>
         )}
 
+          <AdBanner
+            key={slug}
+            placement="article"
+            eligible={post.ad_eligible === true}
+            className="-mx-3 my-12 sm:mx-0"
+          />
+
           {nextHref && (
             <section aria-labelledby="next-reading" className="mt-8 border-t border-ugavole-border pt-6">
               <h2 id="next-reading" className="mb-3 font-editorial text-2xl font-bold tracking-tight text-ugavole-text">
@@ -224,8 +231,6 @@ export default async function HaberDetayPage({ params }: Props) {
               </ArticleContinuationLink>
             </section>
           )}
-
-          <AdBanner eligible={post.ad_eligible === true} className="mt-10 rounded-2xl" />
 
           <div className="mt-10 border-t border-ugavole-border pt-6">
           <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ugavole-muted">Bu yazıyı paylaş</p>

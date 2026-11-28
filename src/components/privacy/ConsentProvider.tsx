@@ -4,6 +4,7 @@ import Script from "next/script";
 import Link from "next/link";
 import { createContext, useContext, useSyncExternalStore } from "react";
 
+import { ADSENSE_CLIENT_ID, ADSENSE_ENABLED } from "@/lib/adsense";
 import {
   GA_MEASUREMENT_ID,
   readAnalyticsConsent,
@@ -55,9 +56,6 @@ function clearConsent() {
 }
 
 function ConsentScripts({ consent }: { consent: Consent }) {
-  const adsClient = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID;
-  const certifiedCmpReady = process.env.NEXT_PUBLIC_GOOGLE_CERTIFIED_CMP_READY === "true";
-
   return (
     <>
       {consent === "granted" && (
@@ -88,12 +86,12 @@ gtag('config', '${GA_MEASUREMENT_ID}', {
           />
         </>
       )}
-      {adsClient && certifiedCmpReady && (
+      {ADSENSE_ENABLED && (
         <Script
           id="ugavole-adsense"
           strategy="afterInteractive"
           async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsClient)}`}
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
           crossOrigin="anonymous"
         />
       )}
@@ -137,8 +135,6 @@ export function useConsent(): Consent {
 }
 
 export function ConsentSettingsButton() {
-  const certifiedCmpReady = process.env.NEXT_PUBLIC_GOOGLE_CERTIFIED_CMP_READY === "true";
-
   function openAdSettings() {
     window.googlefc = window.googlefc ?? {};
     window.googlefc.callbackQueue = window.googlefc.callbackQueue ?? [];
@@ -154,7 +150,7 @@ export function ConsentSettingsButton() {
       <button type="button" onClick={clearConsent} className={buttonClass}>
         Analitik çerez tercihleri
       </button>
-      {certifiedCmpReady && (
+      {ADSENSE_ENABLED && (
         <button type="button" onClick={openAdSettings} className={buttonClass}>
           Reklam çerez tercihleri
         </button>

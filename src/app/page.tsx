@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Compass, Sparkles } from "lucide-react";
+import AdBanner from "@/components/AdBanner";
 import { listPublishedArticles } from "@/lib/data/content";
 import { serializeJsonLd, siteNavigationSchema } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
@@ -160,9 +161,12 @@ export default async function HomePage() {
       </div>
 
       {hero && (
-        <div className="mb-14">
-          <HeroCard article={hero} />
-        </div>
+        <>
+          <div className="mb-14">
+            <HeroCard article={hero} />
+          </div>
+          <AdBanner placement="home" eligible className="mx-auto mb-14 max-w-5xl" />
+        </>
       )}
 
       {rest.length > 0 && (

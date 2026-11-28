@@ -1,44 +1,46 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ADSENSE_CLIENT_ID, ADSENSE_ENABLED, ADSENSE_SLOTS } from "@/lib/adsense";
 
-const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID;
-const AD_SLOT = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_SLOT;
-const CMP_READY = process.env.NEXT_PUBLIC_GOOGLE_CERTIFIED_CMP_READY === "true";
+declare global {
+  interface Window {
+    adsbygoogle?: { push: (request: Record<string, never>) => unknown };
+  }
+}
 
 type Props = {
   className?: string;
   eligible?: boolean;
+  placement?: keyof typeof ADSENSE_SLOTS;
 };
 
-export default function AdBanner({ className = "", eligible = false }: Props) {
+export default function AdBanner({ className = "", eligible = false, placement }: Props) {
   const pushed = useRef(false);
-  // Once the certified Google CMP is enabled it becomes the advertising
-  // consent authority. AdSense receives the TCF signal itself; the local
-  // analytics preference must not be treated as a substitute for that signal.
-  const enabled = eligible && CMP_READY && CLIENT_ID && AD_SLOT;
+  const slot = ADSENSE_ENABLED && eligible && placement ? ADSENSE_SLOTS[placement] : null;
 
   useEffect(() => {
-    if (!enabled) return;
-    if (pushed.current) return;
+    if (!slot || pushed.current) return;
     pushed.current = true;
     try {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
-    } catch {}
-  }, [enabled]);
+      const pending: Record<string, never>[] = [];
+      (window.adsbygoogle ??= pending).push({});
+    } catch {
+      // A blocked or unavailable ad must not interrupt the page.
+    }
+  }, [slot]);
 
-  if (!enabled) return null;
+  if (!slot) return null;
 
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div data-ad-placement={placement} className={`min-w-0 [&:has(>ins[data-ad-status=unfilled])]:hidden ${className}`}>
       <ins
         className="adsbygoogle"
         style={{ display: "block" }}
-        data-ad-client={CLIENT_ID}
-        data-ad-slot={AD_SLOT}
+        data-ad-client={ADSENSE_CLIENT_ID}
+        data-ad-slot={slot}
         data-ad-format="auto"
-        data-full-width-responsive="true"
+        data-full-width-responsive={placement === "article" ? "false" : "true"}
       />
     </div>
   );

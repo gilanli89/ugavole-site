@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import WelcomeWordGameInvite from "@/components/layout/WelcomeWordGameInvite";
 import ThemeProvider from "@/components/ThemeProvider";
 import { ConsentProvider } from "@/components/privacy/ConsentProvider";
+import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
 import { serializeJsonLd, websiteSchema, siteLinksSearchBoxSchema } from "@/lib/seo";
 
 const manrope = Manrope({
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
       "ZU0sW7l6QpNf5AvXqoEoalnOSZhMtJm13rNIbh7ThZw",
   },
   other: {
-    "google-adsense-account": "ca-pub-7117498587512923",
+    "google-adsense-account": ADSENSE_CLIENT_ID,
   },
 };
 

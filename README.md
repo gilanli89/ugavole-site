@@ -72,16 +72,11 @@ Hostinger zamanlayıcısı imzayı kendisi üretmek için `npm run cron:editoria
 
 ## Reklam ve gizlilik
 
-AdSense varsayılan olarak kapalıdır. Reklam için aynı anda şunlar gerekir:
+Ana sayfa, makale, oyun ve quiz için duyarlı manuel reklam birimleri `src/lib/adsense.ts` içinde tanımlıdır. Ugavole için AdSense panelindeki Otomatik reklamlar kapalı tutulur. Oyun ve quiz birimleri etkileşim alanının altında yer alır.
 
-- editörün içerik bazında `ad_eligible` kararı;
-- ziyaretçinin izin tercihi;
-- `NEXT_PUBLIC_GOOGLE_CERTIFIED_CMP_READY=true`;
-- geçerli AdSense client/slot ayarları.
+Dağıtımda `NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID=ca-pub-7117498587512923` ve `NEXT_PUBLIC_GOOGLE_CERTIFIED_CMP_READY=true` ile reklam betiği ve manuel birimler etkinleşir. Reklam izinlerini Google'ın yayınlanmış sertifikalı CMP mesajı yönetir. Analitik çerez tercihi ayrıca alınır.
 
-Google-certified CMP hesabı, IAB TCF sinyali ve AdSense ile uyumlu istek-bazlı nonce CSP doğrulanmadan bu bayrağı açmayın. Bayrak tek başına CMP veya politika uyumluluğu sağlamaz; yeni CSP'yi önce Report-Only olarak ölçün.
-
-Kök dizindeki `ads.txt` ve `google-adsense-account` meta etiketi yayıncı `pub-7117498587512923` için hazırlanmıştır. Reklam script'i yalnız certified CMP bayrağı açıldıktan sonra yüklenir; içerik içi slotlar ayrıca veritabanındaki açık `ad_eligible` kararını ister.
+Makale alanı depodaki özgün editoryal içeriklerde ve veritabanında reklam uygunluğu verilmiş makalelerde gösterilir. `ads.txt`, `google-adsense-account` meta etiketi ve birimler aynı yayıncıya aittir.
 
 ## Üretim kapıları
 

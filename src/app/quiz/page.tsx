@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, MapPin } from "lucide-react";
+import AdBanner from "@/components/AdBanner";
 
 const QUIZZES = [
   {
@@ -60,6 +61,7 @@ export default function QuizHubPage() {
           </Link>
         ))}
       </div>
+      <AdBanner placement="quiz" eligible className="mt-40" />
     </div>
   );
 }

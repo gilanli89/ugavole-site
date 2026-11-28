@@ -87,12 +87,17 @@ function mapRow(row: ContentRow): Article {
   };
 }
 
-function localArticles(): Article[] {
+function localArticles(allowAds: boolean): Article[] {
   return LOCAL_ARTICLES.map((article) => ({
     ...article,
     slug: article.source_url.replace(/\/$/, "").split("/").pop(),
-    // Bundled fallback content has no database-backed ad review record.
-    ad_eligible: false,
+    // Only first-party bundled editorial is eligible by default.
+    ad_eligible: allowAds && (article.ad_eligible ?? (
+      !article.is_ugc &&
+      article.source_name === "ugavole" &&
+      article.source_url.startsWith("https://ugavole.com/haber/") &&
+      Boolean(article.content?.trim() || article.content_blocks?.length)
+    )),
     social_ready: false,
     content_version: 1,
   }));
@@ -115,17 +120,19 @@ async function fetchRows(limit = 500): Promise<Article[]> {
 }
 
 export const listPublishedArticles = cache(async (): Promise<Article[]> => {
-  const local = localArticles();
   let remote: Article[] = [];
+  let allowLocalAds = true;
 
   try {
     remote = await fetchRows();
   } catch {
     // Bundled editorial articles keep the public site useful during DB maintenance.
+    // A database eligibility decision may be temporarily unavailable.
+    allowLocalAds = false;
   }
 
   const seen = new Set<string>();
-  return [...remote, ...local]
+  return [...remote, ...localArticles(allowLocalAds)]
     .filter((article) => {
       const slug = article.slug ?? article.source_url;
       if (seen.has(slug)) return false;
