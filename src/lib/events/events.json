@@ -65,7 +65,8 @@
         "name": "AdaTickets",
         "url": "https://adatickets.com/etkinlik-detay/ido-tatlises-acapulco-l%C4%B1ve-otel-girne-etkinlikleri-12-aralik"
       },
-      "verifiedOn": "2026-11-30"
+      "verifiedOn": "2026-11-30",
+      "articleSlug": "ido-tatlises-girne-konseri-12-aralik-2026"
     },
     {
       "id": "ozgur-turhan-yepyenisi-lefkosa-aralik-2026",
@@ -252,6 +253,23 @@
       "source": {
         "name": "Bozart Creative Space",
         "url": "https://boz.art/bozmas"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "omonia-besiktas-avrupa-ligi-2027",
+      "region": "south",
+      "title": "Omonia–Beşiktaş",
+      "category": "Futbol",
+      "location": "Lefkoşa",
+      "venue": "GSP Stadyumu",
+      "startsOn": "2027-01-28",
+      "startsAt": "22:00",
+      "description": "Omonia, UEFA Avrupa Ligi lig aşamasının son haftasında Beşiktaş’ı ağırlıyor. Başlama saati Kıbrıs’ta 22.00, Türkiye’de 23.00.",
+      "articleSlug": "omonia-besiktas-maci-lefkosa-28-ocak-2027",
+      "source": {
+        "name": "UEFA",
+        "url": "https://www.uefa.com/uefaeuropaleague/match/2050196--omonia-vs-besiktas/matchinfo/"
       },
       "verifiedOn": "2026-11-30"
     }

@@ -1,33 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchAllNews } from "@/lib/api/news";
-import { categorySlug } from "@/lib/content";
+import { fetchAllNews, NEWS_SOURCES } from "@/lib/api/news";
+import { canonicalCategorySlug, EDITORIAL_CATEGORIES } from "@/lib/categories";
+import { listPublishedArticles } from "@/lib/data/content";
 
-const ALLOWED_CATEGORIES = new Set([
-  "tumu",
-  "gundem",
-  "siyaset",
-  "ekonomi",
-  "spor",
-  "kultur",
-  "eglence",
-  "dunya",
-  "gezi",
-  "yemek",
-  "yasam",
-  "teknoloji",
-  "bilim-uzay",
-  "saglik",
-  "yeme-icme",
-  "magazin",
-  "genel",
-]);
+const ALLOWED_CATEGORIES = new Set(["tumu", ...EDITORIAL_CATEGORIES.map((category) => category.slug), "yeme-icme", "genel"]);
 
 export async function GET(request: NextRequest) {
-  const category = (request.nextUrl.searchParams.get("kategori") ?? "tumu")
+  const filter = (request.nextUrl.searchParams.get("kategori") ?? "tumu")
     .trim()
     .toLocaleLowerCase("tr-TR");
   const rawPage = request.nextUrl.searchParams.get("sayfa") ?? "1";
-  if (!ALLOWED_CATEGORIES.has(category) || !/^\d{1,2}$/.test(rawPage)) {
+  if (!ALLOWED_CATEGORIES.has(filter) || !/^\d{1,2}$/.test(rawPage)) {
     return NextResponse.json(
       { error: "Geçersiz filtre" },
       { status: 400, headers: { "Cache-Control": "no-store" } }
@@ -41,13 +24,17 @@ export async function GET(request: NextRequest) {
     );
   }
   const perPage = 20;
+  const category = canonicalCategorySlug(filter);
 
   try {
-    let articles = await fetchAllNews();
+    const withSyndication = category === "tumu" || NEWS_SOURCES.some(
+      (source) => canonicalCategorySlug(source.category) === category
+    );
+    let articles = await (withSyndication ? fetchAllNews() : listPublishedArticles());
 
     if (category !== "tumu") {
       articles = articles.filter(
-        (article) => categorySlug(article.category) === category
+        (article) => canonicalCategorySlug(article.category) === category
       );
     }
 

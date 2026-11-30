@@ -6,7 +6,7 @@ import WeatherWidget from "@/components/widgets/WeatherWidget";
 import ExchangeWidget from "@/components/widgets/ExchangeWidget";
 import PharmacyWidget from "@/components/widgets/PharmacyWidget";
 import HeadlinesPanel from "@/components/news/HeadlinesPanel";
-import { fetchAllNews } from "@/lib/api/news";
+import { listPublishedArticles } from "@/lib/data/content";
 import BuzzCard from "@/components/news/BuzzCard";
 import { Sparkles, Trophy } from "lucide-react";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HaberlerPage() {
-  const topArticles = await fetchAllNews().then((a) => a.slice(0, 10)).catch(() => []);
+  const topArticles = (await listPublishedArticles()).slice(0, 10);
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 sm:py-11">

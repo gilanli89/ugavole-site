@@ -1,23 +1,15 @@
 "use client";
 
-import { Fragment, useEffect, useState, useCallback } from "react";
+import { Fragment, useEffect, useRef, useState, useCallback } from "react";
 import BuzzCard from "./BuzzCard";
 import AdBanner from "@/components/AdBanner";
 import type { Article } from "@/lib/api/news";
+import { EDITORIAL_CATEGORIES } from "@/lib/categories";
 import { Loader2, TrendingUp, Sparkles, RefreshCw } from "lucide-react";
 
 const TABS = [
-  { label: "Tümü", value: "tumu" },
-  { label: "Gündem", value: "gundem" },
-  { label: "Ekonomi", value: "ekonomi" },
-  { label: "Spor", value: "spor" },
-  { label: "Kültür", value: "kultur" },
-  { label: "Teknoloji", value: "teknoloji" },
-  { label: "Bilim & Uzay", value: "bilim-uzay" },
-  { label: "Sağlık", value: "saglik" },
-  { label: "Yeme-İçme", value: "yeme-icme" },
-  { label: "Magazin", value: "magazin" },
-  { label: "Eğlence", value: "eglence" },
+  { label: "Tümü", slug: "tumu" },
+  ...EDITORIAL_CATEGORIES,
 ];
 
 export default function BuzzFeed() {
@@ -27,29 +19,38 @@ export default function BuzzFeed() {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [total, setTotal] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const pending = useRef<AbortController | null>(null);
 
   const load = useCallback(async (cat: string, pg: number, reset = false) => {
+    pending.current?.abort();
+    const { signal } = pending.current = new AbortController();
+    if (reset) setArticles([]);
+    setFailed(false);
     setLoading(true);
     try {
-      const res = await fetch(`/api/haberler?kategori=${cat}&sayfa=${pg}`);
+      const res = await fetch(`/api/haberler?kategori=${cat}&sayfa=${pg}`, { signal });
+      if (!res.ok) throw new Error("Haberler alınamadı");
       const data = await res.json();
+      if (signal.aborted) return;
       setArticles((prev) => (reset ? data.articles : [...prev, ...data.articles]));
+      setPage(pg);
       setTotal(data.total);
       setHasMore(pg * data.perPage < data.total);
+    } catch {
+      if (!signal.aborted) setFailed(true);
     } finally {
-      setLoading(false);
+      if (!signal.aborted) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    setPage(1);
-    load(tab, 1, true);
+    void load(tab, 1, true);
+    return () => pending.current?.abort();
   }, [tab, load]);
 
   const loadMore = () => {
-    const next = page + 1;
-    setPage(next);
-    load(tab, next);
+    void load(tab, page + 1);
   };
 
   const [hero, ...rest] = articles;
@@ -62,10 +63,11 @@ export default function BuzzFeed() {
       <div className="flex gap-1 overflow-x-auto pb-1 mb-6 scrollbar-hide">
         {TABS.map((t) => (
           <button
-            key={t.value}
-            onClick={() => setTab(t.value)}
+            key={t.slug}
+            onClick={() => setTab(t.slug)}
+            aria-pressed={tab === t.slug}
             className={`flex-shrink-0 rounded-full px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.08em] transition-all ${
-              tab === t.value
+              tab === t.slug
                 ? "bg-ugavole-yellow text-black shadow-sm"
                 : "bg-ugavole-surface text-ugavole-body hover:bg-ugavole-surface-2 border border-ugavole-border"
             }`}
@@ -79,6 +81,13 @@ export default function BuzzFeed() {
         <div className="flex flex-col items-center justify-center py-24 text-gray-400">
           <Loader2 className="w-8 h-8 animate-spin mb-3 text-ugavole-yellow" />
           <span className="text-sm font-medium">Haberler yükleniyor...</span>
+        </div>
+      ) : failed && articles.length === 0 ? (
+        <div className="py-16 text-center text-sm text-ugavole-muted">
+          <p>Haberler yüklenemedi.</p>
+          <button type="button" className="mt-2 font-bold underline" onClick={() => void load(tab, 1, true)}>
+            Tekrar dene
+          </button>
         </div>
       ) : articles.length === 0 ? (
         <div className="text-center py-20 text-gray-400">Haber bulunamadı.</div>

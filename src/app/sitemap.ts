@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { canonicalCategorySlug, isGeneralCategory } from "@/lib/categories";
 import { listPublishedArticles } from "@/lib/data/content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -27,6 +28,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const published = await listPublishedArticles().catch(() => []);
+  const categoryDates = new Map<string, number>();
+  for (const article of published) {
+    const slug = canonicalCategorySlug(article.category);
+    const changed = Date.parse(article.updated_at ?? article.published_at);
+    if (slug && !isGeneralCategory(slug) && Number.isFinite(changed)) {
+      categoryDates.set(slug, Math.max(changed, categoryDates.get(slug) ?? -Infinity));
+    }
+  }
+  const categoryUrls: MetadataRoute.Sitemap = Array.from(categoryDates, ([slug, changed]) => ({
+    url: `https://ugavole.com/kategori/${slug}`,
+    lastModified: new Date(changed),
+    priority: 0.7,
+    changeFrequency: "weekly",
+  }));
   const contentUrls: MetadataRoute.Sitemap = published.flatMap((item) =>
     item.slug
       ? [{
@@ -38,5 +53,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []
   );
 
-  return [...statik, ...contentUrls];
+  return [...statik, ...categoryUrls, ...contentUrls];
 }

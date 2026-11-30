@@ -202,32 +202,31 @@ function extractImageFromContent(content: string): string | null {
   return match ? match[1] : null;
 }
 
-async function fetchAllNewsUncached(): Promise<Article[]> {
-  const { listPublishedArticles } = await import("@/lib/data/content");
-
-  const [rssResults, ugavolePosts] = await Promise.all([
-    Promise.allSettled(NEWS_SOURCES.map((source) => fetchRSSFeed(source))),
-    listPublishedArticles().catch(() => [] as Article[]),
-  ]);
-
-  const articles: Article[] = [...ugavolePosts];
+async function fetchSyndicatedNewsUncached(): Promise<Article[]> {
+  const rssResults = await Promise.allSettled(NEWS_SOURCES.map((source) => fetchRSSFeed(source)));
+  const articles: Article[] = [];
   for (const result of rssResults) {
     if (result.status === "fulfilled") {
       articles.push(...result.value);
     }
   }
 
-  return articles.sort(
-    (a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
-  );
+  return articles;
 }
 
-const fetchAllNewsCached = unstable_cache(
-  fetchAllNewsUncached,
-  ["ugavole-all-news-v2"],
+export const fetchSyndicatedNews = unstable_cache(
+  fetchSyndicatedNewsUncached,
+  ["ugavole-syndicated-news-v1"],
   { revalidate: 900 }
 );
 
 export async function fetchAllNews(): Promise<Article[]> {
-  return fetchAllNewsCached();
+  const { listPublishedArticles } = await import("@/lib/data/content");
+  const [syndicated, published] = await Promise.all([
+    fetchSyndicatedNews().catch(() => []),
+    listPublishedArticles(),
+  ]);
+  return [...published, ...syndicated].sort(
+    (a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
+  );
 }

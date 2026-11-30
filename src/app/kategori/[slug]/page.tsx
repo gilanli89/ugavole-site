@@ -1,44 +1,47 @@
 import type { Metadata } from "next";
-import { fetchAllNews } from "@/lib/api/news";
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
+import { cache } from "react";
+import { fetchSyndicatedNews, NEWS_SOURCES } from "@/lib/api/news";
+import { listPublishedArticles } from "@/lib/data/content";
+import { canonicalCategorySlug, EDITORIAL_CATEGORIES, isGeneralCategory } from "@/lib/categories";
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 import ArticleCard from "@/components/news/ArticleCard";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const CATEGORY_NAMES: Record<string, string> = {
-  gundem: "Gündem",
-  siyaset: "Siyaset",
-  ekonomi: "Ekonomi",
-  spor: "Spor",
-  kultur: "Kültür",
-  teknoloji: "Teknoloji",
-  dunya: "Dünya",
-  "bilim-uzay": "Bilim & Uzay",
-  saglik: "Sağlık",
-  "yeme-icme": "Yeme-İçme",
-  magazin: "Magazin",
-  genel: "Genel",
-  diger: "Diğer",
-};
+const getCategory = cache(async (requestedSlug: string) => {
+  const slug = canonicalCategorySlug(requestedSlug);
+  if (isGeneralCategory(slug)) permanentRedirect("/haberler");
+
+  const articles = await listPublishedArticles();
+  const published = articles.filter((article) => canonicalCategorySlug(article.category) === slug);
+  const name = EDITORIAL_CATEGORIES.find((category) => category.slug === slug)?.label ?? published[0]?.category;
+  if (!name) notFound();
+  if (requestedSlug !== slug) permanentRedirect(`/kategori/${slug}`);
+
+  return { slug, name, published };
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const name = CATEGORY_NAMES[slug] ?? slug;
-  return buildMetadata({
+  const { slug, name, published } = await getCategory((await params).slug);
+  const metadata = buildMetadata({
     title: `${name} Haberleri`,
-    description: `Kuzey Kıbrıs ${name} haberleri — ugavole'de en güncel ${name.toLowerCase()} gelişmeleri.`,
+    description: `Ugavole’de ${name.toLocaleLowerCase("tr-TR")} haberlerini ve ilgili dosyaları keşfedin.`,
     path: `/kategori/${slug}`,
   });
+  return published.length ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function KategoriPage({ params }: Props) {
-  const { slug } = await params;
-  const name = CATEGORY_NAMES[slug] ?? slug;
-
-  const allArticles = await fetchAllNews();
-  const articles = allArticles.filter(
-    (a) => a.category.toLowerCase() === name.toLowerCase()
-  );
+  const { slug, name, published } = await getCategory((await params).slug);
+  const hasSyndicatedSource = NEWS_SOURCES.some((source) => canonicalCategorySlug(source.category) === slug);
+  const syndicated = hasSyndicatedSource
+    ? (await fetchSyndicatedNews().catch(() => []))
+        .filter((article) => canonicalCategorySlug(article.category) === slug)
+        .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+    : [];
+  const articles = [...published, ...syndicated];
 
   const schema = breadcrumbSchema([
     { name: "Ana Sayfa", url: "https://ugavole.com" },
@@ -57,9 +60,23 @@ export default async function KategoriPage({ params }: Props) {
         <p className="text-ugavole-muted mt-1">{articles.length} haber bulundu</p>
       </div>
 
+      <nav aria-label="Haber kategorileri" className="mb-8 flex flex-wrap gap-2">
+        {EDITORIAL_CATEGORIES.map((category) => (
+          <Link
+            key={category.slug}
+            href={`/kategori/${category.slug}`}
+            aria-current={category.slug === slug ? "page" : undefined}
+            className="rounded-full border border-ugavole-border px-3 py-1.5 text-xs font-bold text-ugavole-body hover:border-ugavole-yellow aria-[current=page]:border-ugavole-yellow aria-[current=page]:bg-ugavole-yellow aria-[current=page]:text-black"
+          >
+            {category.label}
+          </Link>
+        ))}
+      </nav>
+
       {articles.length === 0 ? (
         <div className="text-center py-20 text-gray-400">
           <p>Bu kategoride henüz haber yok.</p>
+          <Link href="/haberler" className="mt-3 inline-block text-sm font-bold text-ugavole-text underline underline-offset-4">Son haberlere dön</Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
