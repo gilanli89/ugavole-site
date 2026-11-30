@@ -1,27 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Phone, MapPin, Clock, Pill } from "lucide-react";
-import type { Pharmacy } from "@/app/api/eczane/route";
+import type { PharmacyResponse } from "@/lib/api/pharmacy";
+import { cyprusDay, formatCyprusDay, PHARMACY_REFRESH_SECONDS, PHARMACY_SOURCE_URL } from "@/lib/guncel";
+import { useCurrentFeed } from "./useCurrentFeed";
 
 export default function PharmacyWidget() {
-  const [pharmacies, setPharmacies] = useState<Pharmacy[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch("/api/eczane")
-      .then((r) => r.json())
-      .then((data) => {
-        setPharmacies(data.pharmacies ?? []);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, []);
-
-  const today = new Date().toLocaleDateString("tr-TR", {
-    day: "numeric",
-    month: "long",
-  });
+  const { data, loading } = useCurrentFeed<PharmacyResponse>("/api/eczane", PHARMACY_REFRESH_SECONDS, true);
+  const day = cyprusDay();
+  const pharmacies = data?.date === day ? data.pharmacies : [];
+  const today = data ? formatCyprusDay(day, { day: "numeric", month: "long" }) : null;
 
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
@@ -31,7 +19,7 @@ export default function PharmacyWidget() {
           <h2 className="font-bold text-sm uppercase tracking-wider">Nöbetçi Eczaneler</h2>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs opacity-70">{today}</span>
+          {today && <span className="text-xs opacity-70">{today}</span>}
           <a href="/eczaneler" className="text-xs opacity-70 hover:opacity-100 underline">
             Tümü →
           </a>
@@ -47,7 +35,10 @@ export default function PharmacyWidget() {
             </div>
           ))
         ) : pharmacies.length === 0 ? (
-          <p className="px-4 py-3 text-sm text-gray-500">Nöbetçi eczane bilgisi bulunamadı.</p>
+          <p className="px-4 py-3 text-sm text-gray-500">
+            Bugünün listesi şu an alınamıyor.{" "}
+            <a href={PHARMACY_SOURCE_URL} className="underline underline-offset-2">KTEB nöbet listesi</a>
+          </p>
         ) : (
           pharmacies.slice(0, 4).map((ph) => (
             <div key={ph.id} className="px-4 py-3 hover:bg-gray-50 transition-colors">

@@ -24,6 +24,7 @@ export type Article = {
   region?: "kuzey" | "guney" | "dunya" | "en";
   lang?: "tr" | "el" | "en";
   published_at: string;
+  updated_at?: string;
   is_ugc: boolean;
   author?: string;
   original_source_url?: string;

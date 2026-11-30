@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Magazin",  href: "/kategori/magazin" },
   { label: "Spor",     href: "/spor" },
   { label: "Kültür",   href: "/kategori/kultur" },
+  { label: "Etkinlikler", href: "/etkinlikler" },
   { label: "Oyunlar",  href: "/oyunlar" },
   { label: "Quiz",     href: "/quiz" },
 ];
@@ -43,7 +44,7 @@ export default function Header() {
   const closeDropdown = () => { dropdownTimer.current = setTimeout(() => setDropdownOpen(false), 120); };
 
   const linkCls = (active: boolean) =>
-    `relative px-3 py-2 text-[11px] font-extrabold uppercase tracking-[0.08em] rounded-lg transition-colors whitespace-nowrap ${
+    `relative px-2 py-2 text-[11px] font-extrabold uppercase tracking-[0.08em] rounded-lg transition-colors whitespace-nowrap xl:px-3 ${
       active
         ? "text-ugavole-yellow-dark dark:text-ugavole-yellow"
         : "text-ugavole-muted hover:text-ugavole-text hover:bg-ugavole-surface-2"
@@ -61,7 +62,7 @@ export default function Header() {
               <Link key={item.href} href={item.href} className={linkCls(isActive(item.href))}>
                 {item.label}
                 {isActive(item.href) && (
-                  <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#F5C518] rounded-full" />
+                  <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#F5C518] xl:left-3 xl:right-3" />
                 )}
               </Link>
             ))}
@@ -73,7 +74,7 @@ export default function Header() {
               onMouseLeave={closeDropdown}
             >
               <button
-                className={`flex items-center gap-1 px-3 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                className={`flex items-center gap-1 px-2 py-2 text-sm font-semibold rounded-lg transition-colors xl:px-3 ${
                   isKesfetActive
                     ? "text-[#F5C518]"
                     : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"

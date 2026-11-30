@@ -7,6 +7,7 @@ const RESERVED = [
   "giris",
   "mfa",
   "haberler",
+  "etkinlikler",
   "harita",
   "sozluk",
   "eczaneler",

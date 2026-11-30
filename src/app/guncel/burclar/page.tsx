@@ -1,35 +1,27 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import RefreshGuncel from "@/components/widgets/RefreshGuncel";
+import { fetchDailyHoroscopes, ZODIAC_SIGNS } from "@/lib/api/horoscope";
+import { cyprusDay, formatCyprusDay, HOROSCOPE_REFRESH_SECONDS, HOROSCOPE_SOURCE_URL } from "@/lib/guncel";
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Günlük Burç Yorumları",
-  description: "Kıbrıs burç yorumları — 12 burç için günlük sevgi, kariyer ve sağlık tahminleri.",
+  description: "Bugünün Türkçe burç yorumlarını okuyun. On iki burç için her gün güncellenen eğlence amaçlı astroloji özetleri.",
   path: "/guncel/burclar",
 });
 
-const BURCLAR = [
-  { ad: "Koç",          tarih: "21 Mar – 19 Nis", emoji: "♈", renk: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400" },
-  { ad: "Boğa",         tarih: "20 Nis – 20 May", emoji: "♉", renk: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400" },
-  { ad: "İkizler",      tarih: "21 May – 20 Haz", emoji: "♊", renk: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400" },
-  { ad: "Yengeç",       tarih: "21 Haz – 22 Tem", emoji: "♋", renk: "bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400" },
-  { ad: "Aslan",        tarih: "23 Tem – 22 Ağu", emoji: "♌", renk: "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400" },
-  { ad: "Başak",        tarih: "23 Ağu – 22 Eyl", emoji: "♍", renk: "bg-lime-100 text-lime-700 dark:bg-lime-900/30 dark:text-lime-400" },
-  { ad: "Terazi",       tarih: "23 Eyl – 22 Eki", emoji: "♎", renk: "bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400" },
-  { ad: "Akrep",        tarih: "23 Eki – 21 Kas", emoji: "♏", renk: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300" },
-  { ad: "Yay",          tarih: "22 Kas – 21 Ara", emoji: "♐", renk: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400" },
-  { ad: "Oğlak",        tarih: "22 Ara – 19 Oca", emoji: "♑", renk: "bg-stone-100 text-stone-700 dark:bg-stone-900/30 dark:text-stone-400" },
-  { ad: "Kova",         tarih: "20 Oca – 18 Şub", emoji: "♒", renk: "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-400" },
-  { ad: "Balık",        tarih: "19 Şub – 20 Mar", emoji: "♓", renk: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400" },
-];
-
-export default function BurclarPage() {
+export default async function BurclarPage() {
+  await connection();
+  const day = cyprusDay();
+  const readings = await fetchDailyHoroscopes(day).catch(() => null);
   const schema = breadcrumbSchema([
     { name: "Ana Sayfa", url: "https://ugavole.com" },
     { name: "Güncel", url: "https://ugavole.com/guncel" },
     { name: "Burçlar", url: "https://ugavole.com/guncel/burclar" },
   ]);
 
-  const bugun = new Date().toLocaleDateString("tr-TR", {
+  const bugun = formatCyprusDay(day, {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -38,6 +30,7 @@ export default function BurclarPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
+      <RefreshGuncel seconds={HOROSCOPE_REFRESH_SECONDS} day={day} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
 
       <div className="mb-8">
@@ -45,24 +38,34 @@ export default function BurclarPage() {
         <p className="text-ugavole-muted mt-1">{bugun}</p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {BURCLAR.map((burc) => (
-          <div
-            key={burc.ad}
-            className="bg-ugavole-surface border border-ugavole-border rounded-2xl p-5 text-center hover:border-ugavole-yellow hover:shadow-md transition-all cursor-default"
-          >
-            <div className="text-4xl mb-3">{burc.emoji}</div>
-            <h2 className="font-black text-ugavole-text text-sm mb-1">{burc.ad}</h2>
-            <p className="text-xs text-ugavole-muted">{burc.tarih}</p>
-            <span className={`inline-block mt-3 text-xs font-bold px-2.5 py-1 rounded-full ${burc.renk}`}>
-              Yakında
-            </span>
-          </div>
-        ))}
-      </div>
+      {readings ? (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ZODIAC_SIGNS.map((sign) => (
+            <article
+              key={sign.id}
+              id={sign.id}
+              className="scroll-mt-24 rounded-2xl border border-ugavole-border bg-ugavole-surface p-5"
+            >
+              <div className="mb-3 flex items-center gap-3">
+                <span aria-hidden="true" className="text-3xl text-ugavole-yellow-dark">{sign.emoji}</span>
+                <div>
+                  <h2 className="font-black text-ugavole-text">{sign.name}</h2>
+                  <p className="text-xs text-ugavole-muted">{sign.dates}</p>
+                </div>
+              </div>
+              <p className="text-sm leading-6 text-ugavole-body">{readings[sign.id].text}</p>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="rounded-2xl border border-ugavole-border bg-ugavole-surface p-5 text-sm text-ugavole-muted">
+          Bugünün burç yorumları henüz alınamadı.
+        </p>
+      )}
 
-      <p className="text-center text-ugavole-muted text-sm mt-8">
-        Günlük burç yorumları çok yakında ugavole&apos;de yayında olacak.
+      <p className="mt-6 flex flex-wrap justify-between gap-2 text-xs text-ugavole-muted">
+        <span>Burç yorumları eğlence amaçlıdır.</span>
+        <a href={HOROSCOPE_SOURCE_URL} className="underline underline-offset-2">Powered by Sigastra</a>
       </p>
     </div>
   );

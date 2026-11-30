@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { RefreshCw } from "lucide-react";
-import type { RatePair } from "@/lib/api/exchange";
+import { formatExchangeTime, type RatePair } from "@/lib/api/exchange";
+import { EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
+import { useCurrentFeed } from "./useCurrentFeed";
 
 const FLAG: Record<string, string> = {
   USD: "🇺🇸",
@@ -17,53 +19,19 @@ const FLAG: Record<string, string> = {
 
 type ExchangeResponse = {
   pairs?: RatePair[];
-  fetched_at?: string | null;
 };
 
-async function fetchRates(): Promise<ExchangeResponse> {
-  const response = await fetch("/api/doviz");
-  return response.json();
-}
-
 export default function ExchangeWidget() {
-  const [pairs, setPairs] = useState<RatePair[]>([]);
-  const [fetchedAt, setFetchedAt] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, refresh } = useCurrentFeed<ExchangeResponse>("/api/doviz", EXCHANGE_REFRESH_SECONDS);
+  const [refreshing, setRefreshing] = useState(false);
+  const pairs = data?.pairs ?? [];
+  const updatedAt = pairs[0]?.updated_at ? formatExchangeTime(pairs[0].updated_at) : null;
 
-  const load = async () => {
-    setLoading(true);
-    try {
-      const data = await fetchRates();
-      setPairs(data.pairs ?? []);
-      setFetchedAt(data.fetched_at ?? null);
-    } catch {
-      // Mevcut veriyi koru; kullanıcı daha sonra tekrar deneyebilir.
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    let active = true;
-
-    fetchRates()
-      .then((data) => {
-        if (!active) return;
-        setPairs(data.pairs ?? []);
-        setFetchedAt(data.fetched_at ?? null);
-        setLoading(false);
-      })
-      .catch(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const formatTime = (iso: string) =>
-    new Date(iso).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  async function refreshManually() {
+    setRefreshing(true);
+    await refresh();
+    setRefreshing(false);
+  }
 
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
@@ -73,15 +41,16 @@ export default function ExchangeWidget() {
           <p className="text-xs opacity-50 mt-0.5">Kaynak: Sun Döviz</p>
         </div>
         <div className="flex items-center gap-2">
-          {fetchedAt && (
-            <span className="text-xs opacity-60">{formatTime(fetchedAt)}</span>
+          {updatedAt && (
+            <span className="text-xs opacity-60">{updatedAt}</span>
           )}
           <button
-            onClick={load}
+            onClick={refreshManually}
+            disabled={loading || refreshing}
             className="p-1 hover:bg-white/10 rounded transition-colors"
             title="Yenile"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading || refreshing ? "animate-spin" : ""}`} />
           </button>
           <a href="/doviz" className="text-xs opacity-70 hover:opacity-100 underline">
             Tümü →

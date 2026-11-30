@@ -5,6 +5,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statik: MetadataRoute.Sitemap = [
     { url: "https://ugavole.com",                       priority: 1.0, changeFrequency: "daily"   },
     { url: "https://ugavole.com/haberler",              priority: 0.9, changeFrequency: "hourly"  },
+    { url: "https://ugavole.com/etkinlikler",           priority: 0.8, changeFrequency: "daily"   },
     { url: "https://ugavole.com/spor",                  priority: 0.8, changeFrequency: "daily"   },
     { url: "https://ugavole.com/guncel",                priority: 0.9, changeFrequency: "hourly"  },
     { url: "https://ugavole.com/guncel/doviz",          priority: 0.8, changeFrequency: "hourly"  },
@@ -30,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     item.slug
       ? [{
           url: `https://ugavole.com/haber/${item.slug}`,
-          lastModified: new Date(item.published_at),
+          lastModified: new Date(item.updated_at ?? item.published_at),
           priority: item.content_type === "list" ? 0.7 : 0.6,
           changeFrequency: "weekly" as const,
         }]

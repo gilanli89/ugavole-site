@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ogImage: post.cover_image,
     type: "article",
     publishedAt: post.published_at,
+    modifiedAt: post.updated_at,
     author: post.author,
   });
 }
@@ -84,6 +85,7 @@ export default async function HaberDetayPage({ params }: Props) {
       url: articleUrl,
       image: post.cover_image,
       publishedAt: post.published_at,
+      modifiedAt: post.updated_at,
       author: post.author,
     }),
     breadcrumbSchema([

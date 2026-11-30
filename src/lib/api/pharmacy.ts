@@ -1,4 +1,6 @@
 import * as cheerio from "cheerio";
+import { unstable_cache } from "next/cache";
+import { cyprusDay, PHARMACY_REFRESH_SECONDS, PHARMACY_SOURCE_URL } from "@/lib/guncel";
 
 export type Pharmacy = {
   id: number;
@@ -10,7 +12,11 @@ export type Pharmacy = {
   detail_url?: string;
 };
 
-const KTEB_URL = "https://www.kteb.org/dp/?lang=tr";
+export type PharmacyResponse = {
+  pharmacies: Pharmacy[];
+  date: string;
+  source?: string;
+};
 
 function normalizeDistrict(raw: string): string {
   const map: Record<string, string> = {
@@ -25,26 +31,15 @@ function normalizeDistrict(raw: string): string {
     "ÜST MESARYA": "Üst Mesarya",
     "ALT MESARYA": "Alt Mesarya",
   };
-  const key = raw.replace(/BÖLGESİ/gi, "").trim().toUpperCase();
-  return map[key] ?? key.charAt(0) + key.slice(1).toLowerCase();
+  const key = raw.toLocaleUpperCase("tr-TR").replace(/\s+BÖLGESİ$/, "").trim();
+  return map[key] ?? key.charAt(0) + key.slice(1).toLocaleLowerCase("tr-TR");
 }
 
-export async function scrapePharmacies(): Promise<Pharmacy[]> {
-  const res = await fetch(KTEB_URL, {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      "Accept-Language": "tr-TR,tr;q=0.9",
-      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    },
-    next: { revalidate: 3600 },
-  });
-
-  if (!res.ok) throw new Error(`KTEB yanıt vermedi: ${res.status}`);
-
-  const html = await res.text();
+export function parsePharmacies(html: string, day: string): Pharmacy[] {
   const $ = cheerio.load(html);
   const pharmacies: Pharmacy[] = [];
-  let id = 1;
+  const [year, month, date] = day.split("-");
+  const expectedDate = `${date}.${month}.${year}`;
 
   // Her bölge paneli: id="CpAll_DutyPharmacies_7_pnl*"
   $("[id^='CpAll_DutyPharmacies_7_pnl']").each((_i, panel) => {
@@ -59,6 +54,8 @@ export async function scrapePharmacies(): Promise<Pharmacy[]> {
     // Her eczane article'ı
     $(panel).find("article").each((_j, article) => {
       const nameEl = $(article).find("h1.h4.title, h1.title, .h4.title").first();
+      const dutyDate = $(article).find(".icon-calendar-full").closest("tr").find("td").last().text().trim();
+      if (dutyDate.split(/\s/)[0] !== expectedDate) return;
 
       // Adı temizle: sadece eczane adı metni (alt elementleri hariç)
       const name = nameEl
@@ -95,12 +92,14 @@ export async function scrapePharmacies(): Promise<Pharmacy[]> {
         .trim();
 
       // Detay linki
-      const detailHref = nameEl.find("a.btn-clean").attr("href") ?? "";
-      const detail_url = detailHref ? `https://www.kteb.org${detailHref}` : undefined;
+      const detailHref = nameEl.find("a.btn-clean").attr("href");
+      const detail_url = detailHref?.startsWith("/PharmacyDetail.aspx?")
+        ? new URL(detailHref, PHARMACY_SOURCE_URL).href
+        : undefined;
 
       if (name) {
         pharmacies.push({
-          id: id++,
+          id: pharmacies.length + 1,
           name,
           phone,
           address,
@@ -113,4 +112,20 @@ export async function scrapePharmacies(): Promise<Pharmacy[]> {
   });
 
   return pharmacies;
+}
+
+const loadPharmacies = unstable_cache(async (day: string) => {
+  const response = await fetch(PHARMACY_SOURCE_URL, {
+    cache: "no-store",
+    headers: { "Accept-Language": "tr-TR,tr;q=0.9" },
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (!response.ok) throw new Error(`KTEB yanıtı: ${response.status}`);
+  const pharmacies = parsePharmacies(await response.text(), day);
+  if (pharmacies.length === 0) throw new Error(`KTEB ${day} için nöbet listesi sunmadı`);
+  return pharmacies;
+}, ["kteb-pharmacies-by-cyprus-day"], { revalidate: PHARMACY_REFRESH_SECONDS });
+
+export function scrapePharmacies(day = cyprusDay()): Promise<Pharmacy[]> {
+  return loadPharmacies(day);
 }

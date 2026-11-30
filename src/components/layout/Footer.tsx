@@ -23,6 +23,7 @@ export default function Footer() {
             <h3 className="text-white font-bold mb-3 text-sm uppercase tracking-wider">Keşfet</h3>
             <ul className="space-y-2 text-sm">
               <li><Link href="/haberler" className="hover:text-ugavole-yellow transition-colors">Haberler</Link></li>
+              <li><Link href="/etkinlikler" className="hover:text-ugavole-yellow transition-colors">Etkinlikler</Link></li>
               <li><Link href="/sozluk" className="hover:text-ugavole-yellow transition-colors">Kıbrıslıca Sözlük</Link></li>
               <li><Link href="/oyunlar" className="hover:text-ugavole-yellow transition-colors">Oyunlar</Link></li>
               <li><Link href="/quiz" className="hover:text-ugavole-yellow transition-colors">Quiz</Link></li>

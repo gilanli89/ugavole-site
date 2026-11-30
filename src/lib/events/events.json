@@ -1,0 +1,259 @@
+{
+  "events": [
+    {
+      "id": "dau-eczacilik-bilimleri-kongresi-2026",
+      "region": "north",
+      "title": "DAÜ Uluslararası Eczacılık Bilimleri Kongresi",
+      "category": "Bilim",
+      "location": "Gazimağusa",
+      "venue": "Rauf Raif Denktaş Kültür ve Kongre Sarayı",
+      "startsOn": "2026-12-07",
+      "endsOn": "2026-12-08",
+      "scheduleNote": "7 Aralık 09.00’da başlıyor, 8 Aralık 16.00’da bitiyor.",
+      "description": "Doğu Akdeniz Üniversitesi Eczacılık Fakültesi, bilimsel oturumlar, sözlü sunumlar ve posterlerle iki günlük bir kongre düzenliyor.",
+      "source": {
+        "name": "Doğu Akdeniz Üniversitesi",
+        "url": "https://pharmacy.emu.edu.tr/tr/hakkimizda/haberler-etkinlikler-duyurular/etkinlikler?eid=68&t=ipsc-2026"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "yanlislik-lefkosa-11-aralik-2026",
+      "region": "north",
+      "title": "Yanlışlık",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2026-12-11",
+      "startsAt": "20:00",
+      "description": "Lefkoşa Belediye Tiyatrosu, Albert Camus’nün oyununu Nehir Demirel yönetiminde sahneliyor. Temsil 12 yaş ve üzeri seyirciler için.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/yanlislik-11-aralik"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "paw-patrol-kibris-kids-fest-2026",
+      "region": "north",
+      "title": "Kıbrıs Kids Fest: Paw Patrol",
+      "category": "Çocuk tiyatrosu",
+      "location": "Lefkoşa",
+      "venue": "Mısırlızade Sahnesi",
+      "startsOn": "2026-12-12",
+      "endsOn": "2026-12-13",
+      "scheduleNote": "Her iki gün 11.00 ve 17.00 seansları var.",
+      "description": "Kıbrıs Kids Fest kapsamında Paw Patrol karakterlerini sahneye taşıyan çocuk oyunu iki gün boyunca gösteriliyor.",
+      "source": {
+        "name": "AdaTickets",
+        "url": "https://adatickets.com/etkinlik-detay/paw-patrol-kibris-kids-fest-misirlizade-sahnesi-lefkosa-13-aralik"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "ido-tatlises-girne-aralik-2026",
+      "region": "north",
+      "title": "İdo Tatlıses konseri",
+      "category": "Konser",
+      "location": "Girne",
+      "venue": "Acapulco Live",
+      "startsOn": "2026-12-12",
+      "startsAt": "22:00",
+      "scheduleNote": "Kapılar 20.00’de açılıyor.",
+      "description": "İdo Tatlıses, Girne’de Acapulco Live sahnesine çıkıyor. Yaş sınırı ve giriş koşulları bilet sayfasında yer alıyor.",
+      "source": {
+        "name": "AdaTickets",
+        "url": "https://adatickets.com/etkinlik-detay/ido-tatlises-acapulco-l%C4%B1ve-otel-girne-etkinlikleri-12-aralik"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "ozgur-turhan-yepyenisi-lefkosa-aralik-2026",
+      "region": "north",
+      "title": "Özgür Turhan: Yepyenisi",
+      "category": "Stand-up",
+      "location": "Lefkoşa",
+      "venue": "Yakın Doğu Üniversitesi Atatürk Kültür ve Kongre Merkezi",
+      "startsOn": "2026-12-19",
+      "startsAt": "20:30",
+      "description": "Özgür Turhan, tek kişilik stand-up gösterisi Yepyenisi ile Yakın Doğu Üniversitesi sahnesine geliyor.",
+      "source": {
+        "name": "Biletinial",
+        "url": "https://biletinial.com/tr-tr/tiyatro/ozgur-turhan-yepyenisi"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "arkin-iskele-noel-arifesi-2026",
+      "region": "north",
+      "title": "İskele’de Noel Arifesi Gala Yemeği",
+      "category": "Gastronomi",
+      "location": "İskele",
+      "venue": "The Arkın İskele Hotel",
+      "startsOn": "2026-12-24",
+      "startsAt": "18:00",
+      "description": "Otelde Noel arifesine özel bir gala yemeği ve canlı müzik programı düzenleniyor.",
+      "source": {
+        "name": "AdaTickets",
+        "url": "https://adatickets.com/etkinlik-detay/christmas-eve-2026-the-arkin-iskele-hotel"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "agros-noel-koyu-2026-2027",
+      "region": "south",
+      "title": "Agros Noel Köyü",
+      "category": "Festival",
+      "location": "Agros, Limasol bölgesi",
+      "venue": "Kaouras Meydanı",
+      "startsOn": "2026-11-21",
+      "endsOn": "2027-01-06",
+      "scheduleNote": "Seçili günlerde açık. Tarih ve saatler günlere göre değişiyor.",
+      "description": "Agros’un kış programı köy meydanında yerel üreticileri, atölyeleri ve sahne etkinliklerini bir araya getiriyor.",
+      "source": {
+        "name": "Visit Cyprus",
+        "url": "https://www.visitcyprus.com/christmas/agros/"
+      },
+      "verifiedOn": "2026-11-30",
+      "articleSlug": "agros-noel-koyu-5-6-aralik-2026-program-saatleri"
+    },
+    {
+      "id": "ambrosia-magarasi-kukla-tiyatrosu-2026",
+      "region": "south",
+      "title": "Ambrosia Mağarası Kukla Tiyatrosu",
+      "category": "Çocuk tiyatrosu",
+      "location": "Agios Dometios, Lefkoşa",
+      "venue": "Eski Belediye Binası, Kostas Montis Salonu",
+      "startsOn": "2026-11-29",
+      "endsOn": "2026-12-20",
+      "scheduleNote": "Pazar günleri 11.30’da.",
+      "description": "Cyprus Academy of Puppetry Arts’ın ilk yapımı olan Yunanca kukla oyunu, 5–12 yaş grubuna hitap ediyor.",
+      "source": {
+        "name": "SoldOut Tickets",
+        "url": "https://soldout.com.cy/el/event/i-spilia-tis-ambrosias-2026"
+      },
+      "verifiedOn": "2026-11-30",
+      "articleSlug": "lefkosa-ambrosia-magarasi-kukla-tiyatrosu-2026"
+    },
+    {
+      "id": "cyprus-jazz-world-music-showcase-2026",
+      "region": "south",
+      "title": "Cyprus Jazz & World Music Showcase",
+      "category": "Müzik festivali",
+      "location": "Limasol",
+      "venue": "Rialto Tiyatrosu",
+      "startsOn": "2026-12-04",
+      "endsOn": "2026-12-06",
+      "scheduleNote": "Her akşam 19.30’da.",
+      "description": "Festivalin 13. edisyonunda Kıbrıs’tan sekiz grup çağdaş caz, dünya müziği ve doğaçlama performansları sunuyor.",
+      "source": {
+        "name": "Rialto Tiyatrosu",
+        "url": "https://www.rialto.com.cy/post/13th-cyprus-jazz-world-music-showcase"
+      },
+      "verifiedOn": "2026-11-30",
+      "articleSlug": "limasol-rialto-caz-festivali-2026"
+    },
+    {
+      "id": "lania-noel-senligi-2026",
+      "region": "south",
+      "title": "Lania Noel Şenliği",
+      "category": "Festival",
+      "location": "Lania, Limasol bölgesi",
+      "venue": "Lania Köy Meydanı",
+      "startsOn": "2026-12-06",
+      "startsAt": "10:00",
+      "endsAt": "18:15",
+      "description": "Lania Köy Konseyi, meydanda ailelere yönelik ücretsiz bir Noel programı düzenliyor.",
+      "source": {
+        "name": "Visit Cyprus",
+        "url": "https://www.visitcyprus.com/event/christmas-in-lania-6-12-2026/"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "kibris-senfoni-orkestrasi-noel-konseri-limasol-2026",
+      "region": "south",
+      "title": "Kıbrıs Senfoni Orkestrası Noel Konseri",
+      "category": "Konser",
+      "location": "Limasol",
+      "venue": "Rialto Tiyatrosu",
+      "startsOn": "2026-12-22",
+      "startsAt": "20:30",
+      "description": "Orkestra, Strauss ailesinin vals ve polkalarıyla Robert Stolz’un şarkılarını bir araya getiren bir Viyana programı seslendiriyor.",
+      "source": {
+        "name": "Kıbrıs Senfoni Orkestrası",
+        "url": "https://www.cyso.org.cy/?p=14573"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "kibris-senfoni-orkestrasi-noel-konseri-strovolos-2026",
+      "region": "south",
+      "title": "Kıbrıs Senfoni Orkestrası Noel Konseri",
+      "category": "Konser",
+      "location": "Strovolos, Lefkoşa",
+      "venue": "Strovolos Belediye Tiyatrosu",
+      "startsOn": "2026-12-23",
+      "startsAt": "20:30",
+      "description": "Noel konserinin Lefkoşa ayağında Robert Stolz’un şarkıları ve Strauss ailesinin dans müzikleri çalınıyor.",
+      "source": {
+        "name": "Kıbrıs Senfoni Orkestrası",
+        "url": "https://www.cyso.org.cy/?p=14573"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "lefkosa-mavi-salon-yeni-yil-konseri-2026",
+      "region": "north",
+      "title": "Mavi Salon Yeni Yıl Konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Cumhurbaşkanlığı Mavi Salon",
+      "startsOn": "2026-12-19",
+      "startsAt": "20:00",
+      "description": "Çoksesli Çocuk ve Gençlik Koroları sahneyi solistler, piyanistler ve dansçılarla paylaşıyor. Konser halka açık olarak duyuruldu.",
+      "articleSlug": "lefkosa-mavi-salon-yeni-yil-konseri-2026",
+      "source": {
+        "name": "Radyo Güven / TAK",
+        "url": "https://radyoguven.gov.ct.tr/Sayfa/HaberDetay/15878"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "larnaka-bozmas-noel-pazari-5-aralik-2026",
+      "region": "south",
+      "title": "Bozmas Noel Pazarı",
+      "category": "Pazar ve atölye",
+      "location": "Larnaka",
+      "venue": "Bozart Creative Space",
+      "startsOn": "2026-12-05",
+      "startsAt": "10:00",
+      "endsAt": "14:00",
+      "description": "Golgon Sokağı’ndaki kapalı pazar ücretsiz. El yapımı takı ve süslerin yanı sıra kişi başı 10 avroluk kısa atölyeler var.",
+      "articleSlug": "larnaka-bozmas-noel-pazari-2026",
+      "source": {
+        "name": "Bozart Creative Space",
+        "url": "https://boz.art/bozmas"
+      },
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "larnaka-bozmas-noel-pazari-12-aralik-2026",
+      "region": "south",
+      "title": "Bozmas Noel Pazarı",
+      "category": "Pazar ve atölye",
+      "location": "Larnaka",
+      "venue": "Bozart Creative Space",
+      "startsOn": "2026-12-12",
+      "startsAt": "10:00",
+      "endsAt": "14:00",
+      "description": "Golgon Sokağı’ndaki kapalı pazar ücretsiz. El yapımı takı ve süslerin yanı sıra kişi başı 10 avroluk kısa atölyeler var.",
+      "articleSlug": "larnaka-bozmas-noel-pazari-2026",
+      "source": {
+        "name": "Bozart Creative Space",
+        "url": "https://boz.art/bozmas"
+      },
+      "verifiedOn": "2026-11-30"
+    }
+  ]
+}

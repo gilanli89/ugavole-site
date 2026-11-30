@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { RefreshCw } from "lucide-react";
-import { fetchExchangeRates } from "@/lib/api/exchange";
+import RefreshGuncel from "@/components/widgets/RefreshGuncel";
+import { fetchExchangeRates, formatExchangeTime } from "@/lib/api/exchange";
+import { EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
 import type { RatePair } from "@/lib/api/exchange";
 
 export const metadata: Metadata = {
@@ -20,6 +23,7 @@ const FLAG: Record<string, string> = {
 };
 
 export default async function DovizPage() {
+  await connection();
   let pairs: RatePair[] = [];
   let error = false;
 
@@ -30,14 +34,12 @@ export default async function DovizPage() {
   }
 
   const updatedAt = pairs[0]?.updated_at
-    ? new Date(pairs[0].updated_at).toLocaleString("tr-TR", {
-        day: "2-digit", month: "long", year: "numeric",
-        hour: "2-digit", minute: "2-digit",
-      })
+    ? formatExchangeTime(pairs[0].updated_at, true)
     : null;
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
+      <RefreshGuncel seconds={EXCHANGE_REFRESH_SECONDS} />
       <div className="flex items-start justify-between mb-6 gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Döviz Kurları</h1>

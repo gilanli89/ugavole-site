@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Compass, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Compass, Sparkles } from "lucide-react";
 import AdBanner from "@/components/AdBanner";
 import { listPublishedArticles } from "@/lib/data/content";
 import { serializeJsonLd, siteNavigationSchema } from "@/lib/seo";
@@ -48,7 +48,7 @@ function HeroCard({ article }: { article: Article }) {
         {article.cover_image && (
           <Image
             src={article.cover_image}
-            alt={article.title}
+            alt={article.cover_alt || article.title}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
             loading="eager"
@@ -100,7 +100,7 @@ function ArticleCard({ article, priority = false }: { article: Article; priority
         {article.cover_image ? (
           <Image
             src={article.cover_image}
-            alt={article.title}
+            alt={article.cover_alt || article.title}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"
             loading={priority ? "eager" : "lazy"}
@@ -158,6 +158,14 @@ export default async function HomePage() {
         <p className="mt-5 max-w-2xl text-base font-medium leading-7 text-ugavole-muted sm:text-lg">
           Yerel hayat, kültür, keşif ve eğlence; özenle seçilmiş, kolay okunan ve paylaşmaya değer içeriklerle.
         </p>
+        <Link
+          href="/etkinlikler"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-ugavole-border bg-ugavole-surface px-4 py-2 text-sm font-bold text-ugavole-text transition-colors hover:border-ugavole-yellow-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ugavole-yellow-dark"
+        >
+          <CalendarDays aria-hidden="true" className="size-4 text-ugavole-yellow-dark" />
+          Kıbrıs etkinlik takvimi
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
       </div>
 
       {hero && (

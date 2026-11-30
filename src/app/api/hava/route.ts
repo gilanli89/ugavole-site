@@ -3,13 +3,14 @@ import { fetchWeather } from "@/lib/api/weather";
 
 export async function GET(request: NextRequest) {
   const city = request.nextUrl.searchParams.get("city") ?? "lefkosa";
+  const headers = { "Cache-Control": "no-store" };
 
   try {
     const data = await fetchWeather(city);
     return NextResponse.json(data, {
-      headers: { "Cache-Control": "s-maxage=1800, stale-while-revalidate=3600" },
+      headers,
     });
   } catch {
-    return NextResponse.json({ error: "Hava durumu alınamadı" }, { status: 500 });
+    return NextResponse.json({ error: "Hava durumu alınamadı" }, { status: 502, headers });
   }
 }

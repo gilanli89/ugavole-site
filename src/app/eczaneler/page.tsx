@@ -1,19 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useCurrentFeed } from "@/components/widgets/useCurrentFeed";
+import { cyprusDay, formatCyprusDay, PHARMACY_REFRESH_SECONDS, PHARMACY_SOURCE_URL } from "@/lib/guncel";
+import type { PharmacyResponse } from "@/lib/api/pharmacy";
 import { Phone, MapPin, Clock, Pill, ExternalLink } from "lucide-react";
 
-type Pharmacy = {
-  id: number;
-  name: string;
-  address: string;
-  phone: string;
-  district: string;
-  open_hours: string;
-  detail_url?: string;
-};
-
-const SEHIRLER = ["Tümü", "Lefkoşa", "Gazimağusa", "Girne", "Güzelyurt", "İskele", "Lefke"];
+const SEHIRLER = ["Tümü", "Lefkoşa", "Gazimağusa", "Girne", "Güzelyurt", "İskele", "Lefke", "Karpaz", "Alt Mesarya", "Üst Mesarya"];
 
 function detectDistrict(address: string, district: string): string {
   if (district && district !== "Bilinmiyor") return district;
@@ -32,23 +25,13 @@ function mapsUrl(address: string) {
 }
 
 export default function EczanelerPage() {
-  const [pharmacies, setPharmacies] = useState<Pharmacy[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, failed } = useCurrentFeed<PharmacyResponse>("/api/eczane", PHARMACY_REFRESH_SECONDS, true);
   const [aktifSehir, setAktifSehir] = useState("Tümü");
-
-  useEffect(() => {
-    fetch("/api/eczane")
-      .then((r) => r.json())
-      .then((d) => {
-        const list: Pharmacy[] = (d.pharmacies ?? []).map((ph: Pharmacy) => ({
-          ...ph,
-          district: detectDistrict(ph.address, ph.district),
-        }));
-        setPharmacies(list);
-      })
-      .catch(() => setPharmacies([]))
-      .finally(() => setLoading(false));
-  }, []);
+  const day = cyprusDay();
+  const pharmacies = data?.date === day ? data.pharmacies.map((pharmacy) => ({
+    ...pharmacy,
+    district: detectDistrict(pharmacy.address, pharmacy.district),
+  })) : [];
 
   const filtered =
     aktifSehir === "Tümü"
@@ -57,12 +40,12 @@ export default function EczanelerPage() {
           ph.district.toLowerCase() === aktifSehir.toLowerCase()
         );
 
-  const today = new Date().toLocaleDateString("tr-TR", {
+  const today = data ? formatCyprusDay(day, {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
-  });
+  }) : null;
 
   // Mevcut şehir sayıları
   const counts = SEHIRLER.reduce<Record<string, number>>((acc, s) => {
@@ -81,12 +64,13 @@ export default function EczanelerPage() {
         </div>
         <div>
           <h1 className="text-2xl font-black text-[#1A1A1A]">Nöbetçi Eczaneler</h1>
-          <p className="text-sm text-gray-500">{today}</p>
+          {today && <p className="text-sm text-gray-500">{today}</p>}
         </div>
       </div>
 
       <p className="text-sm text-gray-500 mb-6 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
-        ⚠️ Acil durumlarda lütfen önce arayarak nöbet durumunu teyit ediniz.
+        Gitmeden önce eczaneyi arayarak nöbet saatini teyit edin.{" "}
+        <a href={PHARMACY_SOURCE_URL} className="font-semibold underline underline-offset-2">KTEB nöbet listesi</a>
       </p>
 
       {/* Şehir filtreleri */}
@@ -127,8 +111,8 @@ export default function EczanelerPage() {
         <div className="text-center py-20 text-gray-400">
           <Pill className="w-10 h-10 mx-auto mb-3 opacity-40" />
           <p className="font-medium">
-            {aktifSehir === "Tümü"
-              ? "Bugün için nöbetçi eczane bilgisi bulunamadı."
+            {failed || pharmacies.length === 0
+              ? "Bugünün nöbet listesi şu an alınamıyor."
               : `${aktifSehir} için nöbetçi eczane bulunamadı.`}
           </p>
           {aktifSehir !== "Tümü" && (

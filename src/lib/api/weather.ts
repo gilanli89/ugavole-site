@@ -1,3 +1,5 @@
+import { cyprusDay, WEATHER_REFRESH_SECONDS } from "@/lib/guncel";
+
 export type City = {
   id: string;
   name: string;
@@ -23,6 +25,7 @@ export type WeatherData = {
   wind_speed: number;
   forecast: ForecastDay[];
   fetched_at: string;
+  source: "openweather" | "open-meteo";
 };
 
 export type ForecastDay = {
@@ -33,25 +36,47 @@ export type ForecastDay = {
   icon: string;
 };
 
+type OpenWeatherConditions = {
+  dt: number;
+  main: { temp: number; feels_like: number; temp_min: number; temp_max: number; humidity: number };
+  weather: Array<{ description: string; icon: string }>;
+  wind: { speed: number };
+};
+
+function fetchForecast(url: string) {
+  return fetch(url, {
+    next: { revalidate: WEATHER_REFRESH_SECONDS },
+    signal: AbortSignal.timeout(8_000),
+  });
+}
+
 export async function fetchWeather(cityId: string): Promise<WeatherData> {
   const city = KKTC_CITIES.find((c) => c.id === cityId) ?? KKTC_CITIES[0];
   const apiKey = process.env.OPENWEATHER_API_KEY;
 
-  if (!apiKey) {
-    // API key yoksa Open-Meteo'yu ücretsiz kullan
-    return fetchWeatherOpenMeteo(city);
+  if (apiKey) {
+    const weather = await fetchWeatherOpenWeather(city, apiKey).catch(() => null);
+    if (weather) return weather;
   }
+  return fetchWeatherOpenMeteo(city);
+}
 
-  const url = `https://api.openweathermap.org/data/2.5/forecast?lat=${city.lat}&lon=${city.lon}&appid=${apiKey}&units=metric&lang=tr&cnt=40`;
-  const res = await fetch(url, { next: { revalidate: 1800 } });
-  if (!res.ok) return fetchWeatherOpenMeteo(city);
+async function fetchWeatherOpenWeather(city: City, apiKey: string): Promise<WeatherData> {
+  const query = new URLSearchParams({ lat: String(city.lat), lon: String(city.lon), appid: apiKey, units: "metric", lang: "tr" });
+  const [nowResponse, forecastResponse] = await Promise.all([
+    fetchForecast(`https://api.openweathermap.org/data/2.5/weather?${query}`),
+    fetchForecast(`https://api.openweathermap.org/data/2.5/forecast?${query}&cnt=40`),
+  ]);
+  if (!nowResponse.ok || !forecastResponse.ok) throw new Error("OpenWeather veri sunmadı");
 
-  const data = await res.json();
-  const current = data.list[0];
+  const current: OpenWeatherConditions = await nowResponse.json();
+  const data: { list: OpenWeatherConditions[] } = await forecastResponse.json();
+  const today = cyprusDay();
 
   const forecastMap = new Map<string, ForecastDay>();
   for (const item of data.list) {
-    const date = item.dt_txt.split(" ")[0];
+    const date = cyprusDay(new Date(item.dt * 1_000));
+    if (date < today) continue;
     if (!forecastMap.has(date)) {
       forecastMap.set(date, {
         date,
@@ -77,13 +102,14 @@ export async function fetchWeather(cityId: string): Promise<WeatherData> {
     wind_speed: Math.round(current.wind.speed * 3.6),
     forecast: Array.from(forecastMap.values()).slice(0, 5),
     fetched_at: new Date().toISOString(),
+    source: "openweather",
   };
 }
 
 async function fetchWeatherOpenMeteo(city: City): Promise<WeatherData> {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FNicosia&forecast_days=5`;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FNicosia&forecast_days=6`;
 
-  const res = await fetch(url, { next: { revalidate: 1800 } });
+  const res = await fetchForecast(url);
   if (!res.ok) throw new Error("Hava durumu verisi alınamadı");
 
   const data = await res.json();
@@ -91,13 +117,14 @@ async function fetchWeatherOpenMeteo(city: City): Promise<WeatherData> {
 
   const wmoDesc = getWMODescription(current.weather_code);
 
-  const forecast: ForecastDay[] = daily.time.slice(0, 5).map((date: string, i: number) => ({
+  const today = cyprusDay();
+  const forecast: ForecastDay[] = daily.time.map((date: string, i: number) => ({
     date,
     temp_min: Math.round(daily.temperature_2m_min[i]),
     temp_max: Math.round(daily.temperature_2m_max[i]),
     description: getWMODescription(daily.weather_code[i]).desc,
     icon: getWMODescription(daily.weather_code[i]).icon,
-  }));
+  })).filter((day: ForecastDay) => day.date >= today).slice(0, 5);
 
   return {
     city: city.name,
@@ -109,6 +136,7 @@ async function fetchWeatherOpenMeteo(city: City): Promise<WeatherData> {
     wind_speed: Math.round(current.wind_speed_10m),
     forecast,
     fetched_at: new Date().toISOString(),
+    source: "open-meteo",
   };
 }
 

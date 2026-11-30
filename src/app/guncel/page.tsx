@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { connection } from "next/server";
+import RefreshGuncel from "@/components/widgets/RefreshGuncel";
+import WeatherSource from "@/components/widgets/WeatherSource";
+import { ZODIAC_SIGNS } from "@/lib/api/horoscope";
+import { cyprusDay, formatCyprusDay, PHARMACY_REFRESH_SECONDS, PHARMACY_SOURCE_URL } from "@/lib/guncel";
 import { Cloud, TrendingUp, Pill, Star, Droplets, Wind } from "lucide-react";
-import { fetchExchangeRates } from "@/lib/api/exchange";
+import { fetchExchangeRates, formatExchangeTime } from "@/lib/api/exchange";
 import { fetchWeather, KKTC_CITIES } from "@/lib/api/weather";
 import { scrapePharmacies } from "@/lib/api/pharmacy";
 import type { WeatherData } from "@/lib/api/weather";
@@ -41,24 +47,9 @@ const FLAG: Record<string, string> = {
   CHF: "🇨🇭", SAR: "🇸🇦", JPY: "🇯🇵", CAD: "🇨🇦",
 };
 
-const BURCLAR = [
-  { ad: "Koç",     emoji: "♈", tarih: "21 Mar–19 Nis" },
-  { ad: "Boğa",    emoji: "♉", tarih: "20 Nis–20 May" },
-  { ad: "İkizler", emoji: "♊", tarih: "21 May–20 Haz" },
-  { ad: "Yengeç",  emoji: "♋", tarih: "21 Haz–22 Tem" },
-  { ad: "Aslan",   emoji: "♌", tarih: "23 Tem–22 Ağu" },
-  { ad: "Başak",   emoji: "♍", tarih: "23 Ağu–22 Eyl" },
-  { ad: "Terazi",  emoji: "♎", tarih: "23 Eyl–22 Eki" },
-  { ad: "Akrep",   emoji: "♏", tarih: "23 Eki–21 Kas" },
-  { ad: "Yay",     emoji: "♐", tarih: "22 Kas–21 Ara" },
-  { ad: "Oğlak",   emoji: "♑", tarih: "22 Ara–19 Oca" },
-  { ad: "Kova",    emoji: "♒", tarih: "20 Oca–18 Şub" },
-  { ad: "Balık",   emoji: "♓", tarih: "19 Şub–20 Mar" },
-];
-
 // JSON-LD schema
-function buildSchema() {
-  const today = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+function buildSchema(day: string) {
+  const today = formatCyprusDay(day, { day: "numeric", month: "long", year: "numeric" });
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -84,7 +75,7 @@ function buildSchema() {
         "name": "KKTC döviz kurları ne kadar?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "KKTC güncel döviz kurları (USD, EUR, GBP ve diğerleri) Türk Lirası karşısında Sun Döviz kaynaklı alış/satış fiyatlarıyla ugavole Güncel sayfasında anlık olarak gösterilmektedir.",
+          "text": "KKTC güncel döviz kurları (USD, EUR, GBP ve diğerleri) Türk Lirası karşısında Sun Döviz kaynaklı alış ve satış fiyatlarıyla gösterilir.",
         },
       },
     ],
@@ -92,7 +83,9 @@ function buildSchema() {
 }
 
 export default async function GuncelPage() {
-  const today = new Date().toLocaleDateString("tr-TR", {
+  await connection();
+  const day = cyprusDay();
+  const today = formatCyprusDay(day, {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
 
@@ -100,7 +93,7 @@ export default async function GuncelPage() {
   const [weatherResults, rates, pharmacies] = await Promise.all([
     Promise.allSettled(KKTC_CITIES.map((c) => fetchWeather(c.id))),
     fetchExchangeRates().catch((): RatePair[] => []),
-    scrapePharmacies().catch((): Pharmacy[] => []),
+    scrapePharmacies(day).catch((): Pharmacy[] => []),
   ]);
 
   const weathers: WeatherData[] = weatherResults
@@ -108,17 +101,18 @@ export default async function GuncelPage() {
     .map((r) => r.value);
 
   const updatedAt = rates[0]?.updated_at
-    ? new Date(rates[0].updated_at).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+    ? formatExchangeTime(rates[0].updated_at, true)
     : null;
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 pb-16">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSchema()) }} />
+      <RefreshGuncel seconds={PHARMACY_REFRESH_SECONDS} day={day} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSchema(day)) }} />
 
       {/* Başlık */}
       <div className="mb-6">
         <h1 className="text-3xl font-black text-ugavole-text">Güncel</h1>
-        <p className="text-ugavole-muted mt-1 text-sm">{today} — Kuzey Kıbrıs anlık bilgiler</p>
+        <p className="text-ugavole-muted mt-1 text-sm">{today} — Kuzey Kıbrıs güncel bilgileri</p>
       </div>
 
       {/* Sticky section nav */}
@@ -165,16 +159,16 @@ export default async function GuncelPage() {
                   <p className="text-xs opacity-80 mt-0.5 capitalize">{w.description}</p>
                   <div className="flex gap-3 mt-1.5 text-xs opacity-70">
                     <span className="flex items-center gap-1"><Droplets className="w-3 h-3" />{w.humidity}%</span>
-                    <span className="flex items-center gap-1"><Wind className="w-3 h-3" />{w.wind_speed} km/s</span>
+                    <span className="flex items-center gap-1"><Wind className="w-3 h-3" />{w.wind_speed} km/sa</span>
                   </div>
                 </div>
                 <div className="grid grid-cols-5 gap-0.5 border-t border-white/20 pt-2.5">
-                  {w.forecast.slice(0, 5).map((day, i) => (
-                    <div key={i} className="text-center">
-                      <p className="text-xs opacity-60">{i === 0 ? "Bug." : day.date.slice(5).replace("-", "/")}</p>
-                      <p className="text-base my-0.5">{getEmoji(day.icon)}</p>
-                      <p className="text-xs font-bold">{day.temp_max}°</p>
-                      <p className="text-xs opacity-50">{day.temp_min}°</p>
+                  {w.forecast.slice(0, 5).map((forecast) => (
+                    <div key={forecast.date} className="text-center">
+                      <p className="text-xs opacity-60">{forecast.date === day ? "Bug." : forecast.date.slice(5).replace("-", "/")}</p>
+                      <p className="text-base my-0.5">{getEmoji(forecast.icon)}</p>
+                      <p className="text-xs font-bold">{forecast.temp_max}°</p>
+                      <p className="text-xs opacity-50">{forecast.temp_min}°</p>
                     </div>
                   ))}
                 </div>
@@ -182,9 +176,7 @@ export default async function GuncelPage() {
             ))}
           </div>
         )}
-        <p className="text-xs text-ugavole-muted mt-3">
-          Kaynak: Open-Meteo / OpenWeatherMap — <strong>Lefkoşa, Gazimağusa, Girne, Güzelyurt, İskele</strong> hava durumu tahminleri
-        </p>
+        <WeatherSource sources={weathers.map((weather) => weather.source)} />
       </section>
 
       {/* ───── DÖVİZ ───── */}
@@ -274,13 +266,13 @@ export default async function GuncelPage() {
 
         {pharmacies.length === 0 ? (
           <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-2xl p-5 text-sm text-amber-800 dark:text-amber-400">
-            Nöbetçi eczane bilgisi şu an alınamıyor. Lütfen daha sonra tekrar deneyin.
+            Bugünün nöbet listesi şu an alınamıyor.
           </div>
         ) : (
           <GuncelEczane pharmacies={pharmacies} />
         )}
         <p className="text-xs text-ugavole-muted mt-3">
-          Kaynak: kteb.org — Acil durumlarda önce arayarak nöbet durumunu teyit ediniz.
+          Kaynak: <a href={PHARMACY_SOURCE_URL} className="underline underline-offset-2">Kıbrıs Türk Eczacılar Birliği</a>. Gitmeden önce eczaneyi arayarak nöbet saatini teyit edin.
         </p>
       </section>
 
@@ -289,19 +281,18 @@ export default async function GuncelPage() {
         <div className="flex items-center gap-2 mb-5">
           <Star className="w-5 h-5 text-purple-500" />
           <h2 className="text-xl font-black text-ugavole-text">Burçlar</h2>
-          <span className="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 font-bold px-2 py-0.5 rounded-full">Yakında</span>
         </div>
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-          {BURCLAR.map((b) => (
-            <div key={b.ad}
-              className="bg-ugavole-surface border border-ugavole-border rounded-xl p-3 text-center hover:border-ugavole-yellow transition-colors cursor-default">
-              <div className="text-3xl mb-1.5">{b.emoji}</div>
-              <p className="font-black text-ugavole-text text-xs">{b.ad}</p>
-              <p className="text-ugavole-muted text-xs mt-0.5 leading-tight">{b.tarih}</p>
-            </div>
+          {ZODIAC_SIGNS.map((sign) => (
+            <Link key={sign.id} href={`/guncel/burclar#${sign.id}`}
+              className="rounded-xl border border-ugavole-border bg-ugavole-surface p-3 text-center transition-colors hover:border-ugavole-yellow">
+              <div aria-hidden="true" className="mb-1.5 text-3xl">{sign.emoji}</div>
+              <p className="text-xs font-black text-ugavole-text">{sign.name}</p>
+              <p className="mt-0.5 text-xs leading-tight text-ugavole-muted">{sign.dates}</p>
+            </Link>
           ))}
         </div>
-        <p className="text-xs text-ugavole-muted mt-4">Günlük burç yorumları çok yakında ugavole&apos;de.</p>
+        <Link href="/guncel/burclar" className="mt-4 inline-block text-sm font-bold text-ugavole-text underline underline-offset-4">Günlük burç yorumlarını oku</Link>
       </section>
     </div>
   );

@@ -1,39 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Wind, Droplets, Thermometer, MapPin } from "lucide-react";
 import type { WeatherData, City } from "@/lib/api/weather";
 import { KKTC_CITIES } from "@/lib/api/weather";
+import { cyprusDay, formatCyprusDay, WEATHER_REFRESH_SECONDS } from "@/lib/guncel";
+import WeatherSource from "./WeatherSource";
+import { useCurrentFeed } from "./useCurrentFeed";
 
 export default function WeatherWidget() {
   const [selectedCity, setSelectedCity] = useState<string>("lefkosa");
-  const [weather, setWeather] = useState<WeatherData | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let active = true;
-
-    fetch(`/api/hava?city=${selectedCity}`)
-      .then((r) => r.json())
-      .then((data) => {
-        if (!active) return;
-        setWeather(data);
-        setLoading(false);
-      })
-      .catch(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [selectedCity]);
-
-  const selectCity = (cityId: string) => {
-    if (cityId === selectedCity) return;
-    setLoading(true);
-    setSelectedCity(cityId);
-  };
+  const { data: weather, loading } = useCurrentFeed<WeatherData>(
+    `/api/hava?city=${selectedCity}`,
+    WEATHER_REFRESH_SECONDS,
+    true,
+  );
 
   const weatherEmoji = (icon: string) => {
     if (icon.startsWith("01")) return "☀️";
@@ -44,11 +25,6 @@ export default function WeatherWidget() {
     if (icon.startsWith("13")) return "❄️";
     if (icon.startsWith("50")) return "🌫️";
     return "🌤️";
-  };
-
-  const dayName = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString("tr-TR", { weekday: "short" });
   };
 
   return (
@@ -65,7 +41,7 @@ export default function WeatherWidget() {
         {KKTC_CITIES.map((city: City) => (
           <button
             key={city.id}
-            onClick={() => selectCity(city.id)}
+            onClick={() => setSelectedCity(city.id)}
             className={`px-2 py-1 rounded-full text-xs font-medium transition-all ${
               selectedCity === city.id
                 ? "bg-white text-blue-700"
@@ -108,7 +84,7 @@ export default function WeatherWidget() {
             </div>
             <div className="flex items-center gap-1">
               <Wind className="w-3.5 h-3.5" />
-              <span>{weather.wind_speed} km/s</span>
+              <span>{weather.wind_speed} km/sa</span>
             </div>
             <div className="flex items-center gap-1">
               <Thermometer className="w-3.5 h-3.5" />
@@ -119,9 +95,9 @@ export default function WeatherWidget() {
           {/* 5 günlük tahmin */}
           {weather.forecast.length > 0 && (
             <div className="flex justify-between">
-              {weather.forecast.slice(0, 5).map((day, i) => (
-                <div key={i} className="flex flex-col items-center gap-1 text-xs">
-                  <span className="opacity-70">{i === 0 ? "Bug." : dayName(day.date)}</span>
+              {weather.forecast.slice(0, 5).map((day) => (
+                <div key={day.date} className="flex flex-col items-center gap-1 text-xs">
+                  <span className="opacity-70">{day.date === cyprusDay() ? "Bug." : formatCyprusDay(day.date, { weekday: "short" })}</span>
                   <span className="text-lg">{weatherEmoji(day.icon)}</span>
                   <span className="font-semibold">{day.temp_max}°</span>
                   <span className="opacity-60">{day.temp_min}°</span>
@@ -129,6 +105,7 @@ export default function WeatherWidget() {
               ))}
             </div>
           )}
+          <WeatherSource sources={[weather.source]} />
         </>
       ) : (
         <p className="text-sm opacity-70">Hava durumu yüklenemedi.</p>

@@ -93,6 +93,10 @@ Bu hesap ve dış hizmet adımları tamamlanana kadar ilgili özellikler fail-cl
 
 ## Doğrulama
 
+Günlük editoryal yayında `src/lib/api/editorial-articles.ts` dosyasına yeni yazıları ve `public/editorial/` altına kapakları ekledikten sonra `npm run editorial:check -- <slug> [<slug> ...]` komutunu çalıştırın. Komut gövde kelime sayısını, başlıkları, özgün metaveriyi, kaynak bağlantısını, iç bağlantıyı ve kapak dosyasını kontrol eder. Yaklaşık 450–650 kelimeyi doğrulanabilir yerel ayrıntılarla hedefleyin. Kaynakta olmayan bilgilerle metni uzatmayın.
+
+Dağıtımdan sonra yeni URL’leri ana sayfada ve sitemap’te kontrol edin. Her URL’yi Search Console’da inceleyin. Dizin durumunu, varsa canlı test sonucunu ve gönderilen dizine ekleme isteğini ayrı ayrı kaydedin.
+
 ```bash
 npm test
 npm run lint

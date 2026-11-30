@@ -22,6 +22,7 @@ export function buildMetadata({
   ogImage,
   type = "website",
   publishedAt,
+  modifiedAt,
   author,
 }: {
   title: string;
@@ -30,6 +31,7 @@ export function buildMetadata({
   ogImage?: string;
   type?: "website" | "article";
   publishedAt?: string;
+  modifiedAt?: string;
   author?: string;
 }): Metadata {
   const url = `${BASE_URL}${path}`;
@@ -49,6 +51,7 @@ export function buildMetadata({
       type,
       images: [{ url: image, width: 1200, height: 630, alt: title }],
       ...(publishedAt && { publishedTime: publishedAt }),
+      ...(modifiedAt && { modifiedTime: modifiedAt }),
       ...(author && { authors: [author] }),
     },
     twitter: {
@@ -72,6 +75,7 @@ export function articleSchema({
   url,
   image,
   publishedAt,
+  modifiedAt = publishedAt,
   author = "ugavole",
 }: {
   title: string;
@@ -79,6 +83,7 @@ export function articleSchema({
   url: string;
   image?: string;
   publishedAt: string;
+  modifiedAt?: string;
   author?: string;
 }) {
   return {
@@ -88,8 +93,9 @@ export function articleSchema({
     description,
     url,
     datePublished: publishedAt,
-    dateModified: publishedAt,
-    author: { "@type": "Person", name: author },
+    dateModified: modifiedAt,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: { "@type": author === "Ugavole Editörleri" ? "Organization" : "Person", name: author },
     publisher: {
       "@type": "Organization",
       name: "ugavole",
