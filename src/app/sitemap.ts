@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "https://ugavole.com/etkinlikler",           priority: 0.8, changeFrequency: "daily"   },
     { url: "https://ugavole.com/spor",                  priority: 0.8, changeFrequency: "daily"   },
     { url: "https://ugavole.com/guncel",                priority: 0.9, changeFrequency: "hourly"  },
-    { url: "https://ugavole.com/guncel/doviz",          priority: 0.8, changeFrequency: "hourly"  },
+    { url: "https://ugavole.com/guncel/doviz",          priority: 0.8, changeFrequency: "daily"  },
     { url: "https://ugavole.com/guncel/eczaneler",      priority: 0.8, changeFrequency: "daily"   },
     { url: "https://ugavole.com/guncel/hava-durumu",    priority: 0.8, changeFrequency: "hourly"  },
     { url: "https://ugavole.com/guncel/burclar",        priority: 0.7, changeFrequency: "daily"   },

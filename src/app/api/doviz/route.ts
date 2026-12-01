@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
-import { fetchExchangeRates } from "@/lib/api/exchange";
+import { fetchExchangeBulletin } from "@/lib/api/exchange";
+import { EXCHANGE_SOURCE_URL } from "@/lib/exchange";
 
 export async function GET() {
   const headers = { "Cache-Control": "no-store" };
   try {
-    const pairs = await fetchExchangeRates();
-    const fetched_at = new Date().toISOString();
+    const bulletin = await fetchExchangeBulletin();
     return NextResponse.json(
-      { pairs, fetched_at, source: "sundoviz.com" },
+      {
+        ...bulletin,
+        fetched_at: new Date().toISOString(),
+        source: "mb.gov.ct.tr",
+        source_url: EXCHANGE_SOURCE_URL,
+      },
       { headers }
     );
   } catch {

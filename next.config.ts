@@ -88,6 +88,11 @@ const nextConfig: NextConfig = {
         destination: "https://ugavole.com/:path*",
         permanent: true,
       },
+      {
+        source: "/burclar",
+        destination: "/guncel/burclar",
+        permanent: true,
+      },
       // Eski WordPress slug'ları → /haberler (302, juice kaybetmez)
       {
         source: `/:slug((?!${reservedPattern})(?!_)[^/]+)`,

@@ -22,7 +22,7 @@ const KESFET_ITEMS = [
   { emoji: "🌅", label: "Gün Batımı", href: "/gun-batimi" },
   { emoji: "🗣️", label: "Sözlük",     href: "/sozluk" },
   { emoji: "💊", label: "Eczaneler",  href: "/eczaneler" },
-  { emoji: "💱", label: "Döviz",      href: "/doviz" },
+  { emoji: "💱", label: "Döviz",      href: "/guncel/doviz" },
 ];
 
 export default function Header() {

@@ -6,11 +6,11 @@ import WeatherSource from "@/components/widgets/WeatherSource";
 import { ZODIAC_SIGNS } from "@/lib/api/horoscope";
 import { cyprusDay, formatCyprusDay, PHARMACY_REFRESH_SECONDS, PHARMACY_SOURCE_URL } from "@/lib/guncel";
 import { Cloud, TrendingUp, Pill, Star, Droplets, Wind } from "lucide-react";
-import { fetchExchangeRates, formatExchangeTime } from "@/lib/api/exchange";
+import { fetchExchangeBulletin } from "@/lib/api/exchange";
+import { CURRENCY_FLAGS, EXCHANGE_SOURCE, EXCHANGE_SOURCE_URL, formatExchangeValidity } from "@/lib/exchange";
 import { fetchWeather, KKTC_CITIES } from "@/lib/api/weather";
 import { scrapePharmacies } from "@/lib/api/pharmacy";
 import type { WeatherData } from "@/lib/api/weather";
-import type { RatePair } from "@/lib/api/exchange";
 import type { Pharmacy } from "@/lib/api/pharmacy";
 import GuncelEczane from "./GuncelEczane";
 import { serializeJsonLd } from "@/lib/seo";
@@ -42,11 +42,6 @@ const WEATHER_EMOJI: Record<string, string> = {
 };
 function getEmoji(icon: string) { return WEATHER_EMOJI[icon.slice(0, 2)] ?? "🌤️"; }
 
-const FLAG: Record<string, string> = {
-  USD: "🇺🇸", EUR: "🇪🇺", GBP: "🇬🇧", AUD: "🇦🇺",
-  CHF: "🇨🇭", SAR: "🇸🇦", JPY: "🇯🇵", CAD: "🇨🇦",
-};
-
 // JSON-LD schema
 function buildSchema(day: string) {
   const today = formatCyprusDay(day, { day: "numeric", month: "long", year: "numeric" });
@@ -75,7 +70,7 @@ function buildSchema(day: string) {
         "name": "KKTC döviz kurları ne kadar?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "KKTC güncel döviz kurları (USD, EUR, GBP ve diğerleri) Türk Lirası karşısında Sun Döviz kaynaklı alış ve satış fiyatlarıyla gösterilir.",
+          "text": "Dolar, euro ve sterlinin Türk lirası karşısındaki resmî alış ve satış kurları, KKTC Merkez Bankası bülteninden alınır.",
         },
       },
     ],
@@ -90,9 +85,9 @@ export default async function GuncelPage() {
   });
 
   // Paralel fetch
-  const [weatherResults, rates, pharmacies] = await Promise.all([
+  const [weatherResults, exchange, pharmacies] = await Promise.all([
     Promise.allSettled(KKTC_CITIES.map((c) => fetchWeather(c.id))),
-    fetchExchangeRates().catch((): RatePair[] => []),
+    fetchExchangeBulletin().catch(() => null),
     scrapePharmacies(day).catch((): Pharmacy[] => []),
   ]);
 
@@ -100,9 +95,7 @@ export default async function GuncelPage() {
     .filter((r): r is PromiseFulfilledResult<WeatherData> => r.status === "fulfilled")
     .map((r) => r.value);
 
-  const updatedAt = rates[0]?.updated_at
-    ? formatExchangeTime(rates[0].updated_at, true)
-    : null;
+  const rates = exchange?.pairs ?? [];
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 pb-16">
@@ -186,9 +179,9 @@ export default async function GuncelPage() {
             <TrendingUp className="w-5 h-5 text-emerald-500" />
             <h2 className="text-xl font-black text-ugavole-text">Döviz Kurları</h2>
           </div>
-          {updatedAt && (
+          {exchange && (
             <span className="text-xs text-ugavole-muted bg-ugavole-surface border border-ugavole-border px-3 py-1 rounded-full">
-              Güncellendi {updatedAt}
+              {formatExchangeValidity(exchange)}
             </span>
           )}
         </div>
@@ -204,9 +197,9 @@ export default async function GuncelPage() {
               {rates.map((pair) => (
                 <div key={pair.code} className="bg-ugavole-surface border border-ugavole-border rounded-2xl p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-2xl">{FLAG[pair.code] ?? "💱"}</span>
+                    <span className="text-2xl">{CURRENCY_FLAGS[pair.code] ?? "💱"}</span>
                     <div>
-                      <p className="font-black text-ugavole-text text-sm">{pair.code}</p>
+                      <p className="font-black text-ugavole-text text-sm">{pair.unit > 1 ? `${pair.unit} ` : ""}{pair.code}</p>
                       <p className="text-xs text-ugavole-muted leading-tight">{pair.name}</p>
                     </div>
                   </div>
@@ -235,9 +228,9 @@ export default async function GuncelPage() {
                 {rates.map((pair) => (
                   <div key={pair.code} className="grid grid-cols-4 px-5 py-3.5 items-center hover:bg-ugavole-surface-2 transition-colors">
                     <div className="col-span-2 flex items-center gap-3">
-                      <span className="text-2xl">{FLAG[pair.code] ?? "💱"}</span>
+                      <span className="text-2xl">{CURRENCY_FLAGS[pair.code] ?? "💱"}</span>
                       <div>
-                        <p className="font-black text-ugavole-text">{pair.code}</p>
+                        <p className="font-black text-ugavole-text">{pair.unit > 1 ? `${pair.unit} ` : ""}{pair.code}</p>
                         <p className="text-xs text-ugavole-muted">{pair.name}</p>
                       </div>
                     </div>
@@ -249,8 +242,9 @@ export default async function GuncelPage() {
             </div>
           </>
         )}
-        <p className="text-xs text-ugavole-muted mt-3">
-          Kaynak: sundoviz.com — <strong>KKTC döviz kurları</strong> Türk Lirası (TRY) karşısında alış/satış. Bilgilendirme amaçlıdır.
+        <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ugavole-muted">
+          <a href={EXCHANGE_SOURCE_URL} className="underline underline-offset-2">{EXCHANGE_SOURCE}</a>
+          <Link href="/guncel/doviz" className="font-semibold underline underline-offset-2">KKTC döviz kurları ve bülten tarihleri</Link>
         </p>
       </section>
 

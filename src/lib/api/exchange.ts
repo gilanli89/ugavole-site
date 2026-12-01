@@ -1,76 +1,100 @@
-import { CYPRUS_TIME_ZONE, EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
+import { load } from "cheerio";
+import { unstable_cache } from "next/cache";
+import { EXCHANGE_FEED_URL, EXCHANGE_SOURCE_URL, type ExchangeBulletin, type RatePair } from "@/lib/exchange";
+import { cyprusDay, EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
 
-export type RatePair = {
-  code: string;
-  name: string;
-  buy: number;
-  sell: number;
-  updated_at: string;
-};
+const MIRROR_FEED_URL = "https://www.kktcmerkezbankasi.org/kur/gunluk.xml";
+const MAIN_CURRENCIES = ["USD", "EUR", "GBP"];
+const CURRENCY_NAMES = new Intl.DisplayNames("tr-TR", { type: "currency", fallback: "none" });
+const BANK_DATE = /\b(\d{2})\/(\d{2})\/(\d{4})\b/g;
 
-type SunDovizItem = {
-  id: number;
-  dovizcins: string;
-  dovizAd: string;
-  alisKur: number;
-  satisKur: number;
-  sonDegisiklik: string;
-};
-
-const CURRENCY_NAMES: Record<string, string> = {
-  USD: "Amerikan Doları",
-  EUR: "Euro",
-  GBP: "İngiliz Sterlini",
-  AUD: "Avustralya Doları",
-  CHF: "İsviçre Frangı",
-  SAR: "Suudi Riyali",
-  JPY: "Japon Yeni",
-  CAD: "Kanada Doları",
-};
-
-// Sun Döviz — online.sundoviz.com iframe API'si
-const SUNDOVIZ_API = "https://online.sundoviz.com/services/api.php";
-
-export function formatExchangeTime(value: string, includeDate = false): string | null {
-  const hasOffset = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(value);
-  const timestamp = new Date(hasOffset ? value : `${value}Z`);
-  if (!Number.isFinite(timestamp.getTime())) return null;
-  // Sun Döviz emits KKTC wall-clock timestamps without an explicit UTC offset.
-  return timestamp.toLocaleString("tr-TR", {
-    timeZone: hasOffset ? CYPRUS_TIME_ZONE : "UTC",
-    ...(includeDate ? { day: "numeric", month: "long", year: "numeric" } : {}),
-    hour: "2-digit",
-    minute: "2-digit",
+function parseBankDates(value: string) {
+  return Array.from(value.matchAll(BANK_DATE), ([, day, month, year]) => {
+    const date = `${year}-${month}-${day}`;
+    const parsed = new Date(`${date}T00:00:00Z`);
+    if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+      throw new Error("KKTCMB bülteninde geçersiz tarih");
+    }
+    return date;
   });
 }
 
-export async function fetchExchangeRates(): Promise<RatePair[]> {
-  const res = await fetch(SUNDOVIZ_API, {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; ugavole-bot/1.0)",
-      Referer: "https://online.sundoviz.com/services/index.php",
-    },
-    next: { revalidate: EXCHANGE_REFRESH_SECONDS },
-    signal: AbortSignal.timeout(8_000),
-  });
+export function parseExchangeBulletin(xml: string): ExchangeBulletin {
+  const $ = load(xml, { xml: true });
+  const root = $("KKTCMB_Doviz_Kurlari");
+  const [date] = parseBankDates(root.children("Kur_Tarihi").text());
+  const validity = parseBankDates(root.children("Gecerli_Tarih_Araligi").text());
+  const [validFrom] = validity;
+  const validThrough = validity.at(-1);
+  const number = root.children("Duyuru_No").text().trim();
+  if (!date || !validFrom || !validThrough || validThrough < validFrom
+    || validity.length > 2 || !/^\d{4}\/\d+$/.test(number)) {
+    throw new Error("KKTCMB bülteninin tarih aralığı veya numarası okunamadı");
+  }
 
-  if (!res.ok) throw new Error(`Sun Döviz API hatası: ${res.status}`);
+  const rates = new Map<string, RatePair>();
+  for (const element of root.children("Resmi_Kurlar").children("Resmi_Kur").toArray()) {
+    const row = $(element);
+    const field = (tag: string) => row.children(tag).text().trim();
+    const code = field("Sembol");
+    const unit = Number(field("Birim"));
+    const buy = Number(field("Doviz_Alis").replace(",", "."));
+    const sell = Number(field("Doviz_Satis").replace(",", "."));
+    if (!/^[A-Z]{3}$/.test(code) || rates.has(code) || !Number.isSafeInteger(unit) || unit <= 0
+      || !Number.isFinite(buy) || buy <= 0 || !Number.isFinite(sell) || sell <= 0) {
+      throw new Error("KKTCMB bülteninde geçersiz döviz satırı");
+    }
+    rates.set(code, {
+      code,
+      name: CURRENCY_NAMES.of(code) ?? field("Isim"),
+      unit,
+      buy,
+      sell,
+      updated_at: date,
+    });
+  }
 
-  const data: SunDovizItem[] = await res.json();
+  const primary = MAIN_CURRENCIES.map((code) => rates.get(code));
+  if (!primary.every((rate): rate is RatePair => rate !== undefined)) {
+    throw new Error("KKTCMB bülteninde dolar, euro veya sterlin kuru eksik");
+  }
 
-  const pairs = data.filter((item) => item && typeof item.dovizcins === "string"
-    && typeof item.dovizAd === "string" && typeof item.sonDegisiklik === "string"
-    && Number.isFinite(item.alisKur) && Number.isFinite(item.satisKur));
-  if (pairs.length === 0) throw new Error("Sun Döviz geçerli kur verisi sunmadı");
-
-  return pairs.map((item) => ({
-    code: item.dovizcins,
-    name: CURRENCY_NAMES[item.dovizcins] ?? item.dovizAd
-      .split(" ")
-      .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-      .join(" "),
-    buy: item.alisKur,
-    sell: item.satisKur,
-    updated_at: item.sonDegisiklik,
-  }));
+  return {
+    pairs: [...primary, ...Array.from(rates.values()).filter((rate) => !MAIN_CURRENCIES.includes(rate.code))],
+    rate_date: date,
+    valid_from: validFrom,
+    valid_through: validThrough,
+    bulletin_number: number,
+  };
 }
+
+async function fetchBulletin(url: string) {
+  const response = await fetch(url, {
+    headers: { Accept: "application/xml, text/xml" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(5_000),
+  });
+  if (!response.ok) throw new Error(`KKTCMB kur bülteni HTTP ${response.status}`);
+  return parseExchangeBulletin(await response.text());
+}
+
+async function fetchOfficialBulletin() {
+  const today = cyprusDay();
+  const current = await fetchBulletin(EXCHANGE_FEED_URL)
+    .catch(() => fetchBulletin(MIRROR_FEED_URL))
+    .catch(() => null);
+  if (current && current.valid_from <= today && today <= current.valid_through) return current;
+
+  const dated = await fetchBulletin(`${EXCHANGE_SOURCE_URL}/XML/${today}`).catch(() => null);
+  if (dated && dated.valid_from <= today && today <= dated.valid_through) return dated;
+
+  if (current && current.valid_from <= today) return current;
+  throw new Error("Bugün için geçerli KKTCMB kur bülteni alınamadı");
+}
+
+// Cache the validated bulletin so an invalid upstream response cannot replace it.
+export const fetchExchangeBulletin = unstable_cache(
+  fetchOfficialBulletin,
+  ["kktcmb-daily-fx-bulletin"],
+  { revalidate: EXCHANGE_REFRESH_SECONDS },
+);

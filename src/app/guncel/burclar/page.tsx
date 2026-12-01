@@ -6,8 +6,8 @@ import { cyprusDay, formatCyprusDay, HOROSCOPE_REFRESH_SECONDS, HOROSCOPE_SOURCE
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Günlük Burç Yorumları",
-  description: "Bugünün Türkçe burç yorumlarını okuyun. On iki burç için her gün güncellenen eğlence amaçlı astroloji özetleri.",
+  title: "Günlük Burç Yorumları | Bugünün 12 Burcu",
+  description: "Koç’tan Balık’a 12 burcun bugünkü yorumunu okuyun. Kıbrıs yerel tarihine göre güncellenen Türkçe günlük burç yorumları.",
   path: "/guncel/burclar",
 });
 
@@ -35,7 +35,23 @@ export default async function BurclarPage() {
 
       <div className="mb-8">
         <h1 className="text-3xl font-black text-ugavole-text">Günlük Burç Yorumları</h1>
-        <p className="text-ugavole-muted mt-1">{bugun}</p>
+        <p className="text-ugavole-muted mt-1"><time dateTime={day}>{bugun}</time></p>
+        {readings && (
+          <>
+            <p className="mt-3 text-ugavole-body">Bugünkü yorumunu okumak için burcunu seç.</p>
+            <nav aria-label="Burcunu seç" className="mt-4 flex flex-wrap gap-2">
+              {ZODIAC_SIGNS.map((sign) => (
+                <a
+                  key={sign.id}
+                  href={`#${sign.id}`}
+                  className="rounded-full border border-ugavole-border px-3 py-2 text-sm font-bold text-ugavole-text hover:border-ugavole-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow-dark"
+                >
+                  {sign.name}
+                </a>
+              ))}
+            </nav>
+          </>
+        )}
       </div>
 
       {readings ? (
@@ -49,7 +65,7 @@ export default async function BurclarPage() {
               <div className="mb-3 flex items-center gap-3">
                 <span aria-hidden="true" className="text-3xl text-ugavole-yellow-dark">{sign.emoji}</span>
                 <div>
-                  <h2 className="font-black text-ugavole-text">{sign.name}</h2>
+                  <h2 className="font-black text-ugavole-text">{sign.name} burcu</h2>
                   <p className="text-xs text-ugavole-muted">{sign.dates}</p>
                 </div>
               </div>

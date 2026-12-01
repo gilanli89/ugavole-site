@@ -10,6 +10,9 @@ import ArticleCard from "@/components/news/ArticleCard";
 
 type Props = { params: Promise<{ slug: string }> };
 
+const MAGAZINE_HEADING = "Kıbrıs Magazin Haberleri";
+const MAGAZINE_DESCRIPTION = "Kıbrıs’ta sahneye çıkan sanatçılardan yeni konser duyurularına, adanın magazin gündemini ve bilet bilgilerini takip edin.";
+
 const getCategory = cache(async (requestedSlug: string) => {
   const slug = canonicalCategorySlug(requestedSlug);
   if (isGeneralCategory(slug)) permanentRedirect("/haberler");
@@ -26,8 +29,10 @@ const getCategory = cache(async (requestedSlug: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, name, published } = await getCategory((await params).slug);
   const metadata = buildMetadata({
-    title: `${name} Haberleri`,
-    description: `Ugavole’de ${name.toLocaleLowerCase("tr-TR")} haberlerini ve ilgili dosyaları keşfedin.`,
+    title: slug === "magazin" ? `${MAGAZINE_HEADING} ve Konser Gündemi` : `${name} Haberleri`,
+    description: slug === "magazin"
+      ? MAGAZINE_DESCRIPTION
+      : `Ugavole’de ${name.toLocaleLowerCase("tr-TR")} haberlerini ve ilgili dosyaları keşfedin.`,
     path: `/kategori/${slug}`,
   });
   return published.length ? metadata : { ...metadata, robots: { index: false, follow: true } };
@@ -42,10 +47,11 @@ export default async function KategoriPage({ params }: Props) {
         .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
     : [];
   const articles = [...published, ...syndicated];
+  const heading = slug === "magazin" ? MAGAZINE_HEADING : `${name} Haberleri`;
 
   const schema = breadcrumbSchema([
     { name: "Ana Sayfa", url: "https://ugavole.com" },
-    { name: `${name} Haberleri`, url: `https://ugavole.com/kategori/${slug}` },
+    { name: heading, url: `https://ugavole.com/kategori/${slug}` },
   ]);
 
   return (
@@ -56,8 +62,17 @@ export default async function KategoriPage({ params }: Props) {
       />
 
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-ugavole-text">{name} Haberleri</h1>
-        <p className="text-ugavole-muted mt-1">{articles.length} haber bulundu</p>
+        <h1 className="text-3xl font-bold text-ugavole-text">{heading}</h1>
+        {slug === "magazin" ? (
+          <>
+            <p className="mt-2 max-w-2xl leading-relaxed text-ugavole-body">{MAGAZINE_DESCRIPTION}</p>
+            <Link href="/etkinlikler" className="mt-2 inline-block text-sm font-bold text-ugavole-text underline underline-offset-4">
+              Kıbrıs konser ve etkinlik takvimi
+            </Link>
+          </>
+        ) : (
+          <p className="text-ugavole-muted mt-1">{articles.length} haber bulundu</p>
+        )}
       </div>
 
       <nav aria-label="Haber kategorileri" className="mb-8 flex flex-wrap gap-2">

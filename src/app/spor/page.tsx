@@ -8,9 +8,9 @@ import { breadcrumbSchema, buildMetadata, serializeJsonLd } from "@/lib/seo";
 import { ArrowRight, Trophy, Newspaper } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Kıbrıs Spor Haberleri | Maçlar ve Fikstür",
+  title: "Kıbrıs Spor Haberleri | Maç Sonuçları ve Fikstür",
   description:
-    "Kuzey ve Güney Kıbrıs’tan spor haberleri, KTFF maçları ve adadaki Avrupa Ligi karşılaşmaları. Güncel maç rehberleri ve resmî fikstür bağlantıları.",
+    "Kuzey ve Güney Kıbrıs’tan spor haberleri, KTFF AKSA Süper Lig fikstürü, maç sonuçları ve adadaki Avrupa Ligi karşılaşmaları.",
   path: "/spor",
 });
 
@@ -35,7 +35,9 @@ export default async function SporPage() {
 
       <div className="mb-8">
         <h1 className="text-3xl font-black text-ugavole-text">Kıbrıs Spor Haberleri</h1>
-        <p className="text-ugavole-muted mt-1">Kuzey ve Güney Kıbrıs’tan maç haberleri, futbol ve diğer sporlar</p>
+        <p className="mt-2 max-w-2xl leading-relaxed text-ugavole-body">
+          Kuzey ve Güney Kıbrıs’tan maç sonuçları ve spor haberleri. KTFF Süper Lig fikstürünü ve Kıbrıs takımlarının Avrupa maçlarını takip edin.
+        </p>
       </div>
 
       {sporHaberleri.length > 0 && (
@@ -46,7 +48,7 @@ export default async function SporPage() {
               <h2 id="spor-haberleri" className="text-lg font-black uppercase tracking-wide text-ugavole-text">Spor Haberleri</h2>
             </div>
             <Link href="/kategori/spor" className="inline-flex items-center gap-1 text-sm font-bold text-ugavole-text hover:underline">
-              Tüm spor haberleri <ArrowRight className="h-4 w-4" />
+              Tüm Kıbrıs spor haberleri <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,12 +70,12 @@ export default async function SporPage() {
             Lig fikstürü, maç sonuçları ve güncel puan durumu Kıbrıs Türk Futbol Federasyonu’nun resmî sitesinde.
           </p>
           <a
-            href="https://ktff.org/"
+            href="https://ktff.org/ligler/aksa-super-lig-163/fikstur"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex rounded-full bg-ugavole-yellow px-4 py-2 text-sm font-black text-black transition-transform hover:scale-[1.02]"
           >
-            KTFF&apos;de güncel durumu gör →
+            KTFF Süper Lig fikstürünü gör →
           </a>
         </div>
       </section>

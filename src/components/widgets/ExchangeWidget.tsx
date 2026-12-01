@@ -2,30 +2,15 @@
 
 import { useState } from "react";
 import { RefreshCw } from "lucide-react";
-import { formatExchangeTime, type RatePair } from "@/lib/api/exchange";
+import { CURRENCY_FLAGS, EXCHANGE_SOURCE, formatExchangeDate, type ExchangeBulletin } from "@/lib/exchange";
 import { EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
 import { useCurrentFeed } from "./useCurrentFeed";
 
-const FLAG: Record<string, string> = {
-  USD: "🇺🇸",
-  EUR: "🇪🇺",
-  GBP: "🇬🇧",
-  AUD: "🇦🇺",
-  CHF: "🇨🇭",
-  SAR: "🇸🇦",
-  JPY: "🇯🇵",
-  CAD: "🇨🇦",
-};
-
-type ExchangeResponse = {
-  pairs?: RatePair[];
-};
-
 export default function ExchangeWidget() {
-  const { data, loading, refresh } = useCurrentFeed<ExchangeResponse>("/api/doviz", EXCHANGE_REFRESH_SECONDS);
+  const { data, loading, refresh } = useCurrentFeed<ExchangeBulletin>("/api/doviz", EXCHANGE_REFRESH_SECONDS);
   const [refreshing, setRefreshing] = useState(false);
   const pairs = data?.pairs ?? [];
-  const updatedAt = pairs[0]?.updated_at ? formatExchangeTime(pairs[0].updated_at) : null;
+  const bulletinDate = data?.rate_date ? formatExchangeDate(data.rate_date, "short") : null;
 
   async function refreshManually() {
     setRefreshing(true);
@@ -38,11 +23,11 @@ export default function ExchangeWidget() {
       <div className="bg-gray-900 text-white px-4 py-3 flex items-center justify-between">
         <div>
           <h2 className="font-bold text-sm uppercase tracking-wider">Döviz Kurları</h2>
-          <p className="text-xs opacity-50 mt-0.5">Kaynak: Sun Döviz</p>
+          <p className="text-xs opacity-50 mt-0.5">{EXCHANGE_SOURCE}</p>
         </div>
         <div className="flex items-center gap-2">
-          {updatedAt && (
-            <span className="text-xs opacity-60">{updatedAt}</span>
+          {bulletinDate && (
+            <span className="text-xs opacity-60">{bulletinDate}</span>
           )}
           <button
             onClick={refreshManually}
@@ -52,7 +37,7 @@ export default function ExchangeWidget() {
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading || refreshing ? "animate-spin" : ""}`} />
           </button>
-          <a href="/doviz" className="text-xs opacity-70 hover:opacity-100 underline">
+          <a href="/guncel/doviz" className="text-xs opacity-70 hover:opacity-100 underline">
             Tümü →
           </a>
         </div>
@@ -75,9 +60,9 @@ export default function ExchangeWidget() {
               className="px-4 py-2.5 flex items-center justify-between hover:bg-gray-50 transition-colors"
             >
               <div className="flex items-center gap-2">
-                <span className="text-lg">{FLAG[pair.code] ?? "💱"}</span>
+                <span className="text-lg">{CURRENCY_FLAGS[pair.code] ?? "💱"}</span>
                 <div>
-                  <span className="font-semibold text-sm">{pair.code}</span>
+                  <span className="font-semibold text-sm">{pair.unit > 1 ? `${pair.unit} ` : ""}{pair.code}</span>
                   <p className="text-xs text-gray-500">{pair.name}</p>
                 </div>
               </div>

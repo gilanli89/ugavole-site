@@ -144,7 +144,7 @@ export function siteNavigationSchema() {
     { name: "Spor Haberleri",      url: `${BASE_URL}/kategori/spor`     },
     { name: "Kültür Haberleri",    url: `${BASE_URL}/kategori/kultur`   },
     { name: "Nöbetçi Eczaneler",   url: `${BASE_URL}/eczaneler`         },
-    { name: "Döviz Kurları",       url: `${BASE_URL}/doviz`             },
+    { name: "Döviz Kurları",       url: `${BASE_URL}/guncel/doviz`             },
     { name: "Hava Durumu",         url: `${BASE_URL}/hava-durumu`       },
   ];
 
