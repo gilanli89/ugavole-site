@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm query --offline --package-lock-only --expect-result-count=0 \"#flatted:semver(<3.5.0), #cross-spawn:semver(<6.0.7), #cross-spawn:semver(>=7.0.0 <7.1.0)\"",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
