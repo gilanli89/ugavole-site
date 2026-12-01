@@ -272,6 +272,145 @@
         "url": "https://www.uefa.com/uefaeuropaleague/match/2050196--omonia-vs-besiktas/matchinfo/"
       },
       "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "serkan-nisanci-girne-2026",
+      "region": "north",
+      "title": "Serkan Nişancı konseri",
+      "category": "Konser",
+      "location": "Girne",
+      "venue": "Misty Bar, Colony Hotel",
+      "startsOn": "2026-12-05",
+      "scheduleNote": "Kapılar 20.30’da açılıyor.",
+      "description": "Serkan Nişancı, Colony Hotel’deki Misty Bar’da oturmalı düzende düzenlenen bir müzik gecesinde sahne alacak.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/serkan-nisanci-x-misty-bar-5-aralik"
+      },
+      "verifiedOn": "2026-12-01"
+    },
+    {
+      "id": "guzelyurt-ikinci-el-pazari-2026",
+      "region": "north",
+      "title": "Güzelyurt İkinci El Pazarı",
+      "category": "Pazar",
+      "location": "Güzelyurt",
+      "venue": "Güzelyurt Kent Park Cafe",
+      "startsOn": "2026-12-12",
+      "startsAt": "11:00",
+      "endsAt": "17:00",
+      "description": "Güzelyurt Gençlik Derneği, bağışlanan kıyafet, kitap ve takıları satışa çıkaracak. Pazarın geliri bir kuruma bağışlanacak.",
+      "source": {
+        "name": "Gençlik Federasyonu",
+        "url": "https://genclikfederasyonu.org/tr/etkinlikler/114"
+      },
+      "verifiedOn": "2026-12-01"
+    },
+    {
+      "id": "baf-mythographia-fotograf-sergisi-2026",
+      "region": "south",
+      "title": "MYTHOgraphia fotoğraf sergisi",
+      "category": "Sergi",
+      "location": "Baf",
+      "venue": "Palia Ilektriki (Eski Elektrik Santrali)",
+      "startsOn": "2026-11-27",
+      "endsOn": "2026-12-06",
+      "scheduleNote": "Hafta içi 16.00–19.00, hafta sonu 11.00–19.00. Giriş ücretsiz.",
+      "description": "Çağdaş fotoğraflar, Kinyras ve Myrrha anlatısı üzerinden Baf’ın mitolojik mirasını yorumluyor.",
+      "articleSlug": "baf-mythographia-fotograf-sergisi-2026",
+      "source": {
+        "name": "Kıbrıs Fotoğraf Derneği Baf Şubesi",
+        "url": "https://cpspafos.com/2026/11/11/%CE%BC%CF%85%CE%B8%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%AF%CE%B1-mythographia/"
+      },
+      "verifiedOn": "2026-12-01"
+    },
+    {
+      "id": "avgorou-cyherbia-noel-festivali-2026",
+      "region": "south",
+      "title": "CyHerbia Noel Festivali",
+      "category": "Festival",
+      "location": "Avgorou",
+      "venue": "CyHerbia Botanik Parkı",
+      "startsOn": "2026-12-12",
+      "endsOn": "2026-12-13",
+      "startsAt": "09:00",
+      "endsAt": "17:00",
+      "scheduleNote": "Her iki gün 09.00–17.00.",
+      "description": "Botanik parkında labirent oyunu, İngilizce ve Yunanca tiyatro gösterileri, yaratıcı atölyeler ve yerel üreticilerin pazarı yer alacak.",
+      "articleSlug": "avgorou-cyherbia-noel-festivali-2026",
+      "source": {
+        "name": "CyHerbia Botanik Parkı",
+        "url": "https://www.cyherbia.com/events/christmas-festival/"
+      },
+      "verifiedOn": "2026-12-01"
+    },
+    {
+      "id": "ktff-turk-ocagi-mesarya-2026-12-02",
+      "region": "north",
+      "title": "Türk Ocağı Limasol–Mesarya",
+      "category": "Spor",
+      "location": "Girne",
+      "venue": "20 Temmuz Mete Adanır Stadı",
+      "startsOn": "2026-12-02",
+      "startsAt": "13:00",
+      "description": "Hitit Kıbrıs Kupası ikinci tur karşılaşması.",
+      "articleSlug": "hitit-kibris-kupasi-2-aralik-mac-programi",
+      "source": {
+        "name": "Kıbrıs Türk Futbol Federasyonu",
+        "url": "https://ktff.org/maclar/25997"
+      },
+      "verifiedOn": "2026-12-01"
+    },
+    {
+      "id": "ktff-aslankoy-degirmenlik-2026-12-02",
+      "region": "north",
+      "title": "Aslanköy–Değirmenlik",
+      "category": "Spor",
+      "location": "Gaziköy",
+      "venue": "Gaziköy Şenol Stadı",
+      "startsOn": "2026-12-02",
+      "startsAt": "13:00",
+      "description": "Hitit Kıbrıs Kupası ikinci tur karşılaşması.",
+      "articleSlug": "hitit-kibris-kupasi-2-aralik-mac-programi",
+      "source": {
+        "name": "Kıbrıs Türk Futbol Federasyonu",
+        "url": "https://ktff.org/maclar/26003"
+      },
+      "verifiedOn": "2026-12-01"
+    },
+    {
+      "id": "ktff-baf-ulku-yurdu-karsiyaka-2026-12-02",
+      "region": "north",
+      "title": "Baf Ülkü Yurdu–Karşıyaka",
+      "category": "Spor",
+      "location": "Güzelyurt",
+      "venue": "Üner Berkalp Stadı",
+      "startsOn": "2026-12-02",
+      "startsAt": "13:00",
+      "description": "Hitit Kıbrıs Kupası ikinci tur karşılaşması.",
+      "articleSlug": "hitit-kibris-kupasi-2-aralik-mac-programi",
+      "source": {
+        "name": "Kıbrıs Türk Futbol Federasyonu",
+        "url": "https://ktff.org/maclar/26004"
+      },
+      "verifiedOn": "2026-12-01"
+    },
+    {
+      "id": "ktff-genclik-gucu-dumlupinar-2026-12-02",
+      "region": "north",
+      "title": "Gençlik Gücü–Dumlupınar",
+      "category": "Spor",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Atatürk Stadı",
+      "startsOn": "2026-12-02",
+      "startsAt": "18:00",
+      "description": "Hitit Kıbrıs Kupası ikinci tur karşılaşması.",
+      "articleSlug": "hitit-kibris-kupasi-2-aralik-mac-programi",
+      "source": {
+        "name": "Kıbrıs Türk Futbol Federasyonu",
+        "url": "https://ktff.org/maclar/26002"
+      },
+      "verifiedOn": "2026-12-01"
     }
   ]
 }
