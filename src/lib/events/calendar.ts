@@ -111,6 +111,23 @@ export function getCurrentEvents(events: CalendarEvent[], day = getCalendarDay()
       a.title.localeCompare(b.title, "tr"));
 }
 
+// Use the local calendar day as a date label; UTC arithmetic keeps DST out of date offsets.
+export function getCalendarWeekend(day = getCalendarDay()): { startsOn: string; endsOn: string } {
+  const saturday = new Date(`${day}T00:00:00Z`);
+  const weekday = saturday.getUTCDay();
+  saturday.setUTCDate(saturday.getUTCDate() + (weekday === 0 ? -1 : 6 - weekday));
+  const sunday = new Date(saturday);
+  sunday.setUTCDate(sunday.getUTCDate() + 1);
+  return { startsOn: saturday.toISOString().slice(0, 10), endsOn: sunday.toISOString().slice(0, 10) };
+}
+
+export function getWeekendEvents(events: CalendarEvent[], day = getCalendarDay()): CalendarEvent[] {
+  const weekend = getCalendarWeekend(day);
+  return getCurrentEvents(events, day).filter((event) =>
+    event.startsOn <= weekend.endsOn && (event.endsOn ?? event.startsOn) >= weekend.startsOn
+  );
+}
+
 export function formatEventDates(startsOn: string, endsOn?: string): string {
   const start = new Date(`${startsOn}T00:00:00Z`);
   return endsOn && endsOn !== startsOn

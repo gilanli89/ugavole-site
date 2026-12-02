@@ -3,7 +3,9 @@ import Link from "next/link";
 import {
   formatEventDates,
   getCalendarDay,
+  getCalendarWeekend,
   getCurrentEvents,
+  getWeekendEvents,
   validateEventCalendar,
   type CalendarEvent,
   type EventRegion,
@@ -14,17 +16,17 @@ import { breadcrumbSchema, buildMetadata, serializeJsonLd } from "@/lib/seo";
 const path = "/etkinlikler";
 const calendarUrl = `https://ugavole.com${path}`;
 const title = "Kıbrıs Etkinlik Takvimi";
-const description = "Kuzey ve Güney Kıbrıs’taki konser, festival, tiyatro ve aile etkinliklerini tarih, saat, mekân ve duyuru bağlantılarıyla keşfet.";
+const description = "Bu hafta sonu Kıbrıs’ta ne var? Kuzey ve Güney Kıbrıs’ta konser, festival, tiyatro ve çocuk etkinliklerini tarih, saat, mekân ve kaynaklarıyla keşfet.";
 
-export const metadata = buildMetadata({ title, description, path });
+export const metadata = buildMetadata({ title: `${title} | Bu Hafta Sonu ve Yaklaşanlar`, description, path });
 export const revalidate = 300;
 
 const calendarEvents = validateEventCalendar(calendar);
 
 const regions = [
-  { key: "north", id: "kuzey-kibris", label: "Kuzey Kıbrıs" },
-  { key: "south", id: "guney-kibris", label: "Güney Kıbrıs" },
-] satisfies { key: EventRegion; id: string; label: string }[];
+  { key: "north", id: "kuzey-kibris", label: "Kuzey Kıbrıs", cities: "Lefkoşa, Girne, Gazimağusa, İskele, Güzelyurt ve çevresi" },
+  { key: "south", id: "guney-kibris", label: "Güney Kıbrıs", cities: "Lefkoşa, Limasol, Larnaka, Baf ve çevresi" },
+] satisfies { key: EventRegion; id: string; label: string; cities: string }[];
 
 function EventCard({ event, today }: { event: CalendarEvent; today: string }) {
   const status = event.startsOn < today ? "Sürüyor" : event.startsOn === today ? "Bugün" : null;
@@ -98,6 +100,13 @@ export default function EventsPage() {
     ...region,
     events: events.filter((event) => event.region === region.key),
   }));
+  const weekend = getCalendarWeekend(today);
+  const weekendEvents = getWeekendEvents(calendarEvents, today);
+  const weekendGuide = weekendEvents.find(({ articleSlug }) =>
+    articleSlug?.startsWith("kibris-hafta-sonu-etkinlikleri-")
+  )?.articleSlug;
+  const lastVerifiedOn = events.reduce<string | null>((latest, event) =>
+    latest === null || event.verifiedOn > latest ? event.verifiedOn : latest, null);
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -105,15 +114,6 @@ export default function EventsPage() {
     description,
     url: calendarUrl,
     inLanguage: "tr",
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: byRegion.flatMap((region) => region.events).map((event, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: event.title,
-        url: `${calendarUrl}#${event.id}`,
-      })),
-    },
   };
   const breadcrumbs = breadcrumbSchema([
     { name: "Ana Sayfa", url: "https://ugavole.com" },
@@ -129,10 +129,18 @@ export default function EventsPage() {
         <h1 className="font-editorial text-[2.65rem] font-bold leading-[0.98] tracking-[-0.035em] text-ugavole-text sm:text-[4.25rem]">
           {title}
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-ugavole-body">
-          Adanın iki yakasında konserler, tiyatro, festivaller ve aile etkinlikleri. Saatler Kıbrıs yerel saatiyle gösterilir.
+        <p className="mt-4 max-w-2xl text-base leading-7 text-ugavole-body">
+          Bu hafta sonu Kıbrıs’ta ne var? Adanın kuzeyinde ve güneyinde konserleri, festivalleri, tiyatro gösterilerini ve çocuk etkinliklerini burada bul. Tarih, mekân ve organizatör bağlantısı her etkinliğin kartında. Saatler Kıbrıs yerel saatiyle.
         </p>
-        <nav aria-label="Etkinlik bölgeleri" className="mt-5 flex flex-wrap gap-2">
+        {lastVerifiedOn && (
+          <p className="mt-3 text-sm text-ugavole-muted">
+            En son kaynak kontrolü: <time dateTime={lastVerifiedOn}>{formatEventDates(lastVerifiedOn)}</time>
+          </p>
+        )}
+        <nav aria-label="Takvim bölümleri" className="mt-5 flex flex-wrap gap-2">
+          <a href="#hafta-sonu" className="rounded-full border border-ugavole-yellow-dark bg-ugavole-yellow/20 px-4 py-2.5 text-sm font-bold text-ugavole-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow-dark">
+            Bu hafta sonu
+          </a>
           {regions.map((region) => (
             <a
               key={region.id}
@@ -145,12 +153,37 @@ export default function EventsPage() {
         </nav>
       </header>
 
+      <section id="hafta-sonu" aria-labelledby="hafta-sonu-baslik" className="mt-8 scroll-mt-24 rounded-[20px] border border-ugavole-border bg-ugavole-surface p-5 sm:p-6">
+        <h2 id="hafta-sonu-baslik" className="font-editorial text-3xl font-bold tracking-tight text-ugavole-text">Bu hafta sonu Kıbrıs’ta ne var?</h2>
+        <p className="mt-2 text-sm leading-6 text-ugavole-muted">{formatEventDates(weekend.startsOn, weekend.endsOn)} · Cumartesi ve pazar programından bir seçki</p>
+        {weekendEvents.length ? (
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {regions.flatMap((region) => weekendEvents.filter((event) => event.region === region.key).slice(0, 3)).map((event) => (
+              <li key={event.id} className="rounded-xl bg-ugavole-bg px-3 py-2.5">
+                <a href={`#${event.id}`} className="rounded text-sm font-bold text-ugavole-text underline decoration-ugavole-yellow-dark underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow-dark">
+                  {event.title}
+                </a>
+                <p className="mt-1 text-xs leading-5 text-ugavole-muted">{event.location} · {formatEventDates(event.startsOn, event.endsOn)}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 text-sm text-ugavole-body">Bu hafta sonu için henüz doğrulanmış kayıt yok. Diğer tarihler için aşağıdaki bölge listelerine bakabilirsin.</p>
+        )}
+        {weekendGuide && (
+          <Link href={`/haber/${weekendGuide}`} className="mt-4 inline-block rounded text-sm font-bold text-ugavole-text underline decoration-ugavole-yellow-dark underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow-dark">
+            Hafta sonu etkinlik rehberini oku
+          </Link>
+        )}
+      </section>
+
       <div className="mt-9 grid items-start gap-x-8 gap-y-10 md:grid-cols-2">
         {byRegion.map((region) => (
           <section key={region.id} id={region.id} aria-labelledby={`${region.id}-baslik`} className="min-w-0 scroll-mt-24">
             <h2 id={`${region.id}-baslik`} className="mb-4 border-b border-ugavole-border pb-3 font-editorial text-3xl font-bold tracking-tight text-ugavole-text sm:text-4xl">
-              {region.label}
+              {region.label} etkinlikleri
             </h2>
+            <p className="-mt-1 mb-4 text-sm leading-6 text-ugavole-muted">{region.cities}</p>
             {region.events.length ? (
               <ul className="space-y-3">
                 {region.events.map((event) => (
@@ -165,6 +198,16 @@ export default function EventsPage() {
           </section>
         ))}
       </div>
+
+      <section aria-labelledby="takvim-notlari" className="mt-9 rounded-[20px] border border-ugavole-border bg-ugavole-surface p-5 sm:p-6">
+        <h2 id="takvim-notlari" className="font-editorial text-2xl font-bold tracking-tight text-ugavole-text">Gitmeden önce neyi kontrol etmeli?</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-ugavole-body">
+          Kapı açılışıyla sahne saati farklı olabilir. Bilet, rezervasyon, yaş sınırı veya erişim bilgisi için karttaki organizatör duyurusuna bak. Program değişebilir; karttaki son kontrol tarihi, kaynağa ne zaman baktığımızı gösterir.
+        </p>
+        <p className="mt-3 text-sm leading-6 text-ugavole-body">
+          Etkinliklerin arka planı için <Link href="/kategori/kultur" className="font-bold text-ugavole-text underline underline-offset-4">Kıbrıs kültür ve sanat haberlerine</Link>, şehirde başka ne yapabileceğin için <Link href="/kategori/yasam" className="font-bold text-ugavole-text underline underline-offset-4">Kıbrıs yaşam rehberlerine</Link> göz at.
+        </p>
+      </section>
     </div>
   );
 }

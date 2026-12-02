@@ -64,14 +64,14 @@ export default async function KategoriPage({ params }: Props) {
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-ugavole-text">{heading}</h1>
         {slug === "magazin" ? (
-          <>
-            <p className="mt-2 max-w-2xl leading-relaxed text-ugavole-body">{MAGAZINE_DESCRIPTION}</p>
-            <Link href="/etkinlikler" className="mt-2 inline-block text-sm font-bold text-ugavole-text underline underline-offset-4">
-              Kıbrıs konser ve etkinlik takvimi
-            </Link>
-          </>
+          <p className="mt-2 max-w-2xl leading-relaxed text-ugavole-body">{MAGAZINE_DESCRIPTION}</p>
         ) : (
           <p className="text-ugavole-muted mt-1">{articles.length} haber bulundu</p>
+        )}
+        {(["kultur", "yasam", "magazin"] as const).some((category) => category === slug) && (
+          <Link href="/etkinlikler" className="mt-2 inline-block text-sm font-bold text-ugavole-text underline underline-offset-4">
+            Kıbrıs etkinlik takvimi: bu hafta sonu ve yaklaşanlar
+          </Link>
         )}
       </div>
 

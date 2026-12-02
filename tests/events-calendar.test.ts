@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   getCalendarDay,
+  getCalendarWeekend,
   getCurrentEvents,
+  getWeekendEvents,
   validateEventCalendar,
   type CalendarEvent,
 } from "../src/lib/events/calendar";
@@ -57,4 +59,27 @@ test("events stay through their last day and upcoming entries are ordered by dat
     "ongoing", "earlier-time", "same-day", "upcoming",
   ]);
   assert.deepEqual(getCurrentEvents(events, "2026-12-05").map(({ id }) => id), ["upcoming"]);
+});
+
+
+test("the weekend selection keeps the current weekend on Saturday and Sunday", () => {
+  const firstWeekend = { startsOn: "2026-12-05", endsOn: "2026-12-06" };
+  for (const day of ["2026-12-02", "2026-12-05", "2026-12-06"]) {
+    assert.deepEqual(getCalendarWeekend(day), firstWeekend);
+  }
+  assert.deepEqual(getCalendarWeekend("2026-12-07"), { startsOn: "2026-12-12", endsOn: "2026-12-13" });
+  assert.deepEqual(getCalendarWeekend("2026-12-30"), { startsOn: "2027-01-02", endsOn: "2027-01-03" });
+});
+
+test("weekend selection includes multi-day overlaps and excludes expired Saturday events on Sunday", () => {
+  const events = [
+    { ...example, id: "fri-only" },
+    { ...example, id: "through-weekend", endsOn: "2026-12-06" },
+    { ...example, id: "sat", startsOn: "2026-12-05" },
+    { ...example, id: "sun", startsOn: "2026-12-06" },
+    { ...example, id: "mon", startsOn: "2026-12-07" },
+  ];
+  assert.deepEqual(getWeekendEvents(events, "2026-12-02").map(({ id }) => id), ["through-weekend", "sat", "sun"]);
+  assert.deepEqual(getWeekendEvents(events, "2026-12-06").map(({ id }) => id), ["through-weekend", "sun"]);
+  assert.deepEqual(getWeekendEvents(events, "2026-12-07"), []);
 });
