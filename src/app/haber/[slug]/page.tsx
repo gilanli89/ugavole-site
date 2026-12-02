@@ -6,11 +6,11 @@ import { getPublishedArticle, getRelatedArticles, listPublishedArticles } from "
 import { buildMetadata, articleSchema, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { cleanLegacyHtmlContent, readingTime, categorySlug } from "@/lib/content";
-import { ArrowLeft, ArrowRight, Clock, ExternalLink, Sparkles, Tag } from "lucide-react";
+import { ArrowLeft, Clock, ExternalLink, Tag } from "lucide-react";
 import type { Article } from "@/lib/api/news";
 import ShareButtons from "@/components/ShareButtons";
 import AdBanner from "@/components/AdBanner";
-import ArticleContinuationLink from "@/components/news/ArticleContinuationLink";
+import RelatedReading from "@/components/news/RelatedReading";
 import RailwayMap from "@/components/news/railway-map/RailwayMap";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -66,9 +66,6 @@ export default async function HaberDetayPage({ params }: Props) {
 
   const isDialectArticle = /(?:^|-)(?:kibrislica|kibrisca|kibris-agzi[a-z]*|kibris-turkcesi)(?:-|$)/.test(slug);
   const suggestions = await getRelatedArticles(post);
-  const nextRead = isDialectArticle ? undefined : suggestions[0];
-  const related = isDialectArticle ? suggestions : suggestions.slice(1);
-  const nextHref = isDialectArticle ? "/quiz/kibrislica" : nextRead?.slug && `/haber/${nextRead.slug}`;
 
   const cleanedContent = post.content ? cleanLegacyHtmlContent(post.content) : "";
   const railwaySections = slug === "kibris-demiryolu-duraklari-haritasi"
@@ -100,7 +97,7 @@ export default async function HaberDetayPage({ params }: Props) {
   ];
 
   return (
-    <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-[830px] px-4 py-8 sm:px-6 sm:py-12">
       {schema.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(s) }} />
       ))}
@@ -113,7 +110,7 @@ export default async function HaberDetayPage({ params }: Props) {
         Ana sayfa
       </Link>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,780px)_300px]">
+      <div className="mx-auto max-w-[780px]">
         <article className="overflow-hidden rounded-[28px] border border-ugavole-border bg-ugavole-surface shadow-[0_20px_70px_rgba(32,29,21,0.07)]">
           <header className="px-5 pb-7 pt-6 sm:px-9 sm:pb-9 sm:pt-8">
             <div className="mb-5 flex flex-wrap items-center gap-3">
@@ -215,34 +212,14 @@ export default async function HaberDetayPage({ params }: Props) {
           <p className="text-lg text-ugavole-body leading-relaxed">{post.excerpt}</p>
         )}
 
+          <RelatedReading recommendations={suggestions} dialect={isDialectArticle} />
+
           <AdBanner
             key={slug}
             placement="article"
             eligible={post.ad_eligible === true}
             className="-mx-3 my-12 sm:mx-0"
           />
-
-          {nextHref && (
-            <section aria-labelledby="next-reading" className="mt-8 border-t border-ugavole-border pt-6">
-              <h2 id="next-reading" className="mb-3 font-editorial text-2xl font-bold tracking-tight text-ugavole-text">
-                {isDialectArticle ? "Kıbrıslıcanı sına" : "Sıradaki okuma"}
-              </h2>
-              <ArticleContinuationLink
-                href={nextHref}
-                className="group flex items-center gap-3 rounded-2xl border border-ugavole-border bg-ugavole-bg p-3 transition-colors hover:border-ugavole-yellow-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ugavole-yellow-dark sm:gap-4"
-              >
-                {nextRead?.cover_image && (
-                  <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-ugavole-surface-2 sm:h-[72px] sm:w-28">
-                    <Image src={nextRead.cover_image} alt="" fill className="object-cover" loading="lazy" sizes="(max-width: 639px) 80px, 112px" />
-                  </div>
-                )}
-                <span className="min-w-0 flex-1 font-editorial text-lg font-bold leading-tight text-ugavole-text group-hover:underline sm:text-xl">
-                  {isDialectArticle ? "Kelime oyununu oyna" : nextRead?.title}
-                </span>
-                <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-ugavole-yellow-dark" />
-              </ArticleContinuationLink>
-            </section>
-          )}
 
           <div className="mt-10 border-t border-ugavole-border pt-6">
           <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ugavole-muted">Bu yazıyı paylaş</p>
@@ -267,49 +244,8 @@ export default async function HaberDetayPage({ params }: Props) {
           )}
           </div>
         </article>
-
-        <aside aria-labelledby="more-reading" className="rounded-[24px] border border-ugavole-border bg-ugavole-surface p-5 lg:sticky lg:top-24">
-          <div className="mb-5 flex items-center gap-2">
-            <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-ugavole-yellow-dark" />
-            <h2 id="more-reading" className="font-editorial text-2xl font-bold tracking-tight text-ugavole-text">Okumaya devam et</h2>
-          </div>
-          <div className="divide-y divide-ugavole-border">
-            {related.map((r) => r.slug && (
-                <ArticleContinuationLink
-                  key={r.slug}
-                  href={`/haber/${r.slug}`}
-                  className="group flex gap-3 py-4 first:pt-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ugavole-yellow-dark"
-                >
-                  {r.cover_image && (
-                    <div className="relative h-16 w-20 flex-shrink-0 overflow-hidden rounded-xl bg-ugavole-surface-2">
-                      <Image src={r.cover_image} alt="" fill className="object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" sizes="80px" />
-                    </div>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <h3 className="line-clamp-3 font-editorial text-base font-bold leading-[1.15] text-ugavole-text transition-colors group-hover:text-ugavole-yellow-dark">
-                      {r.title}
-                    </h3>
-                    <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-ugavole-muted">{formatDate(r.published_at)}</p>
-                  </div>
-                </ArticleContinuationLink>
-            ))}
-            {isDialectArticle && (
-              <div className="flex flex-col gap-3 py-4">
-                <ArticleContinuationLink href="/sozluk" className="font-bold text-ugavole-text underline underline-offset-4">
-                  Kıbrıslıca sözlüğü keşfet
-                </ArticleContinuationLink>
-              </div>
-            )}
-          </div>
-          <ArticleContinuationLink
-            href="/haberler"
-            className="flex min-h-11 items-center justify-between gap-2 border-t border-ugavole-border pt-3 text-sm font-bold text-ugavole-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ugavole-yellow-dark"
-          >
-            Tüm haberlere göz at
-            <ArrowRight aria-hidden="true" className="h-4 w-4 text-ugavole-yellow-dark" />
-          </ArticleContinuationLink>
-        </aside>
       </div>
+
     </div>
   );
 }

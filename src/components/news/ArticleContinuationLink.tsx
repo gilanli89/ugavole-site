@@ -10,6 +10,7 @@ export default function ArticleContinuationLink({ href, children, className }: P
   return (
     <Link
       href={href}
+      prefetch={false}
       className={className}
       onClick={() => trackEngagement("related_content_click", { placement: "article_related", destination: href })}
     >
