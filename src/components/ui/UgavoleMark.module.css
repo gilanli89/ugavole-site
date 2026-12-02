@@ -1,0 +1,28 @@
+/* The pivot points are at the bases of the ears in the 64 × 64 SVG viewBox. */
+@media (prefers-reduced-motion: no-preference) {
+  .leftEar,
+  .rightEar {
+    transform-box: view-box;
+    animation: earGreeting 900ms ease-in-out;
+  }
+
+  .leftEar {
+    transform-origin: 25px 20.5px;
+    --ear-perk: -12deg;
+    --ear-settle: 5deg;
+  }
+
+  .rightEar {
+    transform-origin: 44.5px 24px;
+    animation-delay: 65ms;
+    --ear-perk: 12deg;
+    --ear-settle: -5deg;
+  }
+}
+
+@keyframes earGreeting {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(var(--ear-perk)); }
+  57% { transform: rotate(var(--ear-settle)); }
+  72% { transform: rotate(calc(var(--ear-perk) * 0.22)); }
+}

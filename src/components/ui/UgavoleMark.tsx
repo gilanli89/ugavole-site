@@ -1,10 +1,13 @@
+import styles from "./UgavoleMark.module.css";
+
 type Props = {
   size?: number;
   className?: string;
   title?: string;
+  animateEars?: boolean;
 };
 
-export default function UgavoleMark({ size = 40, className = "", title = "Ugavole" }: Props) {
+export default function UgavoleMark({ size = 40, className = "", title = "Ugavole", animateEars = false }: Props) {
   return (
     <svg
       width={size}
@@ -17,7 +20,16 @@ export default function UgavoleMark({ size = 40, className = "", title = "Ugavol
       className={className}
     >
       <path
-        d="M23.5 21.5C19.8 16.2 18.3 7.1 21.7 5.3C25.4 3.4 28 12.8 27.1 19.2M42.3 22.3C45.7 17.5 50.4 12.3 53 14.7C55.6 17.2 49.8 24.2 45.5 26.5"
+        className={animateEars ? styles.leftEar : undefined}
+        d="M23.5 21.5C19.8 16.2 18.3 7.1 21.7 5.3C25.4 3.4 28 12.8 27.1 19.2"
+        stroke="currentColor"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        className={animateEars ? styles.rightEar : undefined}
+        d="M42.3 22.3C45.7 17.5 50.4 12.3 53 14.7C55.6 17.2 49.8 24.2 45.5 26.5"
         stroke="currentColor"
         strokeWidth="4.2"
         strokeLinecap="round"

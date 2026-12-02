@@ -55,7 +55,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-t-[3px] border-b-ugavole-border border-t-ugavole-yellow bg-ugavole-surface/95 shadow-[0_5px_24px_rgba(32,29,21,0.04)] backdrop-blur-xl">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
-          <Logo size="md" />
+          <Logo size="md" animateEars />
 
           {/* Desktop Nav */}
           <nav className="hidden min-[1100px]:flex items-center gap-0.5 flex-1 justify-center">
