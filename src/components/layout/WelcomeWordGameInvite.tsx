@@ -21,6 +21,7 @@ const EXCLUDED_PATHS = [
   "/mfa",
   "/oyunlar",
   "/quiz",
+  "/sozluk",
 ];
 
 function showFirstInvite(): boolean {

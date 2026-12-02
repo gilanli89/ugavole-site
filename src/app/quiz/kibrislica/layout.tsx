@@ -2,8 +2,8 @@ import AdBanner from "@/components/AdBanner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Kıbrıslıca Quiz: Ne Kadar Kıbrıslısın? | ugavole",
-  description: "15 soruluk Kıbrıslıca kelime testiyle Kıbrıs Türkçesi bilginizi ölçün. Şive, deyim ve gündelik ifadeleri ne kadar biliyorsunuz?",
+  title: "Kıbrıslıca kelime testi",
+  description: "Kıbrıs Türkçesini ne kadar biliyorsun? 15 soruluk kelime testini çöz veya sözlükte keşfettiğin kelimelerle kısa bir hatırlama turu oyna.",
   path: "/quiz/kibrislica",
 });
 

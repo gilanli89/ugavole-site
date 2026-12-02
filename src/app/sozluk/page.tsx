@@ -1,7 +1,9 @@
+import SozlukReadingGuide from "@/components/sozluk/SozlukReadingGuide";
+import { serializeJsonLd } from "@/lib/seo";
 import SozlukExplorer from "@/components/sozluk/SozlukExplorer";
 import { listPublishedDictionaryEntries } from "@/lib/data/dictionary";
 import { sozlukData } from "@/lib/sozluk-data";
-import { mergeSozlukEntries } from "@/lib/sozluk-search";
+import { mergeSozlukEntries, sozlukEntrySlug } from "@/lib/sozluk-search";
 
 export default async function SozlukPage() {
   const communityEntries = await listPublishedDictionaryEntries();
@@ -9,15 +11,18 @@ export default async function SozlukPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
+    "@id": "https://ugavole.com/sozluk#sozluk",
+    inLanguage: "tr",
     name: "Kıbrıslıca Sözlük",
     description: "Kıbrıs Türkçesi kelimeleri, deyimleri ve gündelik ifadeleri.",
     url: "https://ugavole.com/sozluk",
     hasDefinedTerm: entries.map((entry) => ({
       "@type": "DefinedTerm",
+      "@id": `https://ugavole.com/sozluk#kelime-${sozlukEntrySlug(entry)}`,
       name: entry.kibrisca,
       description: entry.anlam,
       ...(entry.aliases?.length ? { alternateName: entry.aliases } : {}),
-      inDefinedTermSet: "https://ugavole.com/sozluk",
+      inDefinedTermSet: { "@id": "https://ugavole.com/sozluk#sozluk" },
     })),
   };
 
@@ -25,9 +30,9 @@ export default async function SozlukPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <SozlukExplorer entries={entries} />
+      <SozlukExplorer entries={entries}><SozlukReadingGuide /></SozlukExplorer>
     </>
   );
 }
