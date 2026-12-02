@@ -11,33 +11,41 @@ export const LOCAL_ARTICLES: Article[] = [
   {
     id: "local-kibris-kahvesi-kulturu",
     title: "Kıbrıs Kahvesi: Bir Fincanın İçinde Saklı Kültür",
+    seo_title: "Kıbrıs Kahvesi Nasıl Yapılır? Cezve ve Sipariş Rehberi",
     excerpt:
-      "Sabah uyandığında ilk içtiğin şey, gün içinde girdiğin her kafede önüne gelen fincan, bir arkadaşla saatlerce oturduğun köy kahvesi… Kıbrıs'ta kahve sadece bir içecek değil, bir yaşam biçimi.",
+      "Kıbrıs kahvesi nasıl pişirilir, sade ya da orta nasıl istenir? Cezveden köy kahvesine, adada küçük bir fincanın etrafında kurulan sohbete bakıyoruz.",
     content: `
-<p>Kıbrıs'ta kahve içmek, günün belli saatlerine ait bir ritüel değil. Sabah kahvaltısında, öğle aralarında, akşamüstü sohbetlerinde ve ziyaretlerde — her anın ortasında bir fincan kahve mutlaka vardır.</p>
+<p>Kahveyi söylemeden önce şekerini düşünün. Kıbrıs kahvesinde şeker fincan masaya geldikten sonra değil, cezvedeyken eklenir. Bir de yanında su gelirse onu kahveye katmayın. İkisi ayrı içilir; kahvenin dibinde biriken telve ise fincanda kalır. İlk siparişte bu üç ayrıntıyı bilmek yeter.</p>
 
-<h2>Kıbrıs Kahvesi Nedir?</h2>
-<p>Kıbrıs kahvesi, Türk kahvesiyle kardeş ama kendine özgü bir karakter taşır. İnce çekilmiş kahve, uzun saplı bir cezveye (bakır veya çelik) konur, soğuk suyla karıştırılır ve yavaş ateşte pişirilir. Köpüğü bol olmalıdır — köpük kalitesinin göstergesidir.</p>
-<p>Sade, az şekerli veya orta şekerli olarak sipariş edilir. Yanında mutlaka bir bardak soğuk su gelir; kahveyi içmeden önce ağzı temizlemek içindir bu su.</p>
+<h2>Kıbrıs kahvesiyle Türk kahvesi aynı mı?</h2>
+<p>Hazırlama biçimleri birbirine çok yakın: İncecik öğütülmüş kahve suyla birlikte küçük bir kapta ısıtılır ve süzülmeden fincana dökülür. Bu yüzden üstte köpük, dipte telve vardır. Kıbrıs’ın resmî turizm rehberinde uzun saplı kap <em>mbriki</em>, kahvenin üstünde biriken köpük ise <em>kaimaki</em> diye geçer. Türkçe konuşulan bir masada bunlara cezve ve köpük denir. İsimleri ayıran şey katı bir tarif çizgisinden çok, kahvenin hangi dilde ve hangi sofrada istendiğidir.</p>
+<p>UNESCO’nun 2013’te listeye aldığı unsur, Türkiye’nin aday gösterdiği <em>Türk kahvesi kültürü ve geleneği</em>. Bu kayıt, içeceğin kendisinden çok hazırlama, ikram etme ve birlikte içme etrafındaki geleneğe ilişkin. Kıbrıs’taki kahve alışkanlığını anlamak içinse adanın kendi kahvehane ve ev sofralarına bakmak daha faydalı.</p>
 
-<h2>Köy Kahvesi Kültürü</h2>
-<p>Kuzey Kıbrıs'ın küçük köylerinde kahvehane, sadece bir mekan değildir. Erkeklerin toplanıp tavla oynadığı, haberlerin konuşulduğu, anlaşmazlıkların çözüldüğü sosyal bir kurumdur. Lefkoşa sokaklarında ya da Girne limanı çevresinde kurulan küçük masalarda saatlerce oturup izlemek bile başlı başına bir deneyimdir.</p>
+<h2>Bir fincanı evde nasıl pişirirsiniz?</h2>
+<ol>
+  <li><strong>Suyu fincanla ölçün.</strong> Her küçük fincan için cezveye bir fincan su ve bir tepeleme çay kaşığı ince çekilmiş kahve koyun. Şeker istiyorsanız bu aşamada ekleyip karıştırın.</li>
+  <li><strong>Cezveden uzaklaşmayın.</strong> Kısık ateşte ısıtın. Kenarlarda oluşan köpük yukarı yürümeye başladığında cezveyi çekin; taşmasını beklemeyin.</li>
+  <li><strong>Ağır ağır dökün.</strong> Köpüğü dağıtmamaya çalışarak küçük fincana aktarın. Telvenin biraz çökmesini bekleyin ve son yudumu zorlamayın; dipteki koyu kısım telve.</li>
+</ol>
+<p>Ölçü, ilk deneme için bir başlangıç noktası. Fincanınız daha büyükse aynı kaşıkla daha hafif bir sonuç alırsınız. Sonraki denemede hem suyu hem kahveyi birden değiştirmek yerine birini sabit tutun; neyin fark yarattığını anlamak daha kolay olur.</p>
 
-<h2>Kahveyle Gelen Gelenekler</h2>
-<p>Kıbrıs'ta misafire kahve ikram etmek, saygının ve sıcaklığın en basit ifadesidir. Evlere gittiğinizde önce kahve gelir, sonra muhabbet başlar. Fal bakma geleneği de hâlâ yaşatılmaktadır — fincanı ters çevirip beklettikten sonra çizgilere bakılır, hikayeler uydurulur, gülünür.</p>
+<h2>Kahve nasıl sipariş edilir?</h2>
+<p>Türkçe sipariş verirken “Bir sade kahve alabilir miyim?” deyin ya da ne kadar şeker istediğinizi söyleyin. Rumca bir menüde resmî turizm rehberinin verdiği karşılıklar <em>sketo</em> (şekersiz), <em>metrio</em> (orta) ve <em>glyki</em> (tatlı). Şeker ölçüsü her fincanda aynı olmayabilir; emin değilseniz sipariş verirken sorun. Sıcak ve telveli kahveyi istiyorsanız, özellikle buzlu kahvelerin de olduğu bir menüde “Kıbrıs kahvesi” diye belirtmek işinizi kolaylaştırır.</p>
 
-<h2>Nerede İçilir?</h2>
-<p><strong>Girne Limanı:</strong> Deniz manzarası eşliğinde tarihi mekânlarda.<br>
-<strong>Lefkoşa Arasta Bölgesi:</strong> Kapalı Maraş'a yakın, geleneksel kahvehanelerde.<br>
-<strong>Lapta ve Alsancak köyleri:</strong> Sakin bir köy sabahı için en doğru adres.</p>
+<h2>Köy kahvesinde fincandan fazlası var</h2>
+<p>Bir kahvehanede fincan küçük olabilir ama masa hemen kalkmak için kurulmamıştır. Masada açılmış bir tavla, su bardağı ve yarım kalmış bir sohbet, hızlı kahve servisinden başka bir düzeni anlatır. Her mahallenin kahvehanesi aynı değildir; durup bakmaya değer olan da bu farktır. Bir geziyi kahve molasıyla kuracaksanız en iyi fincanı aramak kadar, rahatça oturabileceğiniz bir meydan ya da çarşı seçmek de işe yarar.</p>
+<p>Evde kahveyi kahvaltının arkasına bırakmayı sevenler için <a href="/haber/hellim-rehberi">hellim rehberimizde</a> karpuzdan ızgaraya birkaç farklı eşleşme var. Mola öncesi çarşıya uğrayacaksanız <a href="/haber/kibrista-pazar-alisverisinin-yazilmamis-kurallari">Kıbrıs’ta pazar alışverişi rehberi</a> de tezgâh başında neye bakacağınızı anlatıyor.</p>
 
-<p>Bir sonraki Kıbrıs ziyaretinizde acelesi yok — bir kahve ısmarlayın, etrafınıza bakın, dinleyin. Kıbrıs size kendini böyle anlatır.</p>
+<h2>Kaynaklar</h2>
+<p>Hazırlama, servis ve sipariş terimleri: <a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-drinks/cyprus-coffee/">Visit Cyprus, Cyprus Coffee</a>. Kültürel miras kaydı: <a href="https://ich.unesco.org/en/rl/turkish-coffee-culture-and-tradition-00645">UNESCO, Türk kahvesi kültürü ve geleneği</a>.</p>
     `.trim(),
     cover_image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80",
     source_url: "https://ugavole.com/haber/kibris-kahvesi-kulturu",
+    original_source_url: "https://www.visitcyprus.com/discover-cyprus/food-drink/local-drinks/cyprus-coffee/",
     source_name: "ugavole",
     category: "Kültür",
     published_at: "2026-04-03T10:00:00",
+    updated_at: "2026-12-02T18:10:47Z",
     is_ugc: false,
     author: "ugavole",
   },
@@ -77,36 +85,41 @@ export const LOCAL_ARTICLES: Article[] = [
   {
     id: "local-hellim-rehberi",
     title: "Hellim Rehberi: Sadece Peynir Değil, Bir Kimlik",
+    seo_title: "Hellim Rehberi: Nasıl Pişirilir, PDO Ne Demek?",
     excerpt:
-      "Kıbrıs'ı ziyaret edenler için hellim bazen yeni bir keşif, Kıbrıslılar için ise çocukluktan gelen bir tat. Bu peynirin hikayesi, adanın kendisi kadar karmaşık ve bir o kadar lezzetli.",
+      "Hellim nasıl yapılır, tavada nasıl kızartılır, paketteki PDO ne anlama gelir? Kıbrıs’ın peynirini pazardan sofraya taşıyan pratik rehber.",
     content: `
-<p>Hellim (ya da uluslararası adıyla halloumi), Kıbrıs'ın dünyaya verdiği en büyük gastronomi hediyelerinden biri. 2021'de AB'nin Korumalı Menşe Adı (PDO) statüsünü kazandı — artık gerçek hellim yalnızca Kıbrıs'ta üretilebilir.</p>
+<p>Hellimi eşit kalınlıkta dilimleyip ısınmış tavada iki yüzünü kızartın. Kenarları renk alır, içi yumuşar ama tost peyniri gibi tavaya yayılmaz. Aynı peynir yazın hiç pişmeden karpuzun yanına da konur. Hangisini alacağınızı düşünürken önce nerede kullanacağınıza karar verin: Soğuk bir kahvaltı tabağında mı, tavada mı, yoksa bir sandviçte mi?</p>
 
-<h2>Hellim Nedir, Nasıl Yapılır?</h2>
-<p>Geleneksel hellim koyun ve keçi sütünden yapılır, bazen inek sütü de eklenir. Peynir ısıtılarak şekillendirilir, salamura edilir ve içine taze nane yaprakları konur. Bu nane kokusu, hellimin imzasıdır.</p>
-<p>Pişirildiğinde erimez — bu onu ızgaraya, tavaya ve mangala uygun kılar. Dışı çıtır çıtır, içi yumuşak ve hafif elastik.</p>
+<h2>Hellim nasıl yapılır ve neden tavada dağılmaz?</h2>
+<p>Sütten elde edilen peynir telemesi süzülüp parçalara ayrılır. Parçalar daha sonra sıcak peyniraltı suyunda pişirilir. Tuzlama, nane ve parçanın katlanması, Kıbrıs’ta kayda geçen üretim yönteminin ayırt edici adımlarıdır. Peyniri tavada diğer pek çok peynir gibi akıp gitmeden dilim hâlinde pişirebilmenizin arkasında bu üretim yöntemi var. Ancak “erimez” demek yanmayacağı anlamına gelmez; tava başında yine durmak gerekir.</p>
+<p>Koyun, keçi ve inek sütü bilgisi için paketin içindekiler bölümünü okuyun. Kat yerini veya nane yaprağını görmek heyecan verici olabilir ama süt bileşimini bunlardan anlayamazsınız. Rafın önünde benzer iki paket arasında kalırsanız sütleri ve tuz değerini karşılaştırmak, ambalajdaki “geleneksel” kelimesinden daha çok şey söyler.</p>
 
-<h2>Nasıl Yenir?</h2>
-<ul>
-  <li><strong>Izgara hellim:</strong> Kahvaltıda zeytinle, ya da bir parça ekmekle. En klasik hali.</li>
-  <li><strong>Karpuzla:</strong> Tuzlu-tatlı kombinasyon. Yaz sıcağında nefis.</li>
-  <li><strong>Köfte ile:</strong> Şeftali kebabının yanında tabağa konur.</li>
-  <li><strong>Hellimli sandviç:</strong> Özellikle Lefkoşa'daki lokantalarda popüler.</li>
-</ul>
+<h2>Paketteki PDO neyi gösteriyor?</h2>
+<p>Avrupa Birliği, “Χαλλούμι (Halloumi) / Hellim” adını 2021’de <strong>Korumalı Menşe Adı</strong> (PDO) olarak tescil etti. AB’de bu korumalı adla pazarlanacak ürünün Kıbrıs’ta ve belirlenen üretim şartlarına uygun üretilmesi gerekiyor. Bu, bütün ızgara peynirlerinin aynı olduğu anlamına gelmediği gibi Kıbrıs’ta üretilen her peynirin otomatik olarak PDO belgeli olduğu anlamına da gelmiyor. Avrupa Komisyonu 2023’te belgenin ilk kez bir Kıbrıslı Türk üreticiye de verildiğini duyurdu.</p>
+<p>Koruma işareti köken ve üretim koşullarını anlamaya yardım eder; damak zevkinize karar vermez. Tadını tarif edeceğiniz zaman da “daha yoğun naneli”, “daha az tuzlu” ya da “tavada daha diri” gibi somut farklar, bir pakete yalnız “daha iyi” demekten daha faydalı.</p>
 
-<h2>Nereden Alınır?</h2>
-<p>Marketten alınan hellim ile köy üreticisinden alınan hellim arasında dağlar kadar fark var. Girne pazar bölgesinde, Lefkoşa'nın Bandabuliya (Belediye Pazarı) çarşısında ya da Güzelyurt çevresindeki küçük mandıralarda taze hellim bulabilirsiniz.</p>
+<h2>Hellim tavada nasıl kızartılır?</h2>
+<ol>
+  <li>Peyniri birbirine yakın kalınlıkta dilimleyin ve yüzeydeki fazla nemi kâğıt havluyla alın.</li>
+  <li>Tavayı önceden ısıtın. Dilimleri üst üste gelmeyecek şekilde koyun; yüzey kızarana kadar sık sık oynatmayın.</li>
+  <li>İki yüzü de renk alınca çıkarın. Bir tabağa üst üste yığıp bekletmek yerine sıcakken servis edin.</li>
+</ol>
+<p>İlk dilimi tadıp tabağın kalanını ona göre kurun. Peynir tuzluysa ayrıca tuz serpmek yerine yanında domates, karpuz veya ekmek deneyebilirsiniz. Hepsini kızartmak zorunda da değilsiniz: Yarısını soğuk, yarısını sıcak denemek aynı paketin iki farklı kullanımını görmenin en kolay yolu.</p>
 
-<h2>Hellim Festivali</h2>
-<p>Her yıl Mayıs ayında Lefkoşa'da düzenlenen Hellim Festivali, adanın en renkli etkinliklerinden biri. Üreticiler, şefler ve meraklılar bir araya gelir. Eğer tarih tutarsa kaçırmayın.</p>
+<h2>Karpuzdan kahvaltıya, bir de sıcak sofraya</h2>
+<p>Karpuzla hellim yaz kahvaltısında ya da hafif bir akşam öğününde birlikte yenebiliyor. Köy ekmeği ve zeytin soğuk tabağı tamamlar; ızgaradaki dilimlerse sandviçe, yumurtanın yanına veya meze sofrasına yakışır. Masada sıcak bir başka Kıbrıs klasiği olsun derseniz <a href="/haber/seftali-kebabi-adi-nereden-geliyor">şeftali kebabının hazırlanışına ve nasıl sipariş edileceğine</a> de bakın. Sofranın sonuna küçük bir fincan koymak isterseniz <a href="/haber/kibris-kahvesi-kulturu">Kıbrıs kahvesi rehberinde</a> cezve ölçüsü ve sipariş terimleri var.</p>
 
-<p>Kıbrıs'tan hellim almadan dönmeyin — bavulunuza birkaç paket sığdırabilirsiniz. Korumalı atmosfer paketleri uzun süre dayanır.</p>
+<h2>Kaynaklar</h2>
+<p>Üretim ve korumalı ad: <a href="https://eur-lex.europa.eu/eli/reg_impl/2021/591/oj">AB tescil kararı</a> ve <a href="https://commission.europa.eu/news-and-media/news/first-turkish-cypriot-halloymi-halloumihellim-cheese-awarded-protected-designation-origin-2023-03-28_en">Avrupa Komisyonu, ilk Kıbrıslı Türk üreticinin sertifikası</a>. Geleneksel sofradaki kullanım: <a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-produce/halloumi-cheese/">Visit Cyprus, Halloumi Cheese</a>.</p>
     `.trim(),
     cover_image: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=1200&q=80",
     source_url: "https://ugavole.com/haber/hellim-rehberi",
+    original_source_url: "https://eur-lex.europa.eu/eli/reg_impl/2021/591/oj",
     source_name: "ugavole",
     category: "Yemek",
     published_at: "2026-04-01T09:30:00",
+    updated_at: "2026-12-02T18:10:47Z",
     is_ugc: false,
     author: "ugavole",
   },
