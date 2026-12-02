@@ -3,6 +3,7 @@ import { Manrope, Newsreader } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import FollowUgavole from "@/components/layout/FollowUgavole";
 import WelcomeWordGameInvite from "@/components/layout/WelcomeWordGameInvite";
 import ThemeProvider from "@/components/ThemeProvider";
 import { ConsentProvider } from "@/components/privacy/ConsentProvider";
@@ -92,6 +93,7 @@ export default function RootLayout({
         <ConsentProvider>
           <ThemeProvider>
             <Header />
+            <FollowUgavole />
             <main className="min-h-screen">{children}</main>
             <Footer />
             <WelcomeWordGameInvite />

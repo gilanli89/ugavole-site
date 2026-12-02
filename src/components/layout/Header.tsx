@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: "Spor",     href: "/spor" },
   { label: "Kültür",   href: "/kategori/kultur" },
   { label: "Etkinlikler", href: "/etkinlikler" },
+  { label: "Videolar", href: "/videolar" },
   { label: "Oyunlar",  href: "/oyunlar" },
   { label: "Quiz",     href: "/quiz" },
 ];
@@ -57,7 +58,7 @@ export default function Header() {
           <Logo size="md" />
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-0.5 flex-1 justify-center">
+          <nav className="hidden min-[1100px]:flex items-center gap-0.5 flex-1 justify-center">
             {NAV_LINKS.map((item) => (
               <Link key={item.href} href={item.href} className={linkCls(isActive(item.href))}>
                 {item.label}
@@ -131,8 +132,10 @@ export default function Header() {
               Yazını gönder
             </Link>
             <button
-              className="rounded-xl p-2 text-ugavole-muted transition-colors hover:bg-ugavole-surface-2 lg:hidden"
-              aria-label="Menüyü aç"
+              className="rounded-xl p-2 text-ugavole-muted transition-colors hover:bg-ugavole-surface-2 min-[1100px]:hidden"
+              aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
+              aria-expanded={menuOpen}
+              aria-controls="mobil-ana-menu"
               onClick={() => setMenuOpen(!menuOpen)}
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -159,7 +162,7 @@ export default function Header() {
 
         {/* Mobil menü */}
         {menuOpen && (
-          <nav className="border-t border-ugavole-border pb-4 pt-2 lg:hidden">
+          <nav id="mobil-ana-menu" className="border-t border-ugavole-border pb-4 pt-2 min-[1100px]:hidden">
             <div className="space-y-0.5 mb-3">
               {NAV_LINKS.map((item) => (
                 <Link
