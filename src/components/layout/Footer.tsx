@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ConsentSettingsButton } from "@/components/privacy/ConsentProvider";
 import Logo from "@/components/ui/Logo";
+import { socialProfiles, type SocialProfileId } from "@/lib/social-profiles";
+import FollowUgavoleIcon from "./FollowUgavoleIcon";
+
+const platforms = Object.keys(socialProfiles) as SocialProfileId[];
 
 export default function Footer() {
   return (
@@ -13,9 +17,25 @@ export default function Footer() {
             <p className="mb-4 max-w-[220px] text-sm leading-relaxed text-gray-500">
               Adanın merak uyandıran hikâyeleri, keşifleri ve yerel gündemi.
             </p>
-            <Link href="/sosyal-medya" className="text-sm font-bold text-[#F5C518] hover:underline">
-              Doğrulanmış sosyal hesaplar →
-            </Link>
+            <nav aria-label="Ugavole sosyal hesapları" className="flex flex-wrap gap-2">
+              {platforms.map((platform) => {
+                const { url, label } = socialProfiles[platform];
+                if (!url) return null;
+                return (
+                  <a
+                    key={platform}
+                    href={url}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    aria-label={`Ugavole’nin ${label} hesabı`}
+                    title={label}
+                    className="grid size-11 place-items-center rounded-full border border-white/20 text-white hover:border-ugavole-yellow hover:text-ugavole-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow"
+                  >
+                    <FollowUgavoleIcon platform={platform} className="size-5" />
+                  </a>
+                );
+              })}
+            </nav>
           </div>
 
           {/* Keşfet */}
