@@ -51,34 +51,36 @@ export const LOCAL_ARTICLES: Article[] = [
   },
   {
     id: "local-girne-sakli-koyleri",
-    title: "Girne'nin Gözden Kaçan 5 Saklı Köyü",
+    title: "Girne çevresinde 5 köy: Karaman’dan Esentepe’ye iki rota",
+    seo_title: "Girne Çevresinde Gezilecek 5 Köy: Karaman, Lapta ve Doğu Rotası",
     excerpt:
-      "Herkes Girne limanını, Bellapais Manastırı'nı ve St. Hilarion Kalesi'ni bilir. Ama dağların arasına gizlenmiş, zaman durmuş gibi sessiz köyler var ki oraya ulaşmak başlı başına bir macera.",
+      "Girne’den köy gezisine Karaman, Zeytinlik ve Lapta’yla mı, Esentepe ve Kaplıca’yla mı başlamalı? İki rota, eski yer adları ve harita notları.",
     content: `
-<p>Girne'ye gelenlerin büyük çoğunluğu liman çevresini, market ve restoranları görür, bir-iki gün sonra ayrılır. Oysa Beşparmak Dağları'nın yamaçlarına, dereler boyunca uzanan eski Rum köylerine ve kireç taşı evlerin gölgesine girenler farklı bir Kıbrıs'la tanışır.</p>
-
-<h2>1. Karaman (Karmi)</h2>
-<p>Girne'nin 10 km güneyinde, dağ yamacına yapışmış bu köy 1970'lerde neredeyse tamamen terk edilmişti. Sonradan restore edilerek yabancı sanatçılara ve emeklilere kiralandı. Bugün taş evleri, dar sokakları ve sessizliğiyle adeta açık hava müzesi gibi. Cumartesi pazarı küçük ama şirin.</p>
-
-<h2>2. Zeytinlik (Templos)</h2>
-<p>Adı zeytin bahçelerinden gelir ve hak ediyor. Yüzyıllık zeytin ağaçlarının arasında yürüyüş yapmak, köy meydanındaki çınarın altında oturmak… Buraya turist otobüsü gelmiyor, o yüzden hâlâ gerçek.</p>
-
-<h2>3. Esentepe (Trikomo)</h2>
-<p>Doğuya doğru kıyı boyunca giderken rüzgâr sörfçülerinin toplandığı koy yakınında. Köyün içi sakin, etrafı meyve bahçeleriyle çevrili. Denize 5 dakika, gürültüden uzak.</p>
-
-<h2>4. Kaplıca (Davlos)</h2>
-<p>Kıbrıs'ın kuzeydoğu ucuna yakın bu köy, adını eski bir kaplıcadan alır. Balık lokantaları ve küçük plajıyla yaz aylarında yerli halkın sığındığı bir yer — yabancı turistlerden habersiz.</p>
-
-<h2>5. Güngör (Krini)</h2>
-<p>Bellapais'ten daha yukarıya çıkın, virajlı yolda ilerleyin. Orman içinde küçük bir yerleşim yeri. Sabah sis, öğlen serin hava, akşam Girne şehrinin ışıklarının yukarıdan görünümü.</p>
-
-<p>Bu köyleri gezmek için ideal zaman: ilkbahar veya sonbahar. Yazın biraz sıcak, kışın bazı yollar çamurlu olabilir. Bir araç kiralayın, GPS'i açın ama acele etmeyin.</p>
+<p>Girne’den köy gezisine çıkacaksan önce yönünü seç: Batıda Zeytinlik, Karaman ve Lapta; doğuda Esentepe ile daha ilerideki Kaplıca. Beşini tek öğleden sonraya sıkıştırmak yerine, aynı yöndeki durakları birleştir. İki isimli yerlerde haritaya doğru adı yazmak, rotayı kurmanın ilk işi.</p>
+<h2>Girne’nin batısı: Zeytinlik, Karaman ve Lapta</h2>
+<h3>Zeytinlik (Templos/Temros)</h3>
+<p>Girne’ye yakın bir ilk durak. PRIO’nun yer adları çalışmasında eski haritalarda Templos, Kıbrıslı Türklerin kullanımında Temros, güncel Türkçe adlandırmada Zeytinlik olarak geçiyor. <strong>Karaman’a gitmeden önce</strong> kısa bir mahalle yürüyüşü istersen burada dur. Büyük bir ziyaret alanı veya her gün açık bir pazar arama; köyün sokakları aynı zamanda evlerin girişi.</p>
+<h3>Karaman (Karmi)</h3>
+<p>Beşparmak yamaçlarına çıktığında haritaya yalnız “Karaman” değil, <strong>Karmi, Girne</strong> yaz; benzer isimleri ayırır. Kuzey Kıbrıs turizm rehberi, köydeki eski evleri onarma girişiminin 1979’da başladığını anlatıyor. Meydandaki Meryem Ana Kilisesi gezi için bir yön noktası. Açık olduğunu varsaymadan meydandan yan sokaklara yürüyüp taş evlere kamuya açık sokaktan bakabilirsin. Özel avlulara girme.</p>
+<h3>Lapta (Lapithos)</h3>
+<p>Eski haritalardaki <strong>Lapithos</strong>, bugünkü Lapta. Köy merkezini görmek istiyorsan haritada sahil yerine merkezi seç; bunlar aynı durak gibi görünse de farklı yürüyüşler çıkarır. Karaman’da yamaç sokaklarına zaman ayırdıysan Lapta’ya ikinci bir uzun yürüyüş değil, kısa bir mola olarak yer ver. Kapaktaki yamaç görünümü Lapta’dan.</p>
+<h2>Girne’nin doğusu: Esentepe ve Kaplıca</h2>
+<h3>Esentepe (Agios Amvrosios)</h3>
+<p>Girne’nin doğusunda, Beşparmak’ın kuzey eteğinde. Eski bir harita <strong>Agios Amvrosios</strong> diyebilir; <a href="https://www.prio-cyprus-displacement.net/default_print.asp?id=627">Trikomo ise Yeni İskele’nin eski adı</a>, Esentepe değil. Köye girmek istiyorsan navigasyonda kıyı tesislerinden birini değil, Esentepe merkezini seç. Kıyıda durmakla yamaç köyünde yürümek iki ayrı plan.</p>
+<h3>Kaplıca (Davlos)</h3>
+<p>Kaplıca, Esentepe’den daha doğuda ve Kantara yakınında. Artık Girne merkez çevresindeki kısa rotada değilsin; bunu ayrı bir doğu gezisinin durağı say. Tarihî ad olan Davlos’u arattığında doğru yeri bulduğunu bölgenin kıyı ve Kantara konumuyla kontrol et. Adının yakınlardaki mineralli kaynaktan gelmesi, köyde halka açık bir termal tesis olduğu anlamına gelmez.</p>
+<p><strong>Tek öğleden sonran varsa:</strong> Zeytinlik ve Karaman’ı seç ya da doğuda Esentepe’ye odaklan. Liman tarafını başka bir güne bırakacaksan <a href="/haber/girnede-kalabaliktan-uzak-bir-gun">Girne’de sakin bir gün rehberi</a> şehir içi bir seçenek.</p>
+<h2>Kaynaklar ve kapak</h2>
+<p><a href="https://www.visitncy.com/discover/karmi-village/">Visit North Cyprus: Karaman/Karmi</a>. PRIO yer adı kayıtları: <a href="https://www.prio-cyprus-displacement.net/default_print.asp?id=463">Zeytinlik</a>, <a href="https://www.prio-cyprus-displacement.net/default_print.asp?id=451">Lapta</a>, <a href="https://www.prio-cyprus-displacement.net/default_print.asp?id=420">Esentepe</a>, <a href="https://www.prio-cyprus-displacement.net/default_print.asp?id=564">Kaplıca</a>. Kapak: <a href="https://commons.wikimedia.org/wiki/File:Lapta_general_view.jpg">muffinn / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; kırpıldı.</p>
     `.trim(),
-    cover_image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80",
+    cover_image: "/editorial/2026-12-02/girne-sakli-koyleri.webp",
+    cover_alt: "Lapta yamaçlarında yeşillikler arasındaki evler",
+    original_source_url: "https://www.visitncy.com/discover/karmi-village/",
     source_url: "https://ugavole.com/haber/girne-sakli-koyleri",
     source_name: "ugavole",
     category: "Gezi",
-    published_at: "2026-04-02T11:00:00",
+    published_at: "2026-04-02T11:00:00Z",
+    updated_at: "2026-12-02T20:20:00Z",
     is_ugc: false,
     author: "ugavole",
   },
