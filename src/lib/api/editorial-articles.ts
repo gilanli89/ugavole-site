@@ -52,6 +52,84 @@ function editorial(input: EditorialArticle): Article {
 
 export const EDITORIAL_ARTICLES: Article[] = [
   editorial({
+    slug: "kibris-demiryolu-duraklari-haritasi",
+    title: "Kıbrıs’ın kayıp demiryolu: Mağusa’dan Evrihu’ya bir tren yolculuğu",
+    seo_title: "Kıbrıs Demiryolu: 1905–1951, duraklar ve interaktif harita",
+    excerpt: "Kıbrıs Demiryolu hangi yıllarda çalıştı, nerelerden geçti ve ne taşıdı? Mağusa’dan Evrihu’ya uzanan hattı 10 duraklı harita ve arşiv fotoğraflarıyla keşfedin.",
+    category: "Kültür",
+    published_at: "2026-12-02T17:14:08+02:00",
+    cover_image: "/editorial/2026-12-02/kibris-demiryolu-duraklari-haritasi.webp",
+    cover_alt: "Mağusa–Lefkoşa hattında duran buharlı lokomotif ve perondaki demiryolu çalışanları",
+    original_source_url: "https://eemd.gov.ct.tr/Portals/46/Guzelyurt%20Tren%20Istasyonu%20Muzesi-Morphou%20Railway%20Station%20of%20Museum_1.pdf",
+    content: `<p>Güzelyurt’un narenciyesi Mağusa’ya trenle giderdi. Pazar sabahları ise vagonlara denize gidenler binerdi. Kıbrıs Demiryolu, ilk yolcularını <strong>21 Ekim 1905’te</strong> taşıdı. Son tren <strong>31 Aralık 1951’de</strong> Lefkoşa’dan Mağusa’ya gitti. Bu iki tarih arasında kayıtlara 7.348.643 ücretli yolculuk ve 3.199.934 ton ticari yük geçti. <a href="#kaynak-1">[1]</a> <a href="#kaynak-2">[2]</a></p>
+
+<h2 id="harita">Kıbrıs Demiryolu haritası ve durakları</h2>
+
+<p>Adanın doğusundaki Gazimağusa’dan, eski kayıtlardaki adıyla Famagusta’dan başlayın. Famagusta New Museum, küçük bekleme noktalarıyla birlikte 39 istasyon ve durak sayıyor. Haritada bunlardan onunu seçip eski adlarını ve hikâyelerini görebilirsiniz. <a href="#kaynak-2">[2]</a></p>
+
+<!--kibris-demiryolu-haritasi-->
+
+<h2>Bir gün geçerli, üçüncü mevki bir bilet</h2>
+
+<p>Sağ kenarı delinmiş sarı bir Mağusa–Lefkoşa bileti var. Numarası 92932. Üzerinde üçüncü mevki olduğu, yalnızca kesildiği gün geçerli sayıldığı ve başkasına devredilemeyeceği yazıyor. Cebe sığan bu kâğıt parçası, bugün karayoluyla gidilen iki şehir arasında bir zamanlar gişeden bilet alıp trene binildiğini hatırlatıyor. <a href="#kaynak-8" aria-label="Kaynak 8">[8]</a></p>
+
+<figure style="max-width:245px;margin-inline:auto"><img src="/editorial/2026-12-02/kibris-demiryolu-bilet.webp" alt="92932 numaralı üçüncü mevki Mağusa–Lefkoşa biletinin ön yüzü." loading="lazy" decoding="async"><figcaption>Mağusa–Lefkoşa bileti. Alexander-Michael Hadjilyra / Wikimedia Commons, kamu malı.</figcaption></figure>
+
+<h2>Mağusa’dan Evrihu’ya hat nasıl uzandı?</h2>
+
+<p>İngiliz yönetimi döneminde kurulan Kıbrıs Hükümeti Demiryolu, 21 Ekim 1905’te Mağusa ile Lefkoşa arasında yolcu taşımaya başladı. Mesarya Ovası’nı geçen bu dar hattın iki rayı arasında yalnızca 76,2 santimetre vardı. <a href="#kaynak-2" aria-label="Kaynak 2">[2]</a> Rıhtım ile Mağusa İstasyonu arasındaki 2,4 kilometrelik bağlantı sayesinde gemiden indirilen posta da yoluna raylar üzerinde devam edebiliyordu. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a></p>
+
+<p>Güzelyurt İstasyonu 1907’de açıldı. Buradan Mağusa’ya yolculuk yaklaşık dört saat sürüyordu. Haziran 1915’te raylar Evrihu’ya (Evrychou) ulaştı. Böylece kıyıdan yola çıkan biri, Lefkoşa’yı ve Güzelyurt’u geçip Trodos’un eteklerine kadar gidebiliyordu. Ana hat yaklaşık 120 kilometreydi. Haritalarda görülen 122 kilometreye liman bağlantısı da dâhil. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a> <a href="#kaynak-2" aria-label="Kaynak 2">[2]</a></p>
+
+<figure style="max-width:470px;margin-inline:auto"><a href="/editorial/2026-12-02/kibris-demiryolu-guzergah.png" download><img src="/editorial/2026-12-02/kibris-demiryolu-guzergah.webp" alt="Kıbrıs Demiryolu’nun dört ana durağı ve üç açılış etabı. Mağusa–Lefkoşa 1905, Güzelyurt 1907, Evrihu 1915. Son sefer 1951." loading="lazy" decoding="async"></a><figcaption>Güzergâh ve hizmet yılları. Ugavole infografiğini tam boy indirmek için görsele dokunun.</figcaption></figure>
+
+<h2>Vagonlarda neler vardı?</h2>
+
+<p>Güzelyurt’un bahçeleri, Trodos’un ormanları ve Mağusa’nın rıhtımı aynı yük kayıtlarında buluşuyor. 1918–1919’da yalnız Güzelyurt’tan 21.938 ton yük yola çıktı. Bu sayı, istasyondan sevk edilen bütün yükleri kapsıyor. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a></p>
+
+<p><strong>Narenciye.</strong> Güzelyurt’ta yetişen narenciye trenle Mağusa’ya taşınıyordu. Güzelyurt garında lokomotif hangarının yanı sıra yükün bekleyebileceği ambarlar da vardı. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a></p>
+
+<p><strong>Mektuplar.</strong> Khedivial posta gemilerinin Mağusa’ya getirdiği mektupları tren devralıyordu. Bazı istasyonlar posta acentesi olarak çalışıyor, bazılarından telgraf da çekilebiliyordu. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a> <a href="#kaynak-2" aria-label="Kaynak 2">[2]</a></p>
+
+<p><strong>Kereste.</strong> Trodos Dağları’ndan gelen keresteyi kasaba ve şehirlere tren götürüyordu. Böylece hattın bir ucunda orman ürünleri, öbür ucunda bu yükü bekleyen kentler vardı. <a href="#kaynak-2" aria-label="Kaynak 2">[2]</a></p>
+
+<p><strong>Maden cevheri.</strong> Hükümet demiryolu, Cyprus Mines Corporation adına cevher ve başka maden yükleri taşıdı. Şirketin kendi maden demiryolu da vardı ve orada taşımacılık 1951’den sonra da sürdü. <a href="#kaynak-2" aria-label="Kaynak 2">[2]</a> <a href="#kaynak-9" aria-label="Kaynak 9">[9]</a></p>
+
+<p>1939 tarihli yük tarifesini karıştırınca vagonlara sığabilecek daha küçük şeyler çıkıyor karşımıza. Keçiboynuzu ve buğdayın yanında gramofon plağı ile sinema filmi için de ücret kalemleri var. Tarifede yazanlar demiryolunun hangi gönderileri kabul ettiğini, istasyon kayıtları ise fiilen ne kadar yük taşındığını gösteriyor. <a href="#kaynak-3" aria-label="Kaynak 3">[3]</a></p>
+
+<figure style="max-width:470px;margin-inline:auto"><a href="/editorial/2026-12-02/kibris-demiryolu-vagonlar.png" download><img src="/editorial/2026-12-02/kibris-demiryolu-vagonlar.webp" alt="Güzelyurt narenciyesi, posta, Trodos kerestesi ve maden cevherinin taşınması ile kayıtlı yolculuk ve yük toplamları." loading="lazy" decoding="async"></a><figcaption>Yolcu ve yük kayıtları. Ugavole infografiğini tam boy indirmek için görsele dokunun.</figcaption></figure>
+
+<h2>Pazar günü denize giden tren</h2>
+
+<p>Hangi köyde trene binerseniz binin, istasyonun saati Mağusa’ya ayarlıydı. 1939 nizamnamesinde bunun için ayrı bir madde vardı. Pazarları denize gidenler için özel vagonlar hazırlanır, Mağusa’daki Portakal Festivali zamanı Lefkoşa’dan daha uzun trenler kaldırılırdı. Hipodromdaki yarışların bile ayrı seferi vardı. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a> <a href="#kaynak-3" aria-label="Kaynak 3">[3]</a></p>
+
+<p>Duvara asılan tarife de yolcularla birlikte değişti. 1938 tarihli Mağusa–Lefkoşa tarifesi İngilizce basılmıştı. 1948 afişinde ise başlık ve yolcuya dönük açıklamalar İngilizce, Yunanca ve Türkçe yer alıyordu. <a href="#kaynak-4" aria-label="Kaynak 4">[4]</a> <a href="#kaynak-5" aria-label="Kaynak 5">[5]</a></p>
+
+<figure><img src="/editorial/2026-12-02/kibris-demiryolu-haspolat-koprusu.webp" alt="Haspolat yakınındaki köprü üzerinde dört lokomotif ve köprünün altında toplanan kalabalık." loading="lazy" decoding="async"><figcaption>Mia Milia (Haspolat) yakınındaki köprü. Fotoğrafçı bilinmiyor. Kıbrıs Demiryolu Müzesi / Wikimedia Commons, kamu malı.</figcaption></figure>
+
+<h2>Tren Lefkoşa’dan 14.57’de kalktı</h2>
+
+<p>Evrihu’ya kadar uzanan yolculuk demiryolunun ömründen kısa sürdü. 1932’de Lefkoşa’nın batısındaki kesim kapandı. Ertesi yıl seferler Çamlıköy’e kadar yeniden başladı. Çamlıköy ile Evrihu arasındaki son bölüm ise kapalı kaldı. İkinci Dünya Savaşı sırasında trenler Mağusa Limanı’ndan Lefkoşa yakınındaki askerî havaalanına birlik, erzak ve cephane taşıdı. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a></p>
+
+<p>Karayolu taşımacılığı yaygınlaştıkça işletmenin mali sıkıntıları ağırlaştı. Kapanış kararı Kasım 1951’de duyuruldu. 31 Aralık günü saat 14.57’de Lefkoşa’dan ayrılan son tren, 16.38’de Mağusa’ya vardı. Başında 12 numaralı lokomotif vardı. Aynı makine, 1905’te hattın ilk trenini de çekmişti. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a> <a href="#kaynak-6" aria-label="Kaynak 6">[6]</a></p>
+
+<h2>Kıbrıs Demiryolu’ndan bugüne ne kaldı?</h2>
+
+<p><strong>Güzelyurt’ta</strong> eski yük ambarı 2022’de müze olarak açıldı. Bahçedeki 3 numaralı buharlı lokomotif maden şirketine aitti. <a href="#kaynak-1" aria-label="Kaynak 1">[1]</a></p>
+
+<p><strong>Evrihu’da</strong> eski istasyon binasında belgeler ve maketler sergileniyor. Arka tarafta özgün raylarla yeniden kurulmuş bir peron, avluda ise yük vagonu ve elle çalıştırılan hat kontrol aracı var. <a href="#kaynak-7" aria-label="Kaynak 7">[7]</a></p>
+
+<p>Mağusa’daki eski istasyon avlusunda 1 numaralı lokomotifi görmek mümkün. Liman çevresini yürüyerek keşfetmek için <a href="/haber/magusa-surlaricini-yuruyerek-kesfetme-rehberi">Ugavole’nin Mağusa Suriçi yürüyüş rotasına</a> da göz atabilirsiniz. <a href="https://www.gazimagusabelediyesi.org/tarihi-yerler/">Gazimağusa Belediyesi’nin tarihî yerler rehberi</a>.</p>
+
+<h2>Kaynaklar</h2>
+
+<ol><li id="kaynak-1"><a href="https://eemd.gov.ct.tr/Portals/46/Guzelyurt%20Tren%20Istasyonu%20Muzesi-Morphou%20Railway%20Station%20of%20Museum_1.pdf">Eski Eserler ve Müzeler Dairesi • Güzelyurt Tren İstasyonu Müzesi</a>. Hat uzunluğu, hizmet yılları, yolcu ve yük kayıtları, özel seferler ve Güzelyurt ambarı.</li><li id="kaynak-2"><a href="https://famagustanewmuseum.org/portfolio/famagusta-railway/">Famagusta New Museum • Famagusta Railway</a>. Duraklar, 762 mm ray açıklığı, kereste, maden ve posta taşımacılığı.</li><li id="kaynak-3"><a href="https://www.cylaw.org/KDP/data/1939_1_91.pdf">The Cyprus Gazette • 27 Nisan 1939 tarihli demiryolu nizamnamesi</a>. İstasyon saatlerini düzenleyen 5. madde ve eşya taşıma tarifesi.</li><li id="kaynak-4"><a href="https://cvar.severis.org/en/collections/item/cyprus-government-railway-timetable/13158/">Costas ve Rita Severis Vakfı • 1938 sefer tarifesi</a>. PNT-00414 envanter numaralı Mağusa–Lefkoşa sefer afişi.</li><li id="kaynak-5"><a href="https://www.aepm.eu/publications/conference-proceedings-2/making-history-collections-collectors-and-the-cultural-role-of-printing-museums/niki-sioki-outside-the-printing-museum/">Niki Sioki • Kıbrıs müzelerinde gündelik basılı belgeler</a>. Farklı yılların tarife afişlerinde dil, dizgi ve bilet sınıfları.</li><li id="kaynak-6"><a href="https://cvar.severis.org/en/explore/our-blog/our-research-centre/cyprus-government-railway/">CVAR Araştırma Merkezi • The Cyprus Government Railway</a>. Son seferin kalkış ve varış saatleri.</li><li id="kaynak-7"><a href="https://www.culture.gov.cy/dmculture/DA/DA.nsf/b14288d7890cced6c2256fd300369c86/3f2cf6e8b9e9bf3dc2257de7002dfe14?OpenDocument">Kıbrıs Eski Eserler Dairesi • Cyprus Railways Museum</a>. Evrihu’daki istasyon, özgün raylar ve müze koleksiyonu.</li><li id="kaynak-8"><a href="https://commons.wikimedia.org/wiki/File:CGR_ticket.jpg">Mağusa–Lefkoşa bileti • CGR ticket</a>. 92932 numaralı üçüncü mevki biletinin ön yüzü.</li><li id="kaynak-9"><a href="https://ees.kuleuven.be/eng/unitwin2019/proceedings/ProceedingsUNITWIN2019-Gunce.pdf#page=7">Kağan Günçe ve Damla Mısırlısoy • Kıbrıs demiryolu mirası</a>. İstasyon yapıları, müze panosundaki güzergâh ve maden demiryolu.</li><li id="kaynak-10"><a href="https://www.futurevisionsjournal.com/makale_indir/3693">Güven Şahin • Ulaşım Coğrafyası ve Tarih Perspektifinde Kıbrıs Demiryolu</a>. Saha araştırması, harita ve yer adları.</li></ol>
+
+<h3>Arşiv görselleri</h3>
+
+<p><a href="https://commons.wikimedia.org/wiki/File:Famagusta-Nicosia_railway_line,_officially_opened_on_21_October_1905_%28Collection%3B_Leventio_Municipal_Museum,_Nicosia%29.jpg">Mağusa–Lefkoşa tren fotoğrafı</a>. Fotoğrafçı bilinmiyor. Leventis Belediye Müzesi, Lefkoşa.<br><a href="https://commons.wikimedia.org/wiki/File:Cyprus_Railway_Museum_-_Four_new_Nasmyth_Wilson_locomotives_on_the_bridge_near_Mia_Milea.jpg">Mia Milia köprüsünde lokomotifler</a>. Fotoğrafçı bilinmiyor. Kıbrıs Demiryolu Müzesi’ndeki fotoğrafın kopyası. Dijital rötuş NearEMPTiness.<br><a href="https://commons.wikimedia.org/wiki/File:CGR_ticket.jpg">Üçüncü mevki yolcu bileti</a>. Alexander-Michael Hadjilyra. Wikimedia Commons kayıtlarına göre üç görsel de kamu malıdır.</p>`,
+  }),
+  editorial({
     "seo_title": "Girne’de Sağanak Yağış | 2 Aralık Yol Uyarısı",
     "cover_alt": "Temsili Girne yamaçlarında, yağmur altında su birikintilerinin görüldüğü boş asfalt yol",
     "slug": "girne-saganak-yagis-yol-uyarisi-2-aralik-2026",

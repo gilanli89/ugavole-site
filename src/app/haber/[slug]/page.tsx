@@ -11,6 +11,7 @@ import type { Article } from "@/lib/api/news";
 import ShareButtons from "@/components/ShareButtons";
 import AdBanner from "@/components/AdBanner";
 import ArticleContinuationLink from "@/components/news/ArticleContinuationLink";
+import RailwayMap from "@/components/news/railway-map/RailwayMap";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -70,6 +71,9 @@ export default async function HaberDetayPage({ params }: Props) {
   const nextHref = isDialectArticle ? "/quiz/kibrislica" : nextRead?.slug && `/haber/${nextRead.slug}`;
 
   const cleanedContent = post.content ? cleanLegacyHtmlContent(post.content) : "";
+  const railwaySections = slug === "kibris-demiryolu-duraklari-haritasi"
+    ? cleanedContent.split("<!--kibris-demiryolu-haritasi-->")
+    : [];
   const blockText = post.content_blocks?.map((block) =>
     block.type === "image" ? "" : block.text
   ).join(" ") ?? "";
@@ -196,6 +200,12 @@ export default async function HaberDetayPage({ params }: Props) {
               return <p key={index}>{block.text}</p>;
             })}
           </div>
+        ) : railwaySections.length === 2 ? (
+          <>
+            <div className="editorial-prose" dangerouslySetInnerHTML={{ __html: railwaySections[0] }} />
+            <RailwayMap />
+            <div className="editorial-prose mt-9" dangerouslySetInnerHTML={{ __html: railwaySections[1] }} />
+          </>
         ) : cleanedContent ? (
           <div
             className="editorial-prose"
