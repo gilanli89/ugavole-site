@@ -411,6 +411,144 @@
         "url": "https://ktff.org/maclar/26002"
       },
       "verifiedOn": "2026-12-01"
+    },
+    {
+      "id": "anil-piyanci-berlin-lefkosa-2026",
+      "region": "north",
+      "title": "Anıl Piyancı konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Berlin Hall",
+      "startsOn": "2026-12-04",
+      "startsAt": "21:00",
+      "description": "Rap sanatçısı Anıl Piyancı, Berlin Hall sahnesine çıkıyor. Etkinliğe giriş 18 yaş ve üzeri izleyicilere açık.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/anil-piyanci-x-berlin"
+      },
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "id": "amala-hangout-lefkosa-2026",
+      "region": "north",
+      "title": "The Amala Hangout 8.0: AfroFuji Experience",
+      "category": "Canlı müzik",
+      "location": "Lefkoşa",
+      "venue": "Cloudnine Cyprus",
+      "startsOn": "2026-12-05",
+      "startsAt": "21:00",
+      "description": "AfroFuji gecesinde MOZPROCLASSICBAND ve Northern Affairs Experience sahne alacak.",
+      "source": {
+        "name": "Kıbrıs Etkinlikleri / AdaTickets",
+        "url": "https://kibrisetkinlikleri.com/etkinlik/the-amala-hangout-80-afrofuji-experience"
+      },
+      "verifiedOn": "2026-12-02",
+      "articleSlug": "kibris-hafta-sonu-etkinlikleri-5-6-aralik-2026"
+    },
+    {
+      "id": "lakatamia-noel-koyu-2026",
+      "region": "south",
+      "title": "Lakatamia Noel Köyü",
+      "category": "Pazar ve festival",
+      "location": "Lakatamia, Lefkoşa",
+      "venue": "Agios Georgios Parkı, Lakatamia Amfitiyatrosu dış alanı",
+      "startsOn": "2026-12-04",
+      "endsOn": "2026-12-06",
+      "scheduleNote": "Cuma 15.00–22.00, cumartesi ve pazar 11.00–22.00. 5 Aralık 19.00’da ağaç ışıklandırması.",
+      "description": "Ücretsiz Noel köyünde yaklaşık 100 stant, el işi ürünler, yerel yiyecekler, sahne gösterileri ve çocuk etkinlikleri var.",
+      "source": {
+        "name": "Lakatamia Belediyesi",
+        "url": "https://www.lakatamia.org.cy/%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%85%CE%B3%CE%B5%CE%BD%CE%BD%CE%B9%CE%AC%CF%84%CE%B9%CE%BA%CE%BF-%CF%87%CF%89%CF%81%CE%B9%CF%8C-%CE%B4%CE%AE%CE%BC%CE%BF%CF%85-%CE%BB%CE%B1%CE%BA%CE%B1%CF%84-4/"
+      },
+      "verifiedOn": "2026-12-02",
+      "articleSlug": "kibris-hafta-sonu-etkinlikleri-5-6-aralik-2026"
+    },
+    {
+      "id": "csi-noel-koyu-lefkosa-2026",
+      "region": "south",
+      "title": "CSI Noel Köyü",
+      "category": "Pazar ve festival",
+      "location": "Lefkoşa",
+      "venue": "Eleftheria Meydanı",
+      "startsOn": "2026-12-05",
+      "startsAt": "17:00",
+      "description": "Center for Social Innovation, yerel üreticileri, el yapımı hediyeleri, canlı eğlenceyi ve aile etkinliklerini meydanda buluşturuyor.",
+      "source": {
+        "name": "Center for Social Innovation",
+        "url": "https://csicy.com/more-event/social-christmas-village-by-csi-2026/"
+      },
+      "verifiedOn": "2026-12-02",
+      "articleSlug": "kibris-hafta-sonu-etkinlikleri-5-6-aralik-2026"
+    },
+    {
+      "id": "alman-noel-pazari-lefkosa-2026",
+      "region": "south",
+      "title": "Alman Noel Pazarı",
+      "category": "Pazar ve festival",
+      "location": "Lefkoşa",
+      "venue": "Eleftheria Meydanı",
+      "startsOn": "2026-12-06",
+      "startsAt": "12:00",
+      "endsAt": "20:00",
+      "description": "Pazarda 50’yi aşkın üreticinin el işleri, Alman mutfağından lezzetler ve Windcraft Band ile Eleonora Roussou Duo’nun canlı performansları var.",
+      "source": {
+        "name": "Lefkoşa Belediyesi",
+        "url": "https://www.nicosia.org.cy/el-GR/news/events/list/2026/12/22929/"
+      },
+      "verifiedOn": "2026-12-02",
+      "articleSlug": "kibris-hafta-sonu-etkinlikleri-5-6-aralik-2026"
+    },
+    {
+      "id": "omonia-pafos-kibris-ligi-2026-12-03",
+      "region": "south",
+      "title": "Omonia–Pafos",
+      "category": "Futbol",
+      "location": "Lefkoşa",
+      "venue": "GSP Stadyumu",
+      "startsOn": "2026-12-03",
+      "startsAt": "19:00",
+      "scheduleNote": "Türkiye saatiyle 20.00.",
+      "description": "Kıbrıs Birinci Ligi’nin 12. haftasında Omonia, Pafos FC’yi ağırlıyor.",
+      "source": {
+        "name": "Kıbrıs Futbol Federasyonu",
+        "url": "https://cfa.com.cy/Gr/news/53760"
+      },
+      "verifiedOn": "2026-12-02",
+      "articleSlug": "omonia-pafos-maci-3-aralik-2026"
+    },
+    {
+      "id": "kucuk-prens-buzda-lefkosa-2026",
+      "region": "south",
+      "title": "Küçük Prens buz üstünde",
+      "category": "Sahne gösterisi",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu",
+      "startsOn": "2026-12-05",
+      "startsAt": "19:00",
+      "description": "Saint-Exupéry’nin masalından uyarlanan yapımda artistik patinaj, müzik ve sahne efektleri buluşuyor.",
+      "source": {
+        "name": "Atria Music",
+        "url": "https://tickets.atriamusic.com/en/tickets/390"
+      },
+      "verifiedOn": "2026-12-02",
+      "articleSlug": "kucuk-prens-buzda-lefkosa-limasol-2026"
+    },
+    {
+      "id": "kucuk-prens-buzda-limasol-2026",
+      "region": "south",
+      "title": "Küçük Prens buz üstünde",
+      "category": "Sahne gösterisi",
+      "location": "Limasol",
+      "venue": "Pattihio Tiyatrosu",
+      "startsOn": "2026-12-06",
+      "startsAt": "18:30",
+      "description": "Saint-Exupéry’nin masalından uyarlanan yapımda artistik patinaj, müzik ve sahne efektleri buluşuyor.",
+      "source": {
+        "name": "Atria Music",
+        "url": "https://tickets.atriamusic.com/index.php/en/tickets/391"
+      },
+      "verifiedOn": "2026-12-02",
+      "articleSlug": "kucuk-prens-buzda-lefkosa-limasol-2026"
     }
   ]
 }
