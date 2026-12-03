@@ -1,11 +1,12 @@
 import { ExternalLink } from "lucide-react";
+import CornerstoneVideoCard from "@/components/videos/CornerstoneVideoCard";
 import VideoGallery from "@/components/videos/VideoGallery";
 import { buildMetadata, serializeJsonLd } from "@/lib/seo";
-import { ugavoleVideoChannelUrl, ugavoleVideos, videoRankingDate } from "@/lib/ugavole-videos";
+import { cornerstoneVideo, ugavoleVideoChannelUrl, ugavoleVideoPath, ugavoleVideos, videoRankingDate } from "@/lib/ugavole-videos";
 
 const path = "/videolar";
-const title = "Ugavole Videoları";
-const description = "Ugavole’nin YouTube kanalında en çok izlenen videoları keşfet ve siteden ayrılmadan izle.";
+const title = "Videolar";
+const description = "Kıbrıs Türkçesi, yerel kültür ve adadan eğlenceli anlar: Ugavole’nin en çok izlenen videolarını keşfet.";
 const pageUrl = `https://ugavole.com${path}`;
 const rankingDate = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "UTC" })
   .format(new Date(`${videoRankingDate}T12:00:00Z`));
@@ -26,7 +27,7 @@ export default function VideosPage() {
         "@type": "ListItem",
         position: index + 1,
         name: video.title,
-        url: `${pageUrl}#video-${video.videoId}`,
+        url: `https://ugavole.com${ugavoleVideoPath(video.videoId)}`,
       })),
     },
   };
@@ -49,8 +50,12 @@ export default function VideosPage() {
           YouTube kanalımız <ExternalLink size={16} aria-hidden="true" />
         </a>
       </header>
-      <VideoGallery videos={ugavoleVideos} />
-      <p id="video-oynatici-bilgisi" className="mt-5 text-sm text-ugavole-body">Bir videoyu oynattığında YouTube oynatıcısı yüklenir.</p>
+      <CornerstoneVideoCard />
+      <section aria-labelledby="diger-videolar" className="mt-9">
+        <h2 id="diger-videolar" className="mb-4 font-editorial text-3xl font-bold text-ugavole-text">Diğer Ugavole videoları</h2>
+        <VideoGallery videos={ugavoleVideos.filter((video) => video.videoId !== cornerstoneVideo.videoId)} />
+        <p id="video-oynatici-bilgisi" className="mt-5 text-sm text-ugavole-body">Bir videoyu oynattığında YouTube oynatıcısı yüklenir.</p>
+      </section>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { canonicalCategorySlug, isGeneralCategory } from "@/lib/categories";
 import { listPublishedArticles } from "@/lib/data/content";
+import { cornerstoneVideoSitemapEntry } from "@/lib/ugavole-videos";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statik: MetadataRoute.Sitemap = [
@@ -54,5 +55,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []
   );
 
-  return [...statik, ...categoryUrls, ...contentUrls];
+  return [...statik, cornerstoneVideoSitemapEntry(), ...categoryUrls, ...contentUrls];
 }

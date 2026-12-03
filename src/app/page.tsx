@@ -4,7 +4,7 @@ import { ArrowRight, CalendarDays, Compass, Play, Sparkles } from "lucide-react"
 import AdBanner from "@/components/AdBanner";
 import { listPublishedArticles } from "@/lib/data/content";
 import { serializeJsonLd, siteNavigationSchema } from "@/lib/seo";
-import { ugavoleVideos } from "@/lib/ugavole-videos";
+import { ugavoleVideoPath, ugavoleVideos } from "@/lib/ugavole-videos";
 import { formatDate } from "@/lib/utils";
 import type { Article } from "@/lib/api/news";
 import type { Metadata } from "next";
@@ -180,12 +180,12 @@ export default async function HomePage() {
 
       <section aria-labelledby="populer-videolar" className="mb-14">
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3 border-b border-ugavole-border pb-3">
-          <h2 id="populer-videolar" className="font-editorial text-3xl font-bold tracking-tight text-ugavole-text sm:text-4xl">Popüler videolar</h2>
+          <h2 id="populer-videolar" className="font-editorial text-3xl font-bold tracking-tight text-ugavole-text sm:text-4xl">Videolar</h2>
           <Link href="/videolar" className="rounded py-1 text-sm font-bold text-ugavole-body underline decoration-ugavole-yellow decoration-2 underline-offset-4">Tüm videolar</Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           {ugavoleVideos.slice(0, 3).map((video) => (
-            <Link key={video.videoId} href={`/videolar#video-${video.videoId}`}
+            <Link key={video.videoId} href={ugavoleVideoPath(video.videoId)}
               className="group grid grid-cols-[7.25rem_1fr] items-center gap-3 rounded-xl text-ugavole-text sm:block">
               <div className="relative aspect-video overflow-hidden rounded-xl bg-ugavole-surface-2">
                 <Image src={video.thumbnail} alt="" fill sizes="(max-width: 639px) 116px, (max-width: 1240px) 32vw, 390px" className="object-cover" />

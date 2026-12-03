@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cornerstoneVideo } from "@/lib/ugavole-videos";
 
 const wordLink = "font-bold text-ugavole-text underline decoration-ugavole-yellow decoration-2 underline-offset-4 hover:decoration-current";
 const sourceLink = "mt-2 inline-block text-sm font-semibold text-ugavole-muted underline underline-offset-4 hover:text-ugavole-text";
@@ -63,6 +64,7 @@ export default function SozlukReadingGuide() {
       <p className="mt-6 border-t border-ugavole-border pt-4">
         Selamlaşma ve sohbetten örnekler için{" "}
         <Link className={wordLink} href="/haber/kibris-agzinda-gunluk-hayati-kurtaran-15-ifade">Kıbrıs ağzında günlük hayatta kullanılan 15 ifade</Link>.
+        Konuşmaya da kulak vermek istersen <Link className={wordLink} href={cornerstoneVideo.path}>Kıbrıs kelimeleri ve şivesi videosunu izle</Link>.
       </p>
     </article>
   );
