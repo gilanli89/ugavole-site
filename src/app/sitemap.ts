@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "https://ugavole.com/sozluk",                priority: 0.8, changeFrequency: "weekly"  },
     { url: "https://ugavole.com/gun-batimi",            priority: 0.8, changeFrequency: "daily"   },
     { url: "https://ugavole.com/sosyal-medya",          priority: 0.5, changeFrequency: "weekly"  },
+    { url: "https://ugavole.com/links",                 priority: 0.5, changeFrequency: "monthly" },
     { url: "https://ugavole.com/hakkimizda",            priority: 0.4, changeFrequency: "monthly" },
     { url: "https://ugavole.com/iletisim",              priority: 0.4, changeFrequency: "monthly" },
     { url: "https://ugavole.com/gizlilik",              priority: 0.3, changeFrequency: "monthly" },

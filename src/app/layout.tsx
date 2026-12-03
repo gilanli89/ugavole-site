@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Newsreader } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
+import SiteChrome from "@/components/layout/SiteChrome";
 import Footer from "@/components/layout/Footer";
 import FollowUgavole from "@/components/layout/FollowUgavole";
 import WelcomeWordGameInvite from "@/components/layout/WelcomeWordGameInvite";
@@ -92,11 +93,12 @@ export default function RootLayout({
       <body className="bg-ugavole-bg min-h-screen font-sans" suppressHydrationWarning>
         <ConsentProvider>
           <ThemeProvider>
-            <Header />
-            <FollowUgavole />
-            <main className="min-h-screen">{children}</main>
-            <Footer />
-            <WelcomeWordGameInvite />
+            <SiteChrome
+              before={<><Header /><FollowUgavole /></>}
+              after={<><Footer /><WelcomeWordGameInvite /></>}
+            >
+              {children}
+            </SiteChrome>
           </ThemeProvider>
         </ConsentProvider>
       </body>
