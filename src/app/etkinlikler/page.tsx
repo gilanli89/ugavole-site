@@ -151,6 +151,13 @@ export default function EventsPage() {
             </a>
           ))}
         </nav>
+        <p className="mt-5 text-sm leading-6 text-ugavole-body">
+          Gideceğin mekânı henüz seçmediysen{" "}
+          <Link href="/haber/kuzey-kibris-gece-hayati" className="rounded font-bold text-ugavole-text underline decoration-ugavole-yellow-dark underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow-dark">
+            Kuzey Kıbrıs gece hayatı rehberine
+          </Link>{" "}
+          bak: şehir şehir canlı müzik, barlar ve gece ulaşımı.
+        </p>
       </header>
 
       <section id="hafta-sonu" aria-labelledby="hafta-sonu-baslik" className="mt-8 scroll-mt-24 rounded-[20px] border border-ugavole-border bg-ugavole-surface p-5 sm:p-6">
