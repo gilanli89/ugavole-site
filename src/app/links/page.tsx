@@ -8,11 +8,11 @@ import { socialProfiles } from "@/lib/social-profiles";
 
 export const metadata: Metadata = buildMetadata({
   title: "Ugavole Bağlantıları",
-  description: "Ugavole’nin web sitesi ve resmî Facebook, Instagram, YouTube ve X hesapları tek yerde.",
+  description: "Ugavole’nin web sitesi ve resmî Facebook, Instagram, YouTube, X ve TikTok hesapları tek yerde.",
   path: "/links",
 });
 
-const order = ["facebook", "instagram", "youtube", "x"] as const;
+const order = ["facebook", "instagram", "youtube", "x", "tiktok"] as const;
 const row =
   "group flex min-h-[3.875rem] w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-4 focus-visible:ring-offset-[#18150F] sm:px-4";
 
@@ -20,7 +20,7 @@ export default function LinksPage() {
   return (
     <section
       aria-labelledby="links-title"
-      className="isolate flex min-h-dvh flex-col items-center bg-[#18150F] px-5 pb-20 pt-[max(1.75rem,env(safe-area-inset-top))] text-[#FFF8E7] sm:px-6 sm:pb-24 sm:pt-16"
+      className="isolate flex min-h-dvh flex-col items-center bg-[#18150F] px-5 pb-48 pt-[max(1.75rem,env(safe-area-inset-top))] text-[#FFF8E7] sm:px-6 sm:pb-24 sm:pt-16"
       style={{
         backgroundImage: "radial-gradient(ellipse 30rem 21rem at 50% 0%, #3A2B13, transparent 100%)",
       }}

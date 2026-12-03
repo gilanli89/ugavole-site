@@ -38,6 +38,13 @@ const HESAPLAR = [
     bg: "bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10",
     border: "border-black/20 hover:border-black dark:border-white/20 dark:hover:border-white",
   },
+  {
+    id: "tiktok",
+    aciklama: "Ugavole’nin kısa videoları için resmî TikTok hesabı",
+    renk: "#078477",
+    bg: "bg-[#25F4EE]/10 hover:bg-[#25F4EE]/20",
+    border: "border-[#078477]/35 hover:border-[#078477]",
+  },
 ] as const;
 
 export default function SosyalMedyaPage() {

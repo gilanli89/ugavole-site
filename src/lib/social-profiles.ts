@@ -33,6 +33,11 @@ export const socialProfiles = {
     url: publicProfileUrl(process.env.NEXT_PUBLIC_X_URL, "x.com"),
     handle: process.env.NEXT_PUBLIC_X_HANDLE?.trim() || "X",
   },
+  tiktok: {
+    label: "TikTok",
+    url: "https://www.tiktok.com/@ugavole.cyp",
+    handle: "@ugavole.cyp",
+  },
 } as const;
 
 export type SocialProfileId = keyof typeof socialProfiles;
