@@ -14,6 +14,7 @@ export type CalendarEvent = {
   scheduleNote?: string;
   description: string;
   articleSlug?: string;
+  dictionaryGuide?: true;
   source: { name: string; url: string };
   verifiedOn: string;
 };
@@ -67,7 +68,7 @@ function isEventSource(value: unknown): value is CalendarEvent["source"] {
 function isCalendarEvent(value: unknown): value is CalendarEvent {
   if (!isRecord(value)) return false;
   const { id, region, title, category, location, venue, startsOn, endsOn,
-    startsAt, endsAt, scheduleNote, description, articleSlug, source, verifiedOn } = value;
+    startsAt, endsAt, scheduleNote, description, articleSlug, dictionaryGuide, source, verifiedOn } = value;
 
   if (
     typeof id !== "string" || !EVENT_ID.test(id) ||
@@ -82,6 +83,7 @@ function isCalendarEvent(value: unknown): value is CalendarEvent {
   if (endsAt !== undefined && (!isLocalTime(endsAt) || !isLocalTime(startsAt) || (
     (endsOn === undefined || endsOn === startsOn) && endsAt < startsAt
   ))) return false;
+  if (dictionaryGuide !== undefined && dictionaryGuide !== true) return false;
   return scheduleNote === undefined || isText(scheduleNote);
 }
 

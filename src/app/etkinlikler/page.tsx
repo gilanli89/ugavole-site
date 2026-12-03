@@ -67,6 +67,11 @@ function EventCard({ event, today }: { event: CalendarEvent; today: string }) {
         </p>
       )}
       <p className="mt-4 text-sm leading-6 text-ugavole-body">{event.description}</p>
+      {event.dictionaryGuide && (
+        <Link href="/sozluk" className="mt-3 inline-flex rounded text-sm font-bold text-ugavole-text underline decoration-ugavole-yellow-dark underline-offset-[3px] hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow-dark">
+          Kıbrıslıca Sözlüğü’ne göz at
+        </Link>
+      )}
       {event.articleSlug && (
         <Link
           href={`/haber/${event.articleSlug}`}

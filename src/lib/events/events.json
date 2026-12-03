@@ -630,6 +630,75 @@
         "url": "https://www.thearkiniskele.com/event-details-registration/hera-aslan"
       },
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "lefkosagenclik-home-alone-4-aralik-2026",
+      "region": "north",
+      "title": "Sinema Gecesi: Home Alone",
+      "category": "Sinema",
+      "location": "Lefkoşa",
+      "venue": "Brew Coffee and Lounge",
+      "startsOn": "2026-12-04",
+      "startsAt": "20:15",
+      "scheduleNote": "Organizatör, katılım için kendi sosyal medya hesabından mesajla rezervasyon istiyor.",
+      "description": "Lefkoşa Gençlik Derneğinin film gecesinde Home Alone gösterilecek. Kalan yer bilgisi açıklamada belirtilmiyor.",
+      "source": {
+        "name": "Lefkoşa Gençlik Derneği",
+        "url": "https://lefkosagenclik.org/etkinlikler/111"
+      },
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "hasder-39-halkbilimi-sempozyumu-2026",
+      "region": "north",
+      "title": "HASDER 39. Halkbilimi Sempozyumu",
+      "category": "Sempozyum",
+      "location": "Küçük Kaymaklı, Lefkoşa",
+      "venue": "Merkez Lefkoşa, HASDER Salonu",
+      "startsOn": "2026-12-10",
+      "startsAt": "19:00",
+      "description": "Halka açık programda Kıbrıs’taki bir halk masalının farklı anlatımları, sözlü tarih ve adanın geçmişteki meslekleri konuşulacak.",
+      "dictionaryGuide": true,
+      "source": {
+        "name": "HASDER başkanının açıklaması / Yenidüzen",
+        "url": "https://www.yeniduzen.com/hasder-39-halkbilimi-sempozyumu-10-aralikta-yapilacak-202329h.htm"
+      },
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "bellapais-yeni-yil-pazari-18-20-aralik-2026",
+      "region": "north",
+      "title": "Bellapais Yeni Yıl Pazarı",
+      "category": "Pazar ve müzik",
+      "location": "Beylerbeyi, Girne",
+      "venue": "Bellapais Köy Meydanı",
+      "startsOn": "2026-12-18",
+      "endsOn": "2026-12-20",
+      "startsAt": "10:00",
+      "scheduleNote": "Stantlar üç gün de 10.00’da açılıyor. Servis kalkış saatleri duyuruda yer almıyor.",
+      "description": "Köy meydanında stantlar ve canlı müzik programı var. Belediyenin açıklamasına göre Girne Baldöken Otoparkı’ndan ücretsiz servis, Ozanköy Sahası önünden de minibüs bağlantısı planlandı.",
+      "source": {
+        "name": "Girne Belediyesi duyurusu / Yenidüzen",
+        "url": "https://www.yeniduzen.com/bellapais-yeni-yil-pazari-18-aralikta-baslayacak-201976h.htm"
+      },
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "lefkosagenclik-yeni-yil-pazari-19-20-aralik-2026",
+      "region": "north",
+      "title": "Lefkoşa Gençlik Derneği Yeni Yıl Pazarı",
+      "category": "Pazar ve müzik",
+      "location": "Surlariçi, Lefkoşa",
+      "venue": "İplik Pazarı Sokak",
+      "startsOn": "2026-12-19",
+      "endsOn": "2026-12-20",
+      "scheduleNote": "Açılış saati için organizatörün son duyurusuna bakın.",
+      "description": "Lefkoşa Türk Belediyesinin desteklediği iki günlük pazarda el işi ürünler, hediyelikler ve müzik yer alacak.",
+      "source": {
+        "name": "Lefkoşa Gençlik Derneği / Gençlik Federasyonu",
+        "url": "https://genclikfederasyonu.org/tr/etkinlikler/71"
+      },
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
