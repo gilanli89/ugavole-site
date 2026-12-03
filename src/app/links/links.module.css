@@ -1,0 +1,223 @@
+.page {
+  --ink: #171713;
+  --paper: #f3f1ec;
+  --mustard: #f5c518;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0 max(1rem, env(safe-area-inset-right)) 13rem max(1rem, env(safe-area-inset-left));
+}
+
+.shell {
+  max-width: 31rem;
+  margin-inline: auto;
+  padding-top: max(1.125rem, env(safe-area-inset-top));
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(0.75rem, 4vw, 1.75rem);
+  border-block: 4px solid var(--ink);
+  border-block-end-width: 1px;
+  padding: 1.125rem 0 1rem;
+  margin-bottom: 0.875rem;
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: clamp(3.1rem, 12.8vw, 4.65rem);
+  line-height: 0.94;
+  font-weight: 900;
+  letter-spacing: -0.09em;
+}
+
+.wordmark span {
+  color: #a07300;
+}
+
+.tagline {
+  margin: 0.5rem 0 0;
+  font: 500 clamp(1.025rem, 4.1vw, 1.3rem) / 1.22 var(--font-ugavole-editorial), Georgia, serif;
+  color: #474137;
+  text-wrap: pretty;
+}
+
+.stamp {
+  width: clamp(3.65rem, 17.3vw, 5.6rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin-right: 0.275rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.625rem;
+  background: var(--mustard);
+  box-shadow: 0.23rem 0.23rem 0 var(--ink);
+  transform: rotate(7deg);
+}
+
+.donkey {
+  width: 77%;
+  height: 77%;
+}
+
+.siteLink {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.9rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--mustard);
+  border: 1.5px solid var(--ink);
+  border-radius: 0.65rem;
+  color: var(--ink);
+  font-size: 0.97rem;
+  line-height: 1.2;
+}
+
+.siteLink:hover {
+  background: #ffda4c;
+}
+
+.siteLink strong {
+  display: block;
+  font-weight: 900;
+}
+
+.siteLink > span:nth-child(2) > span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4b3906;
+}
+
+.siteLink:focus-visible,
+.socialLink:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--mustard);
+}
+
+.siteTile {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  aspect-ratio: 1;
+  background: var(--ink);
+  color: var(--mustard);
+  border-radius: 50%;
+}
+
+.siteTile svg,
+.siteArrow {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.socialTitle {
+  margin: 1rem 0 0.375rem;
+  font-size: 0.71rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.socialList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #c7c2b7;
+  border-radius: 0.65rem;
+  background: #fffcf6;
+}
+
+.socialList li + li {
+  border-top: 1px solid #ddd7cb;
+}
+
+.socialLink {
+  display: grid;
+  grid-template-columns: 2.25rem fit-content(45%) minmax(0, 1fr) 1rem;
+  column-gap: clamp(0.375rem, 2vw, 0.75rem);
+  align-items: center;
+  min-height: 3.15rem;
+  padding: 0.4rem 0.65rem;
+  color: var(--ink);
+}
+
+.socialLink:hover {
+  background-color: #f9efcc;
+}
+
+.socialList li:first-child .socialLink {
+  border-radius: 0.6rem 0.6rem 0 0;
+}
+
+.socialList li:last-child .socialLink {
+  border-radius: 0 0 0.6rem 0.6rem;
+}
+
+.platformName {
+  font-size: 0.88rem;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.handle {
+  color: #565145;
+  justify-self: end;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.73rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.outbound {
+  width: 1rem;
+  height: 1rem;
+  color: #6b6454;
+}
+
+.iconTile {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.55rem;
+}
+
+.glyph {
+  width: 1.19rem;
+  height: 1.19rem;
+}
+
+.facebook { background: #e3eeff; color: #0866ff; }
+.instagram { background: radial-gradient(circle at 22% 97%, #feda75, #fa7e1e 20%, #d62976 56%, #962fbf 77%, #4f5bd5); color: #fff; }
+.youtube { background: #ffe9ed; color: #e9002d; }
+.x { background: #eae8e3; color: #101010; }
+.tiktok { background: #171713; color: #fff; }
+
+@media (min-width: 40rem) {
+  .shell { padding-top: 3.5rem; }
+  .masthead { padding-block: 1.45rem; }
+  .siteLink { padding-inline: 0.9rem; }
+  .socialLink { padding-inline: 0.9rem; min-height: 3.4rem; }
+  .page { padding-bottom: 8rem; }
+}
+
+@media (max-width: 22.5rem) {
+  .masthead { padding-block: 0.875rem 0.625rem; }
+  .socialTitle { margin-top: 0.875rem; }
+}

@@ -4,7 +4,8 @@ import { ArrowRight, ArrowUpRight, Globe2 } from "lucide-react";
 import FollowUgavoleIcon from "@/components/layout/FollowUgavoleIcon";
 import UgavoleMark from "@/components/ui/UgavoleMark";
 import { buildMetadata } from "@/lib/seo";
-import { socialProfiles } from "@/lib/social-profiles";
+import { socialProfiles, type SocialProfileId } from "@/lib/social-profiles";
+import styles from "./links.module.css";
 
 export const metadata: Metadata = buildMetadata({
   title: "Ugavole Bağlantıları",
@@ -13,68 +14,69 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const order = ["facebook", "instagram", "youtube", "x", "tiktok"] as const;
-const row =
-  "group flex min-h-[3.875rem] w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-4 focus-visible:ring-offset-[#18150F] sm:px-4";
+
+function PlatformMark({ id }: { id: SocialProfileId }) {
+  const notes = id === "tiktok";
+  return (
+    <span className={`${styles.iconTile} ${styles[id]}`} aria-hidden="true">
+      {notes ? (
+        <svg focusable="false" viewBox="-2 -2 28 28" className={styles.glyph}>
+          {/* TikTok brand shape from Simple Icons, with the familiar offset marks. */}
+          <defs>
+            <path id="ugavole-tiktok-note" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+          </defs>
+          <use href="#ugavole-tiktok-note" x="-1.15" y="-.75" fill="#25F4EE" />
+          <use href="#ugavole-tiktok-note" x="1.15" y=".85" fill="#FE2C55" />
+          <use href="#ugavole-tiktok-note" fill="#FFFFFF" />
+        </svg>
+      ) : (
+        <FollowUgavoleIcon platform={id} className={styles.glyph} />
+      )}
+    </span>
+  );
+}
 
 export default function LinksPage() {
   return (
-    <section
-      aria-labelledby="links-title"
-      className="isolate flex min-h-dvh flex-col items-center bg-[#18150F] px-5 pb-48 pt-[max(1.75rem,env(safe-area-inset-top))] text-[#FFF8E7] sm:px-6 sm:pb-24 sm:pt-16"
-      style={{
-        backgroundImage: "radial-gradient(ellipse 30rem 21rem at 50% 0%, #3A2B13, transparent 100%)",
-      }}
-    >
-      <div className="w-full max-w-[28rem]">
-        <header className="mb-6 flex flex-col items-center text-center sm:mb-8">
-          <span
-            aria-hidden="true"
-            className="mb-3 grid size-[4.25rem] place-items-center rounded-[1.4rem] border border-[#F9DA63] bg-[#F5C518] text-[#221A08] shadow-[0_9px_26px_#100D08AA] sm:size-20"
-          >
-            <UgavoleMark size={49} />
-          </span>
-          <h1 id="links-title" className="text-[2.75rem] font-black leading-none tracking-[-0.07em] sm:text-5xl">
-            ugavole<span className="text-[#F5C518]">.</span>
-          </h1>
-          <p className="mt-2 text-sm font-semibold text-[#D8C7A5]">Kıbrıs’tan haberler, videolar ve adanın halleri.</p>
+    <section aria-labelledby="links-title" className={styles.page}>
+      <div className={styles.shell}>
+        <header className={styles.masthead}>
+          <div className={styles.heroCopy}>
+            <h1 id="links-title" className={styles.wordmark}>
+              ugavole<span>.</span>
+            </h1>
+            <p className={styles.tagline}>Kıbrıs’tan haberler, videolar ve adanın halleri.</p>
+          </div>
+          <div className={styles.stamp} aria-hidden="true">
+            <UgavoleMark size={60} className={styles.donkey} />
+          </div>
         </header>
 
         <nav aria-label="Ugavole’nin resmî bağlantıları">
-          <ul className="space-y-2">
-            <li>
-              <Link
-                href="/"
-                className={`${row} border-[#F5C518] bg-[#F5C518] text-[#241B08] hover:border-[#FFDF64] hover:bg-[#FFDF64]`}
-              >
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#201807] text-[#FFE477]">
-                  <Globe2 aria-hidden="true" className="size-[1.1rem]" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-black">Ugavole.com</span>
-                  <span className="block text-xs font-bold text-[#554311]">Web sitesi</span>
-                </span>
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-              </Link>
-            </li>
+          <Link href="/" className={styles.siteLink}>
+            <span className={styles.siteTile}>
+              <Globe2 aria-hidden="true" />
+            </span>
+            <span>
+              <strong>Ugavole.com</strong>
+              <span>Web sitesine git</span>
+            </span>
+            <ArrowRight aria-hidden="true" className={styles.siteArrow} />
+          </Link>
+
+          <h2 className={styles.socialTitle}>Sosyal medya</h2>
+          <ul className={styles.socialList}>
             {order.map((id) => {
               const profile = socialProfiles[id];
               const href = profile.url ?? "https://x.com/ugavole";
               const handle = id === "x" && profile.handle === "X" ? "@ugavole" : profile.handle;
               return (
                 <li key={id}>
-                  <a
-                    href={href}
-                    rel="me"
-                    className={`${row} border-[#57492D] bg-[#272117] text-[#FFF8E7] hover:border-[#BD9B53] hover:bg-[#352B19]`}
-                  >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#3C301B] text-[#FFE08A]">
-                      <FollowUgavoleIcon platform={id} className="size-[1.05rem]" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-extrabold">{profile.label}</span>
-                      <span className="block break-words text-xs font-semibold text-[#D8C7A5]">{handle}</span>
-                    </span>
-                    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#E3C66F]" />
+                  <a href={href} rel="me" className={styles.socialLink}>
+                    <PlatformMark id={id} />
+                    <span className={styles.platformName}>{profile.label}</span>
+                    <span className={styles.handle}>{handle}</span>
+                    <ArrowUpRight aria-hidden="true" className={styles.outbound} />
                   </a>
                 </li>
               );
