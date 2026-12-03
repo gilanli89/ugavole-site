@@ -8,6 +8,7 @@ export type SozlukEntry = {
   emoji: string;
   zorluk: "kolay" | "orta" | "zor";
   source?: "curated" | "community";
+  references?: { label: string; url: string }[];
 };
 
 export const sozlukData: SozlukEntry[] = [
@@ -40,7 +41,7 @@ export const sozlukData: SozlukEntry[] = [
   { id: 24, kibrisca: "Argaci",          anlam: "Küçük su yolu, dere",                          cumle: "Argacinin yanında otururduk yazın",                  kategori: "doğa",       emoji: "💧", zorluk: "zor"   },
   { id: 25, kibrisca: "Ariya",           anlam: "Matkap",                                       cumle: "Ariyayı al duvara bak bir delik aç",                 kategori: "alet",       emoji: "🔩", zorluk: "orta"  },
   { id: 26, kibrisca: "Arsanafiligo", aliases: ["Arsenofiligo"], anlam: "Eski ağız derlemelerinde interseks bireyler için kaydedilmiş, bugün incitici olabilen söz", cumle: "Sözlükte eski söyleyişlerden biri olarak “arsanafiligo” da geçiyor.", kategori: "günlük", emoji: "💬", zorluk: "zor" },
-  { id: 27, kibrisca: "Asvalya",         anlam: "Sigorta",                                      cumle: "Asvalyanı yaptırdın mı bu ay?",                      kategori: "günlük",     emoji: "🔒", zorluk: "orta"  },
+  { id: 27, kibrisca: "Asvalya", aliases: ["Asfalya"], anlam: "Sigorta", cumle: "Arabayı almadan önce asvalyanın ne zaman bittiğine baktım.", kategori: "günlük", emoji: "🔒", zorluk: "orta" },
   { id: 28, kibrisca: "Avlu",            anlam: "Bahçe, açık alan",                             cumle: "Avluda oturup çay içtik akşamüstü",                  kategori: "mekan",      emoji: "🌿", zorluk: "kolay" },
   { id: 29, kibrisca: "Ayrelli", aliases: ["Airelli"], anlam: "Kıbrıs’ta yetişen yabani kuşkonmaz", cumle: "Ayrelliyi tavada çevirdik, üstüne iki yumurta kırdık.", kategori: "yemek", emoji: "🌱", zorluk: "zor" },
 
@@ -69,7 +70,7 @@ export const sozlukData: SozlukEntry[] = [
   { id: 51, kibrisca: "Biddaga",         anlam: "Yayvan, geniş ve yassı",                       cumle: "O biddaga kap bunun için güzel olur",                kategori: "günlük",     emoji: "📐", zorluk: "zor"   },
   { id: 52, kibrisca: "Boru",            anlam: "Korna",                                        cumle: "Boruya basma komşuları uyandırırsın",                kategori: "araç",       emoji: "📯", zorluk: "kolay" },
   { id: 53, kibrisca: "Bodiri",          anlam: "Küçük bardak (veya kısa boylu kişi)",          cumle: "Bir bodiri rakı ver de oturalım",                    kategori: "günlük",     emoji: "🥃", zorluk: "orta"  },
-  { id: 54, kibrisca: "Bondoboksi",      anlam: "Kısa boylu kimse",                             cumle: "O bondoboksi herkesten önce geçip öne geçti",        kategori: "argo",       emoji: "👤", zorluk: "orta"  },
+  { id: 54, kibrisca: "Bondoboksi", anlam: "Kısa boylu birini anlatan, küçümseyici olabilen argo söz", cumle: "Eski bir sohbette ‘bondoboksi’ sözünü duydum; kısa boydan söz ediyorlardı.", kategori: "argo", emoji: "👤", zorluk: "orta", references: [{ label: "Kalsın ve Pehlivan: Kıbrıs Ağzında Argo (PDF)", url: "https://turkoloji.cu.edu.tr/pdf/sirvan_kalsin_kibris_agzinda_argo.pdf#page=4" }] },
   { id: 55, kibrisca: "Bögün",           anlam: "Bugün",                                        cumle: "Bögün nereye gidiyorsun?",                           kategori: "günlük",     emoji: "📅", zorluk: "kolay" },
   { id: 56, kibrisca: "Bögüce",          anlam: "Bu gece",                                      cumle: "Bögüce misafir gelecek hazırlık yapın",              kategori: "günlük",     emoji: "🌙", zorluk: "kolay" },
   { id: 57, kibrisca: "Buncaçcık",       anlam: "Minicik, çok küçük",                           cumle: "Buncaçcık bir çocuktu, şimdi dev gibi",              kategori: "günlük",     emoji: "🤏", zorluk: "orta"  },
@@ -113,9 +114,9 @@ export const sozlukData: SozlukEntry[] = [
   { id: 83, kibrisca: "Galles",          anlam: "Kalleş, sözünde durmayan",                    cumle: "O galles adamın sözü tutulmaz",                      kategori: "argo",       emoji: "😈", zorluk: "kolay" },
   { id: 84, kibrisca: "Galif",           anlam: "Dam üstüne kurulan baraka veya sundurma",      cumle: "Galife çıkıp havayı seyrettik",                      kategori: "mekan",      emoji: "🏚️", zorluk: "zor"   },
   { id: 85, kibrisca: "Gabbar",          anlam: "Kapari",                                       cumle: "Gabbar turşusu yaptım bu sene",                      kategori: "yemek",      emoji: "🌿", zorluk: "orta"  },
-  { id: 86, kibrisca: "Gancelli",        anlam: "Bahçe kapısı",                                 cumle: "Gancelliye kilit vur da hayvan girmesin",            kategori: "mekan",      emoji: "🚪", zorluk: "orta"  },
+  { id: 86, kibrisca: "Gancelli", anlam: "Bahçe girişindeki kapı; özellikle demir kapı", cumle: "Köpek dışarı çıkmasın diye gancelliyi kapattım.", kategori: "mekan", emoji: "🚪", zorluk: "orta" },
   { id: 87, kibrisca: "Gakgalli",        anlam: "Sümük",                                        cumle: "Gakgallini sil de gel öyle",                         kategori: "argo",       emoji: "🤧", zorluk: "kolay" },
-  { id: 88, kibrisca: "Garacocco",       anlam: "Siyah susam",                                  cumle: "Garacocco ekmeğin üstüne güzel gider",               kategori: "yemek",      emoji: "🌱", zorluk: "zor"   },
+  { id: 88, kibrisca: "Garacocco", anlam: "Hamur işlerinde de kullanılan çörek otu", cumle: "Ekmeği fırına vermeden üzerine biraz garacocco serptik.", kategori: "yemek", emoji: "🌱", zorluk: "zor", references: [{ label: "Kıbrıs mutfağı araştırması (PDF)", url: "https://jotags.net/index.php/jotags/article/download/2044/3121/5131#page=10" }] },
   { id: 89, kibrisca: "Gavvolem",        anlam: "Allah kahretsin (küfür/beddua)",               cumle: "Gavvolem bu işlere, bir türlü bitmedi",              kategori: "deyim",      emoji: "😡", zorluk: "kolay" },
   { id: 90, kibrisca: "Gabira",          anlam: "Kızarmış ekmek, tost",                         cumle: "Sabah gabira yaptım peynirle",                       kategori: "yemek",      emoji: "🍞", zorluk: "kolay" },
   { id: 91, kibrisca: "Gadef",           anlam: "Kadeh",                                        cumle: "Bir gadef zivaniya iç de ısın",                      kategori: "günlük",     emoji: "🥂", zorluk: "kolay" },
@@ -151,7 +152,7 @@ export const sozlukData: SozlukEntry[] = [
   { id: 121, kibrisca: "Gulumbra", aliases: ["Gulumra", "Cehennem topuzu"], anlam: "Soyulup dilimlenerek de yenen bir sebze, alabaş", cumle: "Gulumbrayı ince ince kesip üstüne limon sıktım.", kategori: "yemek", emoji: "🥬", zorluk: "zor" },
   { id: 122,kibrisca: "Genne",           anlam: "Kendine, kendin için",                         cumle: "Genne bak önce, sonra başkasını eleştir",            kategori: "günlük",     emoji: "👤", zorluk: "orta"  },
   { id: 123,kibrisca: "Guduru",          anlam: "Ezbere, kontrolsüz, rastgele",                 cumle: "Guduru konuşma, düşün önce",                         kategori: "günlük",     emoji: "🎲", zorluk: "orta"  },
-  { id: 124,kibrisca: "Guello",          anlam: "Aptal, ahmak",                                 cumle: "Sen nasıl guello birisin ya",                        kategori: "argo",       emoji: "🤦", zorluk: "kolay" },
+  { id: 124, kibrisca: "Guello", anlam: "Budala, ahmak anlamında, kişiye söylendiğinde kırıcı olabilen argo söz", cumle: "Şakada ‘guello’ dedi ama arkadaşı gücendi.", kategori: "argo", emoji: "🤦", zorluk: "orta", references: [{ label: "Bozbıyık: Kuzey Kıbrıs Türk Cumhuriyetinde Gazete Dili (PDF)", url: "https://i-rep.emu.edu.tr/server/api/core/bitstreams/d2183ad4-4b5c-4aac-9f49-ddf7b76be2d6/content#page=138" }] },
   { id: 125,kibrisca: "Gulliri",         anlam: "Yuvarlak çörek veya halka şeklindeki şeyler", cumle: "Gulliri aldım fırından, sıcak sıcak",                kategori: "yemek",      emoji: "🍩", zorluk: "orta"  },
   { id: 126,kibrisca: "Guno",            anlam: "Aptal, beyinsiz",                              cumle: "Guno herif, bir türlü anlamıyor",                    kategori: "argo",       emoji: "🧠", zorluk: "kolay" },
   { id: 127,kibrisca: "Gurkuda",         anlam: "Büyük duvar kertenkelesi veya yaşlı korkutucu kişi", cumle: "Gurkuda çıkmış duvara, korktu çocuklar",      kategori: "doğa",       emoji: "🦎", zorluk: "zor"   },
@@ -296,6 +297,21 @@ export const sozlukData: SozlukEntry[] = [
   { id: 232, kibrisca: "Falya atmak", anlam: "Büyük bir yalan söylemek", cumle: "Bütün balıkları tek başına tuttuğunu söyledi ama yine falya attı.", kategori: "deyim", emoji: "🎣", zorluk: "zor" },
   { id: 233, kibrisca: "Fandi gibi çıkmak", anlam: "Hiç beklenmedik bir anda ortaya çıkmak", cumle: "Daha adını anmıştık ki fandi gibi çıktı karşımıza.", kategori: "deyim", emoji: "🚪", zorluk: "zor" },
   { id: 234, kibrisca: "Obos obos iş yapmak", anlam: "Bir işi özensizce, gelişigüzel yapmak", cumle: "Raf eğri duruyor, yine obos obos iş yaptın.", kategori: "deyim", emoji: "🛠️", zorluk: "zor" },
+
+  // Gündelik hayattan yeni, ayrı ayrı kontrol edilmiş maddeler.
+  { id: 235, kibrisca: "Anavador", anlam: "İnşaatta yükü üst katlara çıkarmaya yarayan asansör düzeneği", cumle: "Usta tuğlaları anavadorla üst kata çıkardı.", kategori: "alet", emoji: "🏗️", zorluk: "zor" },
+  { id: 236, kibrisca: "Angoni", anlam: "Birinin çocuğunun çocuğu, torun", cumle: "Angonim okuldan çıkınca yanıma uğrayacak.", kategori: "günlük", emoji: "🧒", zorluk: "orta" },
+  { id: 237, kibrisca: "Avaracı", anlam: "İşi gücü olmayan veya boş gezen kişi", cumle: "Yaz tatilinde birkaç gün avaracı dolaştım, sonra işe döndüm.", kategori: "günlük", emoji: "🚶", zorluk: "orta" },
+  { id: 238, kibrisca: "Çizi", aliases: ["Cizi"], anlam: "Suyun akması için açılmış dar kanal, su arkı", cumle: "Bahçenin kenarındaki çizi tıkanınca su fidelerin yanından taştı.", kategori: "mekan", emoji: "💧", zorluk: "orta" },
+  { id: 239, kibrisca: "Genabla", aliases: ["Genapla"], anlam: "Yengeye verilen ad veya ona seslenmek için kullanılan söz", cumle: "Genabla, pazar dönüşü bize de uğrar mısın?", kategori: "günlük", emoji: "👋", zorluk: "zor" },
+  { id: 240, kibrisca: "Iskaloşa", anlam: "Yüksekte çalışan işçiler için kurulan geçici çalışma iskelesi", cumle: "Duvarı boyamadan önce iskaloşayı avluda kurdular.", kategori: "alet", emoji: "🪜", zorluk: "zor" },
+  { id: 241, kibrisca: "Koçan", anlam: "Günlük konuşmada tapu veya ruhsat belgesi", cumle: "Evin koçanı eski dosyanın içinde kalmış.", kategori: "günlük", emoji: "📄", zorluk: "orta" },
+  { id: 242, kibrisca: "Monobadi", anlam: "Yürüyerek geçilen dar patika", cumle: "Ana yola çıkmadan zeytinliğin içindeki monobadiden geçtik.", kategori: "mekan", emoji: "🥾", zorluk: "zor" },
+  { id: 243, kibrisca: "Talvar", anlam: "Üzerine asma sarılan çardak", cumle: "Öğle sıcağında kahvemizi talvarın gölgesinde içtik.", kategori: "mekan", emoji: "🍇", zorluk: "orta" },
+
+  { id: 244, kibrisca: "Golan", anlam: "Belden bağlanan kemer", cumle: "Golanı bir delik daha sıkıp yola çıktı.", kategori: "günlük", emoji: "👖", zorluk: "orta", references: [{ label: "Kuzey Kıbrıs Türkçesi kelime karşılıkları (PDF)", url: "https://www.altayli.net/wp-content/uploads/2016/10/KUZEY-KIBRIS-T%C3%9CRK-CUMHUR%C4%B0YET%C4%B0.pdf#page=20" }] },
+  { id: 245, kibrisca: "Peki", anlam: "Kapıyı kapalı tutan kilit", cumle: "Pekiyi değiştirince yeni anahtar yaptırdık.", kategori: "alet", emoji: "🔒", zorluk: "orta", references: [{ label: "Kuzey Kıbrıs Türkçesi kelime karşılıkları (PDF)", url: "https://www.altayli.net/wp-content/uploads/2016/10/KUZEY-KIBRIS-T%C3%9CRK-CUMHUR%C4%B0YET%C4%B0.pdf#page=20" }] },
+  { id: 246, kibrisca: "Pekilemek", anlam: "Bir kapıyı kilitlemek", cumle: "Herkes çıktıysa dükkânın kapısını pekile.", kategori: "günlük", emoji: "🔑", zorluk: "orta", references: [{ label: "Kuzey Kıbrıs Türkçesi kelime karşılıkları (PDF)", url: "https://www.altayli.net/wp-content/uploads/2016/10/KUZEY-KIBRIS-T%C3%9CRK-CUMHUR%C4%B0YET%C4%B0.pdf#page=20" }] },
 ];
 
 export const kategoriler = [

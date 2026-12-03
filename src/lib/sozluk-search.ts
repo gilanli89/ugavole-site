@@ -21,6 +21,12 @@ export function normalizeSozlukText(value: string): string {
     .trim();
 }
 
+export function normalizeSozlukQuery(value: string): string {
+  const query = normalizeSozlukText(value);
+  // Treat a meaning question as a lookup, without creating an alternate spelling.
+  return query.replace(/ (?:ne demek(?:tir)?|ne anlama gelir|nedir|anlami)$/, "");
+}
+
 export function sozlukEntryKey(entry: Pick<SozlukEntry, "kibrisca">): string {
   return normalizeSozlukText(entry.kibrisca);
 }
@@ -39,7 +45,7 @@ export function compareSozlukEntries(a: SozlukEntry, b: SozlukEntry): number {
 }
 
 export function matchesSozlukQuery(entry: SozlukEntry, query: string): boolean {
-  const terms = normalizeSozlukText(query).split(/\s+/).filter(Boolean);
+  const terms = normalizeSozlukQuery(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return true;
 
   const searchable = normalizeSozlukText([
@@ -54,7 +60,7 @@ export function matchesSozlukQuery(entry: SozlukEntry, query: string): boolean {
 }
 
 export function rankSozlukEntry(entry: SozlukEntry, query: string): number {
-  const normalizedQuery = normalizeSozlukText(query);
+  const normalizedQuery = normalizeSozlukQuery(query);
   if (!normalizedQuery) return 0;
 
   const word = normalizeSozlukText(entry.kibrisca);

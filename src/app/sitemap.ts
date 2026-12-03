@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { canonicalCategorySlug, isGeneralCategory } from "@/lib/categories";
 import { listPublishedArticles } from "@/lib/data/content";
 import { cornerstoneVideoSitemapEntry } from "@/lib/ugavole-videos";
+import { wordDetailSlugs } from "@/lib/sozluk-detail";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statik: MetadataRoute.Sitemap = [
@@ -21,6 +22,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "https://ugavole.com/quiz/sehir",            priority: 0.7, changeFrequency: "weekly"  },
     { url: "https://ugavole.com/videolar",              priority: 0.8, changeFrequency: "weekly"  },
     { url: "https://ugavole.com/sozluk",                priority: 0.8, changeFrequency: "weekly"  },
+    ...wordDetailSlugs.map((slug) => ({
+      url: `https://ugavole.com/sozluk/${slug}`, priority: 0.6, changeFrequency: "monthly" as const,
+    })),
     { url: "https://ugavole.com/gun-batimi",            priority: 0.8, changeFrequency: "daily"   },
     { url: "https://ugavole.com/sosyal-medya",          priority: 0.5, changeFrequency: "weekly"  },
     { url: "https://ugavole.com/links",                 priority: 0.5, changeFrequency: "monthly" },

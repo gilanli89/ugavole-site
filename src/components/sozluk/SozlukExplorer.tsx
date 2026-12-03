@@ -8,6 +8,7 @@ import styles from "./sozluk.module.css";
 import SozlukSubmissionForm from "@/components/sozluk/SozlukSubmissionForm";
 import { trackEngagement } from "@/lib/analytics/client";
 import { kategoriler, type SozlukEntry } from "@/lib/sozluk-data";
+import { isWordDetailSlug } from "@/lib/sozluk-detail";
 import {
   compareSozlukEntries,
   matchesSozlukQuery,
@@ -130,6 +131,11 @@ function DictionaryList({ entries, searching }: { entries: SozlukEntry[]; search
 
                     <div>
                       <p className="font-semibold leading-6 text-ugavole-text">{entry.anlam}</p>
+                      {isWordDetailSlug(slug) && (
+                        <Link href={`/sozluk/${slug}`} className="mt-2 inline-block text-sm font-bold underline decoration-ugavole-yellow decoration-2 underline-offset-4">
+                          {entry.kibrisca} ne demek?
+                        </Link>
+                      )}
                       {entry.cumle && (
                         <p className="mt-2 border-l-2 border-ugavole-yellow pl-3 text-sm italic leading-6 text-ugavole-muted">
                           &quot;{entry.cumle}&quot;
@@ -147,7 +153,7 @@ function DictionaryList({ entries, searching }: { entries: SozlukEntry[]; search
   );
 }
 
-export default function SozlukExplorer({ entries, children }: { entries: SozlukEntry[]; children: ReactNode }) {
+export default function SozlukExplorer({ entries, featured, children }: { entries: SozlukEntry[]; featured?: ReactNode; children: ReactNode }) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [letter, setLetter] = useState("");
@@ -223,7 +229,7 @@ export default function SozlukExplorer({ entries, children }: { entries: SozlukE
           <div className={styles.meta}><BookOpen size={18} aria-hidden="true" /> Kıbrıs Türkçesi · {entries.length} madde</div>
           <h1 className={styles.title}>Kıbrıslıca Sözlük</h1>
           <p className={styles.introText}>
-            Kıbrıs’ta duyduğun bir sözün anlamını bul. Kelimeleri günlük konuşmadan örneklerle öğren, sonra kendini kısa bir quizle sına.
+            Kıbrıs ağzında duyduğun kelimelerin anlamını ve örnek cümlelerini bul. Dizinle keşfet, sonra öğrendiklerini kısa bir quizle sına.
           </p>
           <form role="search" aria-label="Kıbrıslıca sözlük" className={styles.search} onSubmit={(event) => {
             event.preventDefault();
@@ -231,7 +237,7 @@ export default function SozlukExplorer({ entries, children }: { entries: SozlukE
           }}>
             <Search size={20} className={styles.searchIcon} aria-hidden="true" />
             <input ref={inputRef} type="search" value={search} aria-label="Sözlükte ara" aria-controls="sozluk-maddeleri"
-              placeholder="Kelime, anlam veya örnek cümle ara"
+              placeholder="Örnek: guello ne demek"
               onChange={(event) => setSearch(event.target.value)}
             />
             {search && <button type="button" className={styles.clear} aria-label="Aramayı temizle" onClick={() => {
@@ -251,6 +257,8 @@ export default function SozlukExplorer({ entries, children }: { entries: SozlukE
           <WordDiscovery entries={entries} />
         </div>
       </div>
+
+      {!hasFilters && featured}
 
       <section id="dizin" className={styles.directory} aria-labelledby="dizin-baslik">
         <div className={styles.directoryHead}>

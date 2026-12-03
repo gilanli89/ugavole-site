@@ -1,13 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { SozlukEntry } from "../src/lib/sozluk-data";
+import { sozlukData, type SozlukEntry } from "../src/lib/sozluk-data";
 import {
   compareSozlukEntries,
   matchesSozlukQuery,
   mergeSozlukEntries,
   normalizeSozlukText,
+  normalizeSozlukQuery,
+  rankSozlukEntry,
+  sozlukEntrySlug,
   sozlukInitial,
 } from "../src/lib/sozluk-search";
+
+import { wordDetails, wordDetailSlugs } from "../src/lib/sozluk-detail";
 
 const entry: SozlukEntry = {
   id: 1,
@@ -51,4 +56,31 @@ test("bundled entries win normalized-key conflicts", () => {
   );
   assert.equal(merged.length, 1);
   assert.equal(merged[0].id, 1);
+});
+
+test("meaning-question searches match the actual headword without recording a spelling alias", () => {
+  assert.equal(normalizeSozlukQuery("Guello ne demek?"), "guello");
+  assert.equal(normalizeSozlukQuery("Bondoboksi ne anlama gelir?"), "bondoboksi");
+  assert.equal(normalizeSozlukQuery("anlamı"), "anlami");
+  assert.equal(matchesSozlukQuery(entry, "Babıç nedir?"), true);
+  for (const slug of wordDetailSlugs) {
+    const headword = sozlukData.find((word) => sozlukEntrySlug(word) === slug);
+    assert(headword);
+    assert.equal(headword.kibrisca, wordDetails[slug].name);
+    assert.equal(matchesSozlukQuery(headword, `${headword.kibrisca} ne demek?`), true);
+    assert.equal(rankSozlukEntry(headword, `${headword.kibrisca} ne demektir?`), 0);
+    assert.equal(matchesSozlukQuery(headword, "quello ne demek?"), false);
+    assert(headword.references?.some((reference) => new URL(reference.url).protocol === "https:"));
+  }
+});
+
+test("twelve new dictionary entries retain separate unique canonical anchors", () => {
+  const keys = new Set(sozlukData.map(sozlukEntrySlug));
+  const newTerms = ["anavador", "angoni", "avaraci", "cizi", "genabla", "iskalosa", "kocan", "monobadi", "talvar", "golan", "peki", "pekilemek"];
+  for (const term of newTerms) {
+    assert(keys.has(term), term);
+    assert.equal(sozlukData.filter((entry) => sozlukEntrySlug(entry) === term).length, 1);
+  }
+  const spice = sozlukData.find((word) => word.kibrisca === "Garacocco");
+  assert(spice?.anlam.includes("çörek otu"));
 });
