@@ -424,9 +424,9 @@
       "description": "Rap sanatçısı Anıl Piyancı, Berlin Hall sahnesine çıkıyor. Etkinliğe giriş 18 yaş ve üzeri izleyicilere açık.",
       "source": {
         "name": "Gişe Kıbrıs",
-        "url": "https://www.gisekibris.com/etkinlikler/anil-piyanci-x-berlin"
+        "url": "https://www.gisekibris.com/en/etkinlikler/anil-piyanci-x-berlin"
       },
-      "verifiedOn": "2026-12-02"
+      "verifiedOn": "2026-12-03"
     },
     {
       "id": "amala-hangout-lefkosa-2026",
@@ -549,6 +549,87 @@
       },
       "verifiedOn": "2026-12-02",
       "articleSlug": "kucuk-prens-buzda-lefkosa-limasol-2026"
+    },
+    {
+      "id": "santa-lefkara-5-6-aralik-2026",
+      "region": "south",
+      "title": "SanTa Lefkara Noel Köyü",
+      "category": "Pazar ve atölye",
+      "location": "Pano Lefkara, Larnaka bölgesi",
+      "venue": "Pano Lefkara köy merkezi",
+      "startsOn": "2026-12-05",
+      "endsOn": "2026-12-06",
+      "scheduleNote": "Cumartesi 10.00’da köy turu. Her iki gün ilk atölyeler 11.00’de.",
+      "description": "Kornos’un kırmızı kil atölyeleri iki gün de programda. Cumartesi geleneksel kurabiye yapımı, pazar ipekböceği kozasından takı atölyesi ve çocuklara sihir gösterisi var.",
+      "source": {
+        "name": "Lefkara Belediyesi / Visit Cyprus",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/CHRISTMAS-VILLAGE-PROGRAMME-Santa-Lefkara_en_new.pdf"
+      },
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "la-traviata-lefkosa-9-aralik-2026",
+      "region": "south",
+      "title": "La Traviata",
+      "category": "Opera",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu",
+      "startsOn": "2026-12-09",
+      "startsAt": "19:30",
+      "description": "Kıbrıs Gençlik Senfoni Orkestrası, Verdi’nin operasını koro ve Lefkoşa Gençlik Balesi ile sahneliyor.",
+      "source": {
+        "name": "Lefkoşa Belediyesi",
+        "url": "https://www.nicosia.org.cy/el-GR/news/events/list/2026/12/22871/"
+      },
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "la-traviata-lefkosa-10-aralik-2026",
+      "region": "south",
+      "title": "La Traviata",
+      "category": "Opera",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu",
+      "startsOn": "2026-12-10",
+      "startsAt": "19:30",
+      "description": "Kıbrıs Gençlik Senfoni Orkestrası, Verdi’nin operasını koro ve Lefkoşa Gençlik Balesi ile sahneliyor.",
+      "source": {
+        "name": "Lefkoşa Belediyesi",
+        "url": "https://www.nicosia.org.cy/el-GR/news/events/list/2026/12/22871-(1)/"
+      },
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "kktc-cso-aralik-konseri-lefkosa-2026",
+      "region": "north",
+      "title": "Cumhurbaşkanlığı Senfoni Orkestrası Aralık Konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Cumhurbaşkanlığı Mavi Salon",
+      "startsOn": "2026-12-11",
+      "startsAt": "20:00",
+      "description": "Şef Murat Menket yönetimindeki orkestraya piyanist Esra Poyrazoğlu Alpan eşlik ediyor. Programda Mozart ve Haydn’dan eserler var. Konser ücretsiz.",
+      "source": {
+        "name": "KKTC Cumhurbaşkanlığı",
+        "url": "https://cb.gov.ct.tr/tr/basin/haberler/kktc-cumhurbaskanligi-senfoni-orkestrasindan-aralik-konseri"
+      },
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "hera-aslan-iskele-aralik-2026",
+      "region": "north",
+      "title": "Hera Aslan konseri",
+      "category": "Konser",
+      "location": "İskele",
+      "venue": "Club Lounge by Arkın, The Arkın İskele",
+      "startsOn": "2026-12-12",
+      "startsAt": "20:00",
+      "description": "Hera Aslan, The Arkın İskele’nin Club Lounge sahnesinde canlı performans sergileyecek.",
+      "source": {
+        "name": "The Arkın İskele",
+        "url": "https://www.thearkiniskele.com/event-details-registration/hera-aslan"
+      },
+      "verifiedOn": "2026-12-03"
     }
   ]
 }
