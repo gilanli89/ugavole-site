@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseExchangeBulletin } from "../src/lib/api/exchange";
 import { parsePharmacies } from "../src/lib/api/pharmacy";
+import { KKTC_CITIES, parseMetForecast } from "../src/lib/api/weather";
 import { cyprusDay } from "../src/lib/guncel";
 
 test("Cyprus date switches locally before the UTC date", () => {
@@ -60,4 +61,34 @@ test("KKTCMB rates retain the bank's weekend validity, quote units and rate type
   ]);
   assert.throws(() => parseExchangeBulletin(xml.replace("50.60440", "")), /geçersiz döviz satırı/);
   assert.throws(() => parseExchangeBulletin(xml.replace("28/11/2026", "31/11/2026")), /geçersiz tarih/);
+});
+
+test("MET forecast distinguishes its published model time from valid time and respects Cyprus midnight", () => {
+  const row = (time: string, temperature: number, symbol_code: string) => ({
+    time,
+    data: {
+      instant: { details: { air_temperature: temperature, relative_humidity: 73, wind_speed: 3.4 } },
+      next_1_hours: { summary: { symbol_code } },
+    },
+  });
+  const report = {
+    properties: {
+      meta: { updated_at: "2026-12-02T17:55:00Z" },
+      timeseries: [
+        row("2026-12-02T21:00:00Z", 20, "clearsky_day"),
+        row("2026-12-02T22:00:00Z", 10.5, "cloudy"),
+        row("2026-12-03T10:00:00Z", 16, "rainshowers_day"),
+        row("2026-12-03T22:00:00Z", 9, "clearsky_night"),
+      ],
+    },
+  };
+  const current = parseMetForecast(KKTC_CITIES[0], report, new Date("2026-12-02T22:12:00Z"));
+  assert.equal(current.fetched_at, "2026-12-02T17:55:00.000Z");
+  assert.equal(current.valid_at, "2026-12-02T22:00:00.000Z");
+  assert.equal(current.temp, 11);
+  assert.equal(current.feels_like, null);
+  assert.equal(current.wind_speed, 12);
+  assert.deepEqual(current.forecast[0], { date: "2026-12-03", temp_min: 11, temp_max: 16, description: "Sağanak yağış", icon: "09d" });
+  assert.throws(() => parseMetForecast(KKTC_CITIES[0], report, new Date("2026-12-05T12:00:00Z")), /güncel değil/);
+  assert.throws(() => parseMetForecast(KKTC_CITIES[0], report, new Date("2026-12-03T04:00:00Z")), /saatlik model tahmini yok/);
 });

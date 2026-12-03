@@ -22,8 +22,10 @@ const KESFET_ITEMS = [
   { emoji: "🗺️", label: "Harita",     href: "/harita" },
   { emoji: "🌅", label: "Gün Batımı", href: "/gun-batimi" },
   { emoji: "🗣️", label: "Sözlük",     href: "/sozluk" },
-  { emoji: "💊", label: "Eczaneler",  href: "/eczaneler" },
-  { emoji: "💱", label: "Döviz",      href: "/guncel/doviz" },
+  { emoji: "🌤️", label: "Hava Durumu", href: "/guncel/hava-durumu" },
+  { emoji: "💊", label: "Nöbetçi Eczaneler", href: "/guncel/eczaneler" },
+  { emoji: "💱", label: "Döviz Kurları", href: "/guncel/doviz" },
+  { emoji: "✨", label: "Günlük Burç Yorumları", href: "/guncel/burclar" },
 ];
 
 export default function Header() {
@@ -33,16 +35,18 @@ export default function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [query, setQuery]             = useState("");
   const pathname                      = usePathname();
-  const dropdownTimer                 = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const desktopExploreButton = useRef<HTMLButtonElement>(null);
+  const mobileExploreButton = useRef<HTMLButtonElement>(null);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const isKesfetActive = KESFET_ITEMS.some((i) => pathname.startsWith(i.href));
 
-  // Hover ile dropdown — kısa gecikme sayesinde imleci taşırken kapanmaz
-  const openDropdown  = () => { if (dropdownTimer.current) clearTimeout(dropdownTimer.current); setDropdownOpen(true); };
-  const closeDropdown = () => { dropdownTimer.current = setTimeout(() => setDropdownOpen(false), 120); };
+  const closeMobileMenu = () => {
+    setMenuOpen(false);
+    setKesfetOpen(false);
+  };
 
   const linkCls = (active: boolean) =>
     `relative px-2 py-2 text-[11px] font-extrabold uppercase tracking-[0.08em] rounded-lg transition-colors whitespace-nowrap xl:px-3 ${
@@ -58,7 +62,7 @@ export default function Header() {
           <Logo size="md" animateEars />
 
           {/* Desktop Nav */}
-          <nav className="hidden min-[1100px]:flex items-center gap-0.5 flex-1 justify-center">
+          <nav aria-label="Ana menü" className="hidden min-[1100px]:flex items-center gap-0.5 flex-1 justify-center">
             {NAV_LINKS.map((item) => (
               <Link key={item.href} href={item.href} className={linkCls(isActive(item.href))}>
                 {item.label}
@@ -71,10 +75,23 @@ export default function Header() {
             {/* Keşfet dropdown */}
             <div
               className="relative"
-              onMouseEnter={openDropdown}
-              onMouseLeave={closeDropdown}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setDropdownOpen(false);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && dropdownOpen) {
+                  event.preventDefault();
+                  setDropdownOpen(false);
+                  desktopExploreButton.current?.focus();
+                }
+              }}
             >
               <button
+                ref={desktopExploreButton}
+                type="button"
+                aria-expanded={dropdownOpen}
+                aria-controls="masaustu-kesfet"
+                onClick={() => setDropdownOpen(!dropdownOpen)}
                 className={`flex items-center gap-1 px-2 py-2 text-sm font-semibold rounded-lg transition-colors xl:px-3 ${
                   isKesfetActive
                     ? "text-[#F5C518]"
@@ -82,35 +99,33 @@ export default function Header() {
                 }`}
               >
                 Keşfet
-                <ChevronDown className={`w-4 h-4 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
+                <ChevronDown aria-hidden="true" className={`w-4 h-4 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
                 {isKesfetActive && (
                   <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#F5C518] rounded-full" />
                 )}
               </button>
 
-              {dropdownOpen && (
-                <div
-                className="absolute left-1/2 top-full z-50 mt-1.5 w-48 -translate-x-1/2 rounded-2xl border border-ugavole-border bg-ugavole-surface py-1.5 shadow-2xl"
-                  onMouseEnter={openDropdown}
-                  onMouseLeave={closeDropdown}
-                >
-                  {KESFET_ITEMS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setDropdownOpen(false)}
-                      className={`flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
-                        isActive(item.href)
-                          ? "text-[#F5C518] font-semibold bg-[#F5C518]/5"
-                          : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"
-                      }`}
-                    >
-                      <span className="text-base leading-none">{item.emoji}</span>
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
+              <div
+                id="masaustu-kesfet"
+                hidden={!dropdownOpen}
+                className="absolute left-1/2 top-full z-50 mt-1.5 w-60 -translate-x-1/2 rounded-2xl border border-ugavole-border bg-ugavole-surface py-1.5 shadow-2xl"
+              >
+                {KESFET_ITEMS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setDropdownOpen(false)}
+                    className={`flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
+                      isActive(item.href)
+                        ? "text-[#F5C518] font-semibold bg-[#F5C518]/5"
+                        : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"
+                    }`}
+                  >
+                    <span aria-hidden="true" className="text-base leading-none">{item.emoji}</span>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </nav>
 
@@ -136,7 +151,7 @@ export default function Header() {
               aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
               aria-expanded={menuOpen}
               aria-controls="mobil-ana-menu"
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => menuOpen ? closeMobileMenu() : setMenuOpen(true)}
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -161,72 +176,85 @@ export default function Header() {
         )}
 
         {/* Mobil menü */}
-        {menuOpen && (
-          <nav id="mobil-ana-menu" className="border-t border-ugavole-border pb-4 pt-2 min-[1100px]:hidden">
-            <div className="space-y-0.5 mb-3">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl transition-colors ${
-                    isActive(item.href)
-                      ? "bg-[#F5C518]/10 text-[#F5C518]"
-                      : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+        <nav
+          id="mobil-ana-menu"
+          aria-label="Mobil ana menü"
+          hidden={!menuOpen}
+          className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-ugavole-border pb-4 pt-2 min-[1100px]:hidden"
+        >
+          <div className="space-y-0.5 mb-3">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={closeMobileMenu}
+                className={`flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl transition-colors ${
+                  isActive(item.href)
+                    ? "bg-[#F5C518]/10 text-[#F5C518]"
+                    : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
 
-              {/* Keşfet accordion */}
-              <div>
-                <button
-                  onClick={() => setKesfetOpen(!kesfetOpen)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold rounded-xl transition-colors ${
-                    isKesfetActive
-                      ? "bg-[#F5C518]/10 text-[#F5C518]"
-                      : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"
-                  }`}
-                >
-                  Keşfet
-                  <ChevronDown className={`w-4 h-4 transition-transform ${kesfetOpen ? "rotate-180" : ""}`} />
-                </button>
-                {kesfetOpen && (
-                  <div className="ml-3 mt-0.5 space-y-0.5 border-l-2 border-ugavole-border pl-3">
-                    {KESFET_ITEMS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => { setMenuOpen(false); setKesfetOpen(false); }}
-                        className={`flex items-center gap-3 px-3 py-2 text-sm rounded-xl transition-colors ${
-                          isActive(item.href)
-                            ? "text-[#F5C518] font-semibold"
-                            : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"
-                        }`}
-                      >
-                        <span>{item.emoji}</span>
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+            {/* Keşfet accordion */}
+            <div
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && kesfetOpen) {
+                  event.preventDefault();
+                  setKesfetOpen(false);
+                  mobileExploreButton.current?.focus();
+                }
+              }}
+            >
+              <button
+                ref={mobileExploreButton}
+                type="button"
+                aria-expanded={kesfetOpen}
+                aria-controls="mobil-kesfet"
+                onClick={() => setKesfetOpen(!kesfetOpen)}
+                className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold rounded-xl transition-colors ${
+                  isKesfetActive
+                    ? "bg-[#F5C518]/10 text-[#F5C518]"
+                    : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"
+                }`}
+              >
+                Keşfet
+                <ChevronDown aria-hidden="true" className={`w-4 h-4 transition-transform ${kesfetOpen ? "rotate-180" : ""}`} />
+              </button>
+              <div id="mobil-kesfet" hidden={!kesfetOpen} className="ml-3 mt-0.5 space-y-0.5 border-l-2 border-ugavole-border pl-3">
+                {KESFET_ITEMS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMobileMenu}
+                    className={`flex items-center gap-3 px-3 py-2 text-sm rounded-xl transition-colors ${
+                      isActive(item.href)
+                        ? "text-[#F5C518] font-semibold"
+                        : "text-ugavole-muted hover:bg-ugavole-surface-2 hover:text-ugavole-text"
+                    }`}
+                  >
+                    <span aria-hidden="true">{item.emoji}</span>
+                    {item.label}
+                  </Link>
+                ))}
               </div>
             </div>
+          </div>
 
-            <div className="flex items-center justify-between border-t border-ugavole-border pt-3">
-              <Link
-                href="/haber-yukle"
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2 rounded-xl bg-ugavole-yellow px-5 py-2.5 text-sm font-extrabold text-black transition-colors hover:bg-[#DCAE12]"
-              >
-                <PenLine className="w-4 h-4" />
-                Haber Paylaş
-              </Link>
-              <ThemeToggle />
-            </div>
-          </nav>
-        )}
+          <div className="flex items-center justify-between border-t border-ugavole-border pt-3">
+            <Link
+              href="/haber-yukle"
+              onClick={closeMobileMenu}
+              className="flex items-center gap-2 rounded-xl bg-ugavole-yellow px-5 py-2.5 text-sm font-extrabold text-black transition-colors hover:bg-[#DCAE12]"
+            >
+              <PenLine className="w-4 h-4" />
+              Haber Paylaş
+            </Link>
+            <ThemeToggle />
+          </div>
+        </nav>
       </div>
     </header>
   );

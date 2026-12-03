@@ -18,14 +18,15 @@ export const KKTC_CITIES: City[] = [
 export type WeatherData = {
   city: string;
   temp: number;
-  feels_like: number;
+  feels_like: number | null;
   description: string;
   icon: string;
   humidity: number;
   wind_speed: number;
   forecast: ForecastDay[];
   fetched_at: string;
-  source: "openweather" | "open-meteo";
+  valid_at: string;
+  source: "openweather" | "met-no";
 };
 
 export type ForecastDay = {
@@ -58,7 +59,7 @@ export async function fetchWeather(cityId: string): Promise<WeatherData> {
     const weather = await fetchWeatherOpenWeather(city, apiKey).catch(() => null);
     if (weather) return weather;
   }
-  return fetchWeatherOpenMeteo(city);
+  return fetchWeatherMetNorway(city);
 }
 
 async function fetchWeatherOpenWeather(city: City, apiKey: string): Promise<WeatherData> {
@@ -71,10 +72,18 @@ async function fetchWeatherOpenWeather(city: City, apiKey: string): Promise<Weat
 
   const current: OpenWeatherConditions = await nowResponse.json();
   const data: { list: OpenWeatherConditions[] } = await forecastResponse.json();
-  const today = cyprusDay();
+  const now = Date.now();
+  if (!isRecentWeatherTimestamp(current.dt * 1_000, now, 3 * 60)
+      || ![current.main.temp, current.main.feels_like, current.main.humidity, current.wind.speed].every(Number.isFinite)
+      || !current.weather?.[0]?.description || !current.weather[0].icon) {
+    throw new Error("OpenWeather gözlemi güncel değil");
+  }
+  const today = cyprusDay(new Date(now));
 
   const forecastMap = new Map<string, ForecastDay>();
   for (const item of data.list) {
+    if (![item.dt, item.main?.temp_min, item.main?.temp_max].every(Number.isFinite)
+        || !item.weather?.[0]?.description || !item.weather[0].icon) continue;
     const date = cyprusDay(new Date(item.dt * 1_000));
     if (date < today) continue;
     if (!forecastMap.has(date)) {
@@ -92,6 +101,8 @@ async function fetchWeatherOpenWeather(city: City, apiKey: string): Promise<Weat
     }
   }
 
+  if (!forecastMap.has(today)) throw new Error("Bugünkü OpenWeather tahmini yok");
+
   return {
     city: city.name,
     temp: Math.round(current.main.temp),
@@ -101,54 +112,115 @@ async function fetchWeatherOpenWeather(city: City, apiKey: string): Promise<Weat
     humidity: current.main.humidity,
     wind_speed: Math.round(current.wind.speed * 3.6),
     forecast: Array.from(forecastMap.values()).slice(0, 5),
-    fetched_at: new Date().toISOString(),
+    fetched_at: new Date(current.dt * 1_000).toISOString(),
+    valid_at: new Date(current.dt * 1_000).toISOString(),
     source: "openweather",
   };
 }
 
-async function fetchWeatherOpenMeteo(city: City): Promise<WeatherData> {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FNicosia&forecast_days=6`;
+const MET_REVALIDATE_SECONDS = 4 * 60 * 60;
 
-  const res = await fetchForecast(url);
-  if (!res.ok) throw new Error("Hava durumu verisi alınamadı");
+export type MetForecast = {
+  properties?: {
+    meta?: { updated_at?: string };
+    timeseries?: Array<{
+      time: string;
+      data: {
+        instant: { details: { air_temperature: number; relative_humidity: number; wind_speed: number } };
+        next_1_hours?: { summary?: { symbol_code?: string } };
+        next_6_hours?: { summary?: { symbol_code?: string } };
+        next_12_hours?: { summary?: { symbol_code?: string } };
+      };
+    }>;
+  };
+};
 
-  const data = await res.json();
-  const { current, daily } = data;
+function isRecentWeatherTimestamp(at: number, now: number, minutes: number, futureMinutes = 0) {
+  return Number.isFinite(at) && at <= now + futureMinutes * 60_000 && at >= now - minutes * 60_000;
+}
 
-  const wmoDesc = getWMODescription(current.weather_code);
+function metCondition(code = "") {
+  if (code.includes("thunder")) return { description: "Gök gürültülü sağanak", icon: "11d", priority: 6 };
+  if (code.includes("snow") || code.includes("sleet")) return { description: "Kar veya karla karışık yağmur", icon: "13d", priority: 5 };
+  if (code.includes("rain")) return { description: code.includes("showers") ? "Sağanak yağış" : "Yağmur", icon: "09d", priority: 4 };
+  if (code.includes("fog")) return { description: "Sisli", icon: "50d", priority: 3 };
+  if (code.startsWith("cloudy")) return { description: "Kapalı", icon: "04d", priority: 2 };
+  if (code.startsWith("partlycloudy") || code.startsWith("fair")) return { description: "Parçalı bulutlu", icon: "02d", priority: 1 };
+  if (code.startsWith("clearsky")) return { description: "Açık", icon: "01d", priority: 0 };
+  return { description: "Hava olayı belirtilmedi", icon: "03d", priority: -1 };
+}
 
-  const today = cyprusDay();
-  const forecast: ForecastDay[] = daily.time.map((date: string, i: number) => ({
-    date,
-    temp_min: Math.round(daily.temperature_2m_min[i]),
-    temp_max: Math.round(daily.temperature_2m_max[i]),
-    description: getWMODescription(daily.weather_code[i]).desc,
-    icon: getWMODescription(daily.weather_code[i]).icon,
-  })).filter((day: ForecastDay) => day.date >= today).slice(0, 5);
+export function parseMetForecast(city: City, report: MetForecast, at = new Date()): WeatherData {
+  const now = at.getTime();
+  const update = Date.parse(report?.properties?.meta?.updated_at ?? "");
+  if (!isRecentWeatherTimestamp(update, now, 14 * 60, 5)) {
+    throw new Error("MET Norway tahmin yayını güncel değil");
+  }
+
+  const steps = (report.properties?.timeseries ?? []).flatMap((step) => {
+    const timestamp = Date.parse(step?.time ?? "");
+    const values = step?.data?.instant?.details;
+    if (!Number.isFinite(timestamp) || !values
+        || ![values.air_temperature, values.relative_humidity, values.wind_speed].every(Number.isFinite)) return [];
+    const summary = (
+      step.data.next_1_hours?.summary ??
+      step.data.next_6_hours?.summary ??
+      step.data.next_12_hours?.summary
+    );
+    return [{
+      timestamp,
+      date: cyprusDay(new Date(timestamp)),
+      values,
+      condition: metCondition(summary?.symbol_code),
+    }];
+  }).sort((a, b) => a.timestamp - b.timestamp);
+
+  const today = cyprusDay(at);
+  const nearNow = steps.filter((step) =>
+    step.date === today && isRecentWeatherTimestamp(step.timestamp, now, 70, 65)
+  );
+  const closest = nearNow.filter((step) => step.timestamp <= now).at(-1) ?? nearNow[0];
+  if (!closest) throw new Error("Bugün için geçerli saatlik model tahmini yok");
+
+  const forecast = new Map<string, ForecastDay & { priority: number }>();
+  for (const step of steps) {
+    if (step.date < today) continue;
+    const temp = Math.round(step.values.air_temperature);
+    const day = forecast.get(step.date);
+    const { description, icon, priority } = step.condition;
+    if (!day) {
+      forecast.set(step.date, { date: step.date, temp_min: temp, temp_max: temp, description, icon, priority });
+    } else {
+      day.temp_min = Math.min(day.temp_min, temp);
+      day.temp_max = Math.max(day.temp_max, temp);
+      if (priority > day.priority) Object.assign(day, { description, icon, priority });
+    }
+  }
 
   return {
     city: city.name,
-    temp: Math.round(current.temperature_2m),
-    feels_like: Math.round(current.apparent_temperature),
-    description: wmoDesc.desc,
-    icon: wmoDesc.icon,
-    humidity: current.relative_humidity_2m,
-    wind_speed: Math.round(current.wind_speed_10m),
-    forecast,
-    fetched_at: new Date().toISOString(),
-    source: "open-meteo",
+    temp: Math.round(closest.values.air_temperature),
+    feels_like: null,
+    description: closest.condition.description,
+    icon: closest.condition.icon,
+    humidity: Math.round(closest.values.relative_humidity),
+    wind_speed: Math.round(closest.values.wind_speed * 3.6),
+    forecast: Array.from(forecast.values(), ({ date, temp_min, temp_max, description, icon }) =>
+      ({ date, temp_min, temp_max, description, icon })).slice(0, 5),
+    fetched_at: new Date(update).toISOString(),
+    valid_at: new Date(closest.timestamp).toISOString(),
+    source: "met-no",
   };
 }
 
-function getWMODescription(code: number): { desc: string; icon: string } {
-  if (code === 0) return { desc: "Açık", icon: "01d" };
-  if (code <= 2) return { desc: "Az bulutlu", icon: "02d" };
-  if (code === 3) return { desc: "Kapalı", icon: "04d" };
-  if (code <= 49) return { desc: "Sisli", icon: "50d" };
-  if (code <= 59) return { desc: "Çiseleyen yağmur", icon: "09d" };
-  if (code <= 69) return { desc: "Yağmurlu", icon: "10d" };
-  if (code <= 79) return { desc: "Karlı", icon: "13d" };
-  if (code <= 82) return { desc: "Sağanak yağış", icon: "09d" };
-  if (code <= 99) return { desc: "Fırtınalı", icon: "11d" };
-  return { desc: "Değişken", icon: "03d" };
+async function fetchWeatherMetNorway(city: City): Promise<WeatherData> {
+  const query = new URLSearchParams({ lat: city.lat.toFixed(4), lon: city.lon.toFixed(4) });
+  const response = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?${query}`, {
+    headers: { "User-Agent": "Ugavole/1.0 https://ugavole.com/iletisim", Accept: "application/json" },
+    next: { revalidate: MET_REVALIDATE_SECONDS },
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (!response.ok) throw new Error(`MET Norway yanıtı: ${response.status}`);
+  if (response.status === 203) console.warn("MET Norway hava tahmini API sürümü kullanımdan kaldırılıyor");
+  return parseMetForecast(city, await response.json());
 }

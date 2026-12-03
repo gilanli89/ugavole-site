@@ -78,8 +78,7 @@ async function fetchBulletin(url: string) {
   return parseExchangeBulletin(await response.text());
 }
 
-async function fetchOfficialBulletin() {
-  const today = cyprusDay();
+async function fetchOfficialBulletin(today: string) {
   const current = await fetchBulletin(EXCHANGE_FEED_URL)
     .catch(() => fetchBulletin(MIRROR_FEED_URL))
     .catch(() => null);
@@ -93,8 +92,12 @@ async function fetchOfficialBulletin() {
 }
 
 // Cache the validated bulletin so an invalid upstream response cannot replace it.
-export const fetchExchangeBulletin = unstable_cache(
+const loadExchangeBulletin = unstable_cache(
   fetchOfficialBulletin,
-  ["kktcmb-daily-fx-bulletin"],
+  ["kktcmb-daily-fx-bulletin-by-cyprus-day"],
   { revalidate: EXCHANGE_REFRESH_SECONDS },
 );
+
+export function fetchExchangeBulletin(day = cyprusDay()) {
+  return loadExchangeBulletin(day);
+}

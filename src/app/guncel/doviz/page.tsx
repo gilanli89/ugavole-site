@@ -4,7 +4,7 @@ import Link from "next/link";
 import RefreshGuncel from "@/components/widgets/RefreshGuncel";
 import { fetchExchangeBulletin } from "@/lib/api/exchange";
 import { CURRENCY_FLAGS, EXCHANGE_SOURCE, EXCHANGE_SOURCE_URL, formatExchangeValidity } from "@/lib/exchange";
-import { EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
+import { cyprusDay, EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -20,20 +20,28 @@ const rateFormat = new Intl.NumberFormat("tr-TR", {
 
 export default async function DovizPage() {
   await connection();
-  const bulletin = await fetchExchangeBulletin().catch(() => null);
+  const today = cyprusDay();
+  const bulletin = await fetchExchangeBulletin(today).catch(() => null);
+  const current = bulletin && bulletin.valid_from <= today && today <= bulletin.valid_through;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <RefreshGuncel seconds={EXCHANGE_REFRESH_SECONDS} />
+      <RefreshGuncel seconds={EXCHANGE_REFRESH_SECONDS} day={today} />
       <h1 className="text-2xl font-bold text-ugavole-text">KKTC Döviz Kurları</h1>
       <p className="mt-2 text-sm text-ugavole-muted">
         Dolar, euro ve sterlin başta olmak üzere KKTC Merkez Bankası’nın yayımladığı resmî döviz alış ve satış kurları.
         Tablodaki tutarlar Türk lirası (TL) cinsindendir.
       </p>
       <div className="mb-5 mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ugavole-muted">
-        {bulletin && <span>Geçerlilik: <strong>{formatExchangeValidity(bulletin)}</strong> · Bülten {bulletin.bulletin_number}</span>}
+        {bulletin && <span>Geçerlilik: <strong>{formatExchangeValidity(bulletin)}</strong> · Bülten {bulletin.bulletin_number} · Kıbrıs yerel tarihi</span>}
         <a href={EXCHANGE_SOURCE_URL} className="font-semibold underline underline-offset-2">{EXCHANGE_SOURCE}</a>
       </div>
+
+      {bulletin && !current && (
+        <p role="status" className="mb-4 rounded-xl border border-ugavole-border bg-ugavole-surface-2 p-4 text-sm text-ugavole-text">
+          Bugün için geçerli yeni bülten doğrulanamadı. Aşağıda yalnız son alınan bülten var; değerler bugünün kuru olarak okunmamalı.
+        </p>
+      )}
 
       {bulletin ? (
         <div className="overflow-hidden rounded-2xl border border-ugavole-border bg-ugavole-surface shadow-sm">
@@ -78,7 +86,7 @@ export default async function DovizPage() {
           Tablodaki resmî kurlar bankaların veya döviz bürolarının işlem fiyatlarından farklı olabilir.
         </p>
         <p>Tablo yeni bülten yayımlandığında güncellenir. Hafta sonu ve tatillerde bankanın belirttiği geçerlilik aralığını esas alın.</p>
-        <Link href="/kategori/ekonomi" className="inline-block font-semibold underline underline-offset-2">Kıbrıs ekonomi haberleri</Link>
+        <p><Link href="/kategori/ekonomi" className="font-semibold underline underline-offset-2">Kıbrıs ekonomi haberleri</Link> · <Link href="/guncel/hava-durumu" className="font-semibold underline underline-offset-2">Kıbrıs hava durumu</Link> · <Link href="/guncel/eczaneler" className="font-semibold underline underline-offset-2">Nöbetçi eczaneler</Link></p>
       </section>
     </div>
   );

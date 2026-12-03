@@ -31,7 +31,7 @@ export default function WeatherWidget() {
     <div className="bg-gradient-to-br from-sky-500 to-blue-700 text-white rounded-2xl p-4 shadow-lg">
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-bold text-sm uppercase tracking-wider opacity-80">Hava Durumu</h2>
-        <a href="/hava-durumu" className="text-xs opacity-70 hover:opacity-100 underline">
+        <a href="/guncel/hava-durumu" className="text-xs opacity-70 hover:opacity-100 underline">
           Tümü →
         </a>
       </div>
@@ -65,7 +65,7 @@ export default function WeatherWidget() {
             <div>
               <div className="flex items-baseline gap-2">
                 <span className="text-5xl font-bold">{weather.temp}°</span>
-                <span className="text-sm opacity-80">Hissedilen {weather.feels_like}°</span>
+                <span className="text-sm opacity-80">{weather.source === "met-no" ? "Model tahmini" : "Son gözlem"}</span>
               </div>
               <p className="text-sm capitalize mt-1">{weather.description}</p>
               <div className="flex items-center gap-1 mt-1 opacity-70">
@@ -86,10 +86,10 @@ export default function WeatherWidget() {
               <Wind className="w-3.5 h-3.5" />
               <span>{weather.wind_speed} km/sa</span>
             </div>
-            <div className="flex items-center gap-1">
+            {weather.feels_like !== null && <div className="flex items-center gap-1">
               <Thermometer className="w-3.5 h-3.5" />
               <span>Hissedilen {weather.feels_like}°</span>
-            </div>
+            </div>}
           </div>
 
           {/* 5 günlük tahmin */}

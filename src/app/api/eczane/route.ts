@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { scrapePharmacies } from "@/lib/api/pharmacy";
+import { getPharmacySnapshot } from "@/lib/api/pharmacy";
 import type { Pharmacy } from "@/lib/api/pharmacy";
 import { cyprusDay } from "@/lib/guncel";
 
@@ -10,11 +10,7 @@ export async function GET() {
   const headers = { "Cache-Control": "no-store" };
 
   try {
-    const pharmacies = await scrapePharmacies(today);
-    return NextResponse.json(
-      { pharmacies, date: today, source: "kteb.org" },
-      { headers }
-    );
+    return NextResponse.json(await getPharmacySnapshot(today), { headers });
   } catch (err) {
     console.error("Eczane scraping hatası:", err);
     return NextResponse.json(

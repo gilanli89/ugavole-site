@@ -16,6 +16,7 @@ export type PharmacyResponse = {
   pharmacies: Pharmacy[];
   date: string;
   source?: string;
+  checked_at?: string;
 };
 
 function normalizeDistrict(raw: string): string {
@@ -123,9 +124,17 @@ const loadPharmacies = unstable_cache(async (day: string) => {
   if (!response.ok) throw new Error(`KTEB yanıtı: ${response.status}`);
   const pharmacies = parsePharmacies(await response.text(), day);
   if (pharmacies.length === 0) throw new Error(`KTEB ${day} için nöbet listesi sunmadı`);
-  return pharmacies;
-}, ["kteb-pharmacies-by-cyprus-day"], { revalidate: PHARMACY_REFRESH_SECONDS });
+  return { pharmacies, date: day, source: "kteb.org", checked_at: new Date().toISOString() };
+}, ["kteb-pharmacy-snapshot-by-cyprus-day"], { revalidate: PHARMACY_REFRESH_SECONDS });
 
-export function scrapePharmacies(day = cyprusDay()): Promise<Pharmacy[]> {
-  return loadPharmacies(day);
+export async function getPharmacySnapshot(day = cyprusDay()): Promise<PharmacyResponse> {
+  const snapshot = await loadPharmacies(day);
+  if (Date.now() - Date.parse(snapshot.checked_at) > PHARMACY_REFRESH_SECONDS * 6_000) {
+    throw new Error("KTEB nöbet listesi yakın zamanda doğrulanamadı");
+  }
+  return snapshot;
+}
+
+export async function scrapePharmacies(day = cyprusDay()): Promise<Pharmacy[]> {
+  return (await getPharmacySnapshot(day)).pharmacies;
 }
