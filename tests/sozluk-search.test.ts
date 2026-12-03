@@ -74,13 +74,16 @@ test("meaning-question searches match the actual headword without recording a sp
   }
 });
 
-test("twelve new dictionary entries retain separate unique canonical anchors", () => {
+test("newly sourced dictionary entries retain separate unique canonical anchors", () => {
   const keys = new Set(sozlukData.map(sozlukEntrySlug));
-  const newTerms = ["anavador", "angoni", "avaraci", "cizi", "genabla", "iskalosa", "kocan", "monobadi", "talvar", "golan", "peki", "pekilemek"];
+  const newTerms = ["anavador", "angoni", "avaraci", "cizi", "genabla", "iskalosa", "kocan", "monobadi", "talvar", "golan", "peki", "pekilemek", "luvana"];
   for (const term of newTerms) {
     assert(keys.has(term), term);
     assert.equal(sozlukData.filter((entry) => sozlukEntrySlug(entry) === term).length, 1);
   }
+  const snail = sozlukData.find((word) => word.kibrisca === "Garavulli");
+  assert(snail && matchesSozlukQuery(snail, "Garavolli ne demek?"));
+  assert(!keys.has("garavolli"));
   const spice = sozlukData.find((word) => word.kibrisca === "Garacocco");
   assert(spice?.anlam.includes("çörek otu"));
 });

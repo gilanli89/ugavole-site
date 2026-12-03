@@ -123,7 +123,7 @@ export const sozlukData: SozlukEntry[] = [
   { id: 92, kibrisca: "Gave",            anlam: "Kahve",                                        cumle: "Gave içmeden yola çıkılmaz",                         kategori: "yemek",      emoji: "☕", zorluk: "kolay" },
   { id: 93, kibrisca: "Gavro",           anlam: "Yengeç veya İngiliz anahtarı",                 cumle: "Gavroyu ver de boruyu sıkayım",                      kategori: "alet",       emoji: "🔧", zorluk: "zor"   },
   { id: 94, kibrisca: "Gabal",           anlam: "Durmaksızın, sürekli",                         cumle: "Gabal konuşuyor dinleyen yok",                       kategori: "günlük",     emoji: "⏩", zorluk: "orta"  },
-  { id: 95, kibrisca: "Garavulli",       anlam: "Salyangoz",                                    cumle: "Garavulli yağmur yağınca çıkar",                     kategori: "doğa",       emoji: "🐌", zorluk: "kolay" },
+  { id: 95, kibrisca: "Garavulli", aliases: ["Garavolli"], anlam: "Salyangoz",                                    cumle: "Garavulli yağmur yağınca çıkar",                     kategori: "doğa",       emoji: "🐌", zorluk: "kolay" },
   { id: 96, kibrisca: "Gatsavida",       anlam: "Tornavida",                                    cumle: "Gatsavida nereye koydum bir türlü bulamıyorum",      kategori: "alet",       emoji: "🪛", zorluk: "kolay" },
   { id: 97, kibrisca: "Gapbella",        anlam: "Bere, takke",                                  cumle: "Gapbellani tak soğuk var",                           kategori: "günlük",     emoji: "🧢", zorluk: "kolay" },
   { id: 98, kibrisca: "Gatsot",          anlam: "Cimri, pinti",                                 cumle: "O gatsot bir kuruş harcamaz",                        kategori: "argo",       emoji: "💰", zorluk: "kolay" },
@@ -312,6 +312,7 @@ export const sozlukData: SozlukEntry[] = [
   { id: 244, kibrisca: "Golan", anlam: "Belden bağlanan kemer", cumle: "Golanı bir delik daha sıkıp yola çıktı.", kategori: "günlük", emoji: "👖", zorluk: "orta", references: [{ label: "Kuzey Kıbrıs Türkçesi kelime karşılıkları (PDF)", url: "https://www.altayli.net/wp-content/uploads/2016/10/KUZEY-KIBRIS-T%C3%9CRK-CUMHUR%C4%B0YET%C4%B0.pdf#page=20" }] },
   { id: 245, kibrisca: "Peki", anlam: "Kapıyı kapalı tutan kilit", cumle: "Pekiyi değiştirince yeni anahtar yaptırdık.", kategori: "alet", emoji: "🔒", zorluk: "orta", references: [{ label: "Kuzey Kıbrıs Türkçesi kelime karşılıkları (PDF)", url: "https://www.altayli.net/wp-content/uploads/2016/10/KUZEY-KIBRIS-T%C3%9CRK-CUMHUR%C4%B0YET%C4%B0.pdf#page=20" }] },
   { id: 246, kibrisca: "Pekilemek", anlam: "Bir kapıyı kilitlemek", cumle: "Herkes çıktıysa dükkânın kapısını pekile.", kategori: "günlük", emoji: "🔑", zorluk: "orta", references: [{ label: "Kuzey Kıbrıs Türkçesi kelime karşılıkları (PDF)", url: "https://www.altayli.net/wp-content/uploads/2016/10/KUZEY-KIBRIS-T%C3%9CRK-CUMHUR%C4%B0YET%C4%B0.pdf#page=20" }] },
+  { id: 247, kibrisca: "Luvana", anlam: "Kıbrıs’ta çorbası yapılan bir baklagil", cumle: "Luvana çorbasını pişirip sofraya limonla getirdik.", kategori: "yemek", emoji: "🥣", zorluk: "zor" },
 ];
 
 export const kategoriler = [
