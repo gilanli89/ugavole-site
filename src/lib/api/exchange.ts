@@ -75,7 +75,8 @@ async function fetchBulletin(url: string) {
     signal: AbortSignal.timeout(5_000),
   });
   if (!response.ok) throw new Error(`KKTCMB kur bülteni HTTP ${response.status}`);
-  return parseExchangeBulletin(await response.text());
+  const bulletin = parseExchangeBulletin(await response.text());
+  return { ...bulletin, checked_at: new Date().toISOString() };
 }
 
 async function fetchOfficialBulletin(today: string) {
@@ -94,7 +95,7 @@ async function fetchOfficialBulletin(today: string) {
 // Cache the validated bulletin so an invalid upstream response cannot replace it.
 const loadExchangeBulletin = unstable_cache(
   fetchOfficialBulletin,
-  ["kktcmb-daily-fx-bulletin-by-cyprus-day"],
+  ["kktcmb-daily-fx-bulletin-by-cyprus-day-v2"],
   { revalidate: EXCHANGE_REFRESH_SECONDS },
 );
 

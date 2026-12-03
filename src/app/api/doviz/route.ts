@@ -9,7 +9,7 @@ export async function GET() {
     return NextResponse.json(
       {
         ...bulletin,
-        fetched_at: new Date().toISOString(),
+        fetched_at: bulletin.checked_at,
         source: "mb.gov.ct.tr",
         source_url: EXCHANGE_SOURCE_URL,
       },
