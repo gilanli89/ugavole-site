@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Send, ShieldCheck } from "lucide-react";
 import TurnstileWidget from "@/components/security/TurnstileWidget";
 import { kategoriler, type Kategori } from "@/lib/sozluk-data";
+import { isPendingDictionaryReceipt } from "@/lib/dictionary/receipt";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const SUBMISSIONS_READY =
@@ -59,11 +60,11 @@ export default function SozlukSubmissionForm() {
       });
       const result = (await response.json()) as { error?: string };
 
-      if (!response.ok) {
+      if (!isPendingDictionaryReceipt(response.status, result)) {
         setTurnstileToken("");
         setTurnstileResetKey((value) => value + 1);
         setStatus("error");
-        setError(result.error ?? "Kelime önerisi alınamadı. Lütfen tekrar deneyin.");
+        setError(typeof result?.error === "string" ? result.error : "Kelime önerisinin kaydı doğrulanamadı. Lütfen tekrar deneyin.");
         return;
       }
 
@@ -73,6 +74,8 @@ export default function SozlukSubmissionForm() {
       setTurnstileResetKey((value) => value + 1);
       setStatus("success");
     } catch {
+      setTurnstileToken("");
+      setTurnstileResetKey((value) => value + 1);
       setStatus("error");
       setError("Kelime öneri sistemine ulaşılamadı. Lütfen tekrar deneyin.");
     }
@@ -80,9 +83,9 @@ export default function SozlukSubmissionForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-emerald-300/60 bg-emerald-50 p-6 text-center dark:border-emerald-900 dark:bg-emerald-950/30">
+      <div role="status" className="rounded-2xl border border-emerald-300/60 bg-emerald-50 p-6 text-center dark:border-emerald-900 dark:bg-emerald-950/30">
         <CheckCircle2 className="mx-auto mb-3 h-11 w-11 text-emerald-600" />
-        <h3 className="text-lg font-black text-emerald-950 dark:text-emerald-100">Kelimen taslağa alındı</h3>
+        <h3 className="text-lg font-black text-emerald-950 dark:text-emerald-100">Önerin editör incelemesine alındı</h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-emerald-800 dark:text-emerald-200">
           Ugavole editörü öneriyi kontrol edecek. Yalnız onaylanan kelimeler sözlükte yayınlanır.
         </p>
@@ -194,7 +197,7 @@ export default function SozlukSubmissionForm() {
 
       <div className="flex items-start gap-2 rounded-xl border border-ugavole-yellow/40 bg-ugavole-yellow/10 p-3 text-xs leading-5 text-ugavole-body">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-ugavole-yellow-dark" />
-        Her öneri önce taslak kuyruğuna düşer; admin onayı olmadan sözlükte görünmez.
+        Öneriler otomatik yayımlanmaz. Editör anlamı ve kullanımı kontrol edip onaylarsa sözlükte görünür.
       </div>
 
       {SUBMISSIONS_READY ? (

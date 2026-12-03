@@ -197,6 +197,11 @@ export default function SozlukExplorer({ entries, featured, children }: { entrie
     function revealFragment() {
       const id = window.location.hash.slice(1);
       if (id === "sozluk-rehberi" && guideRef.current) guideRef.current.open = true;
+      if (id === "kelime-oner") {
+        setShowSubmission(true);
+        document.getElementById("oneri-basligi")?.focus();
+        return;
+      }
       if (id !== "kesfet" && !id.startsWith("kelime-")) return;
       if (id === "kesfet" || !document.getElementById(id)) resetFilters();
       cancelAnimationFrame(frame);
@@ -247,10 +252,10 @@ export default function SozlukExplorer({ entries, featured, children }: { entrie
           </form>
           <div className={styles.introLinks}>
             <a href="#sozluk-rehberi" onClick={openGuide}><BookOpen size={15} aria-hidden="true" /> Kullanım rehberi</a>
-            <button type="button" aria-expanded={showSubmission} onClick={() => {
+            <button type="button" aria-expanded={showSubmission} aria-controls="kelime-oner" onClick={() => {
               setShowSubmission(true);
               if (showSubmission) document.getElementById("oneri-basligi")?.focus();
-            }}><Plus size={16} aria-hidden="true" /> Kelime öner</button>
+            }}><Plus size={16} aria-hidden="true" /> Eksik kelime öner</button>
           </div>
         </header>
         <div className={hasFilters ? styles.filteredDiscovery : undefined}>
@@ -294,11 +299,14 @@ export default function SozlukExplorer({ entries, featured, children }: { entrie
       </details>
 
       {showSubmission && (
-        <section className="mb-6 rounded-xl border border-ugavole-border bg-ugavole-surface p-5" aria-labelledby="oneri-basligi">
+        <section id="kelime-oner" className="mb-6 scroll-mt-28 rounded-xl border border-ugavole-border bg-ugavole-surface p-5" aria-labelledby="oneri-basligi">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 id="oneri-basligi" tabIndex={-1} className="scroll-mt-24 font-editorial text-3xl text-ugavole-text">Sözlüğe kelime öner</h2>
             <button type="button" onClick={() => { setShowSubmission(false); inputRef.current?.focus(); }} className="p-2 text-sm font-bold">Kapat</button>
           </div>
+          <p className="mb-4 text-sm leading-6 text-ugavole-body">
+            Kıbrıs Türkçesinde duyduğun bir kelimeyi, anlamını ve varsa örnek cümleni ekle. İsim veya e-posta istemiyoruz.
+          </p>
           <SozlukSubmissionForm />
         </section>
       )}

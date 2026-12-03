@@ -74,6 +74,7 @@ export default async function WordPage({ params }: Props) {
         <nav aria-label="Sözlükte başka kelimeler" className="mt-7 flex flex-wrap gap-x-5 gap-y-3 border-t border-ugavole-border pt-5">
           <Link href={`/sozluk#kelime-${slug}`} className={link}>Sözlükte bu maddeyi göster</Link>
           <Link href={`/sozluk/${detail.related}`} className={link}>{wordDetails[detail.related].name} ne demek?</Link>
+          <Link href="/sozluk#kelime-oner" className={link}>Eksik kelime öner</Link>
         </nav>
       </article>
     </div>
