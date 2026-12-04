@@ -423,10 +423,11 @@
       "startsAt": "21:00",
       "description": "Rap sanatçısı Anıl Piyancı, Berlin Hall sahnesine çıkıyor. Etkinliğe giriş 18 yaş ve üzeri izleyicilere açık.",
       "source": {
-        "name": "Gişe Kıbrıs",
-        "url": "https://www.gisekibris.com/en/etkinlikler/anil-piyanci-x-berlin"
+        "name": "OsdoYuro afişli etkinlik kaydı",
+        "url": "https://osdoyuro.com/tr/events/anil-piyanci-berlin-hall"
       },
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-04",
+      "scheduleNote": "İlan edilen saat 21.00. Gişe Kıbrıs sayfası açılmıyor. Gitmeden önce programı Berlin Hall’dan teyit edin."
     },
     {
       "id": "amala-hangout-lefkosa-2026",
@@ -699,6 +700,77 @@
         "url": "https://genclikfederasyonu.org/tr/etkinlikler/71"
       },
       "verifiedOn": "2026-12-03"
+    },
+    {
+      "id": "ael-apollon-limasol-derbisi-2026-12-06",
+      "region": "south",
+      "title": "AEL–Apollon Limasol derbisi",
+      "category": "Futbol",
+      "location": "Limasol",
+      "venue": "Alphamega Stadyumu",
+      "startsOn": "2026-12-06",
+      "startsAt": "19:00",
+      "scheduleNote": "Başlama 19.00, Türkiye saatiyle 20.00.",
+      "description": "Kıbrıs Birinci Ligi’nin 13. haftasında Limasol’un iki takımı Alphamega Stadyumu’nda karşılaşıyor.",
+      "source": {
+        "name": "Kıbrıs Futbol Federasyonu",
+        "url": "https://cfa.com.cy/Gr/news/53760"
+      },
+      "verifiedOn": "2026-12-04",
+      "articleSlug": "ael-apollon-limasol-derbisi-6-aralik-2026"
+    },
+    {
+      "id": "shirvanna-goc-defilesi-ikinci-seans-girne-2026",
+      "region": "north",
+      "title": "Shirvanna Göç Defilesi, ikinci seans",
+      "category": "Moda",
+      "location": "Girne",
+      "venue": "kolektif",
+      "startsOn": "2026-12-12",
+      "startsAt": "19:00",
+      "scheduleNote": "Kapı açılışı 18.00, defile 19.00.",
+      "description": "Kıbrıslı Türk tasarımcı Mert Özyürekliler’in göç temalı koleksiyonu ikinci seansta kolektif’in kapalı salonunda podyuma çıkacak.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/goc-shirvanna-fashion-show-2"
+      },
+      "verifiedOn": "2026-12-04",
+      "articleSlug": "shirvanna-goc-defilesi-girne-2026"
+    },
+    {
+      "id": "strovolos-noel-festivali-12-13-aralik-2026",
+      "region": "south",
+      "title": "Strovolos Noel Festivali",
+      "category": "Pazar ve festival",
+      "location": "Strovolos, Lefkoşa",
+      "venue": "Akropolis Parkı",
+      "startsOn": "2026-12-12",
+      "endsOn": "2026-12-13",
+      "scheduleNote": "Her iki gün 11.00–21.00.",
+      "description": "Akropolis Parkı’ndaki festivalde Noel pazarı, çocuk gösterileri ve iki öğleden sonra canlı müzik eşliğinde mahalle turu yapan bir otobüs var.",
+      "source": {
+        "name": "Strovolos Belediyesi",
+        "url": "https://www.strovolos.org.cy/christougenniatiko-festival-sto-parko-akropolis-stis-12-13-12-26-gemato-me-ti-mageia-ton-christougennon/"
+      },
+      "verifiedOn": "2026-12-04"
+    },
+    {
+      "id": "nimac-who-owns-the-pedestals-lefkosa-2026",
+      "region": "south",
+      "title": "Who Owns the Pedestals",
+      "category": "Sergi",
+      "location": "Lefkoşa",
+      "venue": "NiMAC, 19 Palias Ilektrikis",
+      "startsOn": "2026-12-04",
+      "endsOn": "2027-05-30",
+      "scheduleNote": "Açılış 4 Aralık 19.00. Çarşamba–cumartesi 10.00–20.00, pazar 10.00–18.00.",
+      "description": "Elena Stylianou’nun küratörlüğündeki sergi, 15 sanatçının çalışmalarıyla heykel kaidesi, kamusal hafıza ve görünürlük ilişkisini ele alıyor.",
+      "source": {
+        "name": "NiMAC",
+        "url": "https://nimac.org.cy/who-owns-the-pedestals/"
+      },
+      "articleSlug": "nimac-who-owns-the-pedestals-lefkosa-2026",
+      "verifiedOn": "2026-12-04"
     }
   ]
 }
