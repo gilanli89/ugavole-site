@@ -771,6 +771,43 @@
       },
       "articleSlug": "nimac-who-owns-the-pedestals-lefkosa-2026",
       "verifiedOn": "2026-12-04"
+    },
+    {
+      "id": "baf-kosu-grand-prix-2026",
+      "region": "south",
+      "title": "Cyprus Road Races Grand Prix: Baf",
+      "category": "Spor",
+      "location": "Baf",
+      "venue": "Baf Kalesi Meydanı, Kato Baf limanı",
+      "startsOn": "2026-12-06",
+      "startsAt": "08:30",
+      "scheduleNote": "Yarı maraton 08.30, 10 km 09.20, 5 km 09.35, çocuk ve aile koşuları 11.00.",
+      "description": "Serinin son etabı Baf Kalesi önünde başlıyor ve bitiyor. Federasyon yarı maraton ve 10 km parkurunda değişiklik duyurdu.",
+      "source": {
+        "name": "Kıbrıs Atletizm Federasyonu (KOEAS)",
+        "url": "https://koeas.org.cy/anakoinwseis/peftei-i-avlaia-sto-cyprus-road-races-grand-prix-stin-pafo-6-12/"
+      },
+      "verifiedOn": "2026-12-05",
+      "articleSlug": "baf-kosu-grand-prix-6-aralik-2026"
+    },
+    {
+      "id": "bellapais-kadinlar-fotograf-sergisi-2026",
+      "region": "north",
+      "title": "Zamanı Üzerinde Taşıyan Kadınlar",
+      "category": "Fotoğraf sergisi",
+      "location": "Beylerbeyi, Girne",
+      "venue": "Bellapais Manastırı",
+      "startsOn": "2026-12-10",
+      "endsOn": "2027-01-10",
+      "startsAt": "17:00",
+      "scheduleNote": "Açılış 10 Aralık 17.00’de. Sergiye özel günlük ziyaret saatleri açıklanmadı.",
+      "description": "Ahu Akbaş ile Ayhatun Ateşin’in farklı coğrafyalardaki seyahatlerinden seçilen 55 kadın portresi.",
+      "source": {
+        "name": "Türk Ajansı Kıbrıs",
+        "url": "https://tak.gov.ct.tr/public/haber-detay/zamani-uzerinde-tasiyan-kadinlar-fotograf-sergisi-bellapais-manastirinda-aciliyor-05-12-2026"
+      },
+      "verifiedOn": "2026-12-05",
+      "articleSlug": "bellapais-kadinlar-fotograf-sergisi-2026"
     }
   ]
 }
