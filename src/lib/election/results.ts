@@ -32,6 +32,8 @@ export function officialUrl(value: unknown): string | null {
 const REVIEWED_YSK_BRIEFINGS = new Set([
   "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
   "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16032",
+  "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16034",
+  "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16036",
 ]);
 
 function record(value: unknown): Record<string, unknown> | null {
