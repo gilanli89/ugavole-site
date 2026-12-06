@@ -746,13 +746,14 @@
       "venue": "Akropolis Parkı",
       "startsOn": "2026-12-12",
       "endsOn": "2026-12-13",
-      "scheduleNote": "Her iki gün 11.00–21.00.",
+      "scheduleNote": "Her iki gün 11.00–21.00. Müzikli otobüs 15.00–19.00.",
       "description": "Akropolis Parkı’ndaki festivalde Noel pazarı, çocuk gösterileri ve iki öğleden sonra canlı müzik eşliğinde mahalle turu yapan bir otobüs var.",
       "source": {
         "name": "Strovolos Belediyesi",
         "url": "https://www.strovolos.org.cy/christougenniatiko-festival-sto-parko-akropolis-stis-12-13-12-26-gemato-me-ti-mageia-ton-christougennon/"
       },
-      "verifiedOn": "2026-12-04"
+      "verifiedOn": "2026-12-06",
+      "articleSlug": "strovolos-noel-otobusu-2026"
     },
     {
       "id": "nimac-who-owns-the-pedestals-lefkosa-2026",
@@ -808,6 +809,112 @@
       },
       "verifiedOn": "2026-12-05",
       "articleSlug": "bellapais-kadinlar-fotograf-sergisi-2026"
+    },
+    {
+      "id": "magusa-dogan-aksa-super-lig-2026-12-07",
+      "region": "north",
+      "title": "Mağusa Türk Gücü–Doğan Türk Birliği",
+      "category": "Spor",
+      "location": "Gazimağusa",
+      "venue": "Dr. Fazıl Küçük Stadı",
+      "startsOn": "2026-12-07",
+      "startsAt": "19:00",
+      "description": "13. haftada bir puan aralıklı iki yenilgisiz takım Gazimağusa’da karşılaşıyor.",
+      "source": {
+        "name": "Kıbrıs Türk Futbol Federasyonu",
+        "url": "https://ktff.org/maclar/25417"
+      },
+      "verifiedOn": "2026-12-06",
+      "articleSlug": "magusa-turk-gucu-dogan-turk-birligi-7-aralik-2026",
+      "scheduleNote": "Kıbrıs’ta 19.00, Türkiye’de 20.00. BRT-2 canlı yayın duyurdu."
+    },
+    {
+      "id": "cyso-film-muzigi-baf-2026-12-10",
+      "region": "south",
+      "title": "Cinematic Music: Baf",
+      "category": "Konser",
+      "location": "Baf",
+      "venue": "Markideio Belediye Tiyatrosu",
+      "startsOn": "2026-12-10",
+      "startsAt": "20:30",
+      "description": "Kıbrıs Senfoni Orkestrası, Nino Rota ve Nikos Kypourgos’un film müziği repertuvarını çalıyor.",
+      "source": {
+        "name": "Kıbrıs Senfoni Orkestrası · Baf bileti",
+        "url": "https://cyso.interticket.com/program/kinimatographiki-moysiki-cinematic-music-3451/7494?lang=en"
+      },
+      "verifiedOn": "2026-12-06",
+      "articleSlug": "baf-lefkosa-film-muzigi-konserleri-2026",
+      "scheduleNote": "Gişe 19.00’da açılıyor."
+    },
+    {
+      "id": "cyso-film-muzigi-lefkosa-2026-12-11",
+      "region": "south",
+      "title": "Cinematic Music: Lefkoşa",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Pallas Tiyatrosu, Baf Kapısı",
+      "startsOn": "2026-12-11",
+      "startsAt": "20:30",
+      "description": "Film müziği programının ikinci konseri Lefkoşa’da. Orkestrayı Yiannis Protopapas yönetiyor.",
+      "source": {
+        "name": "Kıbrıs Senfoni Orkestrası · Lefkoşa bileti",
+        "url": "https://cyso.interticket.com/program/kinimatographiki-moysiki-cinematic-music-3452/7495?lang=en"
+      },
+      "verifiedOn": "2026-12-06",
+      "articleSlug": "baf-lefkosa-film-muzigi-konserleri-2026",
+      "scheduleNote": "Gişe 19.00’da açılıyor."
+    },
+    {
+      "id": "alkinoos-ioannidis-lefkosa-12-aralik-2026",
+      "region": "south",
+      "title": "Alkinoos Ioannidis ve Kıbrıs Üniversitesi Müzik Akademisi",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu",
+      "startsOn": "2026-12-12",
+      "startsAt": "20:00",
+      "description": "Alkinoos Ioannidis, Kıbrıs Üniversitesi Müzik Akademisi ile sahne alıyor.",
+      "source": {
+        "name": "Konser müzisyeni · etkinlik bilgileri",
+        "url": "https://violin.cy/event/alkinoos-ioannidis-university-of-cyprus-music-academy-concert/"
+      },
+      "verifiedOn": "2026-12-06"
+    },
+    {
+      "id": "strovolos-muzikli-noel-otobusu-2026-12-06",
+      "region": "south",
+      "title": "Strovolos’un Müzikli Noel Otobüsü",
+      "category": "Aile ve müzik",
+      "location": "Strovolos, Lefkoşa",
+      "venue": "Stavrou Caddesi 69 yan yolu, Stavrou İlkokulu otoparkı yakını",
+      "startsOn": "2026-12-06",
+      "startsAt": "16:00",
+      "description": "Müzikli otobüs, Stavrou Caddesi’nin kuzey yan yolundan kalkıp aynı noktaya dönüyor.",
+      "source": {
+        "name": "Strovolos Belediyesi duyurusu · Afora",
+        "url": "https://www.afora.cy/en/item/7ee13532-0e7b-41ac-9049-0235709c9f7a-the-christmas-music-bus-in-strovolos"
+      },
+      "verifiedOn": "2026-12-06",
+      "articleSlug": "strovolos-noel-otobusu-2026",
+      "endsAt": "19:00"
+    },
+    {
+      "id": "strovolos-muzikli-noel-otobusu-2026-12-20",
+      "region": "south",
+      "title": "Strovolos’un Müzikli Noel Otobüsü",
+      "category": "Aile ve müzik",
+      "location": "Strovolos, Lefkoşa",
+      "venue": "Stavrou Caddesi 69 yan yolu, Stavrou İlkokulu otoparkı yakını",
+      "startsOn": "2026-12-20",
+      "startsAt": "16:00",
+      "description": "Müzikli otobüs, Stavrou Caddesi’nin kuzey yan yolundan kalkıp aynı noktaya dönüyor.",
+      "source": {
+        "name": "Strovolos Belediyesi duyurusu · Afora",
+        "url": "https://www.afora.cy/en/item/7ee13532-0e7b-41ac-9049-0235709c9f7a-the-christmas-music-bus-in-strovolos"
+      },
+      "verifiedOn": "2026-12-06",
+      "articleSlug": "strovolos-noel-otobusu-2026",
+      "endsAt": "19:00"
     }
   ]
 }
