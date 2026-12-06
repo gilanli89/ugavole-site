@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { electionIsPublic } from "@/lib/election/december-2026";
 import Image from "next/image";
 import Link from "next/link";
 import { getPublishedArticle, getRelatedArticles, listPublishedArticles } from "@/lib/data/content";
@@ -60,6 +61,7 @@ export async function generateStaticParams() {
 
 export default async function HaberDetayPage({ params }: Props) {
   const { slug } = await params;
+  const electionGuide = slug === "kktc-6-aralik-2026-secimleri-sandik-saatleri";
   const post = await getPost(slug);
 
   if (!post) notFound();
@@ -166,6 +168,11 @@ export default async function HaberDetayPage({ params }: Props) {
           )}
 
           <div className="px-5 py-8 sm:px-10 sm:py-11">
+          {electionGuide && electionIsPublic() && (
+            <Link href="/secim-sonuclari" prefetch={false} className="mb-6 block rounded-2xl border border-ugavole-border bg-ugavole-surface-2 px-4 py-3 font-bold text-ugavole-text underline underline-offset-4">
+              6 Aralık KKTC seçim sonuçlarına git
+            </Link>
+          )}
           {post.content_blocks && post.content_blocks.length > 0 ? (
           <div className="editorial-prose">
             {post.content_blocks.map((block, index) => {

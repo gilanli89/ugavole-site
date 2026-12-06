@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { electionIsPublic, electionRequestTime, ELECTION_EMBARGO_END } from "@/lib/election/december-2026";
 import Image from "next/image";
 import { ArrowRight, CalendarDays, Compass, Play, Sparkles } from "lucide-react";
 import AdBanner from "@/components/AdBanner";
@@ -137,6 +138,7 @@ function ArticleCard({ article, priority = false }: { article: Article; priority
 
 // ── Ana Sayfa ────────────────────────────────────────────────────
 export default async function HomePage() {
+  const now = electionRequestTime();
   const articles = await listPublishedArticles().catch(() => [] as Article[]);
 
   // Tarihe göre sırala (en yeni önce), yayımlananları filtrele
@@ -148,6 +150,11 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-9 sm:px-6 sm:py-12">
+      {electionIsPublic(now) && now < ELECTION_EMBARGO_END + 7 * 86_400_000 && (
+        <Link href="/secim-sonuclari" prefetch={false} className="mb-5 flex w-fit items-center gap-3 rounded-full border border-ugavole-border bg-ugavole-surface-2 px-4 py-2.5 text-sm font-bold text-ugavole-text underline-offset-4 hover:underline">
+          6 Aralık KKTC seçim sonuçları <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      )}
       <div className="mb-9 max-w-4xl">
         <div className="mb-4 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-ugavole-yellow-dark">
           <Sparkles className="h-4 w-4" />

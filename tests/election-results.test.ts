@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { ELECTION_EMBARGO_END, electionIsPublic } from "../src/lib/election/december-2026";
+import { officialNotices, officialUrl, validateReports } from "../src/lib/election/results";
+
+const after = Date.parse("2026-12-06T20:00:00Z");
+const sourceUrl = "https://ysk.gov.ct.tr/2026/12/06/belge/";
+const report = {
+  electionDate: "2026-12-06",
+  contest: "parliament",
+  area: "Örnek test kapsamı",
+  status: "provisional",
+  publishedAt: "2026-12-06T18:00:00Z",
+  sourceUrl,
+  counted: { opened: 1, total: 2 },
+  rows: [{ label: "Test verisi", percent: 10, votes: 0 }],
+};
+
+test("results never become public before 19:00 North Cyprus time", () => {
+  assert.equal(electionIsPublic(ELECTION_EMBARGO_END - 1), false);
+  assert.equal(electionIsPublic(ELECTION_EMBARGO_END), true);
+  const display = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Famagusta", hour: "2-digit", minute: "2-digit" });
+  assert.equal(display.format(ELECTION_EMBARGO_END), "19:00");
+  assert.deepEqual(validateReports([report], ELECTION_EMBARGO_END - 1), []);
+});
+
+test("only contextual, current, attributed and internally consistent compiled results render", () => {
+  assert.equal(validateReports([report], after)[0]?.rows[0].votes, 0);
+  assert.deepEqual(validateReports([{ ...report, electionDate: "2022-12-25" }], after), []);
+  assert.deepEqual(validateReports([{ ...report, status: "final" }], after), []);
+  assert.deepEqual(validateReports([{ ...report, publishedAt: "2026-12-06T20:00:01Z" }], after), []);
+  assert.deepEqual(validateReports([{ ...report, rows: [{ label: "Test verisi", percent: 111 }] }], after), []);
+  assert.deepEqual(validateReports([{ ...report, sourceUrl: "https://ysk.gov.ct.tr.evil.invalid/2026/12/06/belge/" }], after), []);
+  assert.equal(officialUrl("https://ysk.gov.ct.tr/wp-content/uploads/2026/12/test.pdf"), "https://ysk.gov.ct.tr/wp-content/uploads/2026/12/test.pdf");
+  assert.equal(officialUrl("https://ysk.gov.ct.tr/wp-content/uploads/2025/10/test.pdf"), null);
+});
+
+test("an official final report is not replaced by a later provisional count", () => {
+  const final = { ...report, status: "final", counted: undefined };
+  assert.equal(validateReports([final, { ...report, publishedAt: "2026-12-06T19:30:00Z" }], after)[0]?.status, "final");
+});
+
+test("official notices keep category, publication time and status separate", () => {
+  const newPost = { date_gmt: "2026-12-06T18:00:01", link: sourceUrl, title: { rendered: "Milletvekilliği Erken Genel Seçimi Sonuçlarının İlanı" } };
+  assert.equal(officialNotices([newPost], "parliament", after).length, 1);
+  assert.equal(officialNotices([newPost], "local", after).length, 0);
+  assert.equal(officialNotices([newPost], "parliament", ELECTION_EMBARGO_END - 1).length, 0);
+  assert.equal(officialNotices([{ ...newPost, date_gmt: "2026-12-06T16:59:59" }], "parliament", after).length, 0);
+  assert.equal(officialNotices([{ ...newPost, title: { rendered: "Seçmen katılım sonuçları" } }], "parliament", after).length, 0);
+});

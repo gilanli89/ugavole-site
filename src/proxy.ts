@@ -1,7 +1,16 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { electionIsPublic } from "@/lib/election/december-2026";
 
 export async function proxy(request: NextRequest) {
+  if (/^\/secim-sonuclari(?:\/|$)/.test(request.nextUrl.pathname)) {
+    if (electionIsPublic()) return NextResponse.next();
+    return new NextResponse(null, {
+      status: 404,
+      headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" },
+    });
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -42,5 +51,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/giris", "/mfa"],
+  matcher: ["/admin/:path*", "/giris", "/mfa", "/secim-sonuclari/:path*"],
 };

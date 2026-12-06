@@ -25,6 +25,7 @@ const RESERVED = [
   "quiz",
   "oyunlar",
   "spor",
+  "secim-sonuclari",
   "sosyal-medya",
   "links",
   "videolar",
