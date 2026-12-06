@@ -5,45 +5,44 @@
     "district": "geneli",
     "area": "KKTC geneli · milletvekilliği",
     "status": "provisional",
-    "publishedAt": "2026-12-06T18:23:00Z",
-    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
-    "countedAt": "2026-12-06T17:55:00Z",
+    "publishedAt": "2026-12-06T18:32:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16032",
     "counted": {
-      "opened": 148,
+      "opened": 350,
       "total": 998
     },
     "rows": [
       {
         "label": "CTP",
-        "percent": 41.3
+        "percent": 40.16
       },
       {
         "label": "UBP",
-        "percent": 29.76
+        "percent": 31.24
       },
       {
         "label": "TDP",
-        "percent": 8.4
+        "percent": 7.77
       },
       {
         "label": "YDP",
-        "percent": 6.7
+        "percent": 7.45
       },
       {
         "label": "DP",
-        "percent": 6.04
+        "percent": 6.05
       },
       {
         "label": "HP",
-        "percent": 5.25
+        "percent": 4.97
       },
       {
         "label": "TAM Parti",
-        "percent": 1.72
+        "percent": 1.65
       },
       {
         "label": "Bağımsızlık Yolu",
-        "percent": 0.83
+        "percent": 0.7
       }
     ]
   },
