@@ -34,6 +34,8 @@ const REVIEWED_YSK_BRIEFINGS = new Set([
   "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16032",
   "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16034",
   "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16036",
+  "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16039",
+  "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16041",
 ]);
 
 function record(value: unknown): Record<string, unknown> | null {
