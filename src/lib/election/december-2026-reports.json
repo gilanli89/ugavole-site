@@ -175,28 +175,5 @@
         "percent": 6.67
       }
     ]
-  },
-  {
-    "electionDate": "2026-12-06",
-    "contest": "local",
-    "district": "lefke",
-    "area": "Lefke Belediyesi · başkanlık",
-    "status": "provisional",
-    "publishedAt": "2026-12-06T18:23:00Z",
-    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
-    "rows": [
-      {
-        "label": "Aziz Kaya (CTP)",
-        "percent": 61.86
-      },
-      {
-        "label": "Hasan Öksüz (UBP)",
-        "percent": 26.78
-      },
-      {
-        "label": "Nazım Ced (Bağımsız)",
-        "percent": 11.86
-      }
-    ]
   }
 ]
