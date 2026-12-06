@@ -17,6 +17,22 @@ export const ELECTION_CONTESTS = [
 
 export type ContestId = (typeof ELECTION_CONTESTS)[number]["id"];
 
+export const ELECTION_DISTRICTS = [
+  { id: "geneli", name: "KKTC geneli" },
+  { id: "lefkosa", name: "Lefkoşa" },
+  { id: "gazimagusa", name: "Gazimağusa" },
+  { id: "girne", name: "Girne" },
+  { id: "guzelyurt", name: "Güzelyurt" },
+  { id: "iskele", name: "İskele" },
+  { id: "lefke", name: "Lefke" },
+] as const;
+
+export type DistrictId = (typeof ELECTION_DISTRICTS)[number]["id"];
+
+export function getElectionDistrict(value: unknown) {
+  return ELECTION_DISTRICTS.find((district) => district.id === value) ?? ELECTION_DISTRICTS[0];
+}
+
 export function electionIsPublic(now = Date.now()): boolean {
   return Number.isFinite(now) && now >= ELECTION_EMBARGO_END;
 }

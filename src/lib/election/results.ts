@@ -1,9 +1,10 @@
 import { load } from "cheerio";
-import { ELECTION_EMBARGO_END, electionIsPublic, type ContestId } from "./december-2026";
+import { ELECTION_EMBARGO_END, ELECTION_DISTRICTS, electionIsPublic, type ContestId, type DistrictId } from "./december-2026";
 
-export type SourceNotice = { title: string; sourceUrl: string; publishedAt: string };
+export type SourceNotice = { title: string; sourceUrl: string; publishedAt: string; districts: DistrictId[] };
 export type ResultReport = {
   contest: ContestId;
+  district: DistrictId;
   area: string;
   status: "provisional" | "final";
   sourceUrl: string;
@@ -52,10 +53,11 @@ export function validateReports(value: unknown, now = Date.now()): ResultReport[
     const item = record(candidate);
     if (!item || item.electionDate !== "2026-12-06" || (item.contest !== "parliament" && item.contest !== "local") ||
         (item.status !== "provisional" && item.status !== "final")) continue;
+    const district = ELECTION_DISTRICTS.find((option) => option.id === item.district)?.id;
     const sourceUrl = officialUrl(item.sourceUrl);
     const publishedAt = publishedTimestamp(item.publishedAt, now);
     const area = shortText(item.area, 120);
-    if (!sourceUrl || !publishedAt || !area || !Array.isArray(item.rows) || item.rows.length < 1 || item.rows.length > 100) continue;
+    if (!district || !sourceUrl || !publishedAt || !area || !Array.isArray(item.rows) || item.rows.length < 1 || item.rows.length > 100) continue;
     const rows = item.rows.flatMap((raw): ResultReport["rows"] => {
       const row = record(raw);
       const label = shortText(row?.label, 100);
@@ -73,13 +75,22 @@ export function validateReports(value: unknown, now = Date.now()): ResultReport[
         !inRange(counted.opened, counted.total))) continue;
     const tally = counted ? { opened: counted.opened as number, total: counted.total as number } : undefined;
     if (item.status === "final" && tally && tally.total !== tally.opened) continue;
-    const report = { contest: item.contest, status: item.status, sourceUrl, publishedAt, area, rows, counted: tally } satisfies ResultReport;
-    const key = `${report.contest}:${report.area.toLocaleLowerCase("tr")}`;
+    const report = { contest: item.contest, status: item.status, district, sourceUrl, publishedAt, area, rows, counted: tally } satisfies ResultReport;
+    const key = `${report.contest}:${report.district}:${report.area.toLocaleLowerCase("tr")}`;
     const previous = latest.get(key);
     if (!previous || (previous.status !== "final" && report.status === "final") ||
         (previous.status === report.status && previous.publishedAt < report.publishedAt)) latest.set(key, report);
   }
   return Array.from(latest.values()).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+function noticeDistricts(title: string): DistrictId[] {
+  const normalized = title.toLocaleLowerCase("tr").normalize("NFD")
+    .replace(/\p{M}/gu, "").replace(/ı/g, "i");
+  const pattern = /(?:^|[^a-z])(lefkosa|gazimagusa|magusa|girne|guzelyurt|iskele|lefke)(?=$|[^a-z])/g;
+  const ids = Array.from(normalized.matchAll(pattern), (match) =>
+    (match[1] === "magusa" ? "gazimagusa" : match[1]) as DistrictId);
+  return ids.length ? [...new Set(ids)] : ["geneli"];
 }
 
 export function officialNotices(value: unknown, contest: ContestId, now = Date.now()): SourceNotice[] {
@@ -96,6 +107,6 @@ export function officialNotices(value: unknown, contest: ContestId, now = Date.n
     if (!/(?:^|[^\p{L}])(?:sonuçları(?:nın|na)?|sonucu(?:nun)?)(?=$|[^\p{L}])/u.test(normalized) ||
         /(?:nasıl|adayların|adaylık|seçmen|katılım|itiraz|propaganda|takvim|muhtemel)/u.test(normalized)) return [];
     const explicitContest = contest === "parliament" ? /milletvekil|meclis/u : /yerel|belediye|muhtar|ihtiyar/u;
-    return explicitContest.test(normalized) ? [{ title, sourceUrl, publishedAt }] : [];
+    return explicitContest.test(normalized) ? [{ title, sourceUrl, publishedAt, districts: noticeDistricts(title) }] : [];
   }).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }

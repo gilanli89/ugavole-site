@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ELECTION_EMBARGO_END, electionIsPublic } from "../src/lib/election/december-2026";
+import { ELECTION_EMBARGO_END, ELECTION_DISTRICTS, electionIsPublic, getElectionDistrict } from "../src/lib/election/december-2026";
 import { officialNotices, officialUrl, validateReports } from "../src/lib/election/results";
 
 const after = Date.parse("2026-12-06T20:00:00Z");
@@ -8,6 +8,7 @@ const sourceUrl = "https://ysk.gov.ct.tr/2026/12/06/belge/";
 const report = {
   electionDate: "2026-12-06",
   contest: "parliament",
+  district: "geneli",
   area: "Örnek test kapsamı",
   status: "provisional",
   publishedAt: "2026-12-06T18:00:00Z",
@@ -47,4 +48,20 @@ test("official notices keep category, publication time and status separate", () 
   assert.equal(officialNotices([newPost], "parliament", ELECTION_EMBARGO_END - 1).length, 0);
   assert.equal(officialNotices([{ ...newPost, date_gmt: "2026-12-06T16:59:59" }], "parliament", after).length, 0);
   assert.equal(officialNotices([{ ...newPost, title: { rendered: "Seçmen katılım sonuçları" } }], "parliament", after).length, 0);
+});
+
+test("county filtering only selects known options and keeps counted results separate", () => {
+  assert.equal(ELECTION_DISTRICTS.length, 7);
+  assert.equal(getElectionDistrict("guzelyurt").name, "Güzelyurt");
+  assert.equal(getElectionDistrict(["guzelyurt", "girne"]).id, "geneli");
+  assert.equal(getElectionDistrict("fake").id, "geneli");
+  assert.equal(validateReports([{ ...report, district: "fake" }], after).length, 0);
+  assert.equal(validateReports([{ ...report, district: "girne" }, { ...report, district: "iskele" }], after).length, 2);
+});
+
+test("explicitly named districts scope official notices, while unscoped notices remain in Geneli", () => {
+  const post = { date_gmt: "2026-12-06T18:00:01", link: sourceUrl };
+  assert.deepEqual(officialNotices([{ ...post, title: { rendered: "İskele ve Güzelyurt Milletvekilliği Sonuçları" } }], "parliament", after)[0]?.districts, ["iskele", "guzelyurt"]);
+  assert.deepEqual(officialNotices([{ ...post, title: { rendered: "MAĞUSA: Belediye Seçim Sonuçları" } }], "local", after)[0]?.districts, ["gazimagusa"]);
+  assert.deepEqual(officialNotices([{ ...post, title: { rendered: "Milletvekilliği Erken Genel Seçimi Sonuçları" } }], "parliament", after)[0]?.districts, ["geneli"]);
 });

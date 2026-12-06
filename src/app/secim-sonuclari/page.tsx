@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import RefreshGuncel from "@/components/widgets/RefreshGuncel";
-import { ELECTION_EMBARGO_END, electionIsPublic, electionRequestTime } from "@/lib/election/december-2026";
+import { ELECTION_EMBARGO_END, ELECTION_DISTRICTS, electionIsPublic, electionRequestTime, getElectionDistrict } from "@/lib/election/december-2026";
 import { readDecemberResults } from "@/lib/election/load-december-2026";
 import type { ResultReport } from "@/lib/election/results";
 import { buildMetadata } from "@/lib/seo";
@@ -32,7 +32,7 @@ function ResultsTable({ report }: { report: ResultReport }) {
   return (
     <div className="mt-5 rounded-2xl border border-ugavole-border bg-ugavole-surface-2 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold">{report.area}</h3>
+        <h4 className="font-bold">{report.area}</h4>
         <span className="rounded-full border border-ugavole-border bg-ugavole-surface px-3 py-1 text-xs font-bold">
           {report.status === "final" ? "Kesin sonuç" : "Geçici sonuç"}
         </span>
@@ -69,10 +69,12 @@ function ResultsTable({ report }: { report: ResultReport }) {
   );
 }
 
-export default async function ElectionResultsPage() {
+export default async function ElectionResultsPage({ searchParams }: { searchParams: Promise<{ ilce?: string | string[] }> }) {
   await connection();
   const now = electionRequestTime();
   if (!electionIsPublic(now)) notFound();
+  const { ilce } = await searchParams;
+  const district = getElectionDistrict(ilce);
   const sections = await readDecemberResults(now);
   const refreshing = now < ELECTION_EMBARGO_END + 2 * 86_400_000;
 
@@ -96,30 +98,53 @@ export default async function ElectionResultsPage() {
         </div>
       </header>
 
-      <div className="mt-5 grid gap-4">
-        {sections.map(({ contest, sourceAvailable, notices, reports }) => (
-          <section key={contest.id} id={contest.id} aria-labelledby={`${contest.id}-title`}
-            className="scroll-mt-24 rounded-3xl border border-ugavole-border bg-ugavole-surface p-5 sm:p-7">
-            <h2 id={`${contest.id}-title`} className="font-editorial text-2xl font-bold sm:text-3xl">{contest.name}</h2>
-            {reports.length === 0 && notices.length === 0 && (
-              <p className="mt-3 text-sm text-ugavole-muted" role="status">
-                {sourceAvailable ? "Bu bölüm için şu anda doğrulanmış sonuç gösterilmiyor." : "YSK veri akışına şu anda erişilemiyor."}
-              </p>
-            )}
-            {reports.map((report) => <ResultsTable key={report.area} report={report} />)}
-            {notices.length > 0 && (
-              <ul className="mt-3 space-y-2 text-sm">
-                {notices.map((item) => (
-                  <li key={item.sourceUrl}>
-                    <a className={SOURCE_STYLE} href={item.sourceUrl}>{item.title}</a>
-                    <time className="ml-2 block text-xs text-ugavole-muted sm:inline" dateTime={item.publishedAt}>{TIME.format(new Date(item.publishedAt))} · Kıbrıs saati</time>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <a className={`mt-4 inline-block text-sm ${SOURCE_STYLE}`} href={contest.archive}>YSK’nın resmî seçim arşivi</a>
-          </section>
-        ))}
+      <nav aria-label="Seçim sonuçları için ilçe seçin" className="mt-5 rounded-3xl border border-ugavole-border bg-ugavole-surface p-5 sm:p-7">
+        <h2 className="mb-3 text-sm font-bold">İlçeye göre filtrele</h2>
+        <ul className="flex flex-wrap gap-2">
+          {ELECTION_DISTRICTS.map((option) => {
+            const selected = option.id === district.id;
+            return (
+              <li key={option.id}>
+                <Link href={option.id === "geneli" ? "/secim-sonuclari" : `/secim-sonuclari?ilce=${option.id}`}
+                  prefetch={false} scroll={false} aria-current={selected ? "page" : undefined}
+                  className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow-dark ${selected ? "border-ugavole-yellow bg-ugavole-yellow text-black" : "border-ugavole-border bg-ugavole-surface-2 text-ugavole-text hover:underline"}`}>
+                  {option.name}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div className="mt-5 grid gap-4" data-election-district={district.id}>
+        <h2 className="font-editorial text-2xl font-bold sm:text-3xl">{district.name}</h2>
+        {sections.map(({ contest, sourceAvailable, notices, reports }) => {
+          const shownNotices = notices.filter((notice) => notice.districts.includes(district.id));
+          const shownReports = reports.filter((report) => report.district === district.id);
+          return (
+            <section key={contest.id} id={contest.id} aria-labelledby={`${contest.id}-title`}
+              className="scroll-mt-24 rounded-3xl border border-ugavole-border bg-ugavole-surface p-5 sm:p-7">
+              <h3 id={`${contest.id}-title`} className="font-editorial text-xl font-bold sm:text-2xl">{contest.name}</h3>
+              {shownReports.length === 0 && shownNotices.length === 0 && (
+                <p className="mt-3 text-sm text-ugavole-muted" role="status">
+                  {sourceAvailable ? `${district.name} için şu anda doğrulanmış sonuç gösterilmiyor.` : "YSK veri akışına şu anda erişilemiyor."}
+                </p>
+              )}
+              {shownReports.map((report) => <ResultsTable key={report.area} report={report} />)}
+              {shownNotices.length > 0 && (
+                <ul className="mt-3 space-y-2 text-sm">
+                  {shownNotices.map((item) => (
+                    <li key={item.sourceUrl}>
+                      <a className={SOURCE_STYLE} href={item.sourceUrl}>{item.title}</a>
+                      <time className="ml-2 block text-xs text-ugavole-muted sm:inline" dateTime={item.publishedAt}>{TIME.format(new Date(item.publishedAt))} · Kıbrıs saati</time>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <a className={`mt-4 inline-block text-sm ${SOURCE_STYLE}`} href={contest.archive}>YSK’nın resmî seçim arşivi</a>
+            </section>
+          );
+        })}
       </div>
       <div className="mt-5 flex flex-wrap gap-4 text-sm">
         <a className={SOURCE_STYLE} href="https://ysk.gov.ct.tr/wp-content/uploads/2026/12/YSK-28-Nolu-Duyuru.pdf">YSK’nın 28 No’lu duyurusu</a>

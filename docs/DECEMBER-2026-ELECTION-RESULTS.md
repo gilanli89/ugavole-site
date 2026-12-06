@@ -2,13 +2,14 @@
 
 Canonical route: `/secim-sonuclari`. The public page, including its RSC variant, returns a no-store 404 before 19:00 North Cyprus time (17:00 UTC on December 6). The existing static homepage and guide remain static. Their links are included only when built after the embargo; do not promote a pre-embargo build, and wait until 19:00 or any later signed YSK restriction before the production build. Homepage prominence ends on the first homepage build after seven days; the guide continues to link to the archive. Do not upload counts while the embargo is active.
 
-For the first two days the page refreshes every 60 seconds while visible. The server separately reads YSK’s date-scoped parliamentary (140) and local (138) WordPress categories, with a 60-second upstream revalidation window, and publishes links only to explicit results notices published after the embargo. Generic notices or PDFs may still be available from the permanent official archive links. This is not a numerical API.
+For the first two days the page refreshes every 60 seconds while visible. The server separately reads YSK’s date-scoped parliamentary (140) and local (138) WordPress categories, with a 60-second upstream revalidation window, and publishes links only to explicit results notices published after the embargo. Generic notices or PDFs may still be available from the permanent official archive links. This is not a numerical API. District-specific notices appear under explicitly named districts; documents without a district in their heading appear in Geneli. URL selections use `?ilce=guzelyurt` (for example), and both contests remain separate in every view.
 
 For numerical updates, the editor verifies against a direct, current YSK announcement or official PDF and adds the report to `src/lib/election/december-2026-reports.json` through the normal reviewed repo release. No historical figures, inferred winners, live-stream guesses or missing values set to zero. The array ships empty. This workflow uses no new credentials, database changes, or external forms. A new site deploy is required for edited figures, while newly published official notices appear automatically.
 
 Each report records:
 - `electionDate`: literal `2026-12-06`.
 - `contest`: `parliament` or `local`.
+- `district`: `geneli` for nationwide or island-wide summaries; otherwise `lefkosa`, `gazimagusa`, `girne`, `guzelyurt`, `iskele`, or `lefke`. Match municipality results to the correct YSK district.
 - `area`: include exact geographic scope and race (for example a district and election type, without mixing municipal council, mayor, and headman ballots).
 - `status`: `provisional` or `final`, using YSK’s own classification.
 - `publishedAt`: the source’s timestamp converted to UTC ISO with a trailing Z (not our refresh time).
