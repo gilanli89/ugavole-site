@@ -65,3 +65,13 @@ test("explicitly named districts scope official notices, while unscoped notices 
   assert.deepEqual(officialNotices([{ ...post, title: { rendered: "MAĞUSA: Belediye Seçim Sonuçları" } }], "local", after)[0]?.districts, ["gazimagusa"]);
   assert.deepEqual(officialNotices([{ ...post, title: { rendered: "Milletvekilliği Erken Genel Seçimi Sonuçları" } }], "parliament", after)[0]?.districts, ["geneli"]);
 });
+
+test("reviewed YSK briefing links are limited to exact provisional bulletins without seats", () => {
+  const bulletin = { ...report, sourceUrl: "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031", countedAt: "2026-12-06T17:55:00Z" };
+  assert.equal(validateReports([bulletin], after)[0]?.countedAt, "2026-12-06T17:55:00.000Z");
+  assert.deepEqual(validateReports([{ ...bulletin, sourceUrl: bulletin.sourceUrl + "?other=1" }], after), []);
+  assert.deepEqual(validateReports([{ ...bulletin, status: "final", counted: undefined }], after), []);
+  assert.deepEqual(validateReports([{ ...bulletin, rows: [{ label: "Not seats", seats: 26 }] }], after), []);
+  assert.deepEqual(validateReports([{ ...bulletin, countedAt: "2026-12-06T19:00:00Z" }], after), []);
+  assert.equal(officialUrl(bulletin.sourceUrl), null);
+});

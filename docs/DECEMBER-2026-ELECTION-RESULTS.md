@@ -18,3 +18,5 @@ Each report records:
 - `rows`: objects with `label` and the officially published integer `votes`, numeric `percent` (0–100), or integer `seats`. Omit unknown fields; preserve actual zeroes. The most recent report per contest and area is displayed, and final cannot be replaced by provisional.
 
 Build/test locally before publishing using `npm run build` and `npm test`. Until actual 19:00 verify no preview is public, the canonical URL returns 404, and the new links are absent; after 19:00 verify canonical 200, no unverified figures, and both official archive links.
+
+For the 6 December live count, an editor may additionally allowlist an exact, public TAK dispatch (including its attributed Radyo Güven republication) carrying a direct YSK briefing. Verify the transcript against the dispatch and record the real publication time, with optional `countedAt` when the source explicitly states it. These reviewed links are provisional only, cannot populate seats, and do not enter the official document feed. Use the same area string for subsequent updates; omit local ballot coverage if not stated and withhold contradictory figures.

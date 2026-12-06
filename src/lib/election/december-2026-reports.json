@@ -1,1 +1,203 @@
-[]
+[
+  {
+    "electionDate": "2026-12-06",
+    "contest": "parliament",
+    "district": "geneli",
+    "area": "KKTC geneli · milletvekilliği",
+    "status": "provisional",
+    "publishedAt": "2026-12-06T18:23:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+    "countedAt": "2026-12-06T17:55:00Z",
+    "counted": {
+      "opened": 148,
+      "total": 998
+    },
+    "rows": [
+      {
+        "label": "CTP",
+        "percent": 41.3
+      },
+      {
+        "label": "UBP",
+        "percent": 29.76
+      },
+      {
+        "label": "TDP",
+        "percent": 8.4
+      },
+      {
+        "label": "YDP",
+        "percent": 6.7
+      },
+      {
+        "label": "DP",
+        "percent": 6.04
+      },
+      {
+        "label": "HP",
+        "percent": 5.25
+      },
+      {
+        "label": "TAM Parti",
+        "percent": 1.72
+      },
+      {
+        "label": "Bağımsızlık Yolu",
+        "percent": 0.83
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "local",
+    "district": "lefkosa",
+    "area": "Lefkoşa Türk Belediyesi · başkanlık",
+    "status": "provisional",
+    "publishedAt": "2026-12-06T18:23:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+    "rows": [
+      {
+        "label": "Mehmet Harmancı (TDP)",
+        "percent": 48.08
+      },
+      {
+        "label": "Mehmet Aktunç (UBP)",
+        "percent": 45
+      },
+      {
+        "label": "Deniz Demircioğlu (DP)",
+        "percent": 6.15
+      },
+      {
+        "label": "Mustafa Moda (Bağımsız)",
+        "percent": 0.77
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "local",
+    "district": "gazimagusa",
+    "area": "Gazimağusa Belediyesi · başkanlık",
+    "status": "provisional",
+    "publishedAt": "2026-12-06T18:23:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+    "rows": [
+      {
+        "label": "Süleyman Uluçay (CTP)",
+        "percent": 55.06
+      },
+      {
+        "label": "Koral Bozkurt (UBP)",
+        "percent": 44.94
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "local",
+    "district": "girne",
+    "area": "Girne Belediyesi · başkanlık",
+    "status": "provisional",
+    "publishedAt": "2026-12-06T18:23:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+    "rows": [
+      {
+        "label": "Murat Şenkul (CTP)",
+        "percent": 81.58
+      },
+      {
+        "label": "Bekir Paşaoğlu (UBP)",
+        "percent": 18.42
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "local",
+    "district": "guzelyurt",
+    "area": "Güzelyurt Belediyesi · başkanlık",
+    "status": "provisional",
+    "publishedAt": "2026-12-06T18:23:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+    "rows": [
+      {
+        "label": "Reşat Kansoy (CTP)",
+        "percent": 55.15
+      },
+      {
+        "label": "Mahmut Özçınar (UBP)",
+        "percent": 38.79
+      },
+      {
+        "label": "Tansay Doğu (Bağımsız)",
+        "percent": 6.06
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "local",
+    "district": "iskele",
+    "area": "İskele Belediyesi · başkanlık",
+    "status": "provisional",
+    "publishedAt": "2026-12-06T18:23:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+    "rows": [
+      {
+        "label": "Sermet Nereli (CTP)",
+        "percent": 57.14
+      },
+      {
+        "label": "Hasan Sadıkoğlu (UBP)",
+        "percent": 42.86
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "local",
+    "district": "iskele",
+    "area": "Mehmetçik–Büyükkonuk Belediyesi · başkanlık",
+    "status": "provisional",
+    "publishedAt": "2026-12-06T18:23:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+    "rows": [
+      {
+        "label": "Cemil Sarıçizmeli (CTP)",
+        "percent": 64.44
+      },
+      {
+        "label": "Fatma Çimen Tuğlu (UBP)",
+        "percent": 28.89
+      },
+      {
+        "label": "Mustafa Doğan (Bağımsız)",
+        "percent": 6.67
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "local",
+    "district": "lefke",
+    "area": "Lefke Belediyesi · başkanlık",
+    "status": "provisional",
+    "publishedAt": "2026-12-06T18:23:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+    "rows": [
+      {
+        "label": "Aziz Kaya (CTP)",
+        "percent": 61.86
+      },
+      {
+        "label": "Hasan Öksüz (UBP)",
+        "percent": 26.78
+      },
+      {
+        "label": "Nazım Ced (Bağımsız)",
+        "percent": 11.86
+      }
+    ]
+  }
+]

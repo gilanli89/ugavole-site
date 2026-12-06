@@ -38,7 +38,8 @@ function ResultsTable({ report }: { report: ResultReport }) {
         </span>
       </div>
       <p className="mt-1 text-sm text-ugavole-muted">
-        <time dateTime={report.publishedAt}>{TIME.format(new Date(report.publishedAt))}</time> · Kıbrıs saati
+        <time dateTime={report.publishedAt}>{TIME.format(new Date(report.publishedAt))}</time> · yayın saati (Kıbrıs)
+        {report.countedAt && <> · Sayım: <time dateTime={report.countedAt}>{TIME.format(new Date(report.countedAt))}</time></>}
         {report.counted && <> · Açılan sandık: {NUMBER.format(report.counted.opened)} / {NUMBER.format(report.counted.total)}</>}
       </p>
       <div className="mt-3 overflow-x-auto">
@@ -64,7 +65,7 @@ function ResultsTable({ report }: { report: ResultReport }) {
           </tbody>
         </table>
       </div>
-      <a className={`mt-4 inline-block text-sm ${SOURCE_STYLE}`} href={report.sourceUrl}>Sonucun YSK kaynağı</a>
+      <a className={`mt-4 inline-block text-sm ${SOURCE_STYLE}`} href={report.sourceUrl}>{new URL(report.sourceUrl).hostname === "ysk.gov.ct.tr" ? "YSK sonuç belgesi" : "YSK açıklaması · TAK / Radyo Güven"}</a>
     </div>
   );
 }

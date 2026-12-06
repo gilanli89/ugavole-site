@@ -9,6 +9,7 @@ export type ResultReport = {
   status: "provisional" | "final";
   sourceUrl: string;
   publishedAt: string;
+  countedAt?: string;
   counted?: { opened: number; total: number };
   rows: { label: string; votes?: number; percent?: number; seats?: number }[];
 };
@@ -26,6 +27,11 @@ export function officialUrl(value: unknown): string | null {
     return null;
   }
 }
+
+// Individually reviewed, dated TAK dispatches carrying a direct YSK briefing.
+const REVIEWED_YSK_BRIEFINGS = new Set([
+  "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16031",
+]);
 
 function record(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
@@ -54,8 +60,11 @@ export function validateReports(value: unknown, now = Date.now()): ResultReport[
     if (!item || item.electionDate !== "2026-12-06" || (item.contest !== "parliament" && item.contest !== "local") ||
         (item.status !== "provisional" && item.status !== "final")) continue;
     const district = ELECTION_DISTRICTS.find((option) => option.id === item.district)?.id;
-    const sourceUrl = officialUrl(item.sourceUrl);
+    const reviewedBriefing = typeof item.sourceUrl === "string" && REVIEWED_YSK_BRIEFINGS.has(item.sourceUrl);
+    const sourceUrl = officialUrl(item.sourceUrl) ?? (reviewedBriefing && item.status === "provisional" ? item.sourceUrl as string : null);
     const publishedAt = publishedTimestamp(item.publishedAt, now);
+    const countedAt = item.countedAt === undefined || !publishedAt ? undefined : publishedTimestamp(item.countedAt, Date.parse(publishedAt));
+    if (item.countedAt !== undefined && !countedAt) continue;
     const area = shortText(item.area, 120);
     if (!district || !sourceUrl || !publishedAt || !area || !Array.isArray(item.rows) || item.rows.length < 1 || item.rows.length > 100) continue;
     const rows = item.rows.flatMap((raw): ResultReport["rows"] => {
@@ -70,12 +79,13 @@ export function validateReports(value: unknown, now = Date.now()): ResultReport[
       return [{ label, votes: votes as number | undefined, percent: percent as number | undefined, seats: seats as number | undefined }];
     });
     if (rows.length !== item.rows.length || new Set(rows.map((row) => row.label.toLocaleLowerCase("tr"))).size !== rows.length) continue;
+    if (reviewedBriefing && rows.some((row) => row.seats !== undefined)) continue;
     const counted = record(item.counted);
     if (item.counted !== undefined && (!counted || !inRange(counted.total, 10_000) || counted.total < 1 ||
         !inRange(counted.opened, counted.total))) continue;
     const tally = counted ? { opened: counted.opened as number, total: counted.total as number } : undefined;
     if (item.status === "final" && tally && tally.total !== tally.opened) continue;
-    const report = { contest: item.contest, status: item.status, district, sourceUrl, publishedAt, area, rows, counted: tally } satisfies ResultReport;
+    const report = { contest: item.contest, status: item.status, district, sourceUrl, publishedAt, countedAt: countedAt ?? undefined, area, rows, counted: tally } satisfies ResultReport;
     const key = `${report.contest}:${report.district}:${report.area.toLocaleLowerCase("tr")}`;
     const previous = latest.get(key);
     if (!previous || (previous.status !== "final" && report.status === "final") ||
