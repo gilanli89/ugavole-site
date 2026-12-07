@@ -112,6 +112,9 @@ export const LOCAL_ARTICLES: Article[] = [
 <h2>Karpuzdan kahvaltıya, bir de sıcak sofraya</h2>
 <p>Karpuzla hellim yaz kahvaltısında ya da hafif bir akşam öğününde birlikte yenebiliyor. Köy ekmeği ve zeytin soğuk tabağı tamamlar; ızgaradaki dilimlerse sandviçe, yumurtanın yanına veya meze sofrasına yakışır. Masada sıcak bir başka Kıbrıs klasiği olsun derseniz <a href="/haber/seftali-kebabi-adi-nereden-geliyor">şeftali kebabının hazırlanışına ve nasıl sipariş edileceğine</a> de bakın. Sofranın sonuna küçük bir fincan koymak isterseniz <a href="/haber/kibris-kahvesi-kulturu">Kıbrıs kahvesi rehberinde</a> cezve ölçüsü ve sipariş terimleri var.</p>
 
+<h2>Hellim yapımı nerede izlenebilir?</h2>
+<p>Girne’de 28 Kasım 2026’da düzenlenen <a href="/haber/girne-gastro-show-hellim-2026">Bandabulya Gastro Show</a> etkinliğinde hellim yapımı ziyaretçilere canlı gösterildi. Bu geçmiş bir etkinlik. Yeni bir mutfak gösterisi veya atölye arıyorsanız <a href="/etkinlikler">Kıbrıs etkinlik takvimini</a> kontrol edin.</p>
+
 <h2>Kaynaklar</h2>
 <p>Üretim ve korumalı ad: <a href="https://eur-lex.europa.eu/eli/reg_impl/2021/591/oj">AB tescil kararı</a> ve <a href="https://commission.europa.eu/news-and-media/news/first-turkish-cypriot-halloymi-halloumihellim-cheese-awarded-protected-designation-origin-2023-03-28_en">Avrupa Komisyonu, ilk Kıbrıslı Türk üreticinin sertifikası</a>. Geleneksel sofradaki kullanım: <a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-produce/halloumi-cheese/">Visit Cyprus, Halloumi Cheese</a>.</p>
     `.trim(),
