@@ -1,6 +1,102 @@
 {
   "events": [
     {
+      "id": "lofou-hellim-atolyesi-11-aralik-2026",
+      "region": "south",
+      "title": "Lofou Hellim Yapımı Atölyesi",
+      "category": "Atölye",
+      "location": "Lofou, Limasol",
+      "venue": "Lofou İlkokulu",
+      "startsOn": "2026-12-11",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "scheduleNote": "Cuma 11.00–13.00, katılım ücretsiz.",
+      "description": "Köyün Noel programında geleneksel hellim yapımını gösteren mutfak atölyesi.",
+      "articleSlug": "hellim-rehberi",
+      "source": {
+        "name": "Visit Cyprus • Köy programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Lofou_Christmas_Village_2026-2027_EN-1.pdf#page=10"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "pano-lefkara-nakis-atolyesi-12-aralik-2026",
+      "region": "south",
+      "title": "Pano Lefkara Nakış Atölyesi",
+      "category": "Atölye",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "El Sanatları Merkezi",
+      "startsOn": "2026-12-12",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "scheduleNote": "Cumartesi 11.00–13.00.",
+      "description": "Lefkara nakışının köyün Noel programındaki uygulamalı atölyesi. Katılım koşullarını programdan kontrol edin.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Köy programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/CHRISTMAS-VILLAGE-PROGRAMME-Santa-Lefkara_en_new.pdf#page=9"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "vavla-noel-atolyeleri-12-aralik-2026",
+      "region": "south",
+      "title": "Vavla Noel Atölyeleri",
+      "category": "Atölye",
+      "location": "Vavla, Larnaka",
+      "venue": "Köyün farklı noktaları ve Kültür Merkezi",
+      "startsOn": "2026-12-12",
+      "startsAt": "14:30",
+      "endsAt": "20:00",
+      "scheduleNote": "Atölyeler 14.30–18.00, Kültür Merkezi’nde buluşma 18.00–20.00.",
+      "description": "Vavla’da el işi ve doğa atölyeleri. Yer ve ücret için organizatör programını kontrol edin.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Köy programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/CHRISTMAS-VILLAGE-PROGRAMME-Santa-Lefkara_en_new.pdf#page=9"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "fikardou-noel-koyu-12-13-aralik-2026",
+      "region": "south",
+      "title": "Fikardou Noel Köyü",
+      "category": "Pazar ve festival",
+      "location": "Fikardou, Lefkoşa",
+      "venue": "Fikardou köyü",
+      "startsOn": "2026-12-12",
+      "endsOn": "2026-12-13",
+      "startsAt": "11:00",
+      "endsAt": "19:00",
+      "scheduleNote": "İki gün de 11.00–19.00. Pazar müzik programı 15.00–17.00.",
+      "description": "Cumartesi köy turu ve kilden süsler, Pazar Maria Flouri’nin müzik programı.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Köy programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/fikardou_en.pdf#page=9"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "lofou-yuruyus-13-aralik-2026",
+      "region": "south",
+      "title": "Lofou Noel Köyü Yürüyüşü",
+      "category": "Gezi",
+      "location": "Lofou, Limasol",
+      "venue": "Buluşma: Akis Theodorou Meydanı",
+      "startsOn": "2026-12-13",
+      "startsAt": "11:00",
+      "endsAt": "12:00",
+      "scheduleNote": "Pazar 11.00–12.00. Ekmek atölyesi köy konukevinde yine 11.00’de.",
+      "description": "Yerel rehber eşliğinde Lofou sokaklarında ücretsiz yürüyüş.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Köy programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Lofou_Christmas_Village_2026-2027_EN-1.pdf#page=12"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
       "id": "robin-girne-11-aralik-2026",
       "region": "north",
       "title": "ROBİN",
