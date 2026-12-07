@@ -38,6 +38,14 @@ const REVIEWED_YSK_BRIEFINGS = new Set([
   "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16041",
 ]);
 
+// These exact completed parliamentary dispatches include a reconciled seat count.
+const REVIEWED_SEAT_DISPATCHES = new Map([
+  ["https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16056", "national"],
+  ["https://ahbapgazetesi.com/2026/12/hm-26846cc37b4c564528a3e802/", "district"],
+]);
+
+const REVIEWED_BRT_LOCAL_SNAPSHOT = "https://brtk.net/page/7903/";
+
 function record(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
 }
@@ -66,7 +74,14 @@ export function validateReports(value: unknown, now = Date.now()): ResultReport[
         (item.status !== "provisional" && item.status !== "final")) continue;
     const district = ELECTION_DISTRICTS.find((option) => option.id === item.district)?.id;
     const reviewedBriefing = typeof item.sourceUrl === "string" && REVIEWED_YSK_BRIEFINGS.has(item.sourceUrl);
-    const sourceUrl = officialUrl(item.sourceUrl) ?? (reviewedBriefing && item.status === "provisional" ? item.sourceUrl as string : null);
+    const seatDispatch = typeof item.sourceUrl === "string" ? REVIEWED_SEAT_DISPATCHES.get(item.sourceUrl) : undefined;
+    const reviewedSeats = item.contest === "parliament" && district !== undefined &&
+      (seatDispatch === "national" ? district === "geneli" : seatDispatch === "district" && district !== "geneli");
+    const reviewedLocal = item.sourceUrl === REVIEWED_BRT_LOCAL_SNAPSHOT && item.contest === "local" &&
+      ((district === "guzelyurt" && item.area === "Güzelyurt Belediyesi · başkanlık") ||
+       (district === "lefke" && item.area === "Lefke Belediyesi · başkanlık"));
+    const sourceUrl = officialUrl(item.sourceUrl) ??
+      (item.status === "provisional" && (reviewedBriefing || reviewedSeats || reviewedLocal) ? item.sourceUrl as string : null);
     const publishedAt = publishedTimestamp(item.publishedAt, now);
     const countedAt = item.countedAt === undefined || !publishedAt ? undefined : publishedTimestamp(item.countedAt, Date.parse(publishedAt));
     if (item.countedAt !== undefined && !countedAt) continue;
@@ -84,7 +99,10 @@ export function validateReports(value: unknown, now = Date.now()): ResultReport[
       return [{ label, votes: votes as number | undefined, percent: percent as number | undefined, seats: seats as number | undefined }];
     });
     if (rows.length !== item.rows.length || new Set(rows.map((row) => row.label.toLocaleLowerCase("tr"))).size !== rows.length) continue;
-    if (reviewedBriefing && rows.some((row) => row.seats !== undefined)) continue;
+    if ((reviewedBriefing || reviewedLocal) && rows.some((row) => row.seats !== undefined)) continue;
+    if (reviewedSeats && (rows.some((row) => row.seats === undefined) ||
+        (seatDispatch === "district" && rows.some((row) => row.percent !== undefined || row.votes !== undefined)) ||
+        (seatDispatch === "national" && rows.reduce((sum, row) => sum + (row.seats ?? 0), 0) !== 50))) continue;
     const counted = record(item.counted);
     if (item.counted !== undefined && (!counted || !inRange(counted.total, 10_000) || counted.total < 1 ||
         !inRange(counted.opened, counted.total))) continue;

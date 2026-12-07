@@ -5,44 +5,52 @@
     "district": "geneli",
     "area": "KKTC geneli · milletvekilliği",
     "status": "provisional",
-    "publishedAt": "2026-12-06T20:45:00Z",
-    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16039",
+    "publishedAt": "2026-12-07T00:07:00Z",
+    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16056",
     "counted": {
-      "opened": 896,
+      "opened": 998,
       "total": 998
     },
     "rows": [
       {
         "label": "CTP",
-        "percent": 40.16
+        "percent": 40.18,
+        "seats": 25
       },
       {
         "label": "UBP",
-        "percent": 31.62
+        "percent": 31.58,
+        "seats": 18
       },
       {
         "label": "TDP",
-        "percent": 7.91
+        "percent": 7.99,
+        "seats": 3
       },
       {
         "label": "YDP",
-        "percent": 7.07
+        "percent": 7,
+        "seats": 3
       },
       {
         "label": "DP",
-        "percent": 5.68
+        "percent": 5.63,
+        "seats": 1
       },
       {
         "label": "HP",
-        "percent": 5.02
+        "percent": 5.05,
+        "seats": 0
       },
       {
         "label": "TAM Parti",
-        "percent": 1.8
+        "percent": 1.82,
+        "seats": 0
       },
       {
         "label": "Bağımsızlık Yolu",
-        "percent": 0.74
+        "percent": 0.74,
+        "seats": 0
       }
     ]
   },
@@ -292,23 +300,30 @@
     "district": "guzelyurt",
     "area": "Güzelyurt Belediyesi · başkanlık",
     "status": "provisional",
-    "publishedAt": "2026-12-06T21:01:00Z",
-    "countedAt": "2026-12-06T20:30:00Z",
-    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16041",
+    "publishedAt": "2026-12-07T01:42:10Z",
+    "countedAt": "2026-12-07T01:41:15Z",
+    "sourceUrl": "https://brtk.net/page/7903/",
     "rows": [
       {
         "label": "Mahmut Özçınar (UBP)",
-        "percent": 46.79
+        "percent": 47.04,
+        "votes": 4927
       },
       {
         "label": "Reşat Kansoy (CTP)",
-        "percent": 44.21
+        "percent": 44.51,
+        "votes": 4662
       },
       {
         "label": "Tansay Doğu (Bağımsız)",
-        "percent": 9.0
+        "percent": 8.46,
+        "votes": 886
       }
-    ]
+    ],
+    "counted": {
+      "opened": 65,
+      "total": 66
+    }
   },
   {
     "electionDate": "2026-12-06",
@@ -322,11 +337,11 @@
     "rows": [
       {
         "label": "Sermet Nereli (CTP)",
-        "percent": 50.0
+        "percent": 50
       },
       {
         "label": "Hasan Sadıkoğlu (UBP)",
-        "percent": 50.0
+        "percent": 50
       }
     ]
   },
@@ -360,23 +375,30 @@
     "district": "lefke",
     "area": "Lefke Belediyesi · başkanlık",
     "status": "provisional",
-    "publishedAt": "2026-12-06T21:01:00Z",
-    "countedAt": "2026-12-06T20:30:00Z",
-    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16041",
+    "publishedAt": "2026-12-07T01:42:10Z",
+    "countedAt": "2026-12-07T01:28:00Z",
+    "sourceUrl": "https://brtk.net/page/7903/",
     "rows": [
       {
         "label": "Aziz Kaya (CTP)",
-        "percent": 54.17
+        "percent": 50.85,
+        "votes": 2712
       },
       {
         "label": "Hasan Öksüz (UBP)",
-        "percent": 24.79
+        "percent": 25.46,
+        "votes": 1358
       },
       {
         "label": "Nazım Ced (Bağımsız)",
-        "percent": 21.04
+        "percent": 23.68,
+        "votes": 1263
       }
-    ]
+    ],
+    "counted": {
+      "opened": 35,
+      "total": 35
+    }
   },
   {
     "electionDate": "2026-12-06",
@@ -447,6 +469,148 @@
       {
         "label": "Olgu Tükel (DP)",
         "percent": 3.44
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "parliament",
+    "district": "lefkosa",
+    "area": "Lefkoşa · milletvekilliği",
+    "status": "provisional",
+    "publishedAt": "2026-12-07T00:35:42Z",
+    "sourceUrl": "https://ahbapgazetesi.com/2026/12/hm-26846cc37b4c564528a3e802/",
+    "rows": [
+      {
+        "label": "CTP",
+        "seats": 7
+      },
+      {
+        "label": "UBP",
+        "seats": 6
+      },
+      {
+        "label": "TDP",
+        "seats": 1
+      },
+      {
+        "label": "YDP",
+        "seats": 1
+      },
+      {
+        "label": "DP",
+        "seats": 1
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "parliament",
+    "district": "gazimagusa",
+    "area": "Gazimağusa · milletvekilliği",
+    "status": "provisional",
+    "publishedAt": "2026-12-07T00:35:42Z",
+    "sourceUrl": "https://ahbapgazetesi.com/2026/12/hm-26846cc37b4c564528a3e802/",
+    "rows": [
+      {
+        "label": "CTP",
+        "seats": 6
+      },
+      {
+        "label": "UBP",
+        "seats": 4
+      },
+      {
+        "label": "TDP",
+        "seats": 1
+      },
+      {
+        "label": "YDP",
+        "seats": 1
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "parliament",
+    "district": "girne",
+    "area": "Girne · milletvekilliği",
+    "status": "provisional",
+    "publishedAt": "2026-12-07T00:35:42Z",
+    "sourceUrl": "https://ahbapgazetesi.com/2026/12/hm-26846cc37b4c564528a3e802/",
+    "rows": [
+      {
+        "label": "CTP",
+        "seats": 6
+      },
+      {
+        "label": "UBP",
+        "seats": 4
+      },
+      {
+        "label": "TDP",
+        "seats": 1
+      },
+      {
+        "label": "YDP",
+        "seats": 1
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "parliament",
+    "district": "iskele",
+    "area": "İskele · milletvekilliği",
+    "status": "provisional",
+    "publishedAt": "2026-12-07T00:35:42Z",
+    "sourceUrl": "https://ahbapgazetesi.com/2026/12/hm-26846cc37b4c564528a3e802/",
+    "rows": [
+      {
+        "label": "CTP",
+        "seats": 3
+      },
+      {
+        "label": "UBP",
+        "seats": 2
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "parliament",
+    "district": "guzelyurt",
+    "area": "Güzelyurt · milletvekilliği",
+    "status": "provisional",
+    "publishedAt": "2026-12-07T00:35:42Z",
+    "sourceUrl": "https://ahbapgazetesi.com/2026/12/hm-26846cc37b4c564528a3e802/",
+    "rows": [
+      {
+        "label": "CTP",
+        "seats": 2
+      },
+      {
+        "label": "UBP",
+        "seats": 1
+      }
+    ]
+  },
+  {
+    "electionDate": "2026-12-06",
+    "contest": "parliament",
+    "district": "lefke",
+    "area": "Lefke · milletvekilliği",
+    "status": "provisional",
+    "publishedAt": "2026-12-07T00:35:42Z",
+    "sourceUrl": "https://ahbapgazetesi.com/2026/12/hm-26846cc37b4c564528a3e802/",
+    "rows": [
+      {
+        "label": "CTP",
+        "seats": 1
+      },
+      {
+        "label": "UBP",
+        "seats": 1
       }
     ]
   }

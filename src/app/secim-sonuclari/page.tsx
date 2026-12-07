@@ -29,12 +29,17 @@ function ResultsTable({ report }: { report: ResultReport }) {
   const voteColumn = report.rows.some((row) => row.votes !== undefined);
   const percentColumn = report.rows.some((row) => row.percent !== undefined);
   const seatsColumn = report.rows.some((row) => row.seats !== undefined);
+  const host = new URL(report.sourceUrl).hostname;
+  const sourceLabel = host === "ysk.gov.ct.tr" ? "YSK sonuç belgesi"
+    : host === "brtk.net" ? "YSK verileri · BRT"
+    : host === "ahbapgazetesi.com" ? "TAK · Ahbap Gazetesi"
+    : "YSK açıklaması · TAK / Radyo Güven";
   return (
     <div className="mt-5 rounded-2xl border border-ugavole-border bg-ugavole-surface-2 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="font-bold">{report.area}</h4>
         <span className="rounded-full border border-ugavole-border bg-ugavole-surface px-3 py-1 text-xs font-bold">
-          {report.status === "final" ? "Kesin sonuç" : "Geçici sonuç"}
+          {report.status === "final" ? "Kesin sonuç" : report.counted && report.counted.opened === report.counted.total ? "Sayım tamamlandı · Kesin olmayan sonuç" : "Geçici sonuç"}
         </span>
       </div>
       <p className="mt-1 text-sm text-ugavole-muted">
@@ -65,7 +70,7 @@ function ResultsTable({ report }: { report: ResultReport }) {
           </tbody>
         </table>
       </div>
-      <a className={`mt-4 inline-block text-sm ${SOURCE_STYLE}`} href={report.sourceUrl}>{new URL(report.sourceUrl).hostname === "ysk.gov.ct.tr" ? "YSK sonuç belgesi" : "YSK açıklaması · TAK / Radyo Güven"}</a>
+      <a className={`mt-4 inline-block text-sm ${SOURCE_STYLE}`} href={report.sourceUrl}>{sourceLabel}</a>
     </div>
   );
 }

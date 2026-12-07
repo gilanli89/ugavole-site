@@ -75,3 +75,30 @@ test("reviewed YSK briefing links are limited to exact provisional bulletins wit
   assert.deepEqual(validateReports([{ ...bulletin, countedAt: "2026-12-06T19:00:00Z" }], after), []);
   assert.equal(officialUrl(bulletin.sourceUrl), null);
 });
+
+test("the overnight full-count release reconciles seats and keeps the two Güzelyurt ballots distinct", async () => {
+  const { default: release } = await import("../src/lib/election/december-2026-reports.json");
+  const now = Date.parse("2026-12-07T05:00:00Z");
+  const accepted = validateReports(release, now);
+  const national = accepted.find((entry) => entry.contest === "parliament" && entry.district === "geneli")!;
+  assert.deepEqual(national.counted, { opened: 998, total: 998 });
+  assert.equal(national.status, "provisional");
+  assert.equal(national.rows.find((r) => r.label === "CTP")?.seats, 25);
+  const districts = accepted.filter((entry) => entry.contest === "parliament" && entry.district !== "geneli");
+  assert.equal(districts.length, 6);
+  for (const row of national.rows) {
+    assert.equal(districts.flatMap((entry) => entry.rows).filter((r) => r.label === row.label)
+      .reduce((sum, r) => sum + (r.seats ?? 0), 0), row.seats);
+  }
+  const local = accepted.find((entry) => entry.contest === "local" && entry.district === "guzelyurt")!;
+  assert.deepEqual(local.counted, { opened: 65, total: 66 });
+  assert.equal(local.rows[0].votes! - local.rows[1].votes!, 265);
+  const lefke = accepted.find((entry) => entry.contest === "local" && entry.district === "lefke")!;
+  assert.deepEqual(lefke.counted, { opened: 35, total: 35 });
+  assert.equal(lefke.rows.reduce((sum, r) => sum + (r.votes ?? 0), 0), 5333);
+  const nationalInput = release.find((entry) => entry.contest === "parliament" && entry.district === "geneli")!;
+  assert.deepEqual(validateReports([{ ...nationalInput, district: "guzelyurt" }], now), []);
+  assert.deepEqual(validateReports([{ ...nationalInput, status: "final" }], now), []);
+  const localInput = release.find((entry) => entry.contest === "local" && entry.district === "guzelyurt")!;
+  assert.deepEqual(validateReports([{ ...localInput, district: "girne" }], now), []);
+});
