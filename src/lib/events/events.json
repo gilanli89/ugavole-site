@@ -1,6 +1,89 @@
 {
   "events": [
     {
+      "id": "robin-girne-11-aralik-2026",
+      "region": "north",
+      "title": "ROBİN",
+      "category": "Tiyatro",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Oda Tiyatrosu",
+      "startsOn": "2026-12-11",
+      "startsAt": "20:30",
+      "description": "Ufuk Aydoğan’ın yazıp yönettiği, Robin Hood efsanesinden esinlenen tek perdelik oyun 53 dakika sürüyor.",
+      "source": {
+        "name": "Girne Belediyesi",
+        "url": "https://www.girnebelediyesi.com/girne-belediyesi-oda-tiyatrosu-robin-ile-perde-aciyor/"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "robin-girne-25-aralik-2026",
+      "region": "north",
+      "title": "ROBİN",
+      "category": "Tiyatro",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Oda Tiyatrosu",
+      "startsOn": "2026-12-25",
+      "startsAt": "20:30",
+      "description": "Ufuk Aydoğan’ın yazıp yönettiği, Robin Hood efsanesinden esinlenen tek perdelik oyun 53 dakika sürüyor.",
+      "source": {
+        "name": "Girne Belediyesi",
+        "url": "https://www.girnebelediyesi.com/girne-belediyesi-oda-tiyatrosu-robin-ile-perde-aciyor/"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "gayb-lefkosa-18-aralik-2026",
+      "region": "north",
+      "title": "GAYB",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Rüstem Kitabevi",
+      "startsOn": "2026-12-18",
+      "startsAt": "20:00",
+      "scheduleNote": "Gözleme servisi 19.30’da başlıyor.",
+      "description": "Ahmet Saim’in tek kişilik gösterisi, hikâyeyi müzik ve seyirciyle etkileşimle bir araya getiriyor.",
+      "source": {
+        "name": "Biletinial",
+        "url": "https://biletinial.com/tr-tr/tiyatro/gayb"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "gayb-gazimagusa-20-aralik-2026",
+      "region": "north",
+      "title": "GAYB",
+      "category": "Tiyatro",
+      "location": "Gazimağusa",
+      "venue": "De Molay Bar",
+      "startsOn": "2026-12-20",
+      "startsAt": "20:00",
+      "scheduleNote": "Gözleme servisi 19.30’da başlıyor.",
+      "description": "Ahmet Saim’in tek kişilik gösterisi, hikâyeyi müzik ve seyirciyle etkileşimle bir araya getiriyor.",
+      "source": {
+        "name": "Biletinial",
+        "url": "https://biletinial.com/tr-tr/tiyatro/gayb"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "gayb-girne-26-aralik-2026",
+      "region": "north",
+      "title": "GAYB",
+      "category": "Tiyatro",
+      "location": "Girne",
+      "venue": "StarLux Cinema",
+      "startsOn": "2026-12-26",
+      "startsAt": "20:00",
+      "scheduleNote": "Gözleme servisi 19.30’da başlıyor.",
+      "description": "Ahmet Saim’in tek kişilik gösterisi, hikâyeyi müzik ve seyirciyle etkileşimle bir araya getiriyor.",
+      "source": {
+        "name": "Biletinial",
+        "url": "https://biletinial.com/tr-tr/tiyatro/gayb"
+      },
+      "verifiedOn": "2026-12-07"
+    },
+    {
       "id": "dau-eczacilik-bilimleri-kongresi-2026",
       "region": "north",
       "title": "DAÜ Uluslararası Eczacılık Bilimleri Kongresi",
