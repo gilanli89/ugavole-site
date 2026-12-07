@@ -44,7 +44,14 @@ const REVIEWED_SEAT_DISPATCHES = new Map([
   ["https://ahbapgazetesi.com/2026/12/hm-26846cc37b4c564528a3e802/", "district"],
 ]);
 
-const REVIEWED_BRT_LOCAL_SNAPSHOT = "https://brtk.net/page/7903/";
+const REVIEWED_BRT_LOCAL_AREAS = new Map([
+  ["https://brtk.net/page/7903/", new Set(["guzelyurt:Güzelyurt Belediyesi · başkanlık", "lefke:Lefke Belediyesi · başkanlık"])],
+  ["https://brtk.net/page/9792/", new Set([
+    "guzelyurt:Güzelyurt Belediyesi · başkanlık",
+    "iskele:İskele Belediyesi · başkanlık",
+    "iskele:Mehmetçik–Büyükkonuk Belediyesi · başkanlık",
+  ])],
+]);
 
 function record(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
@@ -77,9 +84,8 @@ export function validateReports(value: unknown, now = Date.now()): ResultReport[
     const seatDispatch = typeof item.sourceUrl === "string" ? REVIEWED_SEAT_DISPATCHES.get(item.sourceUrl) : undefined;
     const reviewedSeats = item.contest === "parliament" && district !== undefined &&
       (seatDispatch === "national" ? district === "geneli" : seatDispatch === "district" && district !== "geneli");
-    const reviewedLocal = item.sourceUrl === REVIEWED_BRT_LOCAL_SNAPSHOT && item.contest === "local" &&
-      ((district === "guzelyurt" && item.area === "Güzelyurt Belediyesi · başkanlık") ||
-       (district === "lefke" && item.area === "Lefke Belediyesi · başkanlık"));
+    const reviewedLocal = item.contest === "local" && typeof item.sourceUrl === "string" &&
+      REVIEWED_BRT_LOCAL_AREAS.get(item.sourceUrl)?.has(`${district}:${item.area}`) === true;
     const sourceUrl = officialUrl(item.sourceUrl) ??
       (item.status === "provisional" && (reviewedBriefing || reviewedSeats || reviewedLocal) ? item.sourceUrl as string : null);
     const publishedAt = publishedTimestamp(item.publishedAt, now);

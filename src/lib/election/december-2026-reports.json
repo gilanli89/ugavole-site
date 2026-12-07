@@ -300,28 +300,27 @@
     "district": "guzelyurt",
     "area": "Güzelyurt Belediyesi · başkanlık",
     "status": "provisional",
-    "publishedAt": "2026-12-07T01:42:10Z",
-    "countedAt": "2026-12-07T01:41:15Z",
-    "sourceUrl": "https://brtk.net/page/7903/",
+    "publishedAt": "2026-12-07T04:35:00Z",
+    "sourceUrl": "https://brtk.net/page/9792/",
     "rows": [
       {
         "label": "Mahmut Özçınar (UBP)",
         "percent": 47.04,
-        "votes": 4927
+        "votes": 5031
       },
       {
         "label": "Reşat Kansoy (CTP)",
-        "percent": 44.51,
-        "votes": 4662
+        "percent": 44.55,
+        "votes": 4765
       },
       {
         "label": "Tansay Doğu (Bağımsız)",
-        "percent": 8.46,
-        "votes": 886
+        "percent": 8.41,
+        "votes": 899
       }
     ],
     "counted": {
-      "opened": 65,
+      "opened": 66,
       "total": 66
     }
   },
@@ -331,19 +330,24 @@
     "district": "iskele",
     "area": "İskele Belediyesi · başkanlık",
     "status": "provisional",
-    "publishedAt": "2026-12-06T21:01:00Z",
-    "countedAt": "2026-12-06T20:30:00Z",
-    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16041",
+    "publishedAt": "2026-12-07T04:35:00Z",
+    "sourceUrl": "https://brtk.net/page/9792/",
     "rows": [
       {
         "label": "Sermet Nereli (CTP)",
-        "percent": 50
+        "percent": 52.89,
+        "votes": 3828
       },
       {
         "label": "Hasan Sadıkoğlu (UBP)",
-        "percent": 50
+        "percent": 47.11,
+        "votes": 3410
       }
-    ]
+    ],
+    "counted": {
+      "opened": 46,
+      "total": 46
+    }
   },
   {
     "electionDate": "2026-12-06",
@@ -406,23 +410,29 @@
     "district": "iskele",
     "area": "Mehmetçik–Büyükkonuk Belediyesi · başkanlık",
     "status": "provisional",
-    "publishedAt": "2026-12-06T21:01:00Z",
-    "countedAt": "2026-12-06T20:30:00Z",
-    "sourceUrl": "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/16041",
+    "publishedAt": "2026-12-07T04:35:00Z",
+    "sourceUrl": "https://brtk.net/page/9792/",
     "rows": [
       {
         "label": "Cemil Sarıçizmeli (CTP)",
-        "percent": 46.59
+        "percent": 39.98,
+        "votes": 1533
       },
       {
         "label": "Fatma Çimen Tuğlu (UBP)",
-        "percent": 43.18
+        "percent": 38.99,
+        "votes": 1495
       },
       {
         "label": "Mustafa Doğan (Bağımsız)",
-        "percent": 10.23
+        "percent": 21.02,
+        "votes": 806
       }
-    ]
+    ],
+    "counted": {
+      "opened": 25,
+      "total": 25
+    }
   },
   {
     "electionDate": "2026-12-06",

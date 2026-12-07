@@ -91,8 +91,11 @@ test("the overnight full-count release reconciles seats and keeps the two Güzel
       .reduce((sum, r) => sum + (r.seats ?? 0), 0), row.seats);
   }
   const local = accepted.find((entry) => entry.contest === "local" && entry.district === "guzelyurt")!;
-  assert.deepEqual(local.counted, { opened: 65, total: 66 });
-  assert.equal(local.rows[0].votes! - local.rows[1].votes!, 265);
+  assert.deepEqual(local.counted, { opened: 66, total: 66 });
+  assert.equal(local.rows[0].votes! - local.rows[1].votes!, 266);
+  const iskele = accepted.filter((entry) => entry.contest === "local" && entry.district === "iskele" && entry.counted);
+  assert.deepEqual(iskele.map((entry) => entry.counted?.opened), [46, 25]);
+  assert.deepEqual(iskele.map((entry) => entry.rows[0].votes! - entry.rows[1].votes!), [418, 38]);
   const lefke = accepted.find((entry) => entry.contest === "local" && entry.district === "lefke")!;
   assert.deepEqual(lefke.counted, { opened: 35, total: 35 });
   assert.equal(lefke.rows.reduce((sum, r) => sum + (r.votes ?? 0), 0), 5333);
