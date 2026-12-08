@@ -1188,6 +1188,115 @@
       },
       "articleSlug": "limasol-dunya-kiyi-oltaciligi-sampiyonasi-2026",
       "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "pafiakos-knack-roeselare-cev-kupasi-2026",
+      "region": "south",
+      "title": "Pafiakos–Knack Roeselare",
+      "category": "Spor",
+      "location": "Baf",
+      "venue": "Afrodite Spor Salonu",
+      "startsOn": "2026-12-08",
+      "startsAt": "19:30",
+      "scheduleNote": "Kıbrıs’ta 19.30, Türkiye’de 20.30. EuroVolleyTV.",
+      "description": "Erkekler CEV Kupası son 32 turunun ilk maçı. Spor akademisi kıyafetiyle gelen çocuklar ve refakatçileri için batı tribününe ücretsiz giriş duyuruldu.",
+      "source": {
+        "name": "CEV · resmî maç merkezi",
+        "url": "https://www-old.cev.eu/Competition-Area/MatchStatistics.aspx?ID=87552&setN=0"
+      },
+      "articleSlug": "pafiakos-knack-roeselare-cev-kupasi-2026",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "levent-yuksel-girne-12-aralik-2026",
+      "region": "north",
+      "title": "Levent Yüksel konseri",
+      "category": "Konser",
+      "location": "Alsancak, Girne",
+      "venue": "Merit Royal Diamond Hotel",
+      "startsOn": "2026-12-12",
+      "startsAt": "22:30",
+      "scheduleNote": "Kapılar 21.00’de açılıyor. Etkinlik 18 yaş ve üzeri izleyicilere açık.",
+      "description": "Levent Yüksel, Girne’de oturmalı düzende konser verecek. Bilet ve rezervasyon koşulları Gişe Kıbrıs’ta yer alıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/levent-yuksel-12-aralik"
+      },
+      "articleSlug": "levent-yuksel-girne-konseri-12-aralik-2026",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "leventis-afterlife-acilis-2026-12-08",
+      "region": "south",
+      "title": "The Afterlife of Things açılışı",
+      "category": "Sergi",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi, geçici sergi salonu",
+      "startsOn": "2026-12-08",
+      "startsAt": "19:00",
+      "scheduleNote": "8 Aralık açılışı. Normal ziyaret 9 Aralık’ta başlıyor.",
+      "description": "Afrika ve diasporasından 13 sanatçının gündelik malzemelerle hazırladığı serginin açılışı.",
+      "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
+      "source": {
+        "name": "KNEWS · açılış saati",
+        "url": "https://knews.kathimerini.com.cy/en/business/cyprus-business-agenda-dec-7%E2%80%9313-2026"
+      },
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "leventis-afterlife-sergi-2026",
+      "region": "south",
+      "title": "The Afterlife of Things",
+      "category": "Sergi",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi, geçici sergi salonu",
+      "startsOn": "2026-12-09",
+      "endsOn": "2027-05-23",
+      "scheduleNote": "Çarşamba 10.00–20.00, perşembe–pazar 10.00–17.00. Pazartesi, salı ve resmî tatiller kapalı.",
+      "description": "Leventis Galerisi’nin geçici sergisi 13 sanatçının şişe kapağı, plastik, kumaş ve jüt gibi malzemelerle ürettiği eserleri buluşturuyor.",
+      "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
+      "source": {
+        "name": "A. G. Leventis Galerisi · sergi programı",
+        "url": "https://leventisgallery.org/event/the-afterlife-of-things/"
+      },
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "leventis-afterlife-tur-2026-12-13",
+      "region": "south",
+      "title": "The Afterlife of Things rehberli turu",
+      "category": "Sergi turu",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi, geçici sergi salonu",
+      "startsOn": "2026-12-13",
+      "startsAt": "12:00",
+      "endsAt": "13:00",
+      "scheduleNote": "Yunanca. Kontenjan sınırlı, galeriye önceden rezervasyon gerekiyor.",
+      "description": "Leventis Galerisi’nin bir saatlik turu, sergideki dönüştürülmüş gündelik malzemelerin hikâyesine odaklanıyor.",
+      "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
+      "source": {
+        "name": "A. G. Leventis Galerisi · tur ve rezervasyon",
+        "url": "https://leventisgallery.org/el/event/special-guided-tour-afterlife-gr/"
+      },
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "leventis-veronique-film-gosterimi-2026-12-09",
+      "region": "south",
+      "title": "The Double Life of Véronique film gösterimi",
+      "category": "Sinema",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi, Constantine Leventis Salonu",
+      "startsOn": "2026-12-09",
+      "startsAt": "19:30",
+      "scheduleNote": "Yunanca ve İngilizce altyazı. Giriş 5 avro, önceden rezervasyon gerekiyor.",
+      "description": "Krzysztof Kieślowski’nin filmi The Afterlife of Things sergisinin sinema programında gösteriliyor.",
+      "source": {
+        "name": "A. G. Leventis Galerisi · film gösterimi",
+        "url": "https://leventisgallery.org/event/film-screening-the-double-life-of-veronique/"
+      },
+      "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
+      "verifiedOn": "2026-12-08"
     }
   ]
 }
