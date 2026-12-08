@@ -95,6 +95,10 @@ export default async function ElectionResultsPage({ searchParams }: { searchPara
         <p className="mt-4 max-w-2xl text-base leading-7 text-ugavole-muted">
           Milletvekilliği ve yerel seçimlerin sonuçlarını ayrı ayrı takip edin. YSK’nın yayımladığı sonuç belgelerini burada bulabilirsiniz. Geçici sonuçlar kesinleşince değişebilir.
         </p>
+        <p className="mt-4 text-sm">
+          <a className={SOURCE_STYLE} href="https://ysk.gov.ct.tr/2026/12/07/secim-sonuclari-6-aralik-2026/">YSK’nın 7 Aralık sonuç dosyaları</a>
+          <span className="text-ugavole-muted"> · Milletvekilliği ve yerel seçim tabloları</span>
+        </p>
         {refreshing && <p className="mt-3 text-sm text-ugavole-muted">Bu sayfa açıkken dakikada bir yenilenir.</p>}
         <div className="mt-5 flex flex-wrap gap-2" aria-label="Sonuç bölümleri">
           {sections.map(({ contest }) => (
