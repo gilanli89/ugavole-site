@@ -1055,10 +1055,11 @@
       "startsAt": "20:00",
       "description": "Alkinoos Ioannidis, Kıbrıs Üniversitesi Müzik Akademisi ile sahne alıyor.",
       "source": {
-        "name": "Konser müzisyeni · etkinlik bilgileri",
-        "url": "https://violin.cy/event/alkinoos-ioannidis-university-of-cyprus-music-academy-concert/"
+        "name": "Kıbrıs Haber Ajansı · üniversitenin bilet duyurusu",
+        "url": "https://www.politis.com.cy/buzzlife/1078417/eksantlithikan-ta-eisitiria-ghia-ti-sinaulia-alkinooy-ioannidi-me-ti-moysiki-akadimia-toy-panepistimioy-kyproy"
       },
-      "verifiedOn": "2026-12-06"
+      "verifiedOn": "2026-12-09",
+      "scheduleNote": "Kıbrıs Üniversitesi’nin 3 Aralık duyurusuna göre konserin biletleri tükendi."
     },
     {
       "id": "strovolos-muzikli-noel-otobusu-2026-12-06",
@@ -1297,6 +1298,58 @@
       },
       "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
       "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "ael-enosis-paralimni-kibris-kupasi-2026",
+      "region": "south",
+      "title": "AEL Limasol–Enosis Neon Paralimni",
+      "category": "Spor",
+      "location": "Limasol",
+      "venue": "Alphamega Stadı",
+      "startsOn": "2026-12-09",
+      "startsAt": "19:00",
+      "scheduleNote": "Kıbrıs’ta 19.00, Türkiye’de 20.00. Kıbrıs’ta yayın Cytavision Sports.",
+      "description": "Kıbrıs Kupası ikinci turunun açılış maçı. Tur tek karşılaşma üzerinden oynanıyor.",
+      "source": {
+        "name": "AEL Limasol",
+        "url": "https://ael.com.cy/en/match/ael-enp/"
+      },
+      "articleSlug": "ael-enosis-paralimni-kibris-kupasi-2026",
+      "verifiedOn": "2026-12-09"
+    },
+    {
+      "id": "lefkosa-klasik-otomobil-noel-gecidi-2026-12-13",
+      "region": "south",
+      "title": "Lefkoşa Klasik Otomobilli Noel Geçidi",
+      "category": "Festival",
+      "location": "Lefkoşa",
+      "venue": "Makarios Hastanesi çevresi – Eleftheria Meydanı",
+      "startsOn": "2026-12-13",
+      "startsAt": "10:00",
+      "scheduleNote": "Yaklaşık 12.00 Engomi, 13.30 Stasikratous ve 15.00 Eleftheria Meydanı finali. Ücretsiz.",
+      "description": "Noel süsleri taşıyan klasik otomobiller farklı mahallelerden geçiyor. Meydandaki kapanışta canlı müzik ve dans var.",
+      "articleSlug": "lefkosa-klasik-otomobil-noel-gecidi-13-aralik-2026",
+      "source": {
+        "name": "Cyprus Christmas Parade · tam güzergâh",
+        "url": "https://allevents.in/nicosia/cyprus-christmas-parade-2026/200031165295014"
+      },
+      "verifiedOn": "2026-12-09"
+    },
+    {
+      "id": "saphronia-seramik-atolyesi-girne-2026",
+      "region": "north",
+      "title": "Saphronia Ceramics Noel seramik atölyesi",
+      "category": "Atölye",
+      "location": "Girne",
+      "venue": "kolektif",
+      "startsOn": "2026-12-12",
+      "startsAt": "14:00",
+      "description": "Katılımcılar bir eğitmen eşliğinde Noel temalı seramik parçaları tasarlayacak. Bilet ve kontenjan bilgisi Gişe Kıbrıs’ta.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/saphronia-ceramics-12-aralik"
+      },
+      "verifiedOn": "2026-12-09"
     }
   ]
 }
