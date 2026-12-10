@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { HOROSCOPE_REFRESH_SECONDS } from "@/lib/guncel";
+import editorialEditions from "@/data/horoscope-editions.json";
 
 export const ZODIAC_SIGNS = [
   { id: "aries", name: "Koç", emoji: "♈", dates: "21 Mar – 19 Nis" },
@@ -16,35 +17,62 @@ export const ZODIAC_SIGNS = [
   { id: "pisces", name: "Balık", emoji: "♓", dates: "19 Şub – 20 Mar" },
 ] as const;
 
-type Reading = { text: string; url: string };
-type DailyHoroscopes = Record<string, Reading>;
+type DailyHoroscope = {
+  date: string;
+  overview: string;
+  author: string;
+  sources: { name: string; url: string }[];
+  readings: Record<string, string>;
+};
+
 type ProviderResponse = {
   date?: string;
   full?: boolean;
   lang?: string;
-  items?: Array<{ sign: string; text: string; url: string }>;
+  attribution?: { localizedHref?: string; canonicalRequired?: boolean };
+  items?: { sign?: string; text?: string }[];
 };
 
-export const fetchDailyHoroscopes = unstable_cache(async (day: string): Promise<DailyHoroscopes> => {
-  const response = await fetch("https://sigastra.com/api/v1/daily?lang=tr", {
-    cache: "no-store",
-    headers: { Referer: "https://ugavole.com/guncel/burclar" },
-    signal: AbortSignal.timeout(8_000),
-  });
-  if (!response.ok) throw new Error(`Sigastra yanıtı: ${response.status}`);
+export function readPartnerHoroscope(data: ProviderResponse, day: string): DailyHoroscope | null {
+  if (data.date !== day || data.lang !== "tr" || data.full !== false ||
+      data.attribution?.canonicalRequired !== false || !Array.isArray(data.items)) return null;
 
-  const data: ProviderResponse = await response.json();
-  if (data.date !== day || data.full !== false || data.lang !== "tr" || !Array.isArray(data.items)) {
-    throw new Error("Sigastra bugün için Türkçe özet yayınlamadı");
+  const credit = data.attribution.localizedHref;
+  if (!credit || !/^https:\/\/sigastra\.(tr|com)\//.test(credit)) return null;
+  const readings: Record<string, string> = {};
+  for (const { id } of ZODIAC_SIGNS) {
+    const text = data.items.find((item) => item?.sign?.toLowerCase() === id)?.text?.trim();
+    if (!text) return null;
+    readings[id] = text;
   }
 
-  const readings: DailyHoroscopes = {};
-  for (const sign of ZODIAC_SIGNS) {
-    const item = data.items.find((entry) => entry.sign?.toLowerCase() === sign.id);
-    if (!item?.text?.trim() || !item.url?.startsWith("https://sigastra.com/tr/")) {
-      throw new Error(`Sigastra burç özeti eksik: ${sign.id}`);
-    }
-    readings[sign.id] = { text: item.text.trim(), url: item.url };
+  return {
+    date: day,
+    author: "Sigastra",
+    overview: "Sigastra’nın bu tarih için yayımladığı kısa Türkçe yorumları aşağıda okuyabilirsin. Kaynak bağlantısı yorumların tamamına götürür.",
+    sources: [{ name: "Powered by Sigastra", url: credit }],
+    readings,
+  };
+}
+
+const fetchPartnerEdition = unstable_cache(async (day: string): Promise<DailyHoroscope | null> => {
+  try {
+    const response = await fetch("https://sigastra.com/api/v1/daily?lang=tr", {
+      cache: "no-store",
+      headers: { Referer: "https://ugavole.com/guncel/burclar" },
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (response.ok) return readPartnerHoroscope(await response.json(), day);
+  } catch {
+    // The page keeps its last dated editorial edition during partner outages.
   }
-  return readings;
-}, ["sigastra-tr-horoscopes-by-cyprus-day"], { revalidate: HOROSCOPE_REFRESH_SECONDS });
+  return null;
+}, ["sigastra-licensed-daily-teasers"], { revalidate: HOROSCOPE_REFRESH_SECONDS });
+
+export async function getPublishedDailyHoroscope(day: string, loadPartnerEdition = fetchPartnerEdition): Promise<DailyHoroscope | null> {
+  const local = editorialEditions.reduce<(typeof editorialEditions)[number] | undefined>((latest, edition) =>
+    edition.date <= day && (!latest || edition.date > latest.date) ? edition : latest, undefined);
+  const editorial = local ? { ...local, author: "Ugavole Editörleri" } : null;
+  if (editorial?.date === day) return editorial;
+  return (await loadPartnerEdition(day)) ?? editorial;
+}

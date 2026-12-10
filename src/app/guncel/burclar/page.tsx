@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import RefreshGuncel from "@/components/widgets/RefreshGuncel";
-import { HOROSCOPE_REFRESH_SECONDS } from "@/lib/guncel";
+import { formatCyprusDay, HOROSCOPE_REFRESH_SECONDS } from "@/lib/guncel";
+import { getPublishedDailyHoroscope } from "@/lib/api/horoscope";
 import { getHoroscopeEdition } from "@/lib/horoscopes";
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 
 const canonicalPath = "/guncel/burclar";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Günlük, Haftalık ve Aylık Burç Yorumları | 12 Burç",
+  title: "Günlük Burç Yorumları | 12 Burç İçin Bugün, Bu Hafta ve Bu Ay",
   description:
-    "Koç’tan Balık’a 12 burcun günlük, haftalık ve aylık Türkçe yorumları. Günlük yorum gece yarısı, haftalık yorum pazartesi, aylık yorum ayın ilk günü yenilenir.",
+    "12 burcun günlük Türkçe yorumu, günün astroloji takvimi ve yabancı kaynakları. Burcunu seçerek haftalık ve aylık yorumlarını da okuyabilirsin.",
   path: canonicalPath,
 });
 
@@ -19,11 +20,24 @@ export default async function BurclarPage() {
   // Pick the active Cyprus edition per request, not at build time.
   await connection();
   const { periods, signs } = getHoroscopeEdition();
-  const schema = breadcrumbSchema([
+  const daily = await getPublishedDailyHoroscope(periods.daily.start);
+  const editionLabel = daily && formatCyprusDay(daily.date, {
+    day: "numeric", month: "long", year: "numeric", weekday: "long",
+  });
+  const breadcrumbs = breadcrumbSchema([
     { name: "Ana Sayfa", url: "https://ugavole.com" },
     { name: "Güncel", url: "https://ugavole.com/guncel" },
     { name: "Burçlar", url: "https://ugavole.com/guncel/burclar" },
   ]);
+
+  const schema = [breadcrumbs, {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    url: `https://ugavole.com${canonicalPath}`,
+    name: "Günlük Burç Yorumları",
+    inLanguage: "tr",
+    ...(daily && { dateModified: daily.date, citation: daily.sources.map(({ url }) => url) }),
+  }];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
@@ -35,15 +49,31 @@ export default async function BurclarPage() {
           Güncel
         </Link>
         <h1 className="mt-2 max-w-3xl font-editorial text-3xl font-bold leading-tight text-ugavole-text sm:text-5xl">
-          Günlük, Haftalık ve Aylık Burç Yorumları
+          Günlük Burç Yorumları
         </h1>
+        {daily?.date !== periods.daily.start && (
+          <p className="mt-3 text-sm font-semibold text-ugavole-text">
+            {periods.daily.label} için günlük yorumlar henüz yayımlanmadı.
+          </p>
+        )}
         <p className="mt-3 max-w-2xl text-base leading-7 text-ugavole-body">
-          Bugün, bu hafta ve bu ay için burcunu seç. Bu kısa yorumlar eğlence ve kişisel düşünme amaçlıdır; gelecek tahmini değildir.
+          {daily?.overview ?? "12 burcun bu haftaya ve aya ait yorumlarını aşağıda bulabilirsin."}
         </p>
+        {daily && (
+          <p className="mt-3 text-sm text-ugavole-muted">
+            {daily.author === "Sigastra" ? "Kaynak" : `Günlük yorumlar · ${daily.author} · Kaynaklar`} ·{" "}
+            {daily.sources.map((source, index) => (
+              <span key={source.url}>
+                {index > 0 && " ve "}
+                <a className="font-semibold underline underline-offset-4" href={source.url}>{source.name}</a>
+              </span>
+            ))}
+          </p>
+        )}
         <dl className="mt-6 grid gap-2 text-sm sm:grid-cols-3">
           <div className="rounded-xl border border-ugavole-border px-3 py-2">
-            <dt className="font-bold text-ugavole-text">Bugün</dt>
-            <dd className="text-ugavole-muted"><time dateTime={periods.daily.start}>{periods.daily.label}</time></dd>
+            <dt className="font-bold text-ugavole-text">Günlük yorum tarihi</dt>
+            <dd className="text-ugavole-muted">{daily ? <time dateTime={daily.date}>{editionLabel}</time> : "Bekleniyor"}</dd>
           </div>
           <div className="rounded-xl border border-ugavole-border px-3 py-2">
             <dt className="font-bold text-ugavole-text">Bu hafta</dt>
@@ -86,10 +116,14 @@ export default async function BurclarPage() {
                 <p className="text-xs text-ugavole-muted">{sign.dates}</p>
               </div>
             </div>
-            <section className="mb-4" aria-label="Günlük yorum" data-period={periods.daily.start}>
-              <h3 className="mb-1.5 text-sm font-bold text-ugavole-text">Günlük yorum</h3>
-              <p className="text-sm leading-6 text-ugavole-body">{sign.daily}</p>
-            </section>
+            {daily && (
+              <section className="mb-4" aria-label="Günlük yorum" data-period={daily.date}>
+                <h3 className="mb-1.5 text-sm font-bold text-ugavole-text">
+                  Günlük yorum <time className="ml-1 text-xs font-normal text-ugavole-muted" dateTime={daily.date}>{editionLabel}</time>
+                </h3>
+                <p className="text-sm leading-6 text-ugavole-body">{daily.readings[sign.id]}</p>
+              </section>
+            )}
             <details className="border-t border-ugavole-border" data-period={periods.weekly.start}>
               <summary className="min-h-11 cursor-pointer py-3 text-sm font-bold text-ugavole-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ugavole-yellow-dark">
                 Haftalık yorum <span className="ml-1 text-xs font-normal text-ugavole-muted">· {periods.weekly.label}</span>
@@ -107,7 +141,9 @@ export default async function BurclarPage() {
       </div>
 
       <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ugavole-border pt-4 text-sm text-ugavole-muted">
-        <p>Kıbrıs yerel saatine göre günlük yorum gece yarısı, haftalık yorum pazartesi ve aylık yorum ayın ilk günü değişir.</p>
+        <p>Yorum tarihleri Kıbrıs saatine göredir. Burç yorumları eğlence amaçlıdır. Günün editör yorumları henüz hazır değilse kısa yorumları{" "}
+          <a href="https://sigastra.com/daily-horoscope" className="font-semibold underline underline-offset-4">Sigastra</a> sağlar.
+        </p>
         <a href="#burc-sec" className="font-bold underline underline-offset-4">Burç listesine dön</a>
       </footer>
     </div>

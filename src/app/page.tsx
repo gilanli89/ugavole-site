@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { electionIsPublic, electionRequestTime, ELECTION_EMBARGO_END } from "@/lib/election/december-2026";
 import Image from "next/image";
-import { ArrowRight, CalendarDays, Compass, Play, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Compass, Pill, Play, Sparkles, Star, TrendingUp } from "lucide-react";
 import AdBanner from "@/components/AdBanner";
 import { listPublishedArticles } from "@/lib/data/content";
 import { serializeJsonLd, siteNavigationSchema } from "@/lib/seo";
@@ -166,14 +166,20 @@ export default async function HomePage() {
         <p className="mt-5 max-w-2xl text-base font-medium leading-7 text-ugavole-muted sm:text-lg">
           Yerel hayat, kültür, keşif ve eğlence; özenle seçilmiş, kolay okunan ve paylaşmaya değer içeriklerle.
         </p>
-        <Link
-          href="/etkinlikler"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-ugavole-border bg-ugavole-surface px-4 py-2 text-sm font-bold text-ugavole-text transition-colors hover:border-ugavole-yellow-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ugavole-yellow-dark"
-        >
-          <CalendarDays aria-hidden="true" className="size-4 text-ugavole-yellow-dark" />
-          Kıbrıs etkinlik takvimi
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
+        <nav aria-label="Kıbrıs günlük rehberleri" className="mt-6 flex flex-wrap gap-2">
+          {[
+            { href: "/etkinlikler", label: "Kıbrıs etkinlik takvimi", Icon: CalendarDays },
+            { href: "/guncel/doviz", label: "KKTC döviz kurları", Icon: TrendingUp },
+            { href: "/guncel/eczaneler", label: "Nöbetçi eczaneler", Icon: Pill },
+            { href: "/guncel/burclar", label: "Günlük burç yorumları", Icon: Star },
+          ].map(({ href, label, Icon }) => (
+            <Link key={href} href={href}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ugavole-border bg-ugavole-surface px-4 py-2 text-sm font-bold text-ugavole-text transition-colors hover:border-ugavole-yellow-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ugavole-yellow-dark">
+              <Icon aria-hidden="true" className="size-4 text-ugavole-yellow-dark" />
+              {label}
+            </Link>
+          ))}
+        </nav>
       </div>
 
       {hero && (
@@ -272,7 +278,7 @@ export default async function HomePage() {
             { href: "/gun-batimi",       label: "Gün Batımı",           emoji: "🌅", desc: "En güzel saatler"          },
             { href: "/kategori/spor",    label: "Spor Haberleri",       emoji: "⚽", desc: "KKTC spor gündemleri"      },
             { href: "/kategori/kultur",  label: "Kültür",               emoji: "🏛️", desc: "Kıbrıs kültür içerikleri" },
-            { href: "/eczaneler",        label: "Nöbetçi Eczaneler",    emoji: "💊", desc: "Açık eczaneler"            },
+            { href: "/guncel/eczaneler",        label: "Nöbetçi Eczaneler",    emoji: "💊", desc: "Bölgelere göre nöbet saatleri"            },
           ].map((item) => (
             <Link
               key={item.href}

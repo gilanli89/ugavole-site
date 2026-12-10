@@ -9,9 +9,8 @@ import { Cloud, TrendingUp, Pill, Star, Droplets, Wind } from "lucide-react";
 import { fetchExchangeBulletin } from "@/lib/api/exchange";
 import { CURRENCY_FLAGS, EXCHANGE_SOURCE, EXCHANGE_SOURCE_URL, formatExchangeValidity } from "@/lib/exchange";
 import { fetchWeather, KKTC_CITIES } from "@/lib/api/weather";
-import { scrapePharmacies } from "@/lib/api/pharmacy";
+import { getPharmacySnapshot } from "@/lib/api/pharmacy";
 import type { WeatherData } from "@/lib/api/weather";
-import type { Pharmacy } from "@/lib/api/pharmacy";
 import GuncelEczane from "./GuncelEczane";
 import { serializeJsonLd } from "@/lib/seo";
 
@@ -42,40 +41,19 @@ const WEATHER_EMOJI: Record<string, string> = {
 };
 function getEmoji(icon: string) { return WEATHER_EMOJI[icon.slice(0, 2)] ?? "🌤️"; }
 
-// JSON-LD schema
-function buildSchema(day: string) {
-  const today = formatCyprusDay(day, { day: "numeric", month: "long", year: "numeric" });
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Bugün KKTC'de hava nasıl?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `${today} için Lefkoşa, Girne, Gazimağusa, Güzelyurt ve İskele hava durumu tahminlerini ugavole Güncel sayfasında bulabilirsiniz.`,
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "Bugün KKTC'de nöbetçi eczaneler hangileri?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "KKTC'deki bugünkü nöbetçi eczanelerin listesi, adres ve telefon bilgileriyle ugavole Güncel sayfasında yer almaktadır. Lefkoşa, Girne, Gazimağusa ve diğer şehirlere göre filtreleyebilirsiniz.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "KKTC döviz kurları ne kadar?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Dolar, euro ve sterlinin Türk lirası karşısındaki resmî alış ve satış kurları, KKTC Merkez Bankası bülteninden alınır.",
-        },
-      },
-    ],
-  };
-}
+const guideSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Kuzey Kıbrıs Güncel Rehberleri",
+  url: "https://ugavole.com/guncel",
+  inLanguage: "tr",
+  hasPart: [
+    { "@type": "WebPage", name: "KKTC döviz kurları", url: "https://ugavole.com/guncel/doviz" },
+    { "@type": "WebPage", name: "KKTC nöbetçi eczaneler", url: "https://ugavole.com/guncel/eczaneler" },
+    { "@type": "WebPage", name: "Günlük burç yorumları", url: "https://ugavole.com/guncel/burclar" },
+    { "@type": "WebPage", name: "Kıbrıs hava durumu", url: "https://ugavole.com/guncel/hava-durumu" },
+  ],
+};
 
 export default async function GuncelPage() {
   await connection();
@@ -85,22 +63,23 @@ export default async function GuncelPage() {
   });
 
   // Paralel fetch
-  const [weatherResults, exchange, pharmacies] = await Promise.all([
+  const [weatherResults, exchange, pharmacySnapshot] = await Promise.all([
     Promise.allSettled(KKTC_CITIES.map((c) => fetchWeather(c.id))),
     fetchExchangeBulletin().catch(() => null),
-    scrapePharmacies(day).catch((): Pharmacy[] => []),
+    getPharmacySnapshot(day).catch(() => null),
   ]);
 
   const weathers: WeatherData[] = weatherResults
     .filter((r): r is PromiseFulfilledResult<WeatherData> => r.status === "fulfilled")
     .map((r) => r.value);
 
-  const rates = exchange?.pairs ?? [];
+  const pharmacies = pharmacySnapshot?.pharmacies ?? [];
+  const rates = exchange?.pairs.slice(0, 3) ?? [];
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 pb-16">
       <RefreshGuncel seconds={PHARMACY_REFRESH_SECONDS} day={day} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSchema(day)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(guideSchema) }} />
 
       {/* Başlık */}
       <div className="mb-6">
@@ -186,6 +165,9 @@ export default async function GuncelPage() {
           )}
         </div>
 
+        {exchange && exchange.valid_through < day && (
+          <p className="mb-3 text-sm text-ugavole-muted">Son doğrulanan kurlar {formatExchangeValidity(exchange)} için geçerlidir. Bugünün bülteni bekleniyor.</p>
+        )}
         {rates.length === 0 ? (
           <div className="bg-ugavole-surface border border-ugavole-border rounded-2xl p-8 text-center text-ugavole-muted text-sm">
             Döviz bilgisi şu an alınamıyor.
@@ -244,7 +226,7 @@ export default async function GuncelPage() {
         )}
         <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ugavole-muted">
           <a href={EXCHANGE_SOURCE_URL} className="underline underline-offset-2">{EXCHANGE_SOURCE}</a>
-          <Link href="/guncel/doviz" className="font-semibold underline underline-offset-2">KKTC döviz kurları ve bülten tarihleri</Link>
+          <Link href="/guncel/doviz" className="font-semibold underline underline-offset-2">Tüm KKTC döviz kurları ve bülten tarihleri</Link>
         </p>
       </section>
 
@@ -252,10 +234,10 @@ export default async function GuncelPage() {
       <section id="eczaneler" className="mb-14 scroll-mt-28">
         <div className="flex items-center gap-2 mb-2">
           <Pill className="w-5 h-5 text-green-500" />
-          <h2 className="text-xl font-black text-ugavole-text">Nöbetçi Eczaneler</h2>
+          <h2 className="text-xl font-black text-ugavole-text"><Link href="/guncel/eczaneler" className="hover:underline">KKTC Nöbetçi Eczaneler</Link></h2>
         </div>
         <p className="text-sm text-ugavole-muted mb-5">
-          <strong>Bugün {today}</strong> için KKTC nöbetçi eczaneler — Lefkoşa, Girne, Gazimağusa ve tüm şehirler
+          <strong>{today}</strong> için KKTC nöbet çizelgesi. Her eczanenin başlangıç ve bitiş saatini kartında görebilirsiniz.
         </p>
 
         {pharmacies.length === 0 ? (
@@ -266,7 +248,7 @@ export default async function GuncelPage() {
           <GuncelEczane pharmacies={pharmacies} />
         )}
         <p className="text-xs text-ugavole-muted mt-3">
-          Kaynak: <a href={PHARMACY_SOURCE_URL} className="underline underline-offset-2">Kıbrıs Türk Eczacılar Birliği</a>. Gitmeden önce eczaneyi arayarak nöbet saatini teyit edin.
+          Kaynak: <a href={pharmacySnapshot?.source_url ?? PHARMACY_SOURCE_URL} className="underline underline-offset-2">Kıbrıs Türk Eczacılar Birliği</a>. Gitmeden önce eczaneyi arayarak nöbet saatini teyit edin.
         </p>
       </section>
 

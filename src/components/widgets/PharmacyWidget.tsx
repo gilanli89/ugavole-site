@@ -20,7 +20,7 @@ export default function PharmacyWidget() {
         </div>
         <div className="flex items-center gap-2">
           {today && <span className="text-xs opacity-70">{today}</span>}
-          <a href="/eczaneler" className="text-xs opacity-70 hover:opacity-100 underline">
+          <a href="/guncel/eczaneler" className="text-xs opacity-70 hover:opacity-100 underline">
             Tümü →
           </a>
         </div>
@@ -64,9 +64,9 @@ export default function PharmacyWidget() {
                   Ara
                 </a>
               </div>
-              <span className="inline-block mt-1.5 text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
+              {ph.district && <span className="inline-block mt-1.5 text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
                 {ph.district}
-              </span>
+              </span>}
             </div>
           ))
         )}

@@ -7,28 +7,14 @@ import { Phone, MapPin, Clock, Pill, ExternalLink } from "lucide-react";
 
 const SEHIRLER = ["Tümü", "Lefkoşa", "Gazimağusa", "Girne", "Güzelyurt", "İskele", "Lefke", "Karpaz", "Alt Mesarya", "Üst Mesarya"];
 
-function detectDistrict(address: string, district: string): string {
-  if (district && district !== "Bilinmiyor") return district;
-  const lower = address.toLocaleLowerCase("tr-TR");
-  if (lower.includes("gazimağusa") || lower.includes("mağusa") || lower.includes("famagusta")) return "Gazimağusa";
-  if (lower.includes("girne") || lower.includes("kyrenia")) return "Girne";
-  if (lower.includes("güzelyurt") || lower.includes("morphou")) return "Güzelyurt";
-  if (lower.includes("iskele") || lower.includes("trikomo")) return "İskele";
-  if (lower.includes("lefke")) return "Lefke";
-  if (lower.includes("lefkoşa") || lower.includes("nicosia")) return "Lefkoşa";
-  return district;
-}
-
 function mapsUrl(address: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address + " Kuzey Kıbrıs")}`;
 }
 
 export default function PharmacyResults({ day, data }: { day: string; data: PharmacyResponse | null }) {
   const [aktifSehir, setAktifSehir] = useState("Tümü");
-  const pharmacies = data?.date === day ? data.pharmacies.map((pharmacy) => ({
-    ...pharmacy,
-    district: detectDistrict(pharmacy.address, pharmacy.district),
-  })) : [];
+  const pharmacies = data?.date === day ? data.pharmacies : [];
+  const monthlySource = Boolean(data?.source_url && data.source_url !== PHARMACY_SOURCE_URL);
 
   const filtered =
     aktifSehir === "Tümü"
@@ -66,9 +52,13 @@ export default function PharmacyResults({ day, data }: { day: string; data: Phar
       </div>
 
       <p className="text-sm text-gray-500 mb-6 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
-        Saatler nöbet çizelgesini gösterir, anlık açıklık garantisi değildir. Gitmeden önce eczaneyi arayın; telefonla çağrı gerektiren saatleri kontrol edin.{" "}
-        <a href={PHARMACY_SOURCE_URL} className="font-semibold underline underline-offset-2">KTEB nöbet listesi</a>
+        Saatler Kıbrıs yerel saatidir. Telefonla çağrı saatlerinde hizmet almak için gitmeden önce eczaneyi arayın.{" "}
+        <a href={data?.source_url ?? PHARMACY_SOURCE_URL} className="font-semibold underline underline-offset-2">{monthlySource ? "KTEB aylık nöbet çizelgesi" : "KTEB günlük nöbet listesi"}</a>
       </p>
+
+      {monthlySource && (
+        <p className="mb-4 text-sm text-ugavole-muted">Bu liste KTEB’in aylık çizelgesinden alınmıştır. Çizelgede eczanelerin adresleri ve çalışma saatleri yer alır. Telefonla çağrı saatlerini eczaneden teyit edebilirsiniz.</p>
+      )}
 
       {data?.checked_at && pharmacies.length > 0 && (
         <p className="mb-4 text-sm text-ugavole-muted">
@@ -126,7 +116,7 @@ export default function PharmacyResults({ day, data }: { day: string; data: Phar
       ) : (
         <>
           <p className="text-sm text-gray-500 mb-4">
-            {aktifSehir === "Tümü" ? "Tüm şehirler" : aktifSehir} — <span className="font-bold text-[#1A1A1A]">{filtered.length} nöbetçi eczane</span>
+            {aktifSehir === "Tümü" ? "Tüm bölgeler" : aktifSehir} — <span className="font-bold text-[#1A1A1A]">{filtered.length} nöbetçi eczane</span>
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {filtered.map((ph) => (
@@ -136,9 +126,9 @@ export default function PharmacyResults({ day, data }: { day: string; data: Phar
               >
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <h2 className="font-black text-[#1A1A1A] leading-snug">{ph.name}</h2>
-                  <span className="flex-shrink-0 bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
+                  {ph.district && <span className="flex-shrink-0 bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
                     {ph.district}
-                  </span>
+                  </span>}
                 </div>
 
                 <div className="space-y-2 text-sm text-gray-600 mb-4">

@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { unstable_cache } from "next/cache";
-import { EXCHANGE_FEED_URL, EXCHANGE_SOURCE_URL, type ExchangeBulletin, type RatePair } from "@/lib/exchange";
+import { EXCHANGE_FEED_URL, exchangeArchiveUrl, type ExchangeBulletin, type RatePair } from "@/lib/exchange";
 import { cyprusDay, EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
 
 const MIRROR_FEED_URL = "https://www.kktcmerkezbankasi.org/kur/gunluk.xml";
@@ -79,23 +79,25 @@ async function fetchBulletin(url: string) {
   return { ...bulletin, checked_at: new Date().toISOString() };
 }
 
-async function fetchOfficialBulletin(today: string) {
-  const current = await fetchBulletin(EXCHANGE_FEED_URL)
-    .catch(() => fetchBulletin(MIRROR_FEED_URL))
-    .catch(() => null);
-  if (current && current.valid_from <= today && today <= current.valid_through) return current;
+export async function fetchOfficialBulletin(today: string) {
+  // The daily feed can already contain tomorrow's bulletin or still contain yesterday's.
+  const urls = [EXCHANGE_FEED_URL, exchangeArchiveUrl(today), MIRROR_FEED_URL];
+  let previous: Awaited<ReturnType<typeof fetchBulletin>> | null = null;
+  for (const url of urls) {
+    const bulletin = await fetchBulletin(url).catch(() => null);
+    if (!bulletin || bulletin.valid_from > today) continue;
+    if (today <= bulletin.valid_through) return bulletin;
+    if (!previous || previous.valid_through < bulletin.valid_through) previous = bulletin;
+  }
 
-  const dated = await fetchBulletin(`${EXCHANGE_SOURCE_URL}/XML/${today}`).catch(() => null);
-  if (dated && dated.valid_from <= today && today <= dated.valid_through) return dated;
-
-  if (current && current.valid_from <= today) return current;
+  if (previous) return previous;
   throw new Error("Bugün için geçerli KKTCMB kur bülteni alınamadı");
 }
 
 // Cache the validated bulletin so an invalid upstream response cannot replace it.
 const loadExchangeBulletin = unstable_cache(
   fetchOfficialBulletin,
-  ["kktcmb-daily-fx-bulletin-by-cyprus-day-v2"],
+  ["kktcmb-daily-fx-bulletin-by-cyprus-day-v3"],
   { revalidate: EXCHANGE_REFRESH_SECONDS },
 );
 

@@ -143,14 +143,15 @@ export function siteNavigationSchema() {
     { name: "Gün Batımı",          url: `${BASE_URL}/gun-batimi`        },
     { name: "Spor Haberleri",      url: `${BASE_URL}/kategori/spor`     },
     { name: "Kültür Haberleri",    url: `${BASE_URL}/kategori/kultur`   },
-    { name: "Nöbetçi Eczaneler",   url: `${BASE_URL}/eczaneler`         },
+    { name: "Nöbetçi Eczaneler",   url: `${BASE_URL}/guncel/eczaneler`         },
     { name: "Döviz Kurları",       url: `${BASE_URL}/guncel/doviz`             },
+    { name: "Günlük Burç Yorumları", url: `${BASE_URL}/guncel/burclar` },
     { name: "Hava Durumu",         url: `${BASE_URL}/hava-durumu`       },
   ];
 
   return navItems.map((item) => ({
     "@context": "https://schema.org",
-    "@type": "SiteLinksSearchBox",
+    "@type": "SiteNavigationElement",
     url: item.url,
     name: item.name,
   }));

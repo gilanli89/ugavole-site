@@ -16,15 +16,6 @@ const monthLabel = new Intl.DateTimeFormat("tr-TR", {
 });
 
 const framing = {
-  daily: [
-    "Bugün bunun için büyük bir hazırlık gerekmiyor.",
-    "Bugün bu fikri küçük bir denemeye çevir.",
-    "Günün geri kalanına taşımak isteyeceğin ayrıntı şu olabilir:",
-    "Bunu bugün bir kez denemek yeterli.",
-    "Günün koşturmacası içinde kendine ufak bir boşluk aç.",
-    "Bugün bu konuda tek bir küçük hamle yapabilirsin.",
-    "Bütün günü buna ayırman gerekmiyor; kısa bir an yeter.",
-  ],
   weekly: [
     "Bu hafta kendine bir deneme seç; hafta sonunda işe yarayıp yaramadığına bak.",
     "Haftanın başında acele karar vermek yerine, bunu hafta boyunca iki farklı durumda gözlemle.",
@@ -56,7 +47,7 @@ function isoDate(ms: number) {
 }
 
 function reading(sign: (typeof zodiacSigns)[number], signIndex: number, cadence: HoroscopeCadence, index: number) {
-  const cadenceOffset = { daily: 0, weekly: 2, monthly: 4 }[cadence];
+  const cadenceOffset = { weekly: 2, monthly: 4 }[cadence];
   const theme = sign.themes[modulo(index + signIndex * 2 + cadenceOffset, sign.themes.length)];
   const templates = framing[cadence];
   const frame = templates[modulo(index * 2 + signIndex * 3 + cadenceOffset, templates.length)];
@@ -92,7 +83,6 @@ export function getHoroscopeEdition(now = new Date()) {
       name: sign.name,
       symbol: sign.symbol,
       dates: sign.dates,
-      daily: reading(sign, index, "daily", today / DAY_MS),
       weekly: reading(sign, index, "weekly", (monday - FIRST_MONDAY) / WEEK_MS),
       monthly: reading(sign, index, "monthly", year * 12 + month - 1),
     })),

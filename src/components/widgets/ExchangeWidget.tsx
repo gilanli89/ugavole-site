@@ -2,15 +2,14 @@
 
 import { useState } from "react";
 import { RefreshCw } from "lucide-react";
-import { CURRENCY_FLAGS, EXCHANGE_SOURCE, formatExchangeDate, type ExchangeBulletin } from "@/lib/exchange";
+import { CURRENCY_FLAGS, EXCHANGE_SOURCE, formatExchangeValidity, type ExchangeBulletin } from "@/lib/exchange";
 import { EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
 import { useCurrentFeed } from "./useCurrentFeed";
 
 export default function ExchangeWidget() {
-  const { data, loading, refresh } = useCurrentFeed<ExchangeBulletin>("/api/doviz", EXCHANGE_REFRESH_SECONDS);
+  const { data, loading, refresh } = useCurrentFeed<ExchangeBulletin>("/api/doviz", EXCHANGE_REFRESH_SECONDS, true);
   const [refreshing, setRefreshing] = useState(false);
   const pairs = data?.pairs ?? [];
-  const bulletinDate = data?.rate_date ? formatExchangeDate(data.rate_date, "short") : null;
 
   async function refreshManually() {
     setRefreshing(true);
@@ -23,12 +22,10 @@ export default function ExchangeWidget() {
       <div className="bg-gray-900 text-white px-4 py-3 flex items-center justify-between">
         <div>
           <h2 className="font-bold text-sm uppercase tracking-wider">Döviz Kurları</h2>
-          <p className="text-xs opacity-50 mt-0.5">{EXCHANGE_SOURCE}</p>
+          <p className="text-xs opacity-70 mt-0.5">{EXCHANGE_SOURCE}</p>
+          {data && <p className="text-xs opacity-80 mt-1">Geçerlilik: {formatExchangeValidity(data)}</p>}
         </div>
         <div className="flex items-center gap-2">
-          {bulletinDate && (
-            <span className="text-xs opacity-60">{bulletinDate}</span>
-          )}
           <button
             onClick={refreshManually}
             disabled={loading || refreshing}

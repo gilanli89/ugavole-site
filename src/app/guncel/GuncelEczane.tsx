@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Phone, MapPin, Clock, ExternalLink } from "lucide-react";
 import type { Pharmacy } from "@/lib/api/pharmacy";
 
-const SEHIRLER = ["Tümü", "Lefkoşa", "Gazimağusa", "Girne", "Güzelyurt", "İskele", "Lefke"];
+const SEHIRLER = ["Tümü", "Lefkoşa", "Gazimağusa", "Girne", "Güzelyurt", "İskele", "Lefke", "Karpaz", "Alt Mesarya", "Üst Mesarya"];
 
 function mapsUrl(address: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address + " Kuzey Kıbrıs")}`;
@@ -57,9 +57,9 @@ export default function GuncelEczane({ pharmacies }: { pharmacies: Pharmacy[] })
             <div key={ph.id} className="bg-ugavole-surface border border-ugavole-border rounded-2xl p-4 hover:shadow-md transition-shadow">
               <div className="flex items-start justify-between gap-2 mb-3">
                 <h3 className="font-black text-ugavole-text text-sm leading-snug">{ph.name}</h3>
-                <span className="flex-shrink-0 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-0.5 rounded-full">
+                {ph.district && <span className="flex-shrink-0 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-0.5 rounded-full">
                   {ph.district}
-                </span>
+                </span>}
               </div>
               <div className="space-y-1.5 text-xs text-ugavole-muted mb-3">
                 {ph.address && (

@@ -4,6 +4,10 @@ export const EXCHANGE_SOURCE = "KKTC Merkez Bankası";
 export const EXCHANGE_SOURCE_URL = "https://mb.gov.ct.tr/tr/veriler/doviz_kurlari/kur_sorgulama";
 export const EXCHANGE_FEED_URL = "https://mb.gov.ct.tr/kur/gunluk.xml";
 
+export function exchangeArchiveUrl(day: string) {
+  return `https://www.mb.gov.ct.tr/kur/tarih/${day.replaceAll("-", "")}`;
+}
+
 export type RatePair = {
   code: string;
   name: string;

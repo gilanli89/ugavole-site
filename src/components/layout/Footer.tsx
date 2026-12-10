@@ -62,7 +62,7 @@ export default function Footer() {
               <li><Link href="/guncel/hava-durumu" className="hover:text-ugavole-yellow transition-colors">Hava Durumu</Link></li>
               <li><Link href="/guncel/doviz" className="hover:text-ugavole-yellow transition-colors">Döviz Kurları</Link></li>
               <li><Link href="/guncel/eczaneler" className="hover:text-ugavole-yellow transition-colors">Nöbetçi Eczaneler</Link></li>
-              <li><Link href="/guncel/burclar" className="hover:text-ugavole-yellow transition-colors">Burçlar</Link></li>
+              <li><Link href="/guncel/burclar" className="hover:text-ugavole-yellow transition-colors">Günlük Burç Yorumları</Link></li>
               <li><Link href="/spor" className="hover:text-ugavole-yellow transition-colors">Spor</Link></li>
               <li><Link href="/kategori/kultur" className="hover:text-ugavole-yellow transition-colors">Kültür</Link></li>
             </ul>

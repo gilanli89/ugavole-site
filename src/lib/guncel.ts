@@ -1,6 +1,5 @@
 export const CYPRUS_TIME_ZONE = "Europe/Nicosia";
 export const PHARMACY_SOURCE_URL = "https://www.kteb.org/dp/?lang=tr";
-export const HOROSCOPE_SOURCE_URL = "https://sigastra.com/tr/gunluk-burc";
 export const PHARMACY_REFRESH_SECONDS = 5 * 60;
 export const HOROSCOPE_REFRESH_SECONDS = 15 * 60;
 export const WEATHER_REFRESH_SECONDS = 30 * 60;

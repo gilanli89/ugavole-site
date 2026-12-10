@@ -3,16 +3,17 @@ import { connection } from "next/server";
 import Link from "next/link";
 import RefreshGuncel from "@/components/widgets/RefreshGuncel";
 import { fetchExchangeBulletin } from "@/lib/api/exchange";
-import { CURRENCY_FLAGS, EXCHANGE_SOURCE, EXCHANGE_SOURCE_URL, formatExchangeDate, formatExchangeValidity } from "@/lib/exchange";
+import { CURRENCY_FLAGS, EXCHANGE_SOURCE, EXCHANGE_SOURCE_URL, exchangeArchiveUrl, formatExchangeDate, formatExchangeValidity } from "@/lib/exchange";
 import { CYPRUS_TIME_ZONE, cyprusDay, EXCHANGE_REFRESH_SECONDS } from "@/lib/guncel";
 import { breadcrumbSchema, buildMetadata, serializeJsonLd } from "@/lib/seo";
 
 const canonical = "https://ugavole.com/guncel/doviz";
-const archiveUrl = "https://mb.gov.ct.tr/veriler/doviz_kurlari/kur_sorgulama";
+const title = "KKTC Döviz Kurları";
+const description = "KKTC Merkez Bankası’nın dolar, euro ve sterlin için TL alış ve satış kurlarını görün. Son resmî bülten, geçerlilik tarihi ve kur tablosu.";
 
 export const metadata: Metadata = buildMetadata({
   title: "KKTC Döviz Kurları: Dolar, Euro ve Sterlin Kaç TL?",
-  description: "KKTC Merkez Bankası’nın dolar, euro ve sterlin için TL alış ve satış kurlarını görün. Son resmî bülten, geçerlilik tarihi ve kur tablosu.",
+  description,
   path: "/guncel/doviz",
 });
 
@@ -42,7 +43,29 @@ export default async function DovizPage() {
   const data = await fetchExchangeBulletin(today).catch(() => null);
   const current = data && data.valid_from <= today && today <= data.valid_through;
   const lastCheck = data ? new Date(data.checked_at) : null;
-  const schema = breadcrumbSchema([
+  const bulletinUrl = data ? exchangeArchiveUrl(data.rate_date) : null;
+  const pageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": canonical,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: "tr",
+    isPartOf: { "@type": "WebSite", url: "https://ugavole.com" },
+    ...(data && {
+      mainEntity: {
+        "@type": "Dataset",
+        "@id": `${canonical}#kur-tablosu`,
+        name: `KKTC Merkez Bankası ${data.bulletin_number} sayılı döviz bülteni`,
+        description: "Bültendeki her para biriminin kotasyon birimi ve Türk lirası cinsinden döviz alış ve satış değerleri.",
+        creator: { "@type": "Organization", name: EXCHANGE_SOURCE, url: "https://mb.gov.ct.tr" },
+        isBasedOn: bulletinUrl,
+        temporalCoverage: `${data.valid_from}/${data.valid_through}`,
+      },
+    }),
+  };
+  const breadcrumbs = breadcrumbSchema([
     { name: "Ana Sayfa", url: "https://ugavole.com" },
     { name: "Güncel", url: "https://ugavole.com/guncel" },
     { name: "KKTC Döviz Kurları", url: canonical },
@@ -51,25 +74,25 @@ export default async function DovizPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
       <RefreshGuncel seconds={EXCHANGE_REFRESH_SECONDS} day={today} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd([pageSchema, breadcrumbs]) }} />
       <nav aria-label="Sayfa yolu" className="mb-4 flex flex-wrap gap-2 text-xs text-ugavole-muted">
         <Link href="/guncel" className={linkStyle}>Güncel</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">Döviz kurları</span>
       </nav>
-      <h1 className="font-editorial text-3xl font-black tracking-tight text-ugavole-text sm:text-4xl">KKTC Döviz Kurları</h1>
+      <h1 className="font-editorial text-3xl font-black tracking-tight text-ugavole-text sm:text-4xl">{title}</h1>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ugavole-body sm:text-base">
         Dolar, euro ve sterlin kaç TL? Aşağıda KKTC Merkez Bankası’nın yayımladığı döviz alış ve satış kurları var.
-        Bunlar geçerlilik tarihi belirtilen resmî bülten değerleri; anlık piyasa kotasyonu veya bir döviz bürosunun işlem fiyatı değil.
+        Banka her bültende kurların hangi tarihlerde geçerli olduğunu belirtir. Bankaların ve döviz bürolarının işlem fiyatları farklı olabilir.
       </p>
 
       <div className="my-5 rounded-2xl border border-ugavole-border bg-ugavole-surface p-4 text-sm leading-6 text-ugavole-body">
         <a href={EXCHANGE_SOURCE_URL} className={linkStyle}>{EXCHANGE_SOURCE} · Resmî kaynak</a>
-        {data && (
+        {data && bulletinUrl && (
           <dl className="mt-2 grid gap-x-5 gap-y-1 sm:grid-cols-2">
             <div><dt className="inline font-semibold text-ugavole-text">Kur tarihi: </dt><dd className="inline"><time dateTime={data.rate_date}>{formatExchangeDate(data.rate_date)}</time></dd></div>
             <div><dt className="inline font-semibold text-ugavole-text">Geçerlilik: </dt><dd className="inline">{formatExchangeValidity(data)}</dd></div>
-            <div><dt className="inline font-semibold text-ugavole-text">Bülten: </dt><dd className="inline">{data.bulletin_number}</dd></div>
+            <div><dt className="inline font-semibold text-ugavole-text">Bülten: </dt><dd className="inline"><a href={bulletinUrl} className={linkStyle}>{data.bulletin_number} (XML)</a></dd></div>
             {lastCheck && Number.isFinite(lastCheck.getTime()) && <div><dt className="inline font-semibold text-ugavole-text">Kaynak kontrolü: </dt><dd className="inline"><time dateTime={data.checked_at}>{checkFormat.format(lastCheck)}</time> (Kıbrıs)</dd></div>}
           </dl>
         )}
@@ -140,7 +163,7 @@ export default async function DovizPage() {
         </>
       ) : (
         <p role="status" className="rounded-2xl border border-ugavole-border bg-ugavole-surface-2 p-4 text-sm">
-          Resmî kur bülteni şu anda yüklenemiyor. <a href={archiveUrl} className={linkStyle}>Merkez Bankası’nın tarih bazlı kur sorgulamasını</a> açabilirsiniz.
+          Resmî kur bülteni şu anda yüklenemiyor. <a href={EXCHANGE_SOURCE_URL} className={linkStyle}>Merkez Bankası’nın tarih bazlı kur sorgulamasını</a> açabilirsiniz.
         </p>
       )}
 
@@ -152,8 +175,8 @@ export default async function DovizPage() {
         </section>
         <section aria-labelledby="kur-ne-zaman-guncellenir" className="space-y-2">
           <h2 id="kur-ne-zaman-guncellenir" className={headingStyle}>KKTC Merkez Bankası kuru ne zaman güncellenir?</h2>
-          <p>Tablo yeni resmî bülten alındığında değişir. Hafta sonu ve tatilde bir bülten birden fazla günü kapsayabilir. Geçerlilik aralığı kurun hangi günlere ait olduğunu; kaynak kontrolü ise Ugavole’nin bülteni ne zaman doğruladığını gösterir.</p>
-          <p>Önceki bir tarihe bakmak için <a href={archiveUrl} className={linkStyle}>KKTC Merkez Bankası kur arşivini</a>, haberler için <Link href="/kategori/ekonomi" className={linkStyle}>Kıbrıs ekonomi gündemini</Link> açın.</p>
+          <p>Ugavole, sayfa açıldığında Kıbrıs tarihine göre geçerli bülteni arar. Aynı gün içinde kaynak saatlik olarak yeniden kontrol edilir. Hafta sonu ve tatillerde bir bülten birkaç günü kapsayabilir. Geçerlilik aralığı bu günleri, kaynak kontrolü ise bültenin en son ne zaman doğrulandığını gösterir.</p>
+          <p>Önceki bir tarihe bakmak için <a href={EXCHANGE_SOURCE_URL} className={linkStyle}>KKTC Merkez Bankası kur arşivini</a>, haberler için <Link href="/kategori/ekonomi" className={linkStyle}>Kıbrıs ekonomi gündemini</Link> açın.</p>
         </section>
       </div>
     </div>
