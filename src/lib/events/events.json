@@ -1350,6 +1350,116 @@
         "url": "https://www.gisekibris.com/etkinlikler/saphronia-ceramics-12-aralik"
       },
       "verifiedOn": "2026-12-09"
+    },
+    {
+      "id": "omonia-celtic-maci-10-aralik-2026",
+      "region": "south",
+      "title": "Omonia–Celtic",
+      "category": "Spor",
+      "location": "Lefkoşa",
+      "venue": "GSP Stadı",
+      "startsOn": "2026-12-10",
+      "startsAt": "19:45",
+      "scheduleNote": "Kıbrıs’ta 19.45, Türkiye’de 20.45. Kıbrıs’ta RIK 2 maçı canlı yayımlıyor.",
+      "description": "UEFA Avrupa Ligi lig aşamasının altıncı haftasında Lefkoşa ekibi Celtic’i ağırlıyor.",
+      "source": {
+        "name": "Omonia · 9 Aralık kulüp duyurusu",
+        "url": "https://www.omonoiafc.com.cy/%CE%BF%CE%BB%CE%BF%CE%BA%CE%BB%CE%B7%CF%81%CF%8E%CE%B8%CE%B7%CE%BA%CE%B5-%CE%B7-%CF%80%CF%81%CE%BF%CE%B5%CF%84%CE%BF%CE%B9%CE%BC%CE%B1%CF%83%CE%AF%CE%B1-%CE%B5%CE%BD%CF%8C%CF%88%CE%B5%CE%B9-celtic-fc/"
+      },
+      "articleSlug": "omonia-celtic-maci-10-aralik-2026",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "pyla-forest-beach-noel-pazari-2026-12-11",
+      "region": "south",
+      "title": "Forest Beach Noel Pazarı",
+      "category": "Pazar ve atölye",
+      "location": "Pyla, Larnaka bölgesi",
+      "venue": "Forest Beach, Dekelya Yolu",
+      "startsOn": "2026-12-11",
+      "startsAt": "17:00",
+      "scheduleNote": "12 yaş ve üzeri 2,50 avro. 12 yaşın altındaki çocuklar yetişkin eşliğinde ücretsiz.",
+      "description": "Forest Beach’te el yapımı hediyeler, Noel süsleri ve mevsimlik yiyecek tezgâhları kuruluyor. Noel Baba kulübesi ayrı biletli.",
+      "source": {
+        "name": "Forest Market Cyprus · Resmî program",
+        "url": "https://forestmarketcyprus.com/"
+      },
+      "articleSlug": "pyla-forest-beach-noel-pazari-2026",
+      "verifiedOn": "2026-12-10",
+      "endsAt": "22:00"
+    },
+    {
+      "id": "pyla-forest-beach-noel-pazari-2026-12-12",
+      "region": "south",
+      "title": "Forest Beach Noel Pazarı",
+      "category": "Pazar ve atölye",
+      "location": "Pyla, Larnaka bölgesi",
+      "venue": "Forest Beach, Dekelya Yolu",
+      "startsOn": "2026-12-12",
+      "startsAt": "15:00",
+      "scheduleNote": "12 yaş ve üzeri 2,50 avro. 12 yaşın altındaki çocuklar yetişkin eşliğinde ücretsiz.",
+      "description": "Forest Beach’te el yapımı hediyeler, Noel süsleri ve mevsimlik yiyecek tezgâhları kuruluyor. Noel Baba kulübesi ayrı biletli.",
+      "source": {
+        "name": "Forest Market Cyprus · Resmî program",
+        "url": "https://forestmarketcyprus.com/"
+      },
+      "articleSlug": "pyla-forest-beach-noel-pazari-2026",
+      "verifiedOn": "2026-12-10",
+      "endsAt": "22:00"
+    },
+    {
+      "id": "pyla-forest-beach-noel-pazari-2026-12-13",
+      "region": "south",
+      "title": "Forest Beach Noel Pazarı",
+      "category": "Pazar ve atölye",
+      "location": "Pyla, Larnaka bölgesi",
+      "venue": "Forest Beach, Dekelya Yolu",
+      "startsOn": "2026-12-13",
+      "startsAt": "15:00",
+      "scheduleNote": "12 yaş ve üzeri 2,50 avro. 12 yaşın altındaki çocuklar yetişkin eşliğinde ücretsiz.",
+      "description": "Forest Beach’te el yapımı hediyeler, Noel süsleri ve mevsimlik yiyecek tezgâhları kuruluyor. Noel Baba kulübesi ayrı biletli.",
+      "source": {
+        "name": "Forest Market Cyprus · Resmî program",
+        "url": "https://forestmarketcyprus.com/"
+      },
+      "articleSlug": "pyla-forest-beach-noel-pazari-2026",
+      "verifiedOn": "2026-12-10",
+      "endsAt": "22:00"
+    },
+    {
+      "id": "lil-zey-lefkosa-11-aralik-2026",
+      "region": "north",
+      "title": "Lil Zey Lefkoşa konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Berlin Hall",
+      "startsOn": "2026-12-11",
+      "startsAt": "22:00",
+      "description": "Lil Zey’in Kıbrıs programındaki ilk canlı konser Surlariçi’ndeki Berlin Hall’da. Gişe Kıbrıs etkinlik saatini 22.00 olarak listeliyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/lil-zey-x-berlin-lefkosa"
+      },
+      "articleSlug": "lil-zey-kibris-konserleri-2026",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "lil-zey-gazimagusa-12-aralik-2026",
+      "region": "north",
+      "title": "Lil Zey Gazimağusa konseri",
+      "category": "Konser",
+      "location": "Gazimağusa",
+      "venue": "Leo Club",
+      "startsOn": "2026-12-12",
+      "startsAt": "22:00",
+      "scheduleNote": "Kapılar 22.00’de açılıyor.",
+      "description": "Lil Zey ikinci Kıbrıs konserinde Gazimağusa’da sahne alıyor. Gişe Kıbrıs mekânı eski Lions Garden adıyla da belirtiyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/lil-zey-leo-club"
+      },
+      "articleSlug": "lil-zey-kibris-konserleri-2026",
+      "verifiedOn": "2026-12-10"
     }
   ]
 }
