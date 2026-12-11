@@ -1,6 +1,39 @@
 {
   "events": [
     {
+      "id": "andre-rieu-let-it-snow-limasol-12-aralik-2026",
+      "region": "south",
+      "title": "André Rieu: Let It Snow konser filmi",
+      "category": "Sinema",
+      "location": "Limasol",
+      "venue": "Rialto Tiyatrosu",
+      "startsOn": "2026-12-12",
+      "startsAt": "19:00",
+      "scheduleNote": "Gösterim 175 dakika sürüyor. Biletler 15 ve 10 avro.",
+      "description": "Rialto, André Rieu ve Johann Strauss Orkestrası’nın Noel konserini beyazperdeye taşıyor.",
+      "source": {
+        "name": "Rialto Tiyatrosu • Gösterim programı",
+        "url": "https://www.rialto.com.cy/post/andre-rieu-s-2026-christmas-concert-comes-to-rialto-theatre-s-big-screen"
+      },
+      "verifiedOn": "2026-12-11"
+    },
+    {
+      "id": "yanlislik-lefkosa-18-aralik-2026",
+      "region": "north",
+      "title": "Yanlışlık",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2026-12-18",
+      "startsAt": "20:00",
+      "description": "Nehir Demirel’in yönettiği Albert Camus oyunu, yıllar sonra ailesinin işlettiği otele dönen bir adamın öyküsünü anlatıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • 18 Aralık seansı",
+        "url": "https://www.gisekibris.com/etkinlikler/yanlislik-18-aralik"
+      },
+      "verifiedOn": "2026-12-11"
+    },
+    {
       "id": "bar-psikologu-lefkosa-11-aralik-2026",
       "region": "north",
       "title": "Bar Psikoloğu – Psikogösteri",
