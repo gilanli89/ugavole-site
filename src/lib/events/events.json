@@ -1,6 +1,63 @@
 {
   "events": [
     {
+      "id": "bar-psikologu-lefkosa-11-aralik-2026",
+      "region": "north",
+      "title": "Bar Psikoloğu – Psikogösteri",
+      "category": "Stand-up",
+      "location": "Lefkoşa",
+      "venue": "Mısırlızade Sahnesi",
+      "startsOn": "2026-12-11",
+      "startsAt": "20:00",
+      "endsAt": "21:30",
+      "scheduleNote": "Cuma 20.00–21.30. Gişe Kıbrıs ilanına göre 18 yaş ve üzeri.",
+      "description": "Ferhat Aydın, insan ilişkilerine ve psikolojiye dair gündelik klişeleri sahne mizahıyla ele alıyor.",
+      "articleSlug": "bar-psikologu-lefkosa-11-aralik-2026",
+      "source": {
+        "name": "AdaTickets • Etkinlik programı",
+        "url": "https://www.adatickets.com/etkinlik-detay/bar-psikologu-psikogosteri-11-aralik-stand-up-misirlizade-sahnesi"
+      },
+      "verifiedOn": "2026-12-11"
+    },
+    {
+      "id": "larnaka-skala-acik-atolyeler-12-aralik-2026",
+      "region": "south",
+      "title": "Skala Açık Atölyeler Buluşması",
+      "category": "Sergi turu",
+      "location": "Skala, Larnaka",
+      "venue": "Mesoyios Sanatçılar Parkı buluşma noktası ve beş sanat mekânı, Boz Kurt Sokağı",
+      "startsOn": "2026-12-12",
+      "startsAt": "17:00",
+      "endsAt": "20:30",
+      "scheduleNote": "Atölyeler en az 20.30’a kadar açık. İngilizce 17.30, Yunanca 19.30. Ücretsiz turlar için rezervasyon gerekli.",
+      "description": "Skala’da beş sanat mekânı ziyaretçileri karşılıyor. Atölyeler bağımsız gezilebiliyor, yaklaşık bir saatlik rehberli turlar park girişinden başlıyor.",
+      "articleSlug": "larnaka-skala-acik-atolyeler-2026",
+      "source": {
+        "name": "Artion Kültür Derneği • Program ve rezervasyon",
+        "url": "https://www.tickettailor.com/events/artionculturalassociationlarnaca/2563210"
+      },
+      "verifiedOn": "2026-12-11"
+    },
+    {
+      "id": "girne-acik-pazar-yilbasi-soleni-2026",
+      "region": "north",
+      "title": "Girne Açık Pazar Yılbaşı Şöleni",
+      "category": "Pazar ve festival",
+      "location": "Girne",
+      "venue": "Girne Açık Pazar (Çarşamba Pazarı)",
+      "startsOn": "2026-12-13",
+      "startsAt": "10:00",
+      "endsAt": "17:00",
+      "scheduleNote": "Pazar 10.00–17.00. Belediye duyurusunda giriş ücreti belirtilmedi.",
+      "description": "Dans, koro ve darbuka gösterileriyle birlikte hediyelik eşya tezgâhları ve çocuk etkinlikleri.",
+      "articleSlug": "girne-acik-pazar-yilbasi-soleni-2026",
+      "source": {
+        "name": "Girne Belediyesi • 9 Aralık duyurusu",
+        "url": "https://www.girnebelediyesi.com/girne-acik-pazarda-yilbasi-soleni/"
+      },
+      "verifiedOn": "2026-12-11"
+    },
+    {
       "id": "lofou-hellim-atolyesi-11-aralik-2026",
       "region": "south",
       "title": "Lofou Hellim Yapımı Atölyesi",
