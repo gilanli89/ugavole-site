@@ -30,6 +30,18 @@ test("KTEB parser skips old and undated duty entries", () => {
   assert.deepEqual(parsePharmacies(html, "2026-12-02"), []);
 });
 
+test("KTEB keeps distinct telephone links in official order alongside the primary number", () => {
+  const html = `<section id="CpAll_DutyPharmacies_7_pnlGirne"><article><h1 class="h4 title">
+    ÖZENİR ECZANESİ
+    <table><tr><td><i class="icon-calendar-full"></i></td><td>11.12.2026 (Cuma)</td></tr>
+    <tr><td><a href="tel:(0542) 876 06 60">Birinci</a> - <a href="tel:(0533) 876 06 60">İkinci</a>
+    <a href="tel:(0542) 876 06 60">Birinci</a></td></tr></table>
+  </h1></article></section>`;
+  const [pharmacy] = parsePharmacies(html, "2026-12-11");
+  assert.equal(pharmacy.phone, "(0542) 876 06 60");
+  assert.deepEqual(pharmacy.phones, ["(0542) 876 06 60", "(0533) 876 06 60"]);
+});
+
 test("KKTCMB rates retain the bank's weekend validity, quote units and rate type", () => {
   const forex = (code: string, unit: number, buy: string, sell: string) => `
     <Resmi_Kur><Sembol>${code}</Sembol><Birim>${unit}</Birim>

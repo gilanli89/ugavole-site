@@ -9,6 +9,7 @@ export type Pharmacy = {
   name: string;
   address: string;
   phone: string;
+  phones?: string[];
   district: string;
   open_hours: string;
   detail_url?: string;
@@ -21,6 +22,11 @@ export type PharmacyResponse = {
   source_url?: string;
   checked_at?: string;
 };
+
+function phoneFields(values: string[]) {
+  const phones = [...new Set(values.map((number) => number.trim()).filter(Boolean))];
+  return phones.length > 1 ? { phone: phones[0], phones } : { phone: phones[0] ?? "" };
+}
 
 function normalizeDistrict(raw: string): string {
   const map: Record<string, string> = {
@@ -70,12 +76,9 @@ export function parsePharmacies(html: string, day: string): Pharmacy[] {
         .text()
         .trim();
 
-      // Telefon: href="tel:..." olan link
-      let phone = "";
-      nameEl.find("a[href^='tel:']").each((_k, a) => {
-        const num = ($(a).attr("href") ?? "").replace("tel:", "").trim();
-        if (num) { phone = num; return false; } // ilk geçerli numarayı al
-      });
+      const phones = nameEl.find("a[href^='tel:']").map((_k, link) =>
+        ($(link).attr("href") ?? "").slice(4)
+      ).get();
 
       // Saat: icon-clock'dan sonraki td
       const hours = nameEl
@@ -105,7 +108,7 @@ export function parsePharmacies(html: string, day: string): Pharmacy[] {
         pharmacies.push({
           id: pharmacies.length + 1,
           name,
-          phone,
+          ...phoneFields(phones),
           address,
           district,
           open_hours: hours,
@@ -135,7 +138,8 @@ export function parseMonthlyPharmacies(html: string, day: string): Pharmacy[] {
     const [, open_hours, name, address, phone] = cells;
     if (name && open_hours) {
       // This report has no district column. Keep the official address as published.
-      pharmacies.push({ id: pharmacies.length + 1, name, address, phone, district: "", open_hours });
+      const phones = phone.split(/\s*(?:[,;/]|\s[-–]\s)\s*/);
+      pharmacies.push({ id: pharmacies.length + 1, name, address, ...phoneFields(phones), district: "", open_hours });
     }
   });
   return pharmacies;
@@ -163,7 +167,7 @@ async function fetchPharmacies(day: string) {
   return { pharmacies, date: day, source: "kteb.org", source_url: sourceUrl, checked_at: new Date().toISOString() };
 }
 
-const loadPharmacies = unstable_cache(fetchPharmacies, ["kteb-daily-or-monthly-roster"], {
+const loadPharmacies = unstable_cache(fetchPharmacies, ["kteb-daily-or-monthly-roster-v2"], {
   revalidate: PHARMACY_REFRESH_SECONDS,
 });
 

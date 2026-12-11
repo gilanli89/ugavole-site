@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CYPRUS_TIME_ZONE, formatCyprusDay, PHARMACY_SOURCE_URL } from "@/lib/guncel";
+import { CYPRUS_TIME_ZONE, formatCyprusDay, pharmacyPhones, PHARMACY_SOURCE_URL } from "@/lib/guncel";
 import type { PharmacyResponse } from "@/lib/api/pharmacy";
 import { Phone, MapPin, Clock, Pill, ExternalLink } from "lucide-react";
 
@@ -146,16 +146,17 @@ export default function PharmacyResults({ day, data }: { day: string; data: Phar
                   )}
                 </div>
 
-                <div className="flex gap-2">
-                  {ph.phone && (
+                <div className="flex flex-wrap gap-2">
+                  {pharmacyPhones(ph).map((phone) => (
                     <a
-                      href={`tel:${ph.phone}`}
-                      className="flex-1 flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-3 py-2.5 rounded-xl text-sm font-bold transition-colors"
+                      key={phone}
+                      href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                      className="flex-1 whitespace-nowrap flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-3 py-2.5 rounded-xl text-sm font-bold transition-colors"
                     >
                       <Phone className="w-4 h-4" />
-                      {ph.phone}
+                      {phone}
                     </a>
-                  )}
+                  ))}
                   {ph.address && (
                     <a
                       href={mapsUrl(ph.address)}

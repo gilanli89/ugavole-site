@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Phone, MapPin, Clock, ExternalLink } from "lucide-react";
+import { pharmacyPhones } from "@/lib/guncel";
 import type { Pharmacy } from "@/lib/api/pharmacy";
 
 const SEHIRLER = ["Tümü", "Lefkoşa", "Gazimağusa", "Girne", "Güzelyurt", "İskele", "Lefke", "Karpaz", "Alt Mesarya", "Üst Mesarya"];
@@ -75,13 +76,13 @@ export default function GuncelEczane({ pharmacies }: { pharmacies: Pharmacy[] })
                   </div>
                 )}
               </div>
-              <div className="flex gap-2">
-                {ph.phone && (
-                  <a href={`tel:${ph.phone}`}
-                    className="flex-1 flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition-colors">
-                    <Phone className="w-3.5 h-3.5" /> Ara
+              <div className="flex flex-wrap gap-2">
+                {pharmacyPhones(ph).map((phone) => (
+                  <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, "")}`} aria-label={`${ph.name} ${phone} numarasını ara`}
+                    className="flex-1 whitespace-nowrap flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition-colors">
+                    <Phone className="w-3.5 h-3.5" /> {ph.phones ? phone : "Ara"}
                   </a>
-                )}
+                ))}
                 {ph.address && (
                   <a href={mapsUrl(ph.address)} target="_blank" rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1 bg-ugavole-surface-2 hover:bg-ugavole-border text-ugavole-muted px-3 py-2 rounded-xl text-xs font-bold transition-colors border border-ugavole-border">

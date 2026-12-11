@@ -24,3 +24,7 @@ export function formatCyprusDay(day: string, options: Intl.DateTimeFormatOptions
     timeZone: CYPRUS_TIME_ZONE,
   });
 }
+
+export function pharmacyPhones(pharmacy: { phone: string; phones?: string[] }): string[] {
+  return pharmacy.phones ?? (pharmacy.phone ? [pharmacy.phone] : []);
+}

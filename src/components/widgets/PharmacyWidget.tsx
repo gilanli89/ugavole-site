@@ -2,7 +2,7 @@
 
 import { Phone, MapPin, Clock, Pill } from "lucide-react";
 import type { PharmacyResponse } from "@/lib/api/pharmacy";
-import { cyprusDay, formatCyprusDay, PHARMACY_REFRESH_SECONDS, PHARMACY_SOURCE_URL } from "@/lib/guncel";
+import { cyprusDay, formatCyprusDay, pharmacyPhones, PHARMACY_REFRESH_SECONDS, PHARMACY_SOURCE_URL } from "@/lib/guncel";
 import { useCurrentFeed } from "./useCurrentFeed";
 
 export default function PharmacyWidget() {
@@ -56,13 +56,19 @@ export default function PharmacyWidget() {
                     </div>
                   </div>
                 </div>
-                <a
-                  href={`tel:${ph.phone}`}
-                  className="flex items-center gap-1 bg-green-50 text-green-700 hover:bg-green-100 px-2.5 py-1.5 rounded-lg text-xs font-medium flex-shrink-0 transition-colors"
-                >
-                  <Phone className="w-3 h-3" />
-                  Ara
-                </a>
+                <div className="flex flex-col gap-1">
+                  {pharmacyPhones(ph).map((phone, index) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                      aria-label={`${ph.name} ${phone} numarasını ara`}
+                      className="flex items-center gap-1 bg-green-50 text-green-700 hover:bg-green-100 px-2.5 py-1.5 rounded-lg text-xs font-medium"
+                    >
+                      <Phone className="w-3 h-3" />
+                      {index ? "Diğer hat" : "Ara"}
+                    </a>
+                  ))}
+                </div>
               </div>
               {ph.district && <span className="inline-block mt-1.5 text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
                 {ph.district}

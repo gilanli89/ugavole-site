@@ -17,6 +17,9 @@ test("KTEB monthly fallback matches the report month, year and exact duty day", 
     id: 1, name: "Örnek Eczanesi", address: "Yeni Erenköy", phone: "0123",
     open_hours: "08:00 - 20:00", district: "",
   }]);
+  const [withTwoNumbers] = parseMonthlyPharmacies(html.replaceAll("0123", "(0392) 123 45 67 - (0533) 123 45 67"), "2026-12-10");
+  assert.equal(withTwoNumbers.phone, "(0392) 123 45 67");
+  assert.deepEqual(withTwoNumbers.phones, ["(0392) 123 45 67", "(0533) 123 45 67"]);
   assert.deepEqual(parseMonthlyPharmacies(html, "2025-12-10"), []);
   assert.deepEqual(parseMonthlyPharmacies(html, "2026-11-10"), []);
   assert.deepEqual(parseMonthlyPharmacies(html.replace("ARALIK 2026", "KASIM 2026"), "2026-12-10"), []);

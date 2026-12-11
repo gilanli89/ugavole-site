@@ -42,7 +42,7 @@ export default async function EczanelerPage() {
             "@type": "Pharmacy",
             name: pharmacy.name,
             address: pharmacy.address || undefined,
-            telephone: pharmacy.phone || undefined,
+            telephone: pharmacy.phones ?? (pharmacy.phone || undefined),
           },
         })),
       },
