@@ -1,6 +1,95 @@
 {
   "events": [
     {
+      "id": "girne-resq-rally-12-aralik-2026",
+      "region": "north",
+      "title": "ResQ Rally 2026",
+      "category": "Simülasyon yarışması",
+      "location": "Girne",
+      "venue": "Girne Kale Arkası",
+      "startsOn": "2026-12-12",
+      "startsAt": "08:00",
+      "endsAt": "20:00",
+      "scheduleNote": "Yarışma halka açık. DJ Beste saat 15.00’te sahne alıyor.",
+      "description": "Üniversitelerin paramedik öğrencileri, hastane öncesi acil müdahaleyi canlandıran parkurlarda ekip olarak yarışıyor.",
+      "articleSlug": "girne-resq-rally-2026",
+      "source": {
+        "name": "Girne Belediyesi • Yarışma programı",
+        "url": "https://www.girnebelediyesi.com/resq-rally-2026-12-aralikta-girne-kale-arkasinda-gerceklestirilecek/"
+      },
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "statos-pekmezli-biskuvi-atolyesi-12-aralik-2026",
+      "region": "south",
+      "title": "Üzüm pekmezli bisküvi atölyesi",
+      "category": "Gastronomi atölyesi",
+      "location": "Statos–Agios Fotios, Baf",
+      "venue": "Statos–Agios Fotios Noel Köyü",
+      "startsOn": "2026-12-12",
+      "startsAt": "11:30",
+      "endsAt": "13:30",
+      "description": "Dimitra, köyün hafta sonu programında üzüm pekmeziyle geleneksel bisküvi yapımını gösteriyor.",
+      "articleSlug": "baf-statos-tarhana-atolyesi-2026",
+      "source": {
+        "name": "Statos–Agios Fotios Köy Konseyi • 12 Aralık programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/statos-christmas-villages-2026-2027_en.pdf#page=8"
+      },
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "hey-gidi-gunler-lefkosa-12-aralik-2026",
+      "region": "north",
+      "title": "Hey Gidi Günler",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Yakın Doğu Üniversitesi kampüsü, YDÜ AKKM",
+      "startsOn": "2026-12-12",
+      "startsAt": "20:30",
+      "description": "Süheyl ve Behzat Uygur, aile albümlerindeki anılarını şarkılarla birlikte sahneye taşıyor.",
+      "source": {
+        "name": "Kıbrıs Biletcim • 12 Aralık seansı",
+        "url": "https://www.kibrisbiletcim.com/tr/etkinlikler/hey-gidi-gunler"
+      },
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "statos-tarhana-atolyesi-13-aralik-2026",
+      "region": "south",
+      "title": "Geleneksel tarhana yapımı atölyesi",
+      "category": "Gastronomi atölyesi",
+      "location": "Statos–Agios Fotios, Baf",
+      "venue": "Statos–Agios Fotios Noel Köyü",
+      "startsOn": "2026-12-13",
+      "startsAt": "11:30",
+      "endsAt": "13:30",
+      "description": "Panayiota Themistokleous, köyde düzenlenen atölyede Kıbrıs tarhanasının yapımını gösteriyor.",
+      "articleSlug": "baf-statos-tarhana-atolyesi-2026",
+      "source": {
+        "name": "Statos–Agios Fotios Köy Konseyi • 13 Aralık programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/statos-christmas-villages-2026-2027_en.pdf#page=9"
+      },
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "bir-ihtimal-kabare-lefkosa-21-aralik-2026",
+      "region": "north",
+      "title": "Bir İhtimal Kabare",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2026-12-21",
+      "startsAt": "20:00",
+      "scheduleNote": "Gişe Kıbrıs’ta bu seansın bileti 210 TL.",
+      "description": "Aliye Ummanel’in yazıp yönettiği oyun, 1958–1963 yılları arasında Lefkoşa’da aynı kabarede buluşan insanların hikâyesini anlatıyor.",
+      "articleSlug": "lefkosa-belediye-tiyatrosu-aralik-2026",
+      "source": {
+        "name": "Gişe Kıbrıs • 21 Aralık seansı",
+        "url": "https://www.gisekibris.com/etkinlikler/bir-ihtimal-kabare-21-aralik"
+      },
+      "verifiedOn": "2026-12-12"
+    },
+    {
       "id": "andre-rieu-let-it-snow-limasol-12-aralik-2026",
       "region": "south",
       "title": "André Rieu: Let It Snow konser filmi",
@@ -31,7 +120,8 @@
         "name": "Gişe Kıbrıs • 18 Aralık seansı",
         "url": "https://www.gisekibris.com/etkinlikler/yanlislik-18-aralik"
       },
-      "verifiedOn": "2026-12-11"
+      "verifiedOn": "2026-12-12",
+      "articleSlug": "lefkosa-belediye-tiyatrosu-aralik-2026"
     },
     {
       "id": "bar-psikologu-lefkosa-11-aralik-2026",
@@ -88,7 +178,7 @@
         "name": "Girne Belediyesi • 9 Aralık duyurusu",
         "url": "https://www.girnebelediyesi.com/girne-acik-pazarda-yilbasi-soleni/"
       },
-      "verifiedOn": "2026-12-11"
+      "verifiedOn": "2026-12-12"
     },
     {
       "id": "lofou-hellim-atolyesi-11-aralik-2026",
