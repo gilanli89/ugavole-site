@@ -1,6 +1,39 @@
 {
   "events": [
     {
+      "id": "maskeliler-rustem-kitabevi-16-aralik-2026",
+      "region": "north",
+      "title": "Maskeliler",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Rüstem Kitabevi",
+      "startsOn": "2026-12-16",
+      "startsAt": "20:00",
+      "description": "Ilan Hatsor’un oyununda savaşın ortasında üç Filistinli kardeş bir araya geliyor. Yıltan Kahraman’ın yönettiği oyunda Ulaş Öğüç, Diren Özdoğal ve Mehmet Samer rol alıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/maskeliler-5"
+      },
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "limasol-grigori-afxentiou-noel-13-aralik-2026",
+      "region": "south",
+      "title": "Limasol’da Noel konseri ve dans gösterileri",
+      "category": "Müzik ve dans",
+      "location": "Limasol",
+      "venue": "Grigori Afxentiou Meydanı",
+      "startsOn": "2026-12-13",
+      "startsAt": "11:00",
+      "scheduleNote": "Sabah gösterileri 11.00–12.30, öğleden sonraki program 15.00–19.00. Giriş ücretsiz.",
+      "description": "Belediye Filarmonisinin gençlik orkestrası saat 15.00’te sahneye çıkıyor. Dans okullarının gösterilerine öğleden sonra resim ve el işi atölyesi eşlik ediyor.",
+      "source": {
+        "name": "Limasol Belediyesi",
+        "url": "https://www.limassol.org.cy/en/event/%CF%80%CF%81%CF%8C%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1-%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%85%CE%B3%CE%B5%CE%BD%CE%BD%CE%B9%CE%AC%CF%84%CE%B9%CE%BA%CF%89%CE%BD-%CE%B5%CE%BA%CE%B4%CE%B7%CE%BB%CF%8E%CF%83%CE%B5%CF%89%CE%BD-%CE%B4%CE%AE%CE%BC%CE%BF%CF%85-%CE%BB%CE%B5%CE%BC%CE%B5%CF%83%CE%BF%CF%8D-1"
+      },
+      "verifiedOn": "2026-12-12"
+    },
+    {
       "id": "girne-resq-rally-12-aralik-2026",
       "region": "north",
       "title": "ResQ Rally 2026",
