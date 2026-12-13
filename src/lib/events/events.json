@@ -1332,13 +1332,14 @@
       "venue": "İplik Pazarı Sokak",
       "startsOn": "2026-12-19",
       "endsOn": "2026-12-20",
-      "scheduleNote": "Açılış saati için organizatörün son duyurusuna bakın.",
+      "startsAt": "10:00",
+      "scheduleNote": "Cumartesi ve pazar aynı saatte açılıyor.",
       "description": "Lefkoşa Türk Belediyesinin desteklediği iki günlük pazarda el işi ürünler, hediyelikler ve müzik yer alacak.",
       "source": {
-        "name": "Lefkoşa Gençlik Derneği / Gençlik Federasyonu",
-        "url": "https://genclikfederasyonu.org/tr/etkinlikler/71"
+        "name": "Lefkoşa Gençlik Derneği",
+        "url": "https://lefkosagenclik.org/etkinlikler/71"
       },
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-13"
     },
     {
       "id": "ael-apollon-limasol-derbisi-2026-12-06",
