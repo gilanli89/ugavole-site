@@ -1,6 +1,118 @@
 {
   "events": [
     {
+      "id": "itiraf-et-gazimagusa-17-aralik-2026",
+      "region": "north",
+      "title": "Eser Yenenler ile İtiraf Et",
+      "category": "Tiyatro",
+      "location": "Gazimağusa",
+      "venue": "KÜKOM, Rauf Raif Denktaş Kültür ve Kongre Sarayı",
+      "startsOn": "2026-12-17",
+      "startsAt": "20:00",
+      "description": "Gişenin tarih değişikliği duyurusuna göre Mağusa gösterisi 17 Aralık Perşembe günü. Seyircilerin yazdığı itirafları oyuncular sahnede canlandırıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/eser-yenenler-ile-itiraf-et-magusa-17-aralik"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "itiraf-et-lefkosa-18-aralik-2026",
+      "region": "north",
+      "title": "Eser Yenenler ile İtiraf Et",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Mısırlızade Sahnesi",
+      "startsOn": "2026-12-18",
+      "startsAt": "20:00",
+      "description": "Cuma akşamı Eser Yenenler’in yönettiği doğaçlama gösterisinde dört oyuncu, salondan gelen itiraflardan yola çıkıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/eser-yenenler-ile-itiraf-et-lefkosa"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "alper-kul-lefkosa-19-aralik-2026",
+      "region": "north",
+      "title": "Çok Tatlı Bi Hikaye",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Mısırlızade Sahnesi",
+      "startsOn": "2026-12-19",
+      "startsAt": "20:00",
+      "description": "Alper Kul, her şeyin yolunda olduğunu düşünen 45 yaşındaki İsmail’in evliliğini ve dostluklarını anlatıyor. Biletler 1.450 TL’den başlıyor.",
+      "source": {
+        "name": "Kıbrıs Biletcim",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/cok-tatli-bi-hikaye-alper-kul"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "limasol-baroque-christmas-19-aralik-2026",
+      "region": "south",
+      "title": "Baroque Christmas",
+      "category": "Konser",
+      "location": "Limasol",
+      "venue": "Azize Katerina Kilisesi (Frangoklisia)",
+      "startsOn": "2026-12-19",
+      "startsAt": "20:00",
+      "description": "Limasol Belediyesi Yaylı Çalgılar Dörtlüsü, Vivaldi ve Händel’in eserlerinin yanı sıra Noel şarkılarından düzenlemeler seslendirecek. Giriş ücretsiz.",
+      "source": {
+        "name": "Limasol Belediyesi",
+        "url": "https://www.limassol.org.cy/en/event/baroque-christmas-%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%85%CE%B3%CE%B5%CE%BD%CE%BD%CE%B9%CE%AC%CF%84%CE%B9%CE%BA%CE%B7-%CF%83%CF%85%CE%BD%CE%B1%CF%85%CE%BB%CE%AF%CE%B1-%CE%B1%CF%80%CF%8C-%CF%84%CE%BF-%CE%BA%CE%BF%CF%85%CE%B1%CF%81%CF%84%CE%AD%CF%84%CE%BF-%CE%B5%CE%B3%CF%87%CF%8C%CF%81%CE%B4%CF%89%CE%BD-%CE%B4%CE%AE%CE%BC%CE%BF%CF%85-%CE%BB%CE%B5%CE%BC%CE%B5%CF%83%CE%BF%CF%8D"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "pera-gazimagusa-25-aralik-2026",
+      "region": "north",
+      "title": "Pera konseri",
+      "category": "Konser",
+      "location": "Gazimağusa",
+      "venue": "Shamrock Live",
+      "startsOn": "2026-12-25",
+      "startsAt": "21:00",
+      "description": "Pera’nın üç gece sürecek Kıbrıs konserlerinin ilk durağı Gazimağusa. Gişe Kıbrıs’ta biletler 899 TL’den başlıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/pera-konseri-25-aralik"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "pera-lefkosa-26-aralik-2026",
+      "region": "north",
+      "title": "Pera konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Berlin Lefkoşa",
+      "startsOn": "2026-12-26",
+      "startsAt": "21:00",
+      "description": "Gazimağusa’dan sonra Pera cumartesi akşamı Lefkoşa’da çalacak. Bu gece için biletler 899 TL’den başlıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/pera-konseri-x-berlin-lefkosa-26-aralik"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "pera-lefke-27-aralik-2026",
+      "region": "north",
+      "title": "Pera konseri",
+      "category": "Konser",
+      "location": "Lefke",
+      "venue": "Retro",
+      "startsOn": "2026-12-27",
+      "startsAt": "21:00",
+      "description": "Pera’nın Gazimağusa ve Lefkoşa konserlerinin ardından pazar akşamı sıra Lefke’de. Retro’daki konserin biletleri 999 TL’den başlıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/pera-konseri-x-retro-lefke-27-aralik"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
       "id": "murda-gazimagusa-15-aralik-2026",
       "region": "north",
       "title": "Murda konseri",
@@ -652,7 +764,7 @@
       "category": "Çocuk tiyatrosu",
       "location": "Agios Dometios, Lefkoşa",
       "venue": "Eski Belediye Binası, Kostas Montis Salonu",
-      "startsOn": "2026-11-29",
+      "startsOn": "2026-11-22",
       "endsOn": "2026-12-20",
       "scheduleNote": "Pazar günleri 11.30’da.",
       "description": "Cyprus Academy of Puppetry Arts’ın ilk yapımı olan Yunanca kukla oyunu, 5–12 yaş grubuna hitap ediyor.",
@@ -660,7 +772,7 @@
         "name": "SoldOut Tickets",
         "url": "https://soldout.com.cy/el/event/i-spilia-tis-ambrosias-2026"
       },
-      "verifiedOn": "2026-11-30",
+      "verifiedOn": "2026-12-13",
       "articleSlug": "lefkosa-ambrosia-magarasi-kukla-tiyatrosu-2026"
     },
     {
