@@ -1,6 +1,140 @@
 {
   "events": [
     {
+      "id": "murda-gazimagusa-15-aralik-2026",
+      "region": "north",
+      "title": "Murda konseri",
+      "category": "Konser",
+      "location": "Gazimağusa",
+      "venue": "Shamrock Live",
+      "startsOn": "2026-12-15",
+      "startsAt": "22:00",
+      "description": "Rap sanatçısı Murda, salı akşamı Shamrock Live sahnesinde. Gişe Kıbrıs’ta listelenen biletler 1.000–1.750 TL.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/murda-konseri"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "grup-210-lefkosa-18-aralik-2026",
+      "region": "north",
+      "title": "Grup 210 konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Cafe’s Akustik",
+      "startsOn": "2026-12-18",
+      "startsAt": "21:00",
+      "description": "Grup 210, Haydar Aliyev Caddesi’ndeki Cafe’s Akustik’te sahneye çıkacak. Standart giriş bileti 550 TL.",
+      "source": {
+        "name": "Kıbrıs Biletcim",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/grup-210-cafes-akustik"
+      },
+      "verifiedOn": "2026-12-13",
+      "articleSlug": "grup-210-lefkosa-tatlisu-2026"
+    },
+    {
+      "id": "grup-210-tatlisu-19-aralik-2026",
+      "region": "north",
+      "title": "Grup 210 konseri",
+      "category": "Konser",
+      "location": "Tatlısu",
+      "venue": "Zambak Tatil Köyü",
+      "startsOn": "2026-12-19",
+      "startsAt": "20:00",
+      "description": "Akşam konseriyle sabit menüyü birleştiren bilet 2.750 TL. Konaklamayı da içeren sınırlı kontenjanlı paket 5.500 TL.",
+      "source": {
+        "name": "Kıbrıs Biletcim",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/grup-210-zambak-tatil-koyu"
+      },
+      "verifiedOn": "2026-12-13",
+      "articleSlug": "grup-210-lefkosa-tatlisu-2026"
+    },
+    {
+      "id": "mevlana-girne-14-aralik-2026",
+      "region": "north",
+      "title": "Mevlânâ’yı anma dinletisi ve sema gösterisi",
+      "category": "Kültür",
+      "location": "Girne",
+      "venue": "Uluslararası Final Üniversitesi",
+      "startsOn": "2026-12-14",
+      "startsAt": "16:00",
+      "description": "Dört günlük Mevlânâ anmasının açılışında tasavvuf müziği dinletisi ve sema gösterisi var. Katılım ücretsiz.",
+      "articleSlug": "kibris-mevlana-anma-programi-14-17-aralik-2026",
+      "source": {
+        "name": "Kıbrıs Vakıflar İdaresi",
+        "url": "https://www.evkaf.org/mevl-n-nin-vuslatinin-753-yilinda-tasavvuf-ve-sema-bulusmasi/"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "mevlana-guzelyurt-15-aralik-2026",
+      "region": "north",
+      "title": "Mevlânâ’yı anma dinletisi ve sema gösterisi",
+      "category": "Kültür",
+      "location": "Güzelyurt",
+      "venue": "ODTÜ Kuzey Kıbrıs Kampüsü, Kalkanlı",
+      "startsOn": "2026-12-15",
+      "startsAt": "18:30",
+      "description": "Kalkanlı kampüsündeki ücretsiz buluşmada tasavvuf müziği ve sema bir arada.",
+      "articleSlug": "kibris-mevlana-anma-programi-14-17-aralik-2026",
+      "source": {
+        "name": "Kıbrıs Vakıflar İdaresi",
+        "url": "https://www.evkaf.org/mevl-n-nin-vuslatinin-753-yilinda-tasavvuf-ve-sema-bulusmasi/"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "mevlana-gazimagusa-16-aralik-2026",
+      "region": "north",
+      "title": "Mevlânâ’yı anma dinletisi ve sema gösterisi",
+      "category": "Kültür",
+      "location": "Gazimağusa",
+      "venue": "DAÜ Mustafa Afşin Ersoy Salonu",
+      "startsOn": "2026-12-16",
+      "startsAt": "19:00",
+      "description": "Mevlânâ’yı anma programının üçüncü durağında tasavvuf müziği dinletisi ve sema gösterisi izlenebilir. Giriş ücretsiz.",
+      "articleSlug": "kibris-mevlana-anma-programi-14-17-aralik-2026",
+      "source": {
+        "name": "Kıbrıs Vakıflar İdaresi",
+        "url": "https://www.evkaf.org/mevl-n-nin-vuslatinin-753-yilinda-tasavvuf-ve-sema-bulusmasi/"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "mevlana-lefkosa-17-aralik-2026",
+      "region": "north",
+      "title": "Şeb-i Arûs töreni",
+      "category": "Kültür",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Mevlevihanesi",
+      "startsOn": "2026-12-17",
+      "startsAt": "19:00",
+      "description": "Dört gün süren program Girne Kapısı yakınındaki Mevlevihane’de Şeb-i Arûs töreniyle sona erecek. Tören halka açık ve ücretsiz.",
+      "articleSlug": "kibris-mevlana-anma-programi-14-17-aralik-2026",
+      "source": {
+        "name": "Kıbrıs Vakıflar İdaresi",
+        "url": "https://www.evkaf.org/mevl-n-nin-vuslatinin-753-yilinda-tasavvuf-ve-sema-bulusmasi/"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "hikayeleriyle-kibris-turkuleri-16-aralik-2026",
+      "region": "north",
+      "title": "Hikâyeleriyle Kıbrıs Türküleri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "YDÜ Atatürk Kültür ve Kongre Merkezi, Büyük Salon",
+      "startsOn": "2026-12-16",
+      "startsAt": "20:00",
+      "description": "Sanem Koç, türkülerin hikâyelerini anlatacak. Lefkoşa Belediye Orkestrası ve Halk Müziği Korosu’nu Hasibe Aksaç yönetecek.",
+      "source": {
+        "name": "Türk Ajansı Kıbrıs",
+        "url": "https://www.tak.gov.ct.tr/haber-detay/lefkosa-belediye-orkestrasindan-hikayeleriyle-kibris-turkuleri-konseri-1"
+      },
+      "verifiedOn": "2026-12-13"
+    },
+    {
       "id": "maskeliler-rustem-kitabevi-16-aralik-2026",
       "region": "north",
       "title": "Maskeliler",
