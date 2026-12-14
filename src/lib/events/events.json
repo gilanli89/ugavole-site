@@ -1,6 +1,76 @@
 {
   "events": [
     {
+      "id": "girne-arucad-ogrenci-sergisi-14-18-aralik-2026",
+      "region": "north",
+      "title": "ARUCAD öğrenci sergisi",
+      "category": "Sergi",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Yeni Hizmet Binası Sergi Salonu",
+      "startsOn": "2026-12-14",
+      "endsOn": "2026-12-18",
+      "startsAt": "08:00",
+      "endsAt": "15:30",
+      "scheduleNote": "Sergi 18 Aralık Cuma dâhil her gün 08.00–15.30 arasında gezilebilir.",
+      "description": "ARUCAD öğrencilerinin portre ve natürmortlarının yanı sıra ışık, doku ve renk üzerine denemeleri de sergileniyor.",
+      "source": {
+        "name": "Girne Belediyesi",
+        "url": "https://www.girnebelediyesi.com/arucad-ogrencilerinin-eserleri-sanatseverlerle-bulusuyor/"
+      },
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "limasol-filarmoni-noel-konseri-19-aralik-2026",
+      "region": "south",
+      "title": "Limasol Belediye Filarmoni Orkestrası Noel Konseri",
+      "category": "Konser",
+      "location": "Limasol",
+      "venue": "Pattihio Belediye Tiyatrosu",
+      "startsOn": "2026-12-19",
+      "startsAt": "20:00",
+      "scheduleNote": "Bilet 5 avro. Gelir belediyenin sosyal marketine aktarılacak.",
+      "description": "İki gecelik programın ilk konserinde solist Sofia Manousaki’ye Diastasi Korosu eşlik edecek.",
+      "source": {
+        "name": "Limasol Belediyesi",
+        "url": "https://www.limassol.org.cy/en/event/%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%85%CE%B3%CE%B5%CE%BD%CE%BD%CE%B9%CE%AC%CF%84%CE%B9%CE%BA%CE%B7-%CF%83%CF%85%CE%BD%CE%B1%CF%85%CE%BB%CE%AF%CE%B1-%CF%86%CE%B9%CE%BB%CE%B1%CF%81%CE%BC%CE%BF%CE%BD%CE%B9%CE%BA%CE%AE%CF%82-%CE%BF%CF%81%CF%87%CE%AE%CF%83%CF%84%CF%81%CE%B1%CF%82-%CE%B4%CE%AE%CE%BC%CE%BF%CF%85-%CE%BB%CE%B5%CE%BC%CE%B5%CF%83%CE%BF%CF%8D-1"
+      },
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "limasol-birlikte-noel-20-aralik-2026",
+      "region": "south",
+      "title": "Birlikte Noel",
+      "category": "Konser",
+      "location": "Limasol",
+      "venue": "Pattihio Belediye Tiyatrosu",
+      "startsOn": "2026-12-20",
+      "startsAt": "17:00",
+      "scheduleNote": "Giriş ücretsiz.",
+      "description": "Papadakeio Belediye Konservatuvarının çocuk korosu ve yaylıları, belediyenin genç müzisyenleriyle aynı sahneyi paylaşacak.",
+      "source": {
+        "name": "Limasol Belediyesi",
+        "url": "https://www.limassol.org.cy/en/event/%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%8D%CE%B3%CE%B5%CE%BD%CE%BD%CE%B1-%CE%BC%CE%B1%CE%B6%CE%AF"
+      },
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "limasol-filarmoni-noel-konseri-20-aralik-2026",
+      "region": "south",
+      "title": "Limasol Belediye Filarmoni Orkestrası Noel Konseri",
+      "category": "Konser",
+      "location": "Limasol",
+      "venue": "Pattihio Belediye Tiyatrosu",
+      "startsOn": "2026-12-20",
+      "startsAt": "20:00",
+      "scheduleNote": "Bilet 5 avro. Gelir belediyenin sosyal marketine aktarılacak.",
+      "description": "Sofia Manousaki ve Diastasi Korosu’nun katılacağı ikinci konser, aynı salondaki ücretsiz çocuk ve gençlik konserinden üç saat sonra başlayacak.",
+      "source": {
+        "name": "Limasol Belediyesi",
+        "url": "https://www.limassol.org.cy/en/event/%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%85%CE%B3%CE%B5%CE%BD%CE%BD%CE%B9%CE%AC%CF%84%CE%B9%CE%BA%CE%B7-%CF%83%CF%85%CE%BD%CE%B1%CF%85%CE%BB%CE%AF%CE%B1-%CF%86%CE%B9%CE%BB%CE%B1%CF%81%CE%BC%CE%BF%CE%BD%CE%B9%CE%BA%CE%AE%CF%82-%CE%BF%CF%81%CF%87%CE%AE%CF%83%CF%84%CF%81%CE%B1%CF%82-%CE%B4%CE%AE%CE%BC%CE%BF%CF%85-%CE%BB%CE%B5%CE%BC%CE%B5%CF%83%CE%BF%CF%8D-1"
+      },
+      "verifiedOn": "2026-12-14"
+    },
+    {
       "id": "larnaka-amarga-navidad-14-aralik-2026",
       "region": "south",
       "title": "Amarga Navidad",
@@ -187,14 +257,15 @@
       "category": "Konser",
       "location": "Gazimağusa",
       "venue": "Shamrock Live",
-      "startsOn": "2026-12-15",
+      "startsOn": "2026-12-27",
       "startsAt": "22:00",
-      "description": "Rap sanatçısı Murda, salı akşamı Shamrock Live sahnesinde. Gişe Kıbrıs’ta listelenen biletler 1.000–1.750 TL.",
+      "description": "Murda’nın 15 Aralık’ta Shamrock Live’da yapılması planlanan konseri 27 Aralık Pazar gününe ertelendi.",
       "source": {
-        "name": "Gişe Kıbrıs",
-        "url": "https://www.gisekibris.com/etkinlikler/murda-konseri"
+        "name": "Gişe Kıbrıs • Yeni tarih",
+        "url": "https://www.gisekibris.com/etkinlikler/murda-konseri-27-aralik"
       },
-      "verifiedOn": "2026-12-13"
+      "verifiedOn": "2026-12-14",
+      "scheduleNote": "Gişe Kıbrıs seansı 22.00, Biletix saati 23.59 olarak gösteriyor. Sahne saatini mekândan teyit edin."
     },
     {
       "id": "grup-210-lefkosa-18-aralik-2026",
@@ -1383,13 +1454,13 @@
       "startsOn": "2026-12-18",
       "endsOn": "2026-12-20",
       "startsAt": "10:00",
-      "scheduleNote": "Stantlar üç gün de 10.00’da açılıyor. Servis kalkış saatleri duyuruda yer almıyor.",
-      "description": "Köy meydanında stantlar ve canlı müzik programı var. Belediyenin açıklamasına göre Girne Baldöken Otoparkı’ndan ücretsiz servis, Ozanköy Sahası önünden de minibüs bağlantısı planlandı.",
+      "scheduleNote": "Stantlar her gün 10.00’da açılıyor. Cuma ve cumartesi kapanış 20.00. Baldöken Otoparkı’ndan ücretsiz otobüs, Ozanköy Sahası önünden minibüs var.",
+      "description": "Cuma 15.00’te Yağmur Özerem, cumartesi 15.30’da Al&Koko sahnede. Pazar günü Ezgi Akgürgen konseri 15.30–17.30 arasında.",
       "source": {
-        "name": "Girne Belediyesi duyurusu / Yenidüzen",
-        "url": "https://www.yeniduzen.com/bellapais-yeni-yil-pazari-18-aralikta-baslayacak-201976h.htm"
+        "name": "Girne Belediyesi • 14 Aralık programı",
+        "url": "https://www.girnebelediyesi.com/bellapais-yeni-yil-pazari-18-aralikta-basliyor/"
       },
-      "verifiedOn": "2026-12-03"
+      "verifiedOn": "2026-12-14"
     },
     {
       "id": "lefkosagenclik-yeni-yil-pazari-19-20-aralik-2026",
