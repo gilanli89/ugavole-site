@@ -6,6 +6,8 @@ import { fetchSyndicatedNews, NEWS_SOURCES } from "@/lib/api/news";
 import { listPublishedArticles } from "@/lib/data/content";
 import { canonicalCategorySlug, EDITORIAL_CATEGORIES, isGeneralCategory } from "@/lib/categories";
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
+import { formatEventDates, getWeekendEvents, validateEventCalendar } from "@/lib/events/calendar";
+import calendar from "@/lib/events/events.json";
 import ArticleCard from "@/components/news/ArticleCard";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -49,6 +51,12 @@ export default async function KategoriPage({ params }: Props) {
   const articles = [...published, ...syndicated];
   const heading = slug === "magazin" ? MAGAZINE_HEADING : `${name} Haberleri`;
 
+  const market = slug === "magazin"
+    ? getWeekendEvents(validateEventCalendar(calendar)).find((event) =>
+        event.id === "lefkosagenclik-yeni-yil-pazari-19-20-aralik-2026"
+      )
+    : undefined;
+
   const schema = breadcrumbSchema([
     { name: "Ana Sayfa", url: "https://ugavole.com" },
     { name: heading, url: `https://ugavole.com/kategori/${slug}` },
@@ -67,6 +75,14 @@ export default async function KategoriPage({ params }: Props) {
           <p className="mt-2 max-w-2xl leading-relaxed text-ugavole-body">{MAGAZINE_DESCRIPTION}</p>
         ) : (
           <p className="text-ugavole-muted mt-1">{articles.length} haber bulundu</p>
+        )}
+        {market && (
+          <p className="mt-3">
+            <Link href={`/etkinlikler#${market.id}`} className="font-bold text-ugavole-text underline underline-offset-4">
+              {market.title} · {market.venue} · {formatEventDates(market.startsOn, market.endsOn)}
+              {market.startsAt && ` · ${market.startsAt}`}
+            </Link>
+          </p>
         )}
         {(["kultur", "yasam", "magazin"] as const).some((category) => category === slug) && (
           <Link href="/etkinlikler" className="mt-2 inline-block text-sm font-bold text-ugavole-text underline underline-offset-4">

@@ -1,6 +1,74 @@
 {
   "events": [
     {
+      "id": "larnaka-amarga-navidad-14-aralik-2026",
+      "region": "south",
+      "title": "Amarga Navidad",
+      "category": "Sinema",
+      "location": "Larnaka",
+      "venue": "G. Lycourgos Belediye Tiyatrosu, Belediye Bahçesi",
+      "startsOn": "2026-12-14",
+      "startsAt": "20:00",
+      "scheduleNote": "Giriş ücretsiz. 18 yaşından küçükler salona alınmıyor. Koltuk rezervasyonu yapılmıyor.",
+      "description": "Pedro Almodóvar’ın filmi İspanyolca, Yunanca altyazılı gösterilecek. 111 dakikalık filmin ardından 15 dakikalık bir söyleşi var.",
+      "source": {
+        "name": "Larnaka Sinema Kulübü",
+        "url": "https://www.larnakacinema.com/en/screenings/pikres-giortes-bitter-christmas/"
+      },
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "stabil-girne-18-aralik-2026",
+      "region": "north",
+      "title": "STABİL Konseri",
+      "category": "Konser",
+      "location": "Girne",
+      "venue": "Bottega Club",
+      "startsOn": "2026-12-18",
+      "startsAt": "22:00",
+      "scheduleNote": "Giriş için 18 yaş sınırı var.",
+      "description": "STABİL, Lefke konserinden bir gece önce Girne’de sahneye çıkıyor. Bottega Club için biletler 499 TL’den başlıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/stabil-x-bottega-18-aralik"
+      },
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "pura-vida-mum-atolyesi-girne-19-aralik-2026",
+      "region": "north",
+      "title": "Pura Vida Mum Atölyesi",
+      "category": "Atölye",
+      "location": "Girne",
+      "venue": "Kolektif",
+      "startsOn": "2026-12-19",
+      "startsAt": "14:00",
+      "scheduleNote": "Katılım bedeli 2.000 TL.",
+      "description": "Katılımcılar koku, renk ve etiket seçerek kendi mumlarını tasarlayacak. Atölyede mumlukları da süslemek mümkün.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/pura-vida-candles-19-aralik"
+      },
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "stabil-lefke-19-aralik-2026",
+      "region": "north",
+      "title": "STABİL Konseri",
+      "category": "Konser",
+      "location": "Lefke",
+      "venue": "Retro",
+      "startsOn": "2026-12-19",
+      "startsAt": "20:00",
+      "scheduleNote": "Giriş için 18 yaş sınırı var.",
+      "description": "STABİL, Girne’nin ardından cumartesi akşamı Lefke’de dinleyicilerle buluşacak. Retro için biletler 600 TL’den satışta.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/stabil-x-retro-lefke-19-aralik"
+      },
+      "verifiedOn": "2026-12-14"
+    },
+    {
       "id": "itiraf-et-gazimagusa-17-aralik-2026",
       "region": "north",
       "title": "Eser Yenenler ile İtiraf Et",
