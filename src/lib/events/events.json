@@ -1,6 +1,43 @@
 {
   "events": [
     {
+      "id": "ali-ghorbani-fotograf-sergisi-girne-2026",
+      "region": "north",
+      "title": "The Things We Leave Behind",
+      "category": "Fotoğraf sergisi",
+      "location": "Girne",
+      "venue": "Art Rooms, Ecevit Caddesi",
+      "startsOn": "2026-12-11",
+      "endsOn": "2027-02-04",
+      "startsAt": "13:30",
+      "endsAt": "20:30",
+      "scheduleNote": "Pazar günleri kapalı. Giriş ücretsiz.",
+      "description": "Ali Ghorbani Moghaddam, çiçeklerle insan figürlerini hafıza temalı fotoğraflarda buluşturuyor.",
+      "source": {
+        "name": "Paris College of Art • sergi tarihleri",
+        "url": "https://www.pca.paris.edu/beyond-the-bloom-ali-ghorbani-moghaddam-explores-memory-in-his-new-book-the-petals-of-memory/"
+      },
+      "verifiedOn": "2026-12-15",
+      "articleSlug": "girne-art-rooms-cicek-fotograf-sergisi"
+    },
+    {
+      "id": "lefkosa-dunya-koro-gunu-konseri-18-aralik-2026",
+      "region": "north",
+      "title": "Dünya Koro Günü konseri",
+      "category": "Koro konseri",
+      "location": "Lefkoşa",
+      "venue": "Yakın Doğu Üniversitesi Atatürk Kültür ve Kongre Merkezi",
+      "startsOn": "2026-12-18",
+      "startsAt": "19:30",
+      "description": "Lefkoşa Belediye Orkestrası’nın beş korosu Hare Yakula yönetiminde sahne alacak. Piyano eşliklerini Nihan Görgü ve Rüzgar Çetinalp üstlenecek.",
+      "source": {
+        "name": "Yenidüzen • belediyenin konser duyurusu",
+        "url": "https://www.yeniduzen.com/lefkosa-belediye-orkestrasi-korolarindan-dunya-koro-gunu-konseri-202758h.htm"
+      },
+      "verifiedOn": "2026-12-15",
+      "articleSlug": "lefkosa-dunya-koro-gunu-konseri-2026"
+    },
+    {
       "id": "baraka-bes-kisa-film-lefkosa-15-aralik-2026",
       "region": "north",
       "title": "Baraka’da beş kısa film ve söyleşi",
