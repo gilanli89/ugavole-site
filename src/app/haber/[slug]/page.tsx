@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { getWeekendEvents, validateEventCalendar } from "@/lib/events/calendar";
+import calendar from "@/lib/events/events.json";
 import { notFound } from "next/navigation";
 import { electionIsPublic } from "@/lib/election/december-2026";
 import Image from "next/image";
@@ -69,6 +72,15 @@ export default async function HaberDetayPage({ params }: Props) {
   const isDialectArticle = /(?:^|-)(?:kibrislica|kibrisca|kibris-agzi[a-z]*|kibris-turkcesi)(?:-|$)/.test(slug);
   const suggestions = await getRelatedArticles(post);
 
+  const handmade = slug === "lefkosa-handmade-noel-pazari-2026";
+  // Evaluate the weekend on the Cyprus visit date, even between deployments.
+  if (handmade) await connection();
+  const nearbyMarket = handmade
+    ? getWeekendEvents(validateEventCalendar(calendar)).find(
+        (event) => event.id === "lefkosagenclik-yeni-yil-pazari-19-20-aralik-2026"
+      )
+    : undefined;
+
   const cleanedContent = post.content ? cleanLegacyHtmlContent(post.content) : "";
   const railwaySections = slug === "kibris-demiryolu-duraklari-haritasi"
     ? cleanedContent.split("<!--kibris-demiryolu-haritasi-->")
@@ -138,6 +150,16 @@ export default async function HaberDetayPage({ params }: Props) {
               <p className="mt-6 max-w-[680px] text-base font-medium leading-7 text-ugavole-body sm:text-lg sm:leading-8">
                 {post.excerpt}
               </p>
+            )}
+
+            {nearbyMarket && (
+              <aside className="mt-4 max-w-[680px] border-l-4 border-ugavole-yellow pl-4 text-base leading-7 text-ugavole-body">
+                19–20 Aralık’ta Eleftheria Meydanı’ndaki tezgâhlar 11.00’de açılıyor. Surlariçi’nde ise{" "}
+                <Link className="font-bold underline underline-offset-4" href={`/etkinlikler#${nearbyMarket.id}`}>
+                  İplik Pazarı Sokağı’ndaki ayrı yeni yıl pazarı
+                </Link>{" "}
+                iki gün de saat {nearbyMarket.startsAt?.replace(":", ".")}’da başlıyor.
+              </aside>
             )}
 
             <div className="mt-6 flex items-center gap-3 border-t border-ugavole-border pt-5">

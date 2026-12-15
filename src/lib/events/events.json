@@ -1,6 +1,96 @@
 {
   "events": [
     {
+      "id": "baraka-bes-kisa-film-lefkosa-15-aralik-2026",
+      "region": "north",
+      "title": "Baraka’da beş kısa film ve söyleşi",
+      "category": "Sinema",
+      "location": "Lefkoşa",
+      "venue": "Baraka Kültür Merkezi, Kızılbaş",
+      "startsOn": "2026-12-15",
+      "startsAt": "19:00",
+      "endsAt": "21:30",
+      "scheduleNote": "Giriş ücretsiz, bilet gerekmiyor.",
+      "description": "Uluslararası Savaş Karşıtı Film Festivali’nin Lefkoşa kapanışında sunuşun ardından beş kısa film gösterilecek. Filmler 19.15’te, söyleşi 20.45’te başlıyor.",
+      "source": {
+        "name": "Festivalin Lefkoşa programı",
+        "url": "https://savaskarsitifilmfestivali.org/gosterim-programlari/lefkosa.html"
+      },
+      "verifiedOn": "2026-12-15",
+      "articleSlug": "baraka-kisa-film-gecesi-15-aralik-2026"
+    },
+    {
+      "id": "ktsyd-basketbol-kupasi-guzelyurt-17-aralik-2026",
+      "region": "north",
+      "title": "KTSYD Basketbol Kupası açılış maçları",
+      "category": "Basketbol",
+      "location": "Güzelyurt",
+      "venue": "Güzelyurt Spor Salonu",
+      "startsOn": "2026-12-17",
+      "startsAt": "18:00",
+      "scheduleNote": "Kadınlar yarı finali 18.00’de, erkekler ön eleme maçı 20.00’de.",
+      "description": "Doğu Akdeniz Üniversitesi Tenis Kulübü ile Ada Eğitim ve SK karşılaşacak. İkinci maçta Mağusa Canbulat SK’nın rakibi Soyer Spor Kulübü Derneği.",
+      "source": {
+        "name": "SporYeni • KTSYD Kupası fikstürü",
+        "url": "https://www.sporyeni.com/parkede-dev-heyecan-basliyor-32750h.htm"
+      },
+      "verifiedOn": "2026-12-15",
+      "articleSlug": "ktsyd-basketbol-kupasi-2026"
+    },
+    {
+      "id": "arada-fotograf-sergisi-lefkosa-4-19-aralik-2026",
+      "region": "north",
+      "title": "Farshad Asgarikia’nın “Arada” sergisi",
+      "category": "Fotoğraf sergisi",
+      "location": "Lefkoşa",
+      "venue": "ARUCAD Art Space, Müftü Raci Efendi Sokak",
+      "startsOn": "2026-12-04",
+      "endsOn": "2026-12-19",
+      "startsAt": "10:30",
+      "scheduleNote": "Hafta içi 18.30’a, cumartesi 13.00’e kadar açık.",
+      "description": "Farshad Asgarikia, Emine ve Erdinç’in terk etmek zorunda kaldıkları evin hikâyesinden yola çıkarak aidiyet duygusunu fotoğraflarla anlatıyor.",
+      "source": {
+        "name": "Sanat Okur • Sergi ve ziyaret saatleri",
+        "url": "https://sanatokur.com/hafiza-ve-aidiyetin-kiyisinda-farshad-asgarikianin-arada-sergisi/"
+      },
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "royal-sirki-lefkosa-20-aralik-2026",
+      "region": "north",
+      "title": "Royal Sirki",
+      "category": "Sahne gösterisi",
+      "location": "Lefkoşa",
+      "venue": "Yakın Doğu Üniversitesi Atatürk Kültür ve Kongre Merkezi",
+      "startsOn": "2026-12-20",
+      "startsAt": "12:00",
+      "scheduleNote": "Diğer seanslar 13.30, 15.00, 16.15 ve 17.30’da.",
+      "description": "Müzik ve ışık gösterileriyle sahnelenen program 60 dakika sürüyor. Kucakta oturan 0–2 yaşındaki çocuklar ücretsiz, iki yaşından büyükler için bilet gerekiyor.",
+      "source": {
+        "name": "Biletinial • Lefkoşa seansları",
+        "url": "https://biletinial.com/tr-tr/tiyatro/royal-sirki"
+      },
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "lofou-louvana-corbasi-atolyesi-19-aralik-2026",
+      "region": "south",
+      "title": "Louvana çorbası atölyesi",
+      "category": "Gastronomi atölyesi",
+      "location": "Lofou, Limasol",
+      "venue": "Akis Theodorou Sokağı, 3 numara",
+      "startsOn": "2026-12-19",
+      "startsAt": "13:00",
+      "endsAt": "15:00",
+      "description": "Lofou Kadın Komitesi, köyün Noel programında geleneksel Louvana çorbasının yapımını gösterecek. Aynı atölyede baharatlı sıcak şarap da hazırlanacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 14",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Lofou_Christmas_Village_2026-2027_EN-1.pdf#page=14"
+      },
+      "verifiedOn": "2026-12-15"
+    },
+    {
       "id": "girne-arucad-ogrenci-sergisi-14-18-aralik-2026",
       "region": "north",
       "title": "ARUCAD öğrenci sergisi",
@@ -378,12 +468,12 @@
       "venue": "YDÜ Atatürk Kültür ve Kongre Merkezi, Büyük Salon",
       "startsOn": "2026-12-16",
       "startsAt": "20:00",
-      "description": "Sanem Koç, türkülerin hikâyelerini anlatacak. Lefkoşa Belediye Orkestrası ve Halk Müziği Korosu’nu Hasibe Aksaç yönetecek.",
+      "description": "Sanem Koç, Kıbrıs türkülerinin ardındaki hikâyeleri sahnede anlatacak. Türküleri Lefkoşa Belediye Orkestrası ve Halk Müziği Korosu seslendirecek.",
       "source": {
-        "name": "Türk Ajansı Kıbrıs",
-        "url": "https://www.tak.gov.ct.tr/haber-detay/lefkosa-belediye-orkestrasindan-hikayeleriyle-kibris-turkuleri-konseri-1"
+        "name": "Son Dakika Kıbrıs • Belediye duyurusu",
+        "url": "https://sondakikakibris.com/haber/kibris-turkulerinin-bilinmeyen-hikayeleri-ilk-kez-sahneye-tasiniyor"
       },
-      "verifiedOn": "2026-12-13"
+      "verifiedOn": "2026-12-15"
     },
     {
       "id": "maskeliler-rustem-kitabevi-16-aralik-2026",
@@ -1460,7 +1550,8 @@
         "name": "Girne Belediyesi • 14 Aralık programı",
         "url": "https://www.girnebelediyesi.com/bellapais-yeni-yil-pazari-18-aralikta-basliyor/"
       },
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-14",
+      "articleSlug": "bellapais-yeni-yil-pazari-2026"
     },
     {
       "id": "lefkosagenclik-yeni-yil-pazari-19-20-aralik-2026",

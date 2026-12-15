@@ -3,7 +3,7 @@ import GunBatimiClient from "./GunBatimiClient";
 import { serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Bugün Kıbrıs'ta Gün Batımı Saat Kaçta? KKTC | ugavole",
+  title: "Kıbrıs’ta bugün gün batımı saat kaçta? Lefkoşa, Girne ve Mağusa",
   description:
     "Kıbrıs'ta bugün gün batımı saat kaçta? Lefkoşa, Girne, Gazimağusa, Güzelyurt ve İskele için güncel güneş batışı, doğuşu, altın saat ve geri sayım.",
   keywords: [
