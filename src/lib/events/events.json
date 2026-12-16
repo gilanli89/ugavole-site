@@ -1,6 +1,144 @@
 {
   "events": [
     {
+      "id": "ikiye-on-kala-akustik-lefkosa-18-aralik-2026",
+      "region": "north",
+      "title": "İkiye On Kala akustik konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "MOD Café & Bistro, İkinci Selim Caddesi No. 44",
+      "startsOn": "2026-12-18",
+      "startsAt": "22:00",
+      "description": "İkiye On Kala, Ledra Palace sınır kapısının yanındaki MOD’da akustik çalacak. Yemek servisi konserden iki saat önce, 20.00’de başlıyor.",
+      "source": {
+        "name": "Kıbrıs Biletcim • İkiye On Kala",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/ikiye-on-kala-akustik-mod-caf-bistro"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "id": "cihan-cobanoglu-rocks-lyra-girne-18-aralik-2026",
+      "region": "north",
+      "title": "Rocks Lyra’da Cihan Çobanoğlu",
+      "category": "Konser",
+      "location": "Girne",
+      "venue": "Rocks Lyra",
+      "startsOn": "2026-12-18",
+      "startsAt": "20:00",
+      "scheduleNote": "Kapı açılışı 20.00, Cihan Çobanoğlu 22.00.",
+      "description": "Cuma gecesi DJ setiyle açılıyor. Saat 20.30’da Hasan Zenne ve dansçıların gösterisi var. Ardından Cihan Çobanoğlu sahne alacak.",
+      "source": {
+        "name": "Gişe Kıbrıs • 18 Aralık programı",
+        "url": "https://www.gisekibris.com/etkinlikler/cihan-cobanoglu-x-rocks-lyra-18-aralik"
+      },
+      "verifiedOn": "2026-12-16",
+      "articleSlug": "fikri-karayel-girne-rocks-lyra-19-aralik-2026"
+    },
+    {
+      "id": "fikri-karayel-rocks-lyra-girne-19-aralik-2026",
+      "region": "north",
+      "title": "Rocks Lyra’da Fikri Karayel",
+      "category": "Konser",
+      "location": "Girne",
+      "venue": "Rocks Lyra",
+      "startsOn": "2026-12-19",
+      "startsAt": "20:00",
+      "scheduleNote": "Kapı açılışı 20.00, Fikri Karayel 22.00.",
+      "description": "Fikri Karayel’den önce saat 20.30’da Hasan Zenne ve dansçılar sahnede olacak. Gecenin başında ve sonunda DJ seti var.",
+      "source": {
+        "name": "Gişe Kıbrıs • 19 Aralık programı",
+        "url": "https://www.gisekibris.com/etkinlikler/fikri-karayel-x-rocks-lyra-19-aralik"
+      },
+      "verifiedOn": "2026-12-16",
+      "articleSlug": "fikri-karayel-girne-rocks-lyra-19-aralik-2026"
+    },
+    {
+      "id": "golden-olive-noel-arifesi-girne-22-aralik-2026",
+      "region": "north",
+      "title": "Golden Olive’den “Noel Arifesi”",
+      "category": "Tiyatro",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Oda Tiyatrosu, Terminal Binası",
+      "startsOn": "2026-12-22",
+      "startsAt": "19:00",
+      "description": "Golden Olive tiyatro stüdyosu Nikolay Gogol’ün öyküsünü sahneye uyarlıyor. Oyun bilet sayfasında “Ночь накануне Рождества” adıyla yer alıyor.",
+      "source": {
+        "name": "Kıbrıs Biletcim • Golden Olive",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/the-night-before-christmas"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "id": "kktc-cso-yeni-yil-gazimagusa-24-aralik-2026",
+      "region": "north",
+      "title": "KKTC Cumhurbaşkanlığı Senfoni Orkestrası’nın Gazimağusa konseri",
+      "category": "Konser",
+      "location": "Gazimağusa",
+      "venue": "Rauf Raif Denktaş Kültür ve Kongre Sarayı",
+      "startsOn": "2026-12-24",
+      "startsAt": "20:00",
+      "description": "Ali Hoca yönetimindeki orkestra iki yeni yıl konserinin ilkini Gazimağusa’da verecek. Konser halka açık ve ücretsiz.",
+      "source": {
+        "name": "KKTC Cumhurbaşkanlığı • Yeni yıl konserleri",
+        "url": "https://cb.gov.ct.tr/basin/haberler/kktc-cumhurbaskanligi-senfoni-orkestrasindan-yeni-yil-konseri"
+      },
+      "verifiedOn": "2026-12-16",
+      "articleSlug": "kktc-cso-yeni-yil-konserleri-2026"
+    },
+    {
+      "id": "kktc-cso-yeni-yil-lefkosa-25-aralik-2026",
+      "region": "north",
+      "title": "KKTC Cumhurbaşkanlığı Senfoni Orkestrası’nın Lefkoşa konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Cumhurbaşkanlığı Mavi Salon",
+      "startsOn": "2026-12-25",
+      "startsAt": "20:00",
+      "description": "Orkestra yılın son konserini Mavi Salon’da şef Ali Hoca yönetiminde verecek. Yeni yıl konserine giriş ücretsiz.",
+      "source": {
+        "name": "KKTC Cumhurbaşkanlığı • Yeni yıl konserleri",
+        "url": "https://cb.gov.ct.tr/basin/haberler/kktc-cumhurbaskanligi-senfoni-orkestrasindan-yeni-yil-konseri"
+      },
+      "verifiedOn": "2026-12-16",
+      "articleSlug": "kktc-cso-yeni-yil-konserleri-2026"
+    },
+    {
+      "id": "statos-stelios-kyriakides-ani-kosusu-20-aralik-2026",
+      "region": "south",
+      "title": "Stelios Kyriakides anısına Santa Fun Run",
+      "category": "Koşu",
+      "location": "Statos–Agios Fotios, Baf",
+      "venue": "Statos–Agios Fotios Noel Köyü",
+      "startsOn": "2026-12-20",
+      "startsAt": "10:00",
+      "endsAt": "10:30",
+      "description": "Noel köyünün pazar programı Stelios Kyriakides anısına düzenlenen koşuyla açılıyor. Koşudan sonra saat 11.00’de köyün müzesinde dokuma atölyesi var.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Statos–Agios Fotios Köy Konseyi • 20 Aralık programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/statos-christmas-villages-2026-2027_en.pdf#page=11"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "id": "lofou-tarhana-atolyesi-20-aralik-2026",
+      "region": "south",
+      "title": "Lofou’da tarhana atölyesi",
+      "category": "Gastronomi atölyesi",
+      "location": "Lofou, Limasol",
+      "venue": "Ioannis Stavrianou Sokağı, 4 numara",
+      "startsOn": "2026-12-20",
+      "startsAt": "11:30",
+      "endsAt": "13:00",
+      "description": "Zoe Pougiouka, evinin avlusunda geleneksel tarhana yapımını gösterecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 15",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Lofou_Christmas_Village_2026-2027_EN-1.pdf#page=15"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
       "id": "ali-ghorbani-fotograf-sergisi-girne-2026",
       "region": "north",
       "title": "The Things We Leave Behind",
@@ -64,14 +202,14 @@
       "location": "Güzelyurt",
       "venue": "Güzelyurt Spor Salonu",
       "startsOn": "2026-12-17",
-      "startsAt": "18:00",
-      "scheduleNote": "Kadınlar yarı finali 18.00’de, erkekler ön eleme maçı 20.00’de.",
-      "description": "Doğu Akdeniz Üniversitesi Tenis Kulübü ile Ada Eğitim ve SK karşılaşacak. İkinci maçta Mağusa Canbulat SK’nın rakibi Soyer Spor Kulübü Derneği.",
+      "startsAt": "18:30",
+      "scheduleNote": "Doğu Akdeniz ile Ada’nın kadınlar yarı finalinin ardından erkekler ön elemesi oynanacak.",
+      "description": "Kadınlar maçını kazanan takım finalde Canbulat ile karşılaşacak. Erkeklerde Canbulat ile Soyer Spor yarı finale çıkmak için oynayacak.",
       "source": {
-        "name": "SporYeni • KTSYD Kupası fikstürü",
-        "url": "https://www.sporyeni.com/parkede-dev-heyecan-basliyor-32750h.htm"
+        "name": "Kıbrıs Objektif • 16 Aralık basın toplantısı",
+        "url": "https://www.kibrisobjektif.com/basketbolda-ktsyd-kupasi-heyecani/"
       },
-      "verifiedOn": "2026-12-15",
+      "verifiedOn": "2026-12-16",
       "articleSlug": "ktsyd-basketbol-kupasi-2026"
     },
     {
