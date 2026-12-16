@@ -1,6 +1,23 @@
 {
   "events": [
     {
+      "id": "larnaka-motosikletli-noel-baba-korteji-20-aralik-2026",
+      "region": "south",
+      "title": "Motosikletli Noel Baba korteji",
+      "category": "Noel korteji",
+      "location": "Larnaka",
+      "venue": "ESSO istasyonu, Giannou Kranidioti Bulvarı (kalkış)",
+      "startsOn": "2026-12-20",
+      "startsAt": "16:30",
+      "description": "Motoriders Club Larnaca, Noel Baba’ya mahallelerden Livadia ve Voroklini’ye, ardından sahil ve çarşıya uzanan rotada eşlik edecek. 16.30 kalkış saati; güzergâh üzerindeki geçiş saatleri açıklanmadı.",
+      "source": {
+        "name": "Larnaka Belediyesi • Kortej duyurusu ve güzergâhı",
+        "url": "https://www.larnaka.org.cy/o-agios-vasilis-erchetai-sti-larnaka-me-ti-synodeia-motosikletiston/"
+      },
+      "verifiedOn": "2026-12-16",
+      "articleSlug": "larnaka-motosikletli-noel-baba-korteji-2026"
+    },
+    {
       "id": "ikiye-on-kala-akustik-lefkosa-18-aralik-2026",
       "region": "north",
       "title": "İkiye On Kala akustik konseri",
