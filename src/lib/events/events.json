@@ -1,6 +1,106 @@
 {
   "events": [
     {
+      "id": "secret-project-maskeli-balo-lefkosa-19-aralik-2026",
+      "region": "north",
+      "title": "Secret Project maskeli balosu",
+      "category": "Elektronik müzik",
+      "location": "Lefkoşa",
+      "venue": "Red Moon",
+      "startsOn": "2026-12-19",
+      "startsAt": "21:30",
+      "description": "Gecenin DJ’leri Acidroom, Chupa ve Iriska. 18 yaşını dolduranlar için girişte kimlik, maskeli baloya uygun kostüm ve maske gerekiyor. Erkek katılımcılar için kadın eşlikçi şartı var.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve giriş koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/seceret-projct-19-aralik"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "id": "tola-dj-shamrock-live-magusa-19-aralik-2026",
+      "region": "north",
+      "title": "Shamrock Live’da Tola DJ",
+      "category": "DJ performansı",
+      "location": "Mağusa",
+      "venue": "Shamrock Live",
+      "startsOn": "2026-12-19",
+      "startsAt": "22:00",
+      "description": "Tola DJ cumartesi akşamı Mağusa’da müzikseverlerle buluşuyor. Giriş 18 yaş ve üzeri. Bilet sayfasında erkek konuklar için eşli katılım şartı yer alıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve giriş koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/tola-dj-x-shamrock-live"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "id": "dj-fere-yalda-gecesi-girne-21-aralik-2026",
+      "region": "north",
+      "title": "DJ Fere ile Yalda gecesi",
+      "category": "DJ performansı",
+      "location": "Girne",
+      "venue": "Elizabeth Club",
+      "startsOn": "2026-12-21",
+      "startsAt": "23:00",
+      "description": "Girne’deki Yalda kutlamasında DJ Fere, Farsça parçalarla dünya müziğinden dans şarkılarını bir araya getirecek. Giriş 18 yaş ve üzeri. Dans pisti ve masa biletleri ayrı satılıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve giriş koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/dj-fere-yalda-night-21-aralik"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "id": "girne-v60-kahve-demleme-atolyesi-22-aralik-2026",
+      "region": "north",
+      "title": "V60 ile kahve demleme atölyesi",
+      "category": "Atölye",
+      "location": "Girne",
+      "venue": "kolektif",
+      "startsOn": "2026-12-22",
+      "startsAt": "18:30",
+      "description": "Öğütme boyutu ve su sıcaklığı kahvenin tadını nasıl değiştiriyor? Katılımcılar V60 ile kahve demleyip farklı döküş tekniklerini deneyecek. Atölye 18 yaş ve üzeri için.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve giriş koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/coffee-workshop-22-aralik"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "id": "pano-lefkara-biberiye-yagi-atolyesi-19-aralik-2026",
+      "region": "south",
+      "title": "Lefkara’da biberiye yağı atölyesi",
+      "category": "Atölye",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "Park of Wishes",
+      "startsOn": "2026-12-19",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "description": "Georgia Sosilou, Noel köyündeki cumartesi atölyesinde biberiye kokulu yağ yapımını gösterecek. Aynı saatteki kil atölyesi kilise meydanında, biberiye atölyesi ise Park of Wishes’ta.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 12",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/CHRISTMAS-VILLAGE-PROGRAMME-Santa-Lefkara_en_new.pdf#page=12"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "id": "pano-lefkara-kukla-gosterisi-20-aralik-2026",
+      "region": "south",
+      "title": "Lefkara’da Noel kukla gösterisi",
+      "category": "Kukla tiyatrosu",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "Park of Wishes",
+      "startsOn": "2026-12-20",
+      "startsAt": "16:00",
+      "endsAt": "17:00",
+      "description": "SanTa Lefkara programındaki “Santa’s Fluffy Christmas” bir saat sürüyor. Park of Wishes’taki gösteriye seyirciler de katılabiliyor.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 13",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/CHRISTMAS-VILLAGE-PROGRAMME-Santa-Lefkara_en_new.pdf#page=13"
+      },
+      "verifiedOn": "2026-12-16"
+    },
+    {
       "id": "larnaka-motosikletli-noel-baba-korteji-20-aralik-2026",
       "region": "south",
       "title": "Motosikletli Noel Baba korteji",
