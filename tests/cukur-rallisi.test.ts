@@ -1,4 +1,6 @@
 import test from "node:test";
+import { createRequire } from "node:module";
+import type { NextConfig } from "next";
 import assert from "node:assert/strict";
 import {
   fresh,
@@ -31,7 +33,6 @@ import {
   unlockedVehicles,
   type VehicleId,
 } from "../src/components/games/cukur-rallisi/vehicles";
-import config from "../next.config";
 import { drive } from "./helpers/cukur-driver";
 const dt = 1 / 60;
 const running = (vehicle: VehicleId = "ada"): GameState => ({
@@ -188,7 +189,12 @@ test("reactive driving can win across twenty seeds with both controls and script
   }
 });
 test("games route remains reserved from the old WordPress redirect", async () => {
-  const routes = await config.redirects!();
+  // The build host may expose the config as CommonJS instead of an ESM default.
+  const loaded: NextConfig | { default: NextConfig } =
+    createRequire(import.meta.url)("../next.config.ts");
+  const config = "default" in loaded ? loaded.default : loaded;
+  assert.ok(config.redirects);
+  const routes = await config.redirects();
   assert.ok(
     routes
       .find((r) => r.destination === "/haberler")
