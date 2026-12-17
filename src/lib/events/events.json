@@ -1,6 +1,154 @@
 {
   "events": [
     {
+      "id": "agros-gul-urunleri-19-aralik-2026",
+      "region": "south",
+      "title": "Agros’ta gülün hikâyesi",
+      "category": "Yerel üretim",
+      "location": "Agros, Limasol bölgesi",
+      "venue": "Gül Üreticileri Kooperatifi fabrikası",
+      "startsOn": "2026-12-19",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "description": "Gülün köydeki geçmişi ve gülden yapılan ürünler iki saatlik buluşmanın konusu. Bu etkinlik için Kaouras Meydanı yerine kooperatifin fabrikasına gitmek gerekiyor.",
+      "source": {
+        "name": "Visit Cyprus • Agros programı, s. 3",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/AGROS-BROCHURE-2026-ENG.pdf#page=3"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "kalopanayiotis-karagoz-19-aralik-2026",
+      "region": "south",
+      "title": "Karagöz ve büyülü Noel ağacı",
+      "category": "Gölge oyunu",
+      "location": "Kalopanayiotis, Lefkoşa bölgesi",
+      "venue": "Lampadistis Manastırı’nın üst avlusu",
+      "startsOn": "2026-12-19",
+      "startsAt": "17:00",
+      "endsAt": "18:00",
+      "description": "Haralambos Haralambus’un Karagöz gösterisi bir saat sürecek. Aynı avluda 18.30’da gitar, piyano ve vokalle Noel konseri başlayacak.",
+      "source": {
+        "name": "Visit Cyprus • Kalopanayiotis programı, s. 16",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kalopanayiotis-christmas-programme-2026-2027_gr.pdf#page=16"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "agros-steve-magic-20-aralik-2026",
+      "region": "south",
+      "title": "Agros’ta Steve Magic gösterisi",
+      "category": "Sahne gösterisi",
+      "location": "Agros, Limasol bölgesi",
+      "venue": "Kaouras Meydanı",
+      "startsOn": "2026-12-20",
+      "startsAt": "12:00",
+      "endsAt": "13:30",
+      "description": "Steve Magic, komedi ve sihirbazlığı bir araya getiren gösterisiyle meydanda olacak. Aynı yerde saat 16.00’da Onsilks ekibinin hava akrobasisi başlayacak.",
+      "source": {
+        "name": "Visit Cyprus • Agros programı, s. 3",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/AGROS-BROCHURE-2026-ENG.pdf#page=3"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "girne-colony-noel-yemegi-24-aralik-2026",
+      "region": "north",
+      "title": "Colony’de müzikli Noel yemeği",
+      "category": "Gastronomi",
+      "location": "Girne",
+      "venue": "The Arkın Colony Hotel",
+      "startsOn": "2026-12-24",
+      "startsAt": "18:30",
+      "endsAt": "21:30",
+      "description": "Açık büfe 18.30’dan 21.00’e kadar servis ediliyor. Canlı müzik 20.00’de başlayıp 21.30’da bitiyor. 2.600 TL’lik bilete içecekler dahil değil.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/christmas-eve-gala-yemegi"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "lefkosa-big-chefs-noel-yemegi-24-aralik-2026",
+      "region": "north",
+      "title": "Big Chefs’te canlı müzik ve Noel yemeği",
+      "category": "Gastronomi",
+      "location": "Lefkoşa",
+      "venue": "Big Chefs",
+      "startsOn": "2026-12-24",
+      "startsAt": "20:00",
+      "description": "Ana yemek için dana Wellington ya da ızgara somon seçilebiliyor. Katılım 3.500 TL. Girişte bilet veya rezervasyon kontrolü yapılıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/christmas-dinner-live-music-24-aralik"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "girne-korineum-noel-ogle-yemegi-25-aralik-2026",
+      "region": "north",
+      "title": "Korineum’da Niyal Öztürk grubuyla Noel yemeği",
+      "category": "Gastronomi",
+      "location": "Girne",
+      "venue": "Korineum Golf & Beach Resort",
+      "startsOn": "2026-12-25",
+      "startsAt": "13:00",
+      "description": "Lobideki yarım saatlik ikramın ardından öğle yemeğine Niyal Öztürk’ün grubu eşlik edecek. Bilet 4.360 TL. Beş yaşına kadar çocuklar ücretsiz, 6–11 yaş grubuna yüzde 50 indirim var.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/christmas-lunch-at-korineum"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "girne-beyza-suluboya-26-aralik-2026",
+      "region": "north",
+      "title": "Beyza ile suluboya atölyesi",
+      "category": "Sanat atölyesi",
+      "location": "Girne",
+      "venue": "kolektif",
+      "startsOn": "2026-12-26",
+      "startsAt": "14:00",
+      "description": "İki saatlik çalışmada temel suluboya teknikleriyle kendi resminizi yapabilirsiniz. Deneyim aranmıyor. Malzemeler 2.000 TL’lik ücrete dahil. Katılım 18 yaş ve üzeri için.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/paint-sip-with-beyza-26-aralik"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "gazimagusa-idil-kantar-shamrock-live-26-aralik-2026",
+      "region": "north",
+      "title": "Shamrock Live’da DJ İdil Kantar",
+      "category": "Müzik",
+      "location": "Gazimağusa",
+      "venue": "Shamrock Live",
+      "startsOn": "2026-12-26",
+      "startsAt": "23:00",
+      "description": "Geceye 18 yaşını dolduranlar katılabiliyor. Standart bilet 500 TL. Organizatör, erkek katılımcılar için eşli giriş şartı ve gruplarda kadın erkek dengesi arıyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/idil-kantar-shamrock-live-26-aralik"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "girne-korineum-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Korineum’da Ezgi Akgürgen ve Eril Cambaz Band",
+      "category": "Yılbaşı",
+      "location": "Girne",
+      "venue": "Korineum Golf & Beach Resort",
+      "startsOn": "2026-12-31",
+      "startsAt": "20:00",
+      "description": "Lobideki ikramı 20.30’da Carob Island’daki gala yemeği izliyor. Ezgi Akgürgen ve Eril Cambaz Band’in programında 70’ler ve 80’ler pop şarkıları var. 1 Ocak saat 00.30’da DJ Serdar Eren kabine geçecek.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/new-year-s-eve-party-at-korineum"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
       "id": "girne-yaratici-sanat-atolyesi-17-aralik-2026",
       "region": "north",
       "title": "Çocuklar için yaratıcı sanat atölyesi",
