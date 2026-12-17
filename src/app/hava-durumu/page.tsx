@@ -7,8 +7,9 @@ import WeatherSource from "@/components/widgets/WeatherSource";
 import { KKTC_CITIES } from "@/lib/api/weather";
 import { fetchWeather } from "@/lib/api/weather";
 import type { WeatherData } from "@/lib/api/weather";
-import { CYPRUS_TIME_ZONE, cyprusDay, formatCyprusDay, WEATHER_REFRESH_SECONDS } from "@/lib/guncel";
+import { CYPRUS_TIME_ZONE, formatCyprusDay, WEATHER_REFRESH_SECONDS } from "@/lib/guncel";
 import { buildMetadata } from "@/lib/seo";
+import { ForecastDate, forecastDates } from "./ForecastDate";
 
 export const metadata: Metadata = buildMetadata({
   title: "Kuzey Kıbrıs Hava Durumu | Bugün ve 5 Günlük Tahmin",
@@ -31,10 +32,11 @@ function getEmoji(icon: string) {
 
 export default async function HavaDurumuPage() {
   await connection();
-  const today = cyprusDay();
   const weatherResults = await Promise.allSettled(
     KKTC_CITIES.map((city) => fetchWeather(city.id))
   );
+  const dates = forecastDates();
+  const { today } = dates;
 
   const weathers: WeatherData[] = weatherResults
     .filter((r): r is PromiseFulfilledResult<WeatherData> => r.status === "fulfilled")
@@ -86,9 +88,7 @@ export default async function HavaDurumuPage() {
             <div className="grid grid-cols-5 gap-1 border-t border-white/20 pt-3">
               {w.forecast.slice(0, 5).map((day) => (
                 <div key={day.date} className="text-center">
-                  <p className="text-xs opacity-70 truncate">
-                    {day.date === today ? "Bugün" : formatCyprusDay(day.date, { weekday: "short" })}
-                  </p>
+                  <ForecastDate date={day.date} {...dates} />
                   <span className="sr-only">{day.description}</span><p aria-hidden="true" className="text-base my-0.5">{getEmoji(day.icon)}</p>
                   <p className="text-xs font-bold">{day.temp_max}°</p>
                   <p className="text-xs opacity-60">{day.temp_min}°</p>

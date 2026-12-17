@@ -1,6 +1,97 @@
 {
   "events": [
     {
+      "id": "girne-yaratici-sanat-atolyesi-17-aralik-2026",
+      "region": "north",
+      "title": "Çocuklar için yaratıcı sanat atölyesi",
+      "category": "Sanat atölyesi",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Oda Tiyatrosu",
+      "startsOn": "2026-12-17",
+      "startsAt": "16:30",
+      "endsAt": "18:00",
+      "scheduleNote": "Her perşembe aynı saatlerde.",
+      "description": "Nevin Halis’in atölyesine 5–12 yaşındaki çocuklar katılabiliyor. Belediyenin açıkladığı kurs ücreti 4.000 TL. Kayıt ve bilgi için 0533 879 42 42 aranabilir.",
+      "articleSlug": "girne-cocuk-sanat-atolyeleri-2026",
+      "source": {
+        "name": "Girne Belediyesi • Çocuk atölyeleri",
+        "url": "https://www.girnebelediyesi.com/cocuklara-yonelik-sanat-atolyeleri-devam-ediyor/"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "girne-seramik-torna-atolyesi-20-aralik-2026",
+      "region": "north",
+      "title": "Çocuklar için seramik torna atölyesi",
+      "category": "Seramik atölyesi",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Oda Tiyatrosu",
+      "startsOn": "2026-12-20",
+      "startsAt": "14:00",
+      "endsAt": "15:30",
+      "scheduleNote": "Her pazar aynı saatlerde.",
+      "description": "Nevin Halis, 9–13 yaş grubuyla seramik tornasında çalışıyor. Belediye kurs ücretini 4.000 TL olarak duyurdu. Kayıt ve bilgi için 0533 879 42 42 aranabilir.",
+      "articleSlug": "girne-cocuk-sanat-atolyeleri-2026",
+      "source": {
+        "name": "Girne Belediyesi • Çocuk atölyeleri",
+        "url": "https://www.girnebelediyesi.com/cocuklara-yonelik-sanat-atolyeleri-devam-ediyor/"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "lefkosa-ara-bolge-astronomi-festivali-19-aralik-2026",
+      "region": "north",
+      "title": "Under One Sky Astronomi Festivali",
+      "category": "Astronomi festivali",
+      "location": "Lefkoşa, ara bölge",
+      "venue": "Goethe Enstitüsü ve Ledra Palace",
+      "startsOn": "2026-12-19",
+      "startsAt": "17:00",
+      "endsAt": "21:00",
+      "scheduleNote": "Giriş ücretsiz. Her ziyaretçi için ayrı kayıt gerekiyor.",
+      "description": "Açılış Goethe Enstitüsü’nde. Ledra Palace’taki şişme planetaryumda Türkçe gösterimler 18.25 ve 19.45’te başlıyor. Hava açıksa Goethe’nin avlusuna teleskoplar kurulacak.",
+      "articleSlug": "lefkosa-ara-bolge-astronomi-festivali-2026",
+      "source": {
+        "name": "Under One Sky • Program, harita ve kayıt",
+        "url": "https://underonesky.space/"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "ledra-palace-hayal-panosu-atolyesi-19-aralik-2026",
+      "region": "north",
+      "title": "2027 için hayal panosu atölyesi",
+      "category": "Yaratıcı atölye",
+      "location": "Lefkoşa, ara bölge",
+      "venue": "Ledra Palace Oteli",
+      "startsOn": "2026-12-19",
+      "startsAt": "14:00",
+      "endsAt": "17:00",
+      "description": "Lefke Gençlik Derneğinin atölyesinde eski dergiler, gazeteler ve kumaş parçalarıyla yeni yıl için bir pano hazırlanacak. Katılımcıların en az 15 yaşında olması gerekiyor.",
+      "source": {
+        "name": "Gençlik Federasyonu • Lefke Gençlik Derneği",
+        "url": "https://genclikfederasyonu.org/tr/etkinlikler/116"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
+      "id": "limasol-tiyatro-muzesi-noel-atolyesi-20-aralik-2026",
+      "region": "south",
+      "title": "Kıbrıs Tiyatro Müzesi’nde Noel atölyesi",
+      "category": "Çocuk atölyesi",
+      "location": "Limasol",
+      "venue": "Kıbrıs Tiyatro Müzesi, Panou Solomonidi 8",
+      "startsOn": "2026-12-20",
+      "startsAt": "10:00",
+      "scheduleNote": "Rezervasyon için müzenin telefonu +357 25 343464.",
+      "description": "Okul öncesi ve ilkokul çağındaki çocuklar farklı ülkelerin Noel geleneklerini oyunlarla tanıyacak ve kendi tatlılarını hazırlayacak. Müzenin afişinde katılım ücreti 10 avro.",
+      "source": {
+        "name": "Limasol Belediyesi • Müzenin atölye duyurusu",
+        "url": "https://www.limassol.org.cy/en/event/%CE%BF-%CE%BA%CE%BF%CF%83%CE%BC%CE%BF%CF%82-%CE%B3%CE%B9%CE%BF%CF%81%CF%84%CE%B1%CE%B6%CE%B5%CE%B9-to-%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%85%CE%B3%CE%B5%CE%BD%CE%BD%CE%B9%CE%AC%CF%84%CE%B9%CE%BA%CE%BF-%CE%B5%CF%81%CE%B3%CE%B1%CF%83%CF%84%CE%AE%CF%81%CE%B9-%CF%84%CE%BF%CF%85-%CE%B8%CE%B5%CE%B1%CF%84%CF%81%CE%B9%CE%BA%CE%BF%CF%8D-%CE%BC%CE%BF%CF%85%CF%83%CE%B5%CE%AF%CE%BF%CF%85-%CE%BA%CF%8D%CF%80%CF%81%CE%BF%CF%85"
+      },
+      "verifiedOn": "2026-12-17"
+    },
+    {
       "id": "secret-project-maskeli-balo-lefkosa-19-aralik-2026",
       "region": "north",
       "title": "Secret Project maskeli balosu",
@@ -1855,13 +1946,13 @@
       "startsOn": "2026-12-19",
       "endsOn": "2026-12-20",
       "startsAt": "10:00",
-      "scheduleNote": "Cumartesi ve pazar aynı saatte açılıyor.",
-      "description": "Lefkoşa Türk Belediyesinin desteklediği iki günlük pazarda el işi ürünler, hediyelikler ve müzik yer alacak.",
+      "scheduleNote": "Pazar iki gün de 10.00’da açılıyor. Eril Cambaz konseri 19 Aralık Cumartesi 20.00’de.",
+      "description": "İplik Pazarı Sokak’ta el işi ürünlerin yanı sıra yiyecek ve giyim stantları kurulacak. İki günlük programda dans gösterileri ve yeni yıl çekilişi de var.",
       "source": {
         "name": "Lefkoşa Gençlik Derneği",
         "url": "https://lefkosagenclik.org/etkinlikler/71"
       },
-      "verifiedOn": "2026-12-13"
+      "verifiedOn": "2026-12-17"
     },
     {
       "id": "ael-apollon-limasol-derbisi-2026-12-06",
