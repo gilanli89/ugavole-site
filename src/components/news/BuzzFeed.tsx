@@ -12,13 +12,14 @@ const TABS = [
   ...EDITORIAL_CATEGORIES,
 ];
 
-export default function BuzzFeed() {
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [loading, setLoading] = useState(true);
+type FeedPage = { articles: Article[]; total: number; page: number; perPage: number };
+
+export default function BuzzFeed({ initialPage }: { initialPage: FeedPage }) {
+  const [articles, setArticles] = useState(initialPage.articles);
+  const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState("tumu");
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
-  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(initialPage.page);
+  const [total, setTotal] = useState(initialPage.total);
   const [failed, setFailed] = useState(false);
   const pending = useRef<AbortController | null>(null);
 
@@ -29,14 +30,17 @@ export default function BuzzFeed() {
     setFailed(false);
     setLoading(true);
     try {
-      const res = await fetch(`/api/haberler?kategori=${cat}&sayfa=${pg}`, { signal });
+      const res = await fetch(`/api/haberler?kaynak=ugavole&kategori=${cat}&sayfa=${pg}`, { signal });
       if (!res.ok) throw new Error("Haberler alınamadı");
-      const data = await res.json();
+      const data: FeedPage = await res.json();
       if (signal.aborted) return;
-      setArticles((prev) => (reset ? data.articles : [...prev, ...data.articles]));
+      setArticles((prev) => {
+        if (reset) return data.articles;
+        const seen = new Set(prev.map((article) => article.id));
+        return [...prev, ...data.articles.filter((article) => !seen.has(article.id))];
+      });
       setPage(pg);
       setTotal(data.total);
-      setHasMore(pg * data.perPage < data.total);
     } catch {
       if (!signal.aborted) setFailed(true);
     } finally {
@@ -44,10 +48,24 @@ export default function BuzzFeed() {
     }
   }, []);
 
-  useEffect(() => {
-    void load(tab, 1, true);
-    return () => pending.current?.abort();
-  }, [tab, load]);
+  useEffect(() => () => pending.current?.abort(), []);
+
+  const selectTab = (next: string) => {
+    if (next === tab) return;
+    setTab(next);
+    if (next !== "tumu") {
+      void load(next, 1, true);
+      return;
+    }
+    pending.current?.abort();
+    setArticles(initialPage.articles);
+    setPage(initialPage.page);
+    setTotal(initialPage.total);
+    setFailed(false);
+    setLoading(false);
+  };
+
+  const hasMore = page < 50 && page * initialPage.perPage < total;
 
   const loadMore = () => {
     void load(tab, page + 1);
@@ -64,7 +82,7 @@ export default function BuzzFeed() {
         {TABS.map((t) => (
           <button
             key={t.slug}
-            onClick={() => setTab(t.slug)}
+            onClick={() => selectTab(t.slug)}
             aria-pressed={tab === t.slug}
             className={`flex-shrink-0 rounded-full px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.08em] transition-all ${
               tab === t.slug
@@ -151,6 +169,8 @@ export default function BuzzFeed() {
             })}
           </div>
 
+          {failed && <p role="status" className="mb-3 text-center text-sm text-ugavole-muted">Sonraki haberler yüklenemedi. Tekrar deneyebilirsin.</p>}
+
           {hasMore && (
             <div className="text-center">
               <button
@@ -161,7 +181,7 @@ export default function BuzzFeed() {
                 {loading ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Yükleniyor...</>
                 ) : (
-                  <><RefreshCw className="w-4 h-4" /> Daha fazla ({total - articles.length})</>
+                  <><RefreshCw className="w-4 h-4" /> Daha fazla ({Math.max(0, total - articles.length)})</>
                 )}
               </button>
             </div>
