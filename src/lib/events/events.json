@@ -1,6 +1,276 @@
 {
   "events": [
     {
+      "id": "gazimagusa-christmas-bazaar-19-aralik-2026",
+      "region": "north",
+      "title": "Christmas Bazaar’da ritim ve dans",
+      "category": "Yeni yıl pazarı",
+      "location": "Gazimağusa",
+      "venue": "Namık Kemal Meydanı",
+      "startsOn": "2026-12-19",
+      "startsAt": "12:00",
+      "scheduleNote": "Günün son sahne etkinliği 18.10’da başlayacak.",
+      "description": "Stantlar öğle vakti açılıyor. Noel Baba 13.00’te çocuklarla buluşacak. Mağusa Baget Band’in çocuk ritim grubu 14.00’te, Tango Curativo 17.00’de sahnede.",
+      "articleSlug": "gazimagusa-christmas-bazaar-2026",
+      "source": {
+        "name": "Gazimağusa Belediyesi • Meydan programı",
+        "url": "https://www.gazimagusabelediyesi.org/%f0%9f%8e%84%e2%9c%a8-yeni-yilin-buyusu-christmas-bazaarda-%e2%9c%a8%f0%9f%8e%84/"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "gazimagusa-bandabuliya-atolyeleri-19-aralik-2026",
+      "region": "north",
+      "title": "Bandabuliya’da seramikten yılbaşı ağacına",
+      "category": "Çocuk atölyeleri",
+      "location": "Gazimağusa",
+      "venue": "Bandabuliya",
+      "startsOn": "2026-12-19",
+      "startsAt": "12:00",
+      "endsAt": "15:45",
+      "scheduleNote": "Her atölyenin yaş grubu ayrı. Kayıt için 08.00–15.30 arasında 0392 365 27 60 aranabilir.",
+      "description": "7–12 yaş grubu seramik boyayacak. Saat 13.30’da kapı çelengi, 14.15’te zil süsü, 15.00’te makarnadan yeni yıl ağacı atölyesi var.",
+      "articleSlug": "gazimagusa-christmas-bazaar-2026",
+      "source": {
+        "name": "Gazimağusa Belediyesi • Çocuk atölyeleri",
+        "url": "https://www.gazimagusabelediyesi.org/%f0%9f%8e%84%e2%9c%a8-christmas-bazaarda-yeni-yil-heyecanini-birlikte-yasiyoruz/"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "gazimagusa-christmas-bazaar-20-aralik-2026",
+      "region": "north",
+      "title": "Christmas Bazaar’da pazar sahnesi",
+      "category": "Yeni yıl pazarı",
+      "location": "Gazimağusa",
+      "venue": "Namık Kemal Meydanı",
+      "startsOn": "2026-12-20",
+      "startsAt": "12:00",
+      "description": "Öğlen açılan pazarda Noel Baba’yla buluşma 13.00’te. DAÜ Hip-Hop Dance Kulübü 15.30’da, Grup Deniz Feneri 18.00’de sahneye çıkacak.",
+      "articleSlug": "gazimagusa-christmas-bazaar-2026",
+      "source": {
+        "name": "Gazimağusa Belediyesi • Meydan programı",
+        "url": "https://www.gazimagusabelediyesi.org/%f0%9f%8e%84%e2%9c%a8-yeni-yilin-buyusu-christmas-bazaarda-%e2%9c%a8%f0%9f%8e%84/"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "gazimagusa-bandabuliya-atolyeleri-20-aralik-2026",
+      "region": "north",
+      "title": "Bandabuliya’da çanta boyama ve kurabiye yapımı",
+      "category": "Çocuk atölyeleri",
+      "location": "Gazimağusa",
+      "venue": "Bandabuliya",
+      "startsOn": "2026-12-20",
+      "startsAt": "12:00",
+      "endsAt": "16:30",
+      "scheduleNote": "Genel duyuruda bitiş 16.00, atölye afişinde 16.30. Son seansı kayıt sırasında teyit edin.",
+      "description": "Çanta ve tuval boyamanın ardından çocuklar kapı süsü ve elf tasarlayacak. Gökçe Mohaç Çevik’in 15.50’deki kurabiye atölyesi 5–10 yaş arası 10 çocuğa açık.",
+      "articleSlug": "gazimagusa-christmas-bazaar-2026",
+      "source": {
+        "name": "Gazimağusa Belediyesi • Çocuk atölyeleri",
+        "url": "https://www.gazimagusabelediyesi.org/%f0%9f%8e%84%e2%9c%a8-christmas-bazaarda-yeni-yil-heyecanini-birlikte-yasiyoruz/"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "kalopanayiotis-koy-yuruyusu-20-aralik-2026",
+      "region": "south",
+      "title": "Kalopanayiotis’te rehberli köy yürüyüşü",
+      "category": "Köy gezisi",
+      "location": "Kalopanayiotis, Lefkoşa bölgesi",
+      "venue": "Christodoulidi Meydanı",
+      "startsOn": "2026-12-20",
+      "startsAt": "12:30",
+      "endsAt": "14:00",
+      "description": "Meydandan başlayan köy yürüyüşü bir buçuk saat sürecek. Gezi sonrası müzik dinlemek isteyenler için Lampadistis Manastırı’nın üst avlusunda 15.00’te piyano ve vokal konseri var.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kalopanayiotis programı, s. 17",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kalopanayiotis-christmas-programme-2026-2027_gr.pdf#page=17"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "kalopanayiotis-golge-oyunu-24-aralik-2026",
+      "region": "south",
+      "title": "Gölge oyunu figürleri atölyesi",
+      "category": "Atölye",
+      "location": "Kalopanayiotis, Lefkoşa bölgesi",
+      "venue": "Lavrentiu Evi, müze salonu",
+      "startsOn": "2026-12-24",
+      "startsAt": "12:00",
+      "scheduleNote": "İlk oturum 12.00–15.00, ikincisi 16.00–19.00 arasında.",
+      "description": "Gölge oyununda perdenin ardında kullanılan figürleri yapmayı öğrenmek isteyenler müze salonunda buluşacak. Gün içinde iki oturum var.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kalopanayiotis programı, s. 20",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kalopanayiotis-christmas-programme-2026-2027_gr.pdf#page=20"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "kalopanayiotis-otobus-turu-26-aralik-2026",
+      "region": "south",
+      "title": "Eski otobüsle çevre köylere gezi",
+      "category": "Köy gezisi",
+      "location": "Kalopanayiotis, Lefkoşa bölgesi",
+      "venue": "Köy Meclisi ofisleri, Sofokli Poyatzi Meydanı No. 1",
+      "startsOn": "2026-12-26",
+      "startsAt": "12:30",
+      "endsAt": "14:00",
+      "description": "Eski bir otobüsle Kalopanayiotis’ten çevre köylere yapılacak gezi için buluşma noktası Köy Meclisi ofisleri. Tur bir buçuk saat sürecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kalopanayiotis programı, s. 22",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kalopanayiotis-christmas-programme-2026-2027_gr.pdf#page=22"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "girne-metaraph-26-aralik-2026",
+      "region": "north",
+      "title": "Metaraph, Valhalla ve Room 4",
+      "category": "Elektronik müzik",
+      "location": "Girne",
+      "venue": "Bliss Bar",
+      "startsOn": "2026-12-26",
+      "startsAt": "21:00",
+      "scheduleNote": "Program 27 Aralık saat 03.00’e kadar sürecek. Giriş için yaş sınırı 18.",
+      "description": "Valhalla Event ile Room 4 Collective’in düzenlediği elektronik müzik gecesinde Metaraph kabine geçecek. Gösteride İzmir’den getirilen lazerler kullanılacak.",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/metaraph-valhalla-x-room-4-26-aralik"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "girne-golden-cage-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Oğuzhan’la Şaşaalı Geceler",
+      "category": "Yılbaşı",
+      "location": "Girne",
+      "venue": "Golden Cage",
+      "startsOn": "2026-12-31",
+      "startsAt": "20:30",
+      "scheduleNote": "20.30 kapı açılış saati. Program oturma düzeninde.",
+      "description": "Yemekli yılbaşı programında Oğuzhan’a orkestra eşlik edecek. Gecede dans ve perküsyon gösterileri de var.",
+      "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/oguzhan-la-sasaali-geceler-31-aralik"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "lefkosa-technoport-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Technoport ve Plan B ile yılbaşı",
+      "category": "Yılbaşı",
+      "location": "Lefkoşa",
+      "venue": "KAPI Lefkoşa",
+      "startsOn": "2026-12-31",
+      "startsAt": "21:00",
+      "scheduleNote": "Erkek konukların eşli gelmesi gerekiyor.",
+      "description": "KAPI’da yılın son gecesi için iki ayrı sahne kurulacak. Technoport ile Plan B’nin programına 20 yaşını dolduranlar katılabiliyor.",
+      "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/technoport-nye"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "lefkosa-famusic-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Mısırlızade’de FAMUSIC yılbaşı gecesi",
+      "category": "Yılbaşı",
+      "location": "Lefkoşa",
+      "venue": "Mısırlızade Sahnesi",
+      "startsOn": "2026-12-31",
+      "startsAt": "21:00",
+      "scheduleNote": "Giriş için yaş sınırı 18.",
+      "description": "Michael Klotz, ASLØ, AVDJI ve Umut Ozsoy sinema salonunda kabine geçecek. Havoc ile Polgasm da aynı seti paylaşacak.",
+      "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/famusic-presents-new-year-s-eve-misirlizade-cinema-hall-31-aralik"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "gazimagusa-shamrock-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Shamrock Live’da yılbaşı",
+      "category": "Yılbaşı",
+      "location": "Gazimağusa",
+      "venue": "Shamrock Live",
+      "startsOn": "2026-12-31",
+      "startsAt": "21:00",
+      "scheduleNote": "Yaş sınırı 18. Erkek konukların eşli gelmesi gerekiyor.",
+      "description": "Shamrock Live’ın yılbaşı programında Berkay Deniz, Hüseyin Cınkılıç ve Göktuğ Akbaş yer alıyor.",
+      "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/yilbasi-x-shamrock-live-31-aralik"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "lefkosa-berlin-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Berlin Hall’da yılbaşı",
+      "category": "Yılbaşı",
+      "location": "Lefkoşa",
+      "venue": "Berlin Lefkoşa",
+      "startsOn": "2026-12-31",
+      "startsAt": "22:00",
+      "scheduleNote": "Yaş sınırı 18. Erkek konukların eşli gelmesi gerekiyor.",
+      "description": "Berlin Lefkoşa’daki partiye katılmak için girişte kimliğinizi ve geçerli biletinizi göstermeniz gerekiyor.",
+      "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/berlin-hall-x-yilbasi-31-aralik"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "gazimagusa-leo-club-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Leo Club yeni yıl partisi",
+      "category": "Yılbaşı",
+      "location": "Gazimağusa",
+      "venue": "Leo Club (eski Lions Garden)",
+      "startsOn": "2026-12-31",
+      "startsAt": "22:00",
+      "scheduleNote": "Giriş için yaş sınırı 18.",
+      "description": "Eski Lions Garden’daki partide eşli giriş zorunluluğu yok. Mekân giyim kuralını spor şık olarak belirtiyor.",
+      "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/leo-club-yeni-yil-partisi-31-aralik"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "id": "berkay-bafra-31-aralik-2026",
+      "region": "north",
+      "title": "Nuh’un Gemisi’nde Berkay konseri",
+      "category": "Yılbaşı",
+      "location": "Bafra",
+      "venue": "Nuh’un Gemisi Deluxe Hotel & Spa",
+      "startsOn": "2026-12-31",
+      "startsAt": "22:00",
+      "scheduleNote": "Giriş için yaş sınırı 18.",
+      "description": "Berkay’ın yılbaşı konseri Bafra Turizm Bölgesi’nde. Bilet sayfasında konserle iki gecelik konaklamayı bir arada sunan paketler listeleniyor.",
+      "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
+      "source": {
+        "name": "Gişe Kıbrıs • Program ve katılım koşulları",
+        "url": "https://www.gisekibris.com/etkinlikler/berkay-31-aralik"
+      },
+      "verifiedOn": "2026-12-18"
+    },
+    {
       "id": "agros-gul-urunleri-19-aralik-2026",
       "region": "south",
       "title": "Agros’ta gülün hikâyesi",
@@ -717,13 +987,13 @@
       "venue": "Bottega Club",
       "startsOn": "2026-12-18",
       "startsAt": "22:00",
-      "scheduleNote": "Giriş için 18 yaş sınırı var.",
-      "description": "STABİL, Lefke konserinden bir gece önce Girne’de sahneye çıkıyor. Bottega Club için biletler 499 TL’den başlıyor.",
+      "scheduleNote": "Gişe Kıbrıs’taki bilet sayfasına ulaşılamıyor. Gitmeden önce programı mekândan teyit edin.",
+      "description": "STABİL’in Karaoğlanoğlu’ndaki konseri için duyurulan saat 22.00. Etkinlik duyurusunda yaş sınırı 18 olarak belirtiliyor.",
       "source": {
-        "name": "Gişe Kıbrıs",
-        "url": "https://www.gisekibris.com/etkinlikler/stabil-x-bottega-18-aralik"
+        "name": "OsdoYuro • İlk duyurudaki program",
+        "url": "https://osdoyuro.com/tr/events/stabil-bottega-club-18-dec"
       },
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-18"
     },
     {
       "id": "pura-vida-mum-atolyesi-girne-19-aralik-2026",
@@ -752,12 +1022,12 @@
       "startsOn": "2026-12-19",
       "startsAt": "20:00",
       "scheduleNote": "Giriş için 18 yaş sınırı var.",
-      "description": "STABİL, Girne’nin ardından cumartesi akşamı Lefke’de dinleyicilerle buluşacak. Retro için biletler 600 TL’den satışta.",
+      "description": "STABİL, cumartesi akşamı Lefke’de Retro sahnesinde dinleyicilerle buluşacak.",
       "source": {
         "name": "Gişe Kıbrıs",
         "url": "https://www.gisekibris.com/etkinlikler/stabil-x-retro-lefke-19-aralik"
       },
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-18"
     },
     {
       "id": "itiraf-et-gazimagusa-17-aralik-2026",
