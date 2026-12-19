@@ -1,6 +1,177 @@
 {
   "events": [
     {
+      "id": "tseri-noel-bulusmasi-20-aralik-2026",
+      "region": "south",
+      "title": "Tseri’de Noel buluşması",
+      "category": "Meydan etkinliği",
+      "location": "Tseri, Lefkoşa bölgesi",
+      "venue": "Agios Andronikos ve Athanasia Meydanı",
+      "startsOn": "2026-12-20",
+      "startsAt": "17:00",
+      "scheduleNote": "13 Aralık’tan 20 Aralık’a ertelendi. Giriş ücretsiz.",
+      "description": "Okullar, korolar ve dans okulları sahneye çıkacak. Meydanda herkese sıcak çikolata ikram edilecek. Noel Baba da çocuklara küçük hediyeler dağıtacak.",
+      "articleSlug": "tseri-noel-etkinligi-20-aralik-2026",
+      "source": {
+        "name": "Lakatamia Belediyesi • Yeni tarih ve afiş",
+        "url": "https://www.lakatamia.org.cy/%CE%B1%CE%BD%CE%B1%CE%B2%CE%BF%CE%BB%CE%AE-%CF%84%CE%B7%CF%82-%CF%87%CF%81%CE%B9%CF%83%CF%84%CE%BF%CF%85%CE%B3%CE%B5%CE%BD%CE%BD%CE%B9%CE%AC%CF%84%CE%B9%CE%BA%CE%B7%CF%82-%CE%B5%CE%BA%CE%B4%CE%AE/"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "agros-onsilks-21-aralik-2026",
+      "region": "south",
+      "title": "Agros’ta hava akrobasisi ve canlı müzik",
+      "category": "Gösteri",
+      "location": "Agros, Limasol bölgesi",
+      "venue": "Kaouras Meydanı",
+      "startsOn": "2026-12-21",
+      "startsAt": "16:00",
+      "endsAt": "19:00",
+      "description": "Onsilks’in bir saatlik gösterisini saat 17.00’de Ermina Kalogirou ile gitarist Christos Douvetzidis’in konseri izleyecek. İki etkinlik de aynı meydanda.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Agros programı, s. 3",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/AGROS-BROCHURE-2026-ENG.pdf#page=3"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "lofou-melomakarona-23-aralik-2026",
+      "region": "south",
+      "title": "Lofou’da melomakarona atölyesi",
+      "category": "Gastronomi",
+      "location": "Lofou, Limasol",
+      "venue": "Köy konukevi",
+      "startsOn": "2026-12-23",
+      "startsAt": "11:00",
+      "endsAt": "12:30",
+      "description": "Papaz Fotios, köy konukevinde geleneksel Noel tatlısı melomakaronanın nasıl yapıldığını gösterecek. Atölye bir buçuk saat sürecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 18",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Lofou_Christmas_Village_2026-2027_EN-1.pdf#page=18"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "lofou-karagoz-23-aralik-2026",
+      "region": "south",
+      "title": "Lofou’da kukla atölyesi ve Karagöz",
+      "category": "Gölge oyunu",
+      "location": "Lofou, Limasol",
+      "venue": "Akis Theodorou Meydanı",
+      "startsOn": "2026-12-23",
+      "startsAt": "15:30",
+      "endsAt": "17:30",
+      "description": "Giannis Pafios önce gölge oyunu için kukla yapımını gösterecek. Atölyenin ardından aynı meydanda 16.30’da Karagöz gösterisi başlayacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 18",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Lofou_Christmas_Village_2026-2027_EN-1.pdf#page=18"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "pano-lefkara-ahsap-baski-24-aralik-2026",
+      "region": "south",
+      "title": "Lefkara’da ahşap kalıpla baskı",
+      "category": "Atölye",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "Kilise Meydanı",
+      "startsOn": "2026-12-24",
+      "startsAt": "11:00",
+      "scheduleNote": "Oturumlar 11.00–13.00 ve 15.00–17.00 arasında.",
+      "description": "Nikolas Bryan, kilise meydanında ahşap kalıpla baskı tekniğini gösterecek. Her iki oturum da iki saat sürecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 17",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/CHRISTMAS-VILLAGE-PROGRAMME-Santa-Lefkara_en_new.pdf#page=17"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "girne-korineum-noel-arifesi-24-aralik-2026",
+      "region": "north",
+      "title": "Korineum’da Noel arifesi yemeği",
+      "category": "Gastronomi",
+      "location": "Girne",
+      "venue": "Korineum Golf & Beach Resort",
+      "startsOn": "2026-12-24",
+      "startsAt": "19:30",
+      "description": "Açık büfe yemek servisi 22.30’a kadar sürecek. DJ programı 20.00’de başlayıp 23.00’te bitecek.",
+      "source": {
+        "name": "Gişe Kıbrıs • Noel arifesi programı",
+        "url": "https://www.gisekibris.com/etkinlikler/christmas-eve"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "lefkosa-bkktof-yeni-yil-25-aralik-2026",
+      "region": "north",
+      "title": "Rüstem Kitabevi’nde yeni yıl buluşması",
+      "category": "Buluşma",
+      "location": "Surlariçi, Lefkoşa",
+      "venue": "Rüstem Kitabevi",
+      "startsOn": "2026-12-25",
+      "startsAt": "19:00",
+      "description": "Birleşik Krallık Kıbrıslı Türk Öğrenci Federasyonu, yeni yıl buluşmasını cuma akşamı Lefkoşa Surlariçi’nde düzenleyecek.",
+      "source": {
+        "name": "Gençlik Federasyonu • BKKTÖF",
+        "url": "https://genclikfederasyonu.org/tr/etkinlikler/112"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "gazimagusa-ab-ktof-karaoke-26-aralik-2026",
+      "region": "north",
+      "title": "Kale Pasajı’nda karaoke gecesi",
+      "category": "Müzik",
+      "location": "Gazimağusa",
+      "venue": "Kale Pasajı",
+      "startsOn": "2026-12-26",
+      "startsAt": "20:00",
+      "description": "Avrupa Birliği Kıbrıslı Türk Öğrenci Federasyonu cumartesi akşamı Mağusa’da karaoke ve sıcak şarap etkinliği düzenliyor.",
+      "source": {
+        "name": "Gençlik Federasyonu • AB-KTÖF",
+        "url": "https://genclikfederasyonu.org/tr/etkinlikler/123"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "girne-yahya-erenkoy-vista-teras-26-aralik-2026",
+      "region": "north",
+      "title": "Vista Teras’ta Yahya Erenköy",
+      "category": "Konser",
+      "location": "Girne",
+      "venue": "The Arkın Colony Hotel, Vista Teras",
+      "startsOn": "2026-12-26",
+      "startsAt": "20:30",
+      "scheduleNote": "Kapılar 20.30’da açılıyor. Sahne saati ayrıca belirtilmedi.",
+      "description": "Yahya Erenköy cumartesi gecesi Girne’deki Colony Hotel’in terasında sahneye çıkacak. Konuklar konseri oturarak izleyecek.",
+      "source": {
+        "name": "Gişe Kıbrıs • Yahya Erenköy",
+        "url": "https://www.gisekibris.com/etkinlikler/yahya-erenkoy-x-misty-bar-26-aralik"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "lefkosa-big-chefs-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Big Chefs’te orkestra ve DJ ile yılbaşı",
+      "category": "Yılbaşı",
+      "location": "Lefkoşa",
+      "venue": "Big Chefs",
+      "startsOn": "2026-12-31",
+      "startsAt": "20:00",
+      "description": "Yılbaşı yemeğinde ana yemek için dana tandır, hindi tandır ve somon seçenekleri var. Orkestra 20.30’da sahne alacak. DJ Yusuf Coşkuner 22.30’da kabine geçecek.",
+      "source": {
+        "name": "Gişe Kıbrıs • Yılbaşı programı",
+        "url": "https://www.gisekibris.com/etkinlikler/yilbasi-ozel-programi-31-aralik"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
       "id": "gazimagusa-christmas-bazaar-19-aralik-2026",
       "region": "north",
       "title": "Christmas Bazaar’da ritim ve dans",
@@ -692,7 +863,8 @@
         "name": "Kıbrıs Biletcim • Golden Olive",
         "url": "https://kibrisbiletcim.com/tr/etkinlikler/the-night-before-christmas"
       },
-      "verifiedOn": "2026-12-16"
+      "verifiedOn": "2026-12-19",
+      "scheduleNote": "19 Aralık kontrolünde Kıbrıs Biletcim’de biletler tükenmiş görünüyordu."
     },
     {
       "id": "kktc-cso-yeni-yil-gazimagusa-24-aralik-2026",
@@ -2366,11 +2538,12 @@
       "startsAt": "10:00",
       "scheduleNote": "Pazar iki gün de 10.00’da açılıyor. Eril Cambaz konseri 19 Aralık Cumartesi 20.00’de.",
       "description": "İplik Pazarı Sokak’ta el işi ürünlerin yanı sıra yiyecek ve giyim stantları kurulacak. İki günlük programda dans gösterileri ve yeni yıl çekilişi de var.",
+      "articleSlug": "lefkosa-iplik-pazari-yeni-yil-2026",
       "source": {
         "name": "Lefkoşa Gençlik Derneği",
         "url": "https://lefkosagenclik.org/etkinlikler/71"
       },
-      "verifiedOn": "2026-12-17"
+      "verifiedOn": "2026-12-19"
     },
     {
       "id": "ael-apollon-limasol-derbisi-2026-12-06",
