@@ -1,6 +1,128 @@
 {
   "events": [
     {
+      "id": "kyperounta-satranc-20-aralik-2026",
+      "region": "south",
+      "title": "Kyperounta’da satranç atölyesi",
+      "category": "Atölye",
+      "location": "Kyperounta, Limasol",
+      "venue": "Köy meydanındaki Elves’ Workshop",
+      "startsOn": "2026-12-20",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "scheduleNote": "İkinci oturum aynı gün 14.00–17.00 arasında.",
+      "description": "Pambos Zacharoplastis köy meydanında satranç öğretiyor. Sabah ve öğleden sonra satranç oynamak için iki oturum var.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kyperounta programı, s. 26",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kyperounta-christmas-village-2026-2027.pdf#page=27"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "gazimagusa-mgb-poppy-20-aralik-2026",
+      "region": "north",
+      "title": "Poppy Cafe’de Mağusa Gençlik Birliği pazarı",
+      "category": "Yeni yıl pazarı",
+      "location": "Gazimağusa",
+      "venue": "Poppy Cafe",
+      "startsOn": "2026-12-20",
+      "startsAt": "11:00",
+      "endsAt": "19:00",
+      "scheduleNote": "Derneğin son duyurusuna göre pazar 11.00’de açılıp 19.00’da kapanacak.",
+      "description": "Mağusa Gençlik Birliği Derneği pazar günü Poppy Cafe’de yeni yıl pazarı kuruyor. Bu pazar, Namık Kemal Meydanı’ndaki belediye etkinliğinden ayrı.",
+      "source": {
+        "name": "Gençlik Federasyonu • Mağusa Gençlik Birliği Derneği",
+        "url": "https://genclikfederasyonu.org/tr/etkinlikler/93"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "fikardou-ates-gosterisi-20-aralik-2026",
+      "region": "south",
+      "title": "Fikardou’da ateş gösterisi",
+      "category": "Gösteri",
+      "location": "Fikardou, Lefkoşa",
+      "venue": "Fikardou Orta Çağ Noel Köyü",
+      "startsOn": "2026-12-20",
+      "startsAt": "17:00",
+      "description": "Fikardou’da saat 16.00 ile 17.00 arasında Noel maskotlarıyla fotoğraf çekilebilirsiniz. Ardından köyde ateş gösterisi başlayacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Fikardou programı, s. 13",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/fikardou_en.pdf#page=13"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "kyperounta-aricilik-23-aralik-2026",
+      "region": "south",
+      "title": "Kyperounta’da arıcılık atölyesi",
+      "category": "Atölye",
+      "location": "Kyperounta, Limasol",
+      "venue": "Köy meydanındaki Elves’ Workshop",
+      "startsOn": "2026-12-23",
+      "startsAt": "11:00",
+      "endsAt": "16:00",
+      "description": "Dimitra Christoforou köy meydanında arıcılığı anlatacak. Aynı yerde saat 16.00’da Skevoulla Kyriakidi ile geleneksel Kıbrıs tatlıları atölyesi başlayacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kyperounta programı, s. 32",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kyperounta-christmas-village-2026-2027.pdf#page=33"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "lefkosa-makariou-klasik-otomobil-sergisi-27-aralik-2026",
+      "region": "south",
+      "title": "Lefkoşa’da klasik otomobil sergisi",
+      "category": "Sergi",
+      "location": "Lefkoşa",
+      "venue": "Makariou Caddesi",
+      "startsOn": "2026-12-27",
+      "startsAt": "11:00",
+      "endsAt": "17:00",
+      "description": "Klasik otomobiller pazar günü Makariou Caddesi’nde sergilenecek. Serginin bitiminden bir saat sonra aynı caddede Viyana valsleri çalacak.",
+      "source": {
+        "name": "Lefkoşa Belediyesi • Noel programı, s. 7",
+        "url": "https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=7"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "lefkosa-makariou-viyana-valsi-27-aralik-2026",
+      "region": "south",
+      "title": "Makariou Caddesi’nde Viyana valsleri",
+      "category": "Müzik ve dans",
+      "location": "Lefkoşa",
+      "venue": "Makariou Caddesi",
+      "startsOn": "2026-12-27",
+      "startsAt": "18:00",
+      "endsAt": "19:00",
+      "description": "Lefkoşa Belediyesi klasik otomobil sergisinin ardından Makariou Caddesi’nde bir saatlik dans programı düzenliyor. Katılımcılar Viyana valsleri eşliğinde dans edebilecek.",
+      "source": {
+        "name": "Lefkoşa Belediyesi • Noel programı, s. 7",
+        "url": "https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=7"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "bafra-rober-hatemo-2-ocak-2027",
+      "region": "north",
+      "title": "Bafra’da Rober Hatemo konseri",
+      "category": "Konser",
+      "location": "Bafra, İskele",
+      "venue": "Nuh’un Gemisi Deluxe Hotel & Spa",
+      "startsOn": "2027-01-02",
+      "startsAt": "22:00",
+      "description": "Rober Hatemo yılın ilk cumartesi akşamı Bafra’da sahneye çıkacak. Gişe Kıbrıs’ta 18 yaş ve üzeri katılımcılar için konaklamalı paketler listeleniyor.",
+      "source": {
+        "name": "Gişe Kıbrıs",
+        "url": "https://www.gisekibris.com/etkinlikler/rober-hatemo-2-ocak"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
       "id": "eleftheria-handmade-19-aralik-2026",
       "region": "south",
       "title": "Handmade in Cyprus Noel Pazarı",
@@ -189,12 +311,13 @@
       "venue": "Rüstem Kitabevi",
       "startsOn": "2026-12-25",
       "startsAt": "19:00",
-      "description": "Birleşik Krallık Kıbrıslı Türk Öğrenci Federasyonu, yeni yıl buluşmasını cuma akşamı Lefkoşa Surlariçi’nde düzenleyecek.",
+      "description": "Birleşik Krallık Kıbrıslı Türk Öğrenci Federasyonu yeni yılı ve yıl dönümünü müzik ve bilgi yarışmasıyla kutlayacak. Katılım ücreti 400 TL.",
       "source": {
         "name": "Gençlik Federasyonu • BKKTÖF",
         "url": "https://genclikfederasyonu.org/tr/etkinlikler/112"
       },
-      "verifiedOn": "2026-12-19"
+      "verifiedOn": "2026-12-19",
+      "endsAt": "22:00"
     },
     {
       "id": "gazimagusa-ab-ktof-karaoke-26-aralik-2026",
@@ -204,13 +327,14 @@
       "location": "Gazimağusa",
       "venue": "Kale Pasajı",
       "startsOn": "2026-12-26",
-      "startsAt": "20:00",
+      "startsAt": "19:30",
       "description": "Avrupa Birliği Kıbrıslı Türk Öğrenci Federasyonu cumartesi akşamı Mağusa’da karaoke ve sıcak şarap etkinliği düzenliyor.",
       "source": {
         "name": "Gençlik Federasyonu • AB-KTÖF",
         "url": "https://genclikfederasyonu.org/tr/etkinlikler/123"
       },
-      "verifiedOn": "2026-12-19"
+      "verifiedOn": "2026-12-19",
+      "scheduleNote": "AB-KTÖF’ün davetinde ve afişinde başlangıç 19.30. Federasyon takvimindeki özet ise 20.00–23.00 gösteriyor."
     },
     {
       "id": "girne-yahya-erenkoy-vista-teras-26-aralik-2026",
