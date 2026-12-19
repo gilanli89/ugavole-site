@@ -1,3 +1,4 @@
+import { FEATURED_GUIDES } from "@/lib/content/archive";
 import Link from "next/link";
 import { electionIsPublic, electionRequestTime, ELECTION_EMBARGO_END } from "@/lib/election/december-2026";
 import Image from "next/image";
@@ -146,7 +147,7 @@ export default async function HomePage() {
     .filter((a) => a.source_name === "ugavole" && a.title && a.title.length > 3)
     .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
 
-  const [hero, ...rest] = sorted;
+  const [hero, ...rest] = sorted.slice(0, 13);
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-9 sm:px-6 sm:py-12">
@@ -161,10 +162,10 @@ export default async function HomePage() {
           Kıbrıs&apos;tan, Kıbrıslılar için
         </div>
         <h1 className="font-editorial text-[3.25rem] font-bold leading-[0.98] tracking-[-0.04em] text-ugavole-text sm:text-[4.7rem]">
-          Adanın merak uyandıran hikâyeleri burada.
+          Kıbrıs’ta ne var?
         </h1>
         <p className="mt-5 max-w-2xl text-base font-medium leading-7 text-ugavole-muted sm:text-lg">
-          Yerel hayat, kültür, keşif ve eğlence; özenle seçilmiş, kolay okunan ve paylaşmaya değer içeriklerle.
+          Bir <Link className="font-bold underline underline-offset-4" href="/harita">şehir seçip rotanı çiz</Link>, takvimden gideceğin etkinliği bul. Sokakta duyduğun bir söz aklına takıldıysa <Link className="font-bold underline underline-offset-4" href="/sozluk">Kıbrıslıca Sözlük’e</Link> bak.
         </p>
         <nav aria-label="Kıbrıs günlük rehberleri" className="mt-6 flex flex-wrap gap-2">
           {[
@@ -229,20 +230,23 @@ export default async function HomePage() {
                 <ArticleCard key={article.id} article={article} priority={index < 2} />
               ))}
             </div>
+            <Link className="mt-7 flex min-h-12 items-center justify-center gap-2 rounded-full border border-ugavole-border text-sm font-bold hover:border-ugavole-yellow-dark" href="/haberler">
+              Tüm yazılara ve arşiv aramasına git <ArrowRight className="size-4" />
+            </Link>
           </section>
 
           <aside className="rounded-[24px] border border-ugavole-border bg-ugavole-surface p-5 lg:sticky lg:top-24">
             <div className="mb-5 flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-ugavole-yellow-dark" />
-              <h2 className="font-editorial text-2xl font-bold text-ugavole-text">Editörün seçtikleri</h2>
+              <h2 className="font-editorial text-2xl font-bold text-ugavole-text">Kıbrıs rehberleri</h2>
             </div>
             <div className="divide-y divide-ugavole-border">
-              {rest.slice(0, 5).map((article, index) => (
-                <Link key={article.id} href={`/haber/${articleSlug(article)}`} className="group grid grid-cols-[34px_1fr] gap-3 py-4 first:pt-0 last:pb-0">
+              {FEATURED_GUIDES.map((guide, index) => (
+                <Link key={guide.slug} href={`/haber/${guide.slug}`} className="group grid grid-cols-[34px_1fr] gap-3 py-4 first:pt-0 last:pb-0">
                   <span className="font-editorial text-3xl font-bold leading-none text-ugavole-yellow-dark">{index + 1}</span>
                   <div>
-                    <h3 className="line-clamp-3 font-editorial text-[1.08rem] font-bold leading-[1.15] text-ugavole-text transition-colors group-hover:text-ugavole-yellow-dark">{article.title}</h3>
-                    <p className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.1em] text-ugavole-muted">{article.category}</p>
+                    <h3 className="line-clamp-3 font-editorial text-[1.08rem] font-bold leading-[1.15] text-ugavole-text transition-colors group-hover:text-ugavole-yellow-dark">{guide.label}</h3>
+                    <p className="mt-1.5 text-sm leading-5 text-ugavole-body">{guide.detail}</p>
                   </div>
                 </Link>
               ))}
@@ -255,7 +259,7 @@ export default async function HomePage() {
       {sorted.length === 0 && (
         <div className="text-center py-20 text-ugavole-muted">
           <p className="text-4xl mb-3">📰</p>
-          <p>İçerikler yükleniyor...</p>
+          <p>Yazılara şu anda ulaşılamıyor. Sayfayı yenileyebilir veya aşağıdaki rehberlere bakabilirsin.</p>
         </div>
       )}
 
@@ -274,7 +278,7 @@ export default async function HomePage() {
             { href: "/haberler",         label: "Son Haberler",         emoji: "📰", desc: "Güncel KKTC haberleri"     },
             { href: "/quiz",             label: "Quiz",                 emoji: "🎯", desc: "Kıbrıs bilgi yarışması"    },
             { href: "/sozluk",           label: "Kıbrıslıca Sözlük",    emoji: "🗣️", desc: "Kıbrıs Türkçesi sözlüğü"  },
-            { href: "/harita",           label: "Anlık Harita",         emoji: "🗺️", desc: "Kıbrıs olayları canlı"     },
+            { href: "/harita",           label: "Rehber haritası",         emoji: "🗺️", desc: "Beş şehirde rota ve etkinlik"     },
             { href: "/gun-batimi",       label: "Gün Batımı",           emoji: "🌅", desc: "En güzel saatler"          },
             { href: "/kategori/spor",    label: "Spor Haberleri",       emoji: "⚽", desc: "KKTC spor gündemleri"      },
             { href: "/kategori/kultur",  label: "Kültür",               emoji: "🏛️", desc: "Kıbrıs kültür içerikleri" },

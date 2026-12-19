@@ -1,3 +1,4 @@
+import AdBanner from "@/components/AdBanner";
 import Link from "next/link";
 import { listPublishedDictionaryEntries } from "@/lib/data/dictionary";
 import { sozlukData } from "@/lib/sozluk-data";
@@ -30,5 +31,8 @@ export default async function KibrislicaQuizPage({
     );
   }
 
-  return <WordQuiz key={questions.map((q) => q.slug).join(",")} initialQuestions={questions} recall={recall} />;
+  return <>
+    <WordQuiz key={questions.map((q) => q.slug).join(",")} initialQuestions={questions} recall={recall} />
+    {!recall && <AdBanner placement="quiz" eligible className="mx-4 mt-40 sm:mx-auto sm:max-w-[34rem]" />}
+  </>;
 }

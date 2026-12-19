@@ -1,15 +1,10 @@
-import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kıbrıs Anlık Harita",
-  description: "KKTC'de anlık olaylar, kazalar, trafik ve haberler interaktif haritada. Kuzey Kıbrıs'ı canlı takip et.",
-  alternates: { canonical: "https://ugavole.com/harita" },
-  openGraph: {
-    title: "Kıbrıs Anlık Harita · ugavole",
-    description: "KKTC'de anlık olaylar, kazalar, trafik ve haberler interaktif haritada.",
-    url: "https://ugavole.com/harita",
-  },
-};
+export const metadata = buildMetadata({
+  title: "Kıbrıs rehber haritası | Beş şehirde rotalar ve etkinlikler",
+  description: "Lefkoşa, Girne, Gazimağusa, Güzelyurt ve İskele için gezi notlarını, ulaşım seçeneklerini ve yaklaşan etkinlikleri haritadan seç.",
+  path: "/harita",
+});
 
 export default function HaritaLayout({ children }: { children: React.ReactNode }) {
   return children;

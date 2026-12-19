@@ -38,13 +38,13 @@ export default async function SozlukPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <SozlukExplorer entries={entries.map((entry) => ({ ...entry, references: undefined }))} featured={
+      <SozlukExplorer entries={entries} featured={
         <nav aria-labelledby="sik-aranan-kelimeler" className="mb-5 rounded-xl border border-ugavole-border bg-ugavole-surface px-4 py-3 sm:px-5">
-          <h2 id="sik-aranan-kelimeler" className="font-editorial text-xl font-bold text-ugavole-text">Sık aranan kelimeler</h2>
+          <h2 id="sik-aranan-kelimeler" className="font-editorial text-xl font-bold text-ugavole-text">Kıbrıs ağzında argo</h2>
           <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
             {wordDetailSlugs.map((slug) => (
               <Link key={slug} href={`/sozluk/${slug}`} className="inline-flex min-h-11 items-center font-bold text-ugavole-text underline decoration-ugavole-yellow decoration-2 underline-offset-4 hover:decoration-current">
-                {wordDetails[slug].name} ne demek?
+                {wordDetails[slug].linkTitle}
               </Link>
             ))}
           </div>

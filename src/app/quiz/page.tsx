@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, MapPin } from "lucide-react";
-import AdBanner from "@/components/AdBanner";
 
 const QUIZZES = [
   {
     href: "/quiz/kibrislica",
     emoji: "🗣️",
     title: "Ne Kadar Kıbrıslısın?",
-    desc: "15 Kıbrıslıca kelime, 4 şık, sınırsız eğlence. Şivenizi ölçün bakalım!",
+    desc: "Sana verilen kelimenin anlamını dört seçenek arasından bul. Tur bitince kaçını bildiğine bak.",
     meta: "15 soru · ~3 dakika",
     bg: "bg-ugavole-yellow",
     textColor: "text-black",
@@ -61,7 +60,11 @@ export default function QuizHubPage() {
           </Link>
         ))}
       </div>
-      <AdBanner placement="quiz" eligible className="mt-40" />
+      <section className="mt-9 space-y-3 leading-7 text-ugavole-body">
+        <h2 className="font-editorial text-2xl font-bold text-ugavole-text">Önce bir örnek</h2>
+        <p>“Bulli” sofraya gelirse tavuk, “bullim” diye seslenilirse bir sevgi sözü duyarsın. Bir ekle anlamın nasıl değiştiğini <Link className="font-bold underline" href="/haber/kibris-agzinda-gunluk-hayati-kurtaran-15-ifade">Kıbrıs ağzından 15 ifadede</Link> incele.</p>
+        <p>Sana özel bir tur için <Link className="font-bold underline" href="/sozluk#kesfet">sözlükte kelime keşfet</Link>. Şehir testinde ise doğru cevap yok. Seçimlerine göre beş şehirden birinin gezi rotasına ulaşabilirsin.</p>
+      </section>
     </div>
   );
 }

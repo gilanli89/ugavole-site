@@ -7,11 +7,14 @@ import { buildMetadata } from "@/lib/seo";
 import { socialProfiles, type SocialProfileId } from "@/lib/social-profiles";
 import styles from "./links.module.css";
 
-export const metadata: Metadata = buildMetadata({
+export const metadata: Metadata = {
+  ...buildMetadata({
   title: "Ugavole Bağlantıları",
   description: "Ugavole’nin web sitesi ve resmî Facebook, Instagram, YouTube, X ve TikTok hesapları tek yerde.",
   path: "/links",
-});
+  }),
+  robots: { index: false, follow: true },
+};
 
 const order = ["facebook", "instagram", "youtube", "x", "tiktok"] as const;
 

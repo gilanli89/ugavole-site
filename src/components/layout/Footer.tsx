@@ -14,7 +14,7 @@ export default function Footer() {
           {/* Marka */}
           <div className="md:col-span-1">
             <Logo size="md" tone="inverse" className="mb-4" />
-            <p className="mb-4 max-w-[220px] text-sm leading-relaxed text-gray-500">
+            <p className="mb-4 max-w-[220px] text-sm leading-relaxed text-gray-400">
               Adanın merak uyandıran hikâyeleri, keşifleri ve yerel gündemi.
             </p>
             <nav aria-label="Ugavole sosyal hesapları" className="flex flex-wrap gap-2">
@@ -49,8 +49,8 @@ export default function Footer() {
               <li><Link href="/oyunlar" className="hover:text-ugavole-yellow transition-colors">Oyunlar</Link></li>
               <li><Link href="/quiz" className="hover:text-ugavole-yellow transition-colors">Quiz</Link></li>
               <li><Link href="/gun-batimi" className="hover:text-ugavole-yellow transition-colors">Gün Batımı</Link></li>
-              <li><Link href="/harita" className="hover:text-ugavole-yellow transition-colors">Anlık Harita</Link></li>
-              <li><Link href="/haber-yukle" className="hover:text-ugavole-yellow transition-colors">Haber Paylaş</Link></li>
+              <li><Link href="/harita" className="hover:text-ugavole-yellow transition-colors">Kıbrıs rehber haritası</Link></li>
+              <li><Link href="/haber-yukle" className="hover:text-ugavole-yellow transition-colors">Haber öner</Link></li>
               <li><Link href="/sosyal-medya" className="hover:text-ugavole-yellow transition-colors">Sosyal Medya</Link></li>
             </ul>
           </div>
@@ -70,21 +70,23 @@ export default function Footer() {
 
           {/* Kurumsal */}
           <div>
-            <h3 className="text-white font-bold mb-3 text-sm uppercase tracking-wider">Kurumsal</h3>
+            <h3 className="text-white font-bold mb-3 text-sm uppercase tracking-wider">Yayın ve iletişim</h3>
             <ul className="space-y-2 text-sm">
               <li><Link href="/hakkimizda" className="hover:text-ugavole-yellow transition-colors">Hakkımızda</Link></li>
+              <li><Link href="/yayin-ilkeleri" className="hover:text-ugavole-yellow transition-colors">Yayın ilkeleri</Link></li>
               <li><Link href="/iletisim" className="hover:text-ugavole-yellow transition-colors">İletişim</Link></li>
+              <li><Link href="/iletisim#duzeltme" className="hover:text-ugavole-yellow transition-colors">Düzeltme iste</Link></li>
               <li><Link href="/gizlilik" className="hover:text-ugavole-yellow transition-colors">Gizlilik Politikası</Link></li>
               <li><Link href="/kullanim-kosullari" className="hover:text-ugavole-yellow transition-colors">Kullanım Koşulları</Link></li>
               <li><Link href="/cerez-politikasi" className="hover:text-ugavole-yellow transition-colors">Çerez Politikası</Link></li>
-              <li><ConsentSettingsButton /></li>
+              <li id="cerez-tercihleri" className="scroll-mt-24"><ConsentSettingsButton /></li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-[#2A2A2A] mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-600">
+        <div className="border-t border-[#2A2A2A] mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
           <p>© {new Date().getFullYear()} ugavole. Tüm hakları saklıdır.</p>
-          <p className="text-gray-700">Kıbrıs&apos;ın en eğlenceli köşesi</p>
+          <Link href="/yayin-ilkeleri#yapay-zeka" className="hover:text-ugavole-yellow transition-colors">Yapay zekâ kullanımı</Link>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 import "server-only";
 
+import { eligibleEditorialArticle, eligibleDatabaseArticle } from "@/lib/content/ad-eligibility";
 import { cache } from "react";
 import type { Article } from "@/lib/api/news";
 import { LOCAL_ARTICLES } from "@/lib/api/local-articles";
@@ -81,7 +82,7 @@ function mapRow(row: ContentRow): Article {
     published_at: row.published_at,
     is_ugc: row.origin === "ugc",
     author: row.author_name,
-    ad_eligible: row.ad_status === "eligible",
+    ad_eligible: eligibleDatabaseArticle(row.origin, row.ad_status, blocks),
     social_ready: row.social_status === "ready",
     content_version: row.content_version,
   };
@@ -91,13 +92,7 @@ function localArticles(allowAds: boolean): Article[] {
   return LOCAL_ARTICLES.map((article) => ({
     ...article,
     slug: article.source_url.replace(/\/$/, "").split("/").pop(),
-    // Only first-party bundled editorial is eligible by default.
-    ad_eligible: allowAds && (article.ad_eligible ?? (
-      !article.is_ugc &&
-      article.source_name === "ugavole" &&
-      article.source_url.startsWith("https://ugavole.com/haber/") &&
-      Boolean(article.content?.trim() || article.content_blocks?.length)
-    )),
+    ad_eligible: allowAds && eligibleEditorialArticle(article),
     social_ready: false,
     content_version: 1,
   }));
@@ -116,7 +111,9 @@ async function fetchRows(limit = 500): Promise<Article[]> {
     .limit(limit);
 
   if (error) throw new Error("Published content could not be loaded");
-  return (data as ContentRow[]).map(mapRow);
+  return (data as ContentRow[])
+    .filter(row => row.origin === "editorial" || row.origin === "ugc")
+    .map(mapRow);
 }
 
 export const listPublishedArticles = cache(async (): Promise<Article[]> => {

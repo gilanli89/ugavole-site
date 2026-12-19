@@ -61,6 +61,7 @@ export default function WordDiscovery({ entries }: { entries: SozlukEntry[] }) {
         <>
           <div className={styles.word} aria-live="polite" aria-atomic="true">
             <h2 tabIndex={-1} ref={heading}>{entry.kibrisca}</h2>
+            {entry.source === "community" && <small>Topluluk katkısı</small>}
             <p>{entry.anlam}</p>
             {entry.cumle && <blockquote>“{entry.cumle}”</blockquote>}
           </div>

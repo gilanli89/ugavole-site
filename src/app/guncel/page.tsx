@@ -137,7 +137,7 @@ export default async function GuncelPage() {
                 <div className="grid grid-cols-5 gap-0.5 border-t border-white/20 pt-2.5">
                   {w.forecast.slice(0, 5).map((forecast) => (
                     <div key={forecast.date} className="text-center">
-                      <p className="text-xs opacity-60">{forecast.date === day ? "Bug." : forecast.date.slice(5).replace("-", "/")}</p>
+                      <p className="text-xs opacity-60">{forecast.date === day ? "Bug." : formatCyprusDay(forecast.date, { weekday: "short" })}</p>
                       <p className="text-base my-0.5">{getEmoji(forecast.icon)}</p>
                       <p className="text-xs font-bold">{forecast.temp_max}°</p>
                       <p className="text-xs opacity-50">{forecast.temp_min}°</p>

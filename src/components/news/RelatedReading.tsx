@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/utils";
 import { ArrowRight, BookOpen } from "lucide-react";
 import ArticleContinuationLink from "@/components/news/ArticleContinuationLink";
 import type { ArticleRecommendation } from "@/lib/content/related";
@@ -29,7 +30,7 @@ export default function RelatedReading({ recommendations, dialect }: Props) {
               >
                 <span className="min-w-0">
                   <span className="block text-[11px] font-bold uppercase tracking-[0.07em] text-ugavole-muted">
-                    {match === "category" && hasTopic ? `Aynı kategoriden · ${article.category}` : article.category}
+                    {match === "category" && hasTopic ? `Aynı kategoriden · ${article.category}` : article.category} · <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
                   </span>
                   <span className="mt-1 block font-editorial text-lg font-bold leading-snug text-ugavole-text decoration-ugavole-yellow-dark underline-offset-4 group-hover:underline sm:text-xl">
                     {article.title}

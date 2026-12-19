@@ -1,22 +1,23 @@
-import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = buildMetadata({
   title: "Kullanım Koşulları",
   description: "ugavole.com kullanım koşulları. Siteyi kullanarak bu koşulları kabul etmiş sayılırsınız.",
-};
+  path: "/kullanim-kosullari",
+});
 
 export default function KullanimKosullariPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
       <h1 className="text-3xl font-black text-ugavole-text mb-2">Kullanım Koşulları</h1>
-      <p className="text-ugavole-muted text-sm mb-8">Son güncelleme: Ocak 2025</p>
+      <p className="text-ugavole-muted text-sm mb-8">Son güncelleme <time dateTime="2026-12-19">19 Aralık 2026</time></p>
 
       <div className="prose prose-lg dark:prose-invert max-w-none
         prose-headings:font-black prose-headings:text-ugavole-text
         prose-p:text-ugavole-body prose-p:leading-relaxed
         prose-strong:text-ugavole-text
-        prose-a:text-[#D4A017] dark:prose-a:text-[#F5C518]">
+        prose-a:text-ugavole-text dark:prose-a:text-[#F5C518]">
 
         <p>
           ugavole.com&apos;u (&quot;Site&quot;) kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız.
@@ -30,13 +31,13 @@ export default function KullanimKosullariPage() {
         </p>
 
         <h2>2. Kullanım Koşulları</h2>
-        <p>Siteyi kullanırken şunları kabul edersiniz:</p>
+        <p>Siteyi kullanırken aşağıdaki koşulları kabul edersiniz.</p>
         <ul>
-          <li>18 yaşında veya üzerinde olduğunuzu ya da ebeveyn onayınızın bulunduğunu</li>
-          <li>Kişisel kullanım dışında içerikleri izinsiz kopyalamayacağınızı</li>
-          <li>Siteye zarar verecek ya da diğer kullanıcıları rahatsız edecek içerik göndermeyeceğinizi</li>
-          <li>Yanlış, yanıltıcı veya zararlı bilgi paylaşmayacağınızı</li>
-          <li>Otomatik araçlarla içerik kazımayacağınızı (scraping)</li>
+          <li>18 yaşında veya üzerinde olmanız ya da ebeveyn onayınızın bulunması gerekir.</li>
+          <li>Kişisel kullanım dışında içerikleri izinsiz kopyalayamazsınız.</li>
+          <li>Siteye zarar verecek ya da diğer kullanıcıları rahatsız edecek içerik gönderemezsiniz.</li>
+          <li>Yanlış, yanıltıcı veya zararlı bilgi paylaşamazsınız.</li>
+          <li>Otomatik araçlarla içerik kazıma (scraping) yapamazsınız.</li>
         </ul>
 
         <h2>3. Fikri Mülkiyet</h2>
@@ -48,7 +49,7 @@ export default function KullanimKosullariPage() {
 
         <h2>4. Kullanıcı İçerikleri</h2>
         <p>
-          Platforma haber veya fotoğraf yükleyerek:
+          Bir haber veya fotoğrafı yayımlanması için Ugavole’ye gönderdiğinizde aşağıdaki koşulları kabul edersiniz.
         </p>
         <ul>
           <li>İçeriğin size ait olduğunu veya yayımlama hakkına sahip olduğunuzu beyan edersiniz</li>
@@ -57,7 +58,7 @@ export default function KullanimKosullariPage() {
         </ul>
         <p>
           Uygunsuz içerikleri bildirmek veya kaldırılmasını talep etmek için{" "}
-          <Link href="/iletisim">iletişim formunu</Link> kullanabilirsiniz.
+          <Link href="/iletisim#haklar">bize özel mesaj gönderebilirsiniz</Link>.
         </p>
 
         <h2>5. Sorumluluk Sınırlaması</h2>
@@ -88,7 +89,7 @@ export default function KullanimKosullariPage() {
         <h2>9. İletişim</h2>
         <p>
           Kullanım koşullarıyla ilgili sorularınız için{" "}
-          <Link href="/iletisim">iletişim formunu</Link> kullanabilirsiniz.
+          <Link href="/iletisim">iletişim kanallarımızdan</Link> bize ulaşabilirsiniz.
         </p>
       </div>
     </div>

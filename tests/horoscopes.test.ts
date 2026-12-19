@@ -1,64 +1,64 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getHoroscopeEdition } from "../src/lib/horoscopes";
+import { getHoroscopeEdition, horoscopeDate } from "../src/lib/horoscopes";
 import { getPublishedDailyHoroscope, readPartnerHoroscope, ZODIAC_SIGNS } from "../src/lib/api/horoscope";
 import editorialEditions from "../src/data/horoscope-editions.json";
 
 function edition(date: string) {
-  return getHoroscopeEdition(new Date(date));
+  return getHoroscopeEdition(new Date(date), async () => null);
 }
 
-test("all 12 existing sign fragments retain the weekly and monthly readings", () => {
-  const { periods, signs } = edition("2026-12-03T09:00:00Z");
+test("all 12 existing sign fragments remain available without generated readings", async () => {
+  const { signs } = await edition("2026-12-03T09:00:00Z");
   assert.deepEqual(signs.map(({ id }) => id), [
     "aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra",
     "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
   ]);
-  const readings = signs.flatMap(({ weekly, monthly }) => [weekly, monthly]);
-  assert.equal(new Set(readings).size, 24);
-  assert.ok(readings.every((reading) => reading.split(/\s+/).length >= 18));
-  assert.match(periods.daily.label, /3 Aralık 2026 Perşembe/);
-  assert.equal(periods.weekly.start, "2026-11-30");
-  assert.equal(periods.weekly.end, "2026-12-06");
-  assert.equal(periods.monthly.label, "Aralık 2026");
+  for (const sign of signs) {
+    assert.ok(sign.name && sign.dates && sign.emoji);
+    assert.ok(!("weekly" in sign) && !("monthly" in sign));
+  }
+  assert.equal(horoscopeDate("2026-12-03"), "3 Aralık 2026 Perşembe");
 });
 
-test("the active day flips at Cyprus midnight while week and month stay intact", () => {
-  const previous = edition("2026-12-03T21:59:59Z");
-  const next = edition("2026-12-03T22:00:00Z");
-  assert.equal(previous.periods.daily.start, "2026-12-03");
-  assert.equal(next.periods.daily.start, "2026-12-04");
-  assert.deepEqual(previous.periods.weekly, next.periods.weekly);
-  assert.deepEqual(previous.periods.monthly, next.periods.monthly);
-  previous.signs.forEach((sign, index) => {
-    assert.equal(sign.weekly, next.signs[index].weekly);
-    assert.equal(sign.monthly, next.signs[index].monthly);
-  });
+test("the requested date flips at Cyprus midnight in winter and summer, including leap days", async () => {
+  assert.equal((await edition("2026-12-03T21:59:59Z")).today, "2026-12-03");
+  assert.equal((await edition("2026-12-03T22:00:00Z")).today, "2026-12-04");
+  assert.equal((await edition("2026-07-31T20:59:59Z")).today, "2026-07-31");
+  assert.equal((await edition("2026-07-31T21:00:00Z")).today, "2026-08-01");
+  assert.equal((await edition("2028-02-28T22:00:00Z")).today, "2028-02-29");
 });
 
-test("weekly text changes at Cyprus-local Monday, not Sunday midnight UTC", () => {
-  const previous = edition("2026-12-06T21:59:59Z");
-  const next = edition("2026-12-06T22:00:00Z");
-  assert.equal(previous.periods.weekly.start, "2026-11-30");
-  assert.equal(next.periods.weekly.start, "2026-12-07");
-  assert.equal(next.periods.weekly.end, "2026-12-13");
-  previous.signs.forEach((sign, index) => {
-    assert.notEqual(sign.weekly, next.signs[index].weekly);
-    assert.equal(sign.monthly, next.signs[index].monthly);
-  });
+test("sign comparisons use the previous real editorial edition and preserve dates during a gap", async () => {
+  const sorted = [...editorialEditions].sort((a, b) => a.date.localeCompare(b.date));
+  const first = sorted[0];
+  const latest = sorted[sorted.length - 1];
+  const afterLast = new Date(Date.parse(latest.date) + 86_400_000);
+  const beforeFirst = new Date(Date.parse(first.date) - 86_400_000);
+  const missing = await edition(beforeFirst.toISOString());
+  assert.equal(missing.daily, null);
+  assert.equal(missing.previous, null);
+  for (const [index, item] of sorted.entries()) {
+    const result = await edition(item.date);
+    assert.equal(result.daily?.date, item.date);
+    assert.deepEqual(result.previous, sorted[index - 1] ?? null);
+  }
+  const outage = await edition(afterLast.toISOString());
+  assert.equal(outage.daily?.date, latest.date);
+  assert.deepEqual(outage.previous, sorted[sorted.length - 2] ?? null);
 });
 
-test("month rollover respects a Cyprus summer UTC+3 midnight and leap dates", () => {
-  const previous = edition("2026-07-31T20:59:59Z");
-  const next = edition("2026-07-31T21:00:00Z");
-  assert.equal(previous.periods.monthly.end, "2026-07-31");
-  assert.equal(next.periods.daily.start, "2026-08-01");
-  assert.equal(next.periods.monthly.start, "2026-08-01");
-  previous.signs.forEach((sign, index) => {
-    assert.notEqual(sign.monthly, next.signs[index].monthly);
-    assert.equal(sign.weekly, next.signs[index].weekly);
-  });
-  assert.equal(edition("2028-02-10T05:00:00Z").periods.monthly.end, "2028-02-29");
+test("a current attributed partner preview keeps the most recent Ugavole reading for comparison", async () => {
+  const latest = [...editorialEditions].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const next = new Date(Date.parse(latest.date) + 86_400_000);
+  const result = await getHoroscopeEdition(next, async (day) => readPartnerHoroscope({
+    date: day, full: false, lang: "tr",
+    attribution: { localizedHref: "https://sigastra.tr/gunluk-burc", canonicalRequired: false },
+    items: ZODIAC_SIGNS.map(({ id, name }) => ({ sign: id, text: name })),
+  }, day));
+  assert.equal(result.daily?.date, result.today);
+  assert.equal(result.daily?.author, "Sigastra");
+  assert.deepEqual(result.previous, latest);
 });
 
 test("each editorial date has 12 original readings with dated source links and is selected on its day", async () => {

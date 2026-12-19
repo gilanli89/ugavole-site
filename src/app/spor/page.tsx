@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleCard from "@/components/news/ArticleCard";
-import { fetchSyndicatedNews } from "@/lib/api/news";
 import { listPublishedArticles } from "@/lib/data/content";
 import { canonicalCategorySlug } from "@/lib/categories";
 import { getCalendarDay } from "@/lib/events/calendar";
@@ -187,12 +186,7 @@ export default async function SporPage() {
   const day = getCalendarDay();
   const [articles, tables, fixtures] = await Promise.all([listPublishedArticles(), getKtffTables(), getKtffFixtures(day)]);
   const editorial = articles.filter((article) => canonicalCategorySlug(article.category) === "spor");
-  const syndicated = editorial.length < 6
-    ? (await fetchSyndicatedNews().catch(() => []))
-        .filter((article) => canonicalCategorySlug(article.category) === "spor")
-        .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
-    : [];
-  const sporHaberleri = [...editorial, ...syndicated].slice(0, 6);
+  const sporHaberleri = editorial.slice(0, 6);
   const world = filterSportsBriefs(WORLD_SPORTS_BRIEFS, day);
   const press = filterSportsBriefs(CYPRIOT_PRESS_BRIEFS, day);
   const nav = [

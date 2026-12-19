@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchAllNews, NEWS_SOURCES } from "@/lib/api/news";
 import { canonicalCategorySlug, EDITORIAL_CATEGORIES } from "@/lib/categories";
 import { listPublishedArticles } from "@/lib/data/content";
 
@@ -27,11 +26,7 @@ export async function GET(request: NextRequest) {
   const category = canonicalCategorySlug(filter);
 
   try {
-    const withSyndication = category === "tumu" || NEWS_SOURCES.some(
-      (source) => canonicalCategorySlug(source.category) === category
-    );
-    let articles = await (withSyndication ? fetchAllNews() : listPublishedArticles());
-
+    let articles = await listPublishedArticles();
     if (category !== "tumu") {
       articles = articles.filter(
         (article) => canonicalCategorySlug(article.category) === category

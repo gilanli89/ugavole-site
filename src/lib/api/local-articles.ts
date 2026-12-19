@@ -132,25 +132,28 @@ export const LOCAL_ARTICLES: Article[] = [
   },
   {
     id: "local-kibris-muzik-kulturu",
-    title: "Kıbrıs'ın Sesi: Adaya Özgü Müzik Geleneği",
+    title: "Kıbrıs halk müziğinde karşılamayı nasıl tanırsınız?",
     excerpt:
-      "Kıbrıs türküleri, Rum zeybekleri, karışık düğün müzikleri ve bugün gençlerin yeniden keşfettiği geleneksel enstrümanlar. Ada'nın sesi, tarihinin kadar renkli.",
+      "Mendil oyunu ile sirto arasındaki bağ, yedili ritim ve Kıbrıs’ta sözle atışma geleneği. Bir dans kaydını dinlerken yakalayabileceğiniz ipuçları.",
+    original_source_url: "https://dergipark.org.tr/tr/download/article-file/3337731",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kıbrıs'ta müzik, toplumsal belleğin en güçlü taşıyıcılarından biri. Yüzyıllarca farklı kültürlerin bir arada yaşadığı bu adada, müzik de bu çok sesli mirası yansıtır.</p>
+<p>İki oyuncu karşı karşıya duruyor. Ezgi değişiyor ama yeni bir oyun başladığına karar vermeden önce biraz bekleyin. Kıbrıs’ta karşılama, art arda gelen dört bölümle oynanabiliyor. İkinci bölümle üçüncü arasındaki geçişi bazen ayaklarınız kulağınızdan önce fark eder.</p>
 
-<h2>Geleneksel Kıbrıs Türküleri</h2>
-<p>Kıbrıslı Türklerin halk müziği, Anadolu geleneğiyle ortaktır ancak kendine has bir yerel renk taşır. "Mani" adı verilen kısa, doğaçlama şiirler söylenirdi — özellikle düğünlerde ve toplantılarda. Ney, bağlama, def ve zil bu müziğin temel enstrümanlarıdır.</p>
+<h2>Ritmin değiştiği yeri nasıl bulursunuz?</h2>
+<p>Buğçe Dikmenay Özer’in Kıbrıslı Türk ve Rumların halk dansları üzerine araştırmasında, ikinci karşılamanın ölçüsü 7/8, üçüncünün 2/4 olarak veriliyor. Çalışmanın anlattığı erkek karşılamalarında müzisyenler araya kısa bir geçiş ezgisi koyuyor. Parça sona ermiş gibi duraksamadan üçüncü bölüme geçiyorlar.</p>
+<p>Bir kaydı iki defa dinleyin. İlk seferinde eşlik eden vuruşları, ikincisinde oyuncuların adımı nerede değiştirdiğini izleyin. Aynı yerde değişiyorsa bölümler arasındaki geçişi yakalamış olabilirsiniz. Yalnız çalgılara bakarak iki toplumun danslarını ayırt etmek güç. Araştırmada keman, darbuka ve zilli def her ikisinde de kullanılan çalgılar arasında.</p>
 
-<h2>Kıbrıs Sivas'ı: Kaşıklı Oyunlar</h2>
-<p>Adanın en tanınan halk danslarından biri kaşık oyunudur. İki kaşık ritim tutmak için kullanılır, ayaklar hızlı adımlar atar. Köy düğünlerinde hâlâ görülebilir bu gelenek, özellikle Güzelyurt ve Lefke bölgelerinde.</p>
+<h2>Mendil oyunu ile sirto arasında nasıl bir bağ var?</h2>
+<p>Özer, bazı sirtoların Kıbrıslı Türkler arasında mendil oyunu adıyla da bilindiğini aktarıyor. Arşivde bir gösteriyi ararken önce “mendil oyunu”, ardından “Kıbrıs sirto” diye arayın. Aynı adla karşılaşsanız bile ezginin ve adımların nasıl yorumlandığını ayrı ayrı karşılaştırın.</p>
 
-<h2>Karışık Miras: Kıbrıs Rumlarıyla Ortak Ezgiler</h2>
-<p>Adanın tarihine bakıldığında, Kıbrıslı Türkler ve Kıbrıslı Rumların yüzyıllarca aynı köylerde yaşadığı görülür. Bu birliktelik müziğe de yansımıştır. Bazı türküler iki toplumda da yaşar, farklı dillerde ama aynı melodiyle.</p>
+<h2>Keman aynı, bu kez söz sırası kimde?</h2>
+<p>Kıbrıs Rumcasında <em>tsiattista</em> adıyla bilinen atışmada bir kişinin söylediği uyaklı dizelere öbürü kısa sürede karşılık veriyor. Keman ya da lavta da eşlik edebiliyor. Burada takip edilecek şey, cevabın önceki dizenin neresine dokunduğu. UNESCO’nun 2011’de listeye aldığı geleneğin kaydındaki videoyu bu gözle izleyebilirsiniz.</p>
+<p>Bir gösteriyi canlı izlemek için <a href="/etkinlikler">Kıbrıs etkinlik takviminde</a> güncel sahne programına bakın.</p>
 
-<h2>Bugün Neler Dinleniyor?</h2>
-<p>Girne'nin bar ve cafe sahnelerinde canlı müzik oldukça aktif. Türkiye'den ve yerel sanatçılardan oluşan karma programlar sık sık düzenlenir. Lefkoşa'daki bazı küçük mekanlar ise geleneksel müziği canlandıran genç grupların sahne aldığı yerlere dönüşmüş.</p>
-
-<p>Bir konser veya festival programı için yaz aylarını kollamak iyi fikir — hem kültürpark etkinlikleri hem de açık hava sahneleri bu dönemde dolup taşar.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://dergipark.org.tr/tr/download/article-file/3337731">Buğçe Dikmenay Özer, Kıbrıs Türk ve Rum halk dansları müziklerinin karşılıklı etkileşimi (2023, PDF)</a> · <a href="https://ich.unesco.org/en/RL/tsiattista-poetic-duelling-00536">UNESCO, Tsiattista kaydı ve videosu</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `.trim(),
     cover_image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1200&q=80",
     source_url: "https://ugavole.com/haber/kibris-muzik-kulturu",
@@ -162,40 +165,29 @@ export const LOCAL_ARTICLES: Article[] = [
   },
   {
     id: "local-kktc-plajlari-rehberi",
-    title: "KKTC'nin En İyi Plajları: Bilinen ve Gizli Kalan",
+    title: "Kuzey Kıbrıs’ta hangi plaja gitmeli? Dört kumsalın farkı",
     excerpt:
-      "Mavi bayraklılardan keşfedilmemiş koyculara, şezlongsuz doğal kumlardan KKTC'nin su sporları merkezlerine — ada turizminin kalbine doğru bir rehber.",
+      "Girne’de Kervansaray ve Alagadi, Mağusa’da Glapsides, Karpaz’da Altınkum. Nerede duş var, nerede hazırlıklı gitmeli, gece gözlemi nasıl yapılır?",
+    original_source_url: "https://www.visitncy.com/discover/beaches/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kuzey Kıbrıs'ın kıyı şeridi, güneşli günlerin büyük çoğunluğunda turkuaz renkli, temiz ve sakin bir deniz sunar. Ama her plaj aynı değil — kalabalıktan uzak durmak isteyenler için seçenekler var.</p>
+<p>Denizden çıkınca duş almak istiyorsanız Girne’de Kervansaray’ı, havlunuzu serip kendi getirdiğiniz yiyecekle günü geçirmeyi düşünüyorsanız Karpaz’da Altınkum’u değerlendirin. Alagadi içinse önce gideceğiniz saati belirleyin. Kaplumbağaların yuvalama döneminde akşamları plaja serbestçe girilmiyor.</p>
 
-<h2>Popüler ve Köklü Plajlar</h2>
+<h2>Girne’de duş ve soyunma kabini nerede var?</h2>
+<p><strong>Kervansaray</strong> için Visit North Cyprus’un tesis listesinde duşlar, soyunma kabinleri, şezlong ve şemsiyeler var. Koya tekneler de uğruyor. Yüzme alanını ayıran şamandıralara dikkat edin. Sezon dışında gitmeyi düşünüyorsanız ihtiyaç duyduğunuz hizmetlerin o gün açık olup olmadığını ve ücretleri işletmeden öğrenin.</p>
 
-<h3>Alagadi (Turtle Beach)</h3>
-<p>Girne'nin doğusunda, deniz kaplumbağalarının yuvalama alanı. Gece turları düzenlenir, yuvadan çıkan yavruları görmek mümkün (yaz aylarında). Gündüz sakin ve temiz, ücretsiz giriş.</p>
+<h2>Alagadi’de kaplumbağa görmek için ne zaman gidilir?</h2>
+<p>Girne’nin yaklaşık 15 kilometre doğusundaki <strong>Alagadi</strong> için iki farklı program var. SPOT’un haziran ve temmuzdaki gece gözlemlerinde küçük gruplar yetişkin dişileri gözlüyor. Önceden kayıt gerekiyor. Bir kaplumbağanın o gece sahile çıkacağının garantisi yok.</p>
+<p>Yavruların çıkışıyla ilgili etkinliklerin dönemi ise temmuzun ikinci yarısından eylül sonuna kadar uzanabiliyor. Her buluşmanın katılım şekli aynı olmayabilir. <a href="https://cyprusturtles.org/where-to-watch-turtles">SPOT’un gözlem rehberinden</a> ilgili etkinliğin duyurusuna bakın. Gündüz yüzmeye gittiyseniz geceyi sahilde geçirmeyi planlamayın.</p>
 
-<h3>Escape Beach (Gemikonağı Yakını)</h3>
-<p>Batı kıyısında, açık denize bakan geniş bir kumsal. Rüzgâr sörfü ve dalgıçlık için popüler. Yanında küçük lokantalar var.</p>
+<h2>Mağusa’dan mı çıkıyorsunuz, Karpaz’a mı gidiyorsunuz?</h2>
+<p>Mağusa’nın kuzeyindeki <strong>Glapsides</strong>, uzun kumsal ve sığ kıyı arayanlar için bir seçenek. Surlariçi ile plajı aynı güne koyduysanız <a href="/haber/magusa-surlaricini-yuruyerek-kesfetme-rehberi">Mağusa’daki yürüyüşü</a> kısa tutup sahile geçebilirsiniz. Sığlık, rüzgâr ve dalgaya bakmadan denize girilebileceği anlamına gelmez.</p>
+<p><strong>Altınkum</strong> içinse geziyi başlı başına bir Karpaz günü olarak planlayın. Turizm rehberi burayı tesis bulunmayan bir kıyı olarak anlatıyor. İçme suyu, yiyecek, gölgelik ve dönüşte çöplerinizi taşıyacak bir çanta hazırlayın. <a href="/haber/karpaz-yolculugu-yola-cikmadan-bilmeniz-gerekenler">Karpaz yolculuğu için 12 maddelik liste</a> dönüş saatine kadar neleri hesaba katacağınızı anlatıyor.</p>
+<p><strong>Düzeltme, 19 Aralık 2026.</strong> Önceki sürümde Escape Beach’in konumu yanlış verilmişti. Bu bilgiyi ve doğrulayamadığımız ücret, sıcaklık ve erişim genellemelerini kaldırdık.</p>
 
-<h3>Acapulco Beach (Girne)</h3>
-<p>Şehre en yakın büyük plaj. Sezonunda kalabalık, her türlü su sporunu burada bulabilirsiniz.</p>
-
-<h2>Gizli Kalan Koylar</h2>
-
-<h3>Koruçam Burnu Etekleri</h3>
-<p>Kıbrıs'ın kuzeybatı ucuna doğru uzanan yolda, işaretlenmemiş patikalarla inen küçük koylar. Arabanızı yolun kenarına çekin, 10 dakika yürüyün — kimse yok.</p>
-
-<h3>Kaplıca Köyü Sahili</h3>
-<p>Kuzeydoğu ucunda, sakin bir balıkçı köyünün önündeki küçük kumsal. Öğleden sonra gölgeli, akşamüstü renk değiştiren deniz.</p>
-
-<h2>Pratik Bilgiler</h2>
-<ul>
-  <li>Kıbrıs denizi Haziran–Ekim arasında 26–29°C'ye ulaşır.</li>
-  <li>Yüksek sezon Temmuz–Ağustos: kalabalık ve pahalı.</li>
-  <li>Mayıs ve Eylül ideal — sıcak deniz, az insan.</li>
-  <li>Plajların büyük kısmı ücretsiz; şezlong kiralama isteğe bağlı.</li>
-</ul>
-
-<p>Hangi plajı seçerseniz seçin, sabah erken saatlerde ya da öğleden sonra 17:00'dan itibaren gidin — hem serin hem sakin olur.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/beaches/">Visit North Cyprus, kumsallar ve tesisler</a> · <a href="https://cyprusturtles.org/where-to-watch-turtles">SPOT, Alagadi’de yuvalama dönemi ve ziyaret koşulları</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `.trim(),
     cover_image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80",
     source_url: "https://ugavole.com/haber/kktc-plajlari-rehberi",

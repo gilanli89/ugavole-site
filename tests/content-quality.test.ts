@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { LOCAL_ARTICLES } from "../src/lib/api/local-articles";
+import { FEATURED_GUIDES, searchArchive, archivePath } from "../src/lib/content/archive";
+import { eligibleEditorialArticle, eligibleDatabaseArticle } from "../src/lib/content/ad-eligibility";
+import { calendarLinks, scheduleNotice } from "../src/lib/content/article-schedule";
+import { cityGuides, nearbySchedule } from "../src/lib/content/city-guides";
+import { validateEventCalendar } from "../src/lib/events/calendar";
+import calendar from "../src/lib/events/events.json";
+import { cities, solarTimes, nextDay, islandDay, islandTime } from "../src/app/gun-batimi/solar";
+
+const articles = LOCAL_ARTICLES;
+const events = validateEventCalendar(calendar);
+const market = "lefkosa-handmade-noel-pazari-2026";
+
+test("every local article has a unique URL and title and readable body", () => {
+  for (const field of ["source_url", "title", "excerpt"] as const) {
+    const values = articles.map(article => article[field].trim());
+    assert.ok(!values.includes(""));
+    assert.equal(new Set(values).size, values.length, field);
+  }
+  for (const item of articles) {
+    assert.match(item.content ?? "", /<p\b/i, item.source_url);
+    assert.doesNotMatch(item.content ?? "", /<h1\b/i, item.source_url);
+  }
+});
+
+test("featured guides and city routes resolve to original articles with sources", () => {
+  for (const guide of [...FEATURED_GUIDES, ...Object.values(cityGuides)]) {
+    const item = articles.find(article => article.source_url === "https://ugavole.com/haber/" + guide.slug);
+    assert.match(item?.content ?? "", /href="https:\/\//, guide.slug);
+  }
+  const nicosia = nearbySchedule(events.filter(e => e.articleSlug?.includes("iplik-pazari")), "Lefkoşa");
+  assert.ok(nicosia.length);
+  assert.equal(nearbySchedule(nicosia, "Girne").length, 0);
+});
+
+test("archive handles Turkish and ASCII, title first, encoded query and pagination", () => {
+  assert.equal(searchArchive(articles, "LEFKOSA NOEL PAZARI")[0].source_url, "https://ugavole.com/haber/" + market);
+  assert.deepEqual(searchArchive(articles, "Mağusa tren"), searchArchive(articles, "MAGUSA TREN"));
+  assert.match(searchArchive(articles, "Mağusa tren")[0].title, /demiryolu/);
+  assert.equal(archivePath(1), "/haberler");
+  assert.equal(archivePath(2, "a&b"), "/haberler?q=a%26b&sayfa=2");
+});
+
+test("calendar guidance follows actual date ranges through gaps, then switches to archive", () => {
+  assert.match(scheduleNotice(market,events,"2026-12-20")!.href, /handmade-19-/);
+  assert.match(scheduleNotice(market,events,"2026-12-25")!.href, /handmade-27-/);
+  assert.equal(scheduleNotice(market,events,"2026-12-28")!.href,"/etkinlikler");
+  assert.equal(scheduleNotice("hellim-rehberi",events,"2027-01-10"), null);
+  const html = '<a href="/etkinlikler#eleftheria-handmade-27-aralik-2026">Takvim</a><a href="/etkinlikler#hafta-sonu">Hafta sonu</a>';
+  assert.equal(calendarLinks(html,events,"2026-12-27"),html);
+  assert.equal(calendarLinks(html,events,"2026-12-28"),html.replace("#eleftheria-handmade-27-aralik-2026",""));
+});
+
+test("article advertising requires an explicit decision, content and correct origin", () => {
+  const approved = articles.find(eligibleEditorialArticle);
+  assert.ok(approved);
+  assert.equal(eligibleEditorialArticle({...approved, ad_eligible:false}),false);
+  assert.equal(eligibleEditorialArticle({...approved, source_url:"https://ugavole.com/haber/new",ad_eligible:undefined}),false);
+  assert.equal(eligibleEditorialArticle({...approved, is_ugc:true,ad_eligible:true}),false);
+  assert.equal(eligibleEditorialArticle({...approved, content:"<p>Özet</p>"}),false);
+  assert.equal(eligibleEditorialArticle({...approved, content:""}),false);
+  assert.equal(eligibleDatabaseArticle("syndicated","eligible",[{type:"paragraph",text:"Metin"}]),false);
+  assert.equal(eligibleDatabaseArticle("editorial","eligible",[]),false);
+  assert.equal(eligibleDatabaseArticle("editorial","eligible",[{type:"paragraph",text:"Metin"}]),true);
+});
+
+test("sunset uses Cyprus local date and chronological light phases", () => {
+  assert.equal(islandDay(Date.parse("2026-12-19T22:00:01Z")),"2026-12-20");
+  assert.equal(nextDay("2026-12-31"),"2027-01-01");
+  const times = cities.map(city => solarTimes(city,"2026-12-19"));
+  assert.deepEqual(times.map(t=>islandTime(t.sunsetISO)),["16:37","16:37","16:35","16:39","16:35"]);
+  for(const time of times) assert.ok(time.sunriseISO < time.goldenHourISO && time.goldenHourISO < time.sunsetISO && time.sunsetISO < time.duskISO);
+});
+
+test("an incidental mention in a multi-topic list does not outrank a direct subject match", async () => {
+  const { selectRelatedArticles } = await import("../src/lib/content/related");
+  const withSlug = (slug: string, title: string, content = "") => ({
+    ...articles[0], id: slug, slug, category: "Kültür", title, content, source_url: "https://ugavole.com/haber/" + slug,
+  });
+  const source = withSlug("kahve", "Kıbrıs kahvesi");
+  const list = withSlug("evde", "Evde vakit geçirmek", '<a href="/haber/kahve">Kahve</a><a href="/haber/tren">Tren</a>');
+  const guide = withSlug("kahvalti", "Kıbrıs kahvaltısı");
+  assert.equal(selectRelatedArticles(source, [list, guide])[0].article.slug, guide.slug);
+});

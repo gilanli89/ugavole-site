@@ -85,14 +85,17 @@ export function selectRelatedArticles(post: Article, articles: readonly Article[
     const shared = sharedCount(source.keywords, candidate.keywords);
     const topic = TOPICS.reduce((sum, { weight }, i) => sum + (source.topics[i] && candidate.topics[i] ? weight : 0), 0);
     const sameCategory = Boolean(source.category) && candidate.category === source.category;
-    // A publisher's existing contextual cross-link is the strongest clue that
-    // two articles belong together. Validate the actual anchor, not just text.
-    const backlinks = Boolean(currentSlug && currentPath && article.content?.includes(currentPath) && linkedArticleSlugs(article.content).has(currentSlug));
+    // A single contextual link is strong evidence. A roundup linking to several
+    // unrelated guides should not displace a direct subject match.
+    const destinations = currentPath && article.content?.includes(currentPath)
+      ? linkedArticleSlugs(article.content) : undefined;
+    const backlinks = Boolean(currentSlug && destinations?.has(currentSlug));
+    const focused = destinations?.size === 1 || topic > 0 || shared > 0;
     const matching = backlinks || topic > 0 || (shared > 0 && sameCategory) || shared > 1;
     if (!matching && !sameCategory) return [];
 
     const sharedContext = topic > 0 && source.local && candidate.local;
-    const score = (backlinks ? 100 : 0) + topic + Math.min(shared, 4) * 7 +
+    const score = (backlinks ? (focused ? 100 : 5) : 0) + topic + Math.min(shared, 4) * 7 +
       (sameCategory ? 3 : 0) + (sharedContext ? 7 : 0) + (matching ? Math.min(sharedCount(source.places, candidate.places), 1) : 0);
     return [{ article: { ...article, slug }, match: matching ? "topic" as const : "category" as const, score: matching ? score : 0, date: candidate.date, title: candidate.title }];
   }).sort((a, b) => b.score - a.score || b.date - a.date || a.article.slug.localeCompare(b.article.slug));

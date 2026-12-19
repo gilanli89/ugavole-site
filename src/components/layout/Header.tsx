@@ -161,17 +161,18 @@ export default function Header() {
         {/* Arama */}
         {searchOpen && (
           <div className="pb-3">
-            <div className="relative">
+            <form role="search" action="/haberler" className="relative flex gap-2">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ugavole-muted" />
               <input
-                type="text"
+                name="q" type="search" maxLength={100} aria-label="Ugavole arşivinde ara"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Haber, konu veya etiket ara..."
+                placeholder="Haber, şehir veya konu ara"
                 autoFocus
-                className="w-full rounded-xl border border-ugavole-border bg-ugavole-surface-2 py-2.5 pl-10 pr-4 text-sm text-ugavole-text outline-none transition-colors focus:border-ugavole-yellow"
+                className="min-w-0 flex-1 rounded-xl border border-ugavole-border bg-ugavole-surface-2 py-2.5 pl-10 pr-4 text-sm text-ugavole-text outline-none transition-colors focus:border-ugavole-yellow"
               />
-            </div>
+              <button type="submit" className="rounded-xl bg-ugavole-yellow px-5 font-bold text-black">Ara</button>
+            </form>
           </div>
         )}
 

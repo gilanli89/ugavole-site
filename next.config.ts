@@ -17,6 +17,7 @@ const RESERVED = [
   "haber",
   "haber-yukle",
   "hakkimizda",
+  "yayin-ilkeleri",
   "iletisim",
   "gizlilik",
   "kullanim-kosullari",

@@ -1,72 +1,74 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { cache } from "react";
+import { connection } from "next/server";
+import { buildMetadata } from "@/lib/seo";
 import GunBatimiClient from "./GunBatimiClient";
-import { serializeJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kıbrıs’ta bugün gün batımı saat kaçta? Lefkoşa, Girne ve Mağusa",
-  description:
-    "Kıbrıs'ta bugün gün batımı saat kaçta? Lefkoşa, Girne, Gazimağusa, Güzelyurt ve İskele için güncel güneş batışı, doğuşu, altın saat ve geri sayım.",
-  keywords: [
-    "Kıbrıs gün batımı saati", "KKTC gün batımı", "Girne gün batımı",
-    "Kuzey Kıbrıs günbatımı", "Gazimağusa gün batımı", "Karpaz gün batımı",
-    "Kıbrıs sunset", "KKTC güneş batış saati", "Lefkoşa gün batımı saati",
-    "bugün gün batımı", "yarın gün batımı", "güneş kaçta batıyor",
-  ],
-  alternates: { canonical: "https://ugavole.com/gun-batimi" },
-  openGraph: {
-    title: "Bugün Kıbrıs'ta Gün Batımı Saat Kaçta?",
-    description: "KKTC için güncel gün batımı saati, geri sayım ve altın saat bilgisi.",
-    url: "https://ugavole.com/gun-batimi",
-    siteName: "ugavole",
-    locale: "tr_TR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Bugün Kıbrıs'ta Gün Batımı Saat Kaçta? | ugavole",
-    description: "KKTC'de bugün gün batımı saati, geri sayım ve altın saat.",
-  },
-};
+export const metadata = buildMetadata({
+  title: "Kıbrıs’ta bugün ve yarın gün batımı saat kaçta?",
+  description: "Lefkoşa, Girne, Gazimağusa, Güzelyurt ve İskele için doğuş ve batış saatlerini karşılaştır. Fotoğraf için ışığın yönüne ve alacakaranlığın sonuna bak.",
+  path: "/gun-batimi",
+});
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Kıbrıs'ta gün batımı saat kaçta?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Kuzey Kıbrıs'ta gün batımı saati tarih ve şehre göre değişir. Tam bugünkü saat için bu sayfadan Lefkoşa, Girne, Gazimağusa, Güzelyurt veya İskele'yi seçin; geri sayım ve güneş doğuşu bilgisi KKTC saatine göre gösterilir.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "Kıbrıs'ta gün batımını izlemek için en iyi yer neresi?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Kıbrıs'ta gün batımı için en popüler noktalar: Girne Limanı (tarihi kale silueti), Karpaz Altınkum plajı (el değmemiş doğa), Beşparmak Dağları (tüm ada panoraması), Gazimağusa Surları (ortaçağ atmosferi) ve Güzelyurt Körfezi (portakal bahçeleri).",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "Kıbrıs gün batımı fotoğrafçılığı için en iyi sezon hangisi?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Kıbrıs'ta gün batımı fotoğrafçılığı için Nisan-Ekim ayları idealdir. Bu dönemde hava berrak, ışık uzun ve sıcak tonlarda olur. Altın saat (golden hour) gün batımından yaklaşık 45 dakika önce başlar.",
-      },
-    },
-  ],
-};
+// A single request-scoped instant keeps the server output and the first client render in sync.
+const requestTime = cache(async () => {
+  await connection();
+  return Date.now();
+});
 
-export default function GunBatimiPage() {
+export default async function GunBatimiPage() {
+  const initialNow = await requestTime();
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <GunBatimiClient />
-    </>
+    <div className="mx-auto max-w-4xl px-4 py-9 sm:px-8">
+      <h1 className="mb-4 font-editorial text-4xl font-bold tracking-tight text-ugavole-text sm:text-5xl">
+        Kıbrıs’ta bugün gün batımı saat kaçta?
+      </h1>
+      <GunBatimiClient initialNow={initialNow} />
+
+      <div className="editorial-prose mt-10 max-w-3xl">
+        <h2>Güneş hangi tarafta kalacak?</h2>
+        <p>
+          Girne Limanı’nda tekneleri siluet olarak çekmek istiyorsan, önce yukarıdan Girne’yi seç.
+          Telefonunun pusulasında gerçek kuzeyi kullanarak batış yönüne dön.
+          Tekneleri önüne alabileceğin bir açı ara. Güneş bir yapının arkasında kalıyorsa,
+          rıhtımda birkaç adım yer değiştirmek bile kadrajı değiştirebilir.
+        </p>
+        <p>
+          Mağusa Suriçi’nde ise iki farklı kare deneyebilirsin. Önce güneşi arkana alıp
+          surların ışık alan yüzüne bak. Sonra yönünü değiştirip taşların çizgisini gökyüzüne
+          karşı çek. <Link href="/haber/magusa-surlaricini-yuruyerek-kesfetme-rehberi">Mağusa yürüyüş rehberinden</Link>{" "}
+          son durağını seçerken <Link href="/guncel/hava-durumu">hava tahminine</Link> de göz at.
+        </p>
+
+        <h2>Işık ne kadar sürer?</h2>
+        <p>
+          Fotoğrafçıların “altın saat” dediği ışığın sabit bir süresi yok.{" "}
+          <a href="https://www.timeanddate.com/astronomy/golden-hour.html">Timeanddate’in tarifindeki</a>{" "}
+          ölçüyü kullanarak akşam güneşinin ufkun 6° üstüne indiği anı başlangıç kabul ediyoruz.
+          Bulutlar ışığın rengini ve şiddetini değiştirebilir.
+        </p>
+        <p>
+          Güneş battığında gökyüzü hemen kararmaz. “Alacakaranlık sonu”,
+          Güneş’in merkezinin ufkun 6° altına indiği anı gösterir. Buna sivil alacakaranlığın
+          sonu denir. Gökyüzündeki renkleri ve şehir ışıklarını aynı kareye almak için
+          batıştan sonraki bu aralığı deneyebilirsin.
+        </p>
+
+        <h2>Saatleri nasıl hesaplıyoruz?</h2>
+        <p>
+          Her şehir için tek bir referans noktası kullanıyoruz. Hesapta{" "}
+          <a href="https://aa.usno.navy.mil/faq/sun_approx">ABD Deniz Gözlemevinin güneş konumu formüllerini</a>{" "}
+          ve <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA’nın doğuş ve batış denklemlerini</a>{" "}
+          uyguluyor, Kıbrıs yerel saatine çevirip en yakın dakikaya yuvarlıyoruz.
+        </p>
+        <p>
+          <a href="https://aa.usno.navy.mil/faq/RST_defs">Astronomik batış</a>, açık bir ufukta
+          Güneş’in üst kenarının kaybolduğu andır. Hesap düz bir ufuk ve ortalama atmosfer
+          koşulları varsayar. Bir tepenin, surun ya da apartmanın arkasında güneşi daha erken
+          kaybedebilirsin. İskele’den Karpaz’a gidiyorsan İskele saatinin yalnızca seçili
+          noktaya ait olduğunu da hesaba kat.
+        </p>
+      </div>
+    </div>
   );
 }

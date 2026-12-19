@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
-import { getWeekendEvents, validateEventCalendar } from "@/lib/events/calendar";
+import { validateEventCalendar } from "@/lib/events/calendar";
 import calendar from "@/lib/events/events.json";
 import { notFound } from "next/navigation";
 import { electionIsPublic } from "@/lib/election/december-2026";
 import Image from "next/image";
 import Link from "next/link";
 import { getPublishedArticle, getRelatedArticles, listPublishedArticles } from "@/lib/data/content";
-import { buildMetadata, articleSchema, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
+import { calendarLinks, scheduleNotice } from "@/lib/content/article-schedule";
+import { canonicalCategorySlug } from "@/lib/categories";
+import { isEditorialByline, buildMetadata, articleSchema, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
-import { cleanLegacyHtmlContent, readingTime, categorySlug } from "@/lib/content";
+import { cleanLegacyHtmlContent, readingTime } from "@/lib/content";
 import { ArrowLeft, Clock, ExternalLink, Tag } from "lucide-react";
 import type { Article } from "@/lib/api/news";
 import ShareButtons from "@/components/ShareButtons";
 import AdBanner from "@/components/AdBanner";
 import RelatedReading from "@/components/news/RelatedReading";
 import RailwayMap from "@/components/news/railway-map/RailwayMap";
+
+export const revalidate = 300;
+const events = validateEventCalendar(calendar);
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -72,16 +76,9 @@ export default async function HaberDetayPage({ params }: Props) {
   const isDialectArticle = /(?:^|-)(?:kibrislica|kibrisca|kibris-agzi[a-z]*|kibris-turkcesi)(?:-|$)/.test(slug);
   const suggestions = await getRelatedArticles(post);
 
-  const handmade = slug === "lefkosa-handmade-noel-pazari-2026";
-  // Evaluate the weekend on the Cyprus visit date, even between deployments.
-  if (handmade) await connection();
-  const nearbyMarket = handmade
-    ? getWeekendEvents(validateEventCalendar(calendar)).find(
-        (event) => event.id === "lefkosagenclik-yeni-yil-pazari-19-20-aralik-2026"
-      )
-    : undefined;
-
-  const cleanedContent = post.content ? cleanLegacyHtmlContent(post.content) : "";
+  const notice = scheduleNotice(slug, events);
+  const branded = !post.is_ugc && isEditorialByline(post.author);
+  const cleanedContent = post.content ? calendarLinks(cleanLegacyHtmlContent(post.content), events) : "";
   const railwaySections = slug === "kibris-demiryolu-duraklari-haritasi"
     ? cleanedContent.split("<!--kibris-demiryolu-haritasi-->")
     : [];
@@ -89,7 +86,7 @@ export default async function HaberDetayPage({ params }: Props) {
     block.type === "image" ? "" : block.text
   ).join(" ") ?? "";
   const rTime = blockText || cleanedContent ? readingTime(blockText || cleanedContent) : null;
-  const catSlug = categorySlug(post.category);
+  const catSlug = canonicalCategorySlug(post.category);
   const badgeCls = CAT_BADGE[post.category] ?? "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
   const articleUrl = `https://ugavole.com/haber/${slug}`;
 
@@ -142,7 +139,7 @@ export default async function HaberDetayPage({ params }: Props) {
               {rTime && <span className="text-xs font-semibold text-ugavole-muted">· {rTime}</span>}
             </div>
 
-            <h1 className="max-w-[720px] font-editorial text-[2.65rem] font-bold leading-[0.98] tracking-[-0.035em] text-ugavole-text sm:text-[3.55rem]">
+            <h1 className="max-w-[720px] [overflow-wrap:anywhere] font-editorial text-[2.65rem] font-bold leading-[0.98] tracking-[-0.035em] text-ugavole-text sm:text-[3.55rem]">
               {post.title}
             </h1>
 
@@ -152,13 +149,10 @@ export default async function HaberDetayPage({ params }: Props) {
               </p>
             )}
 
-            {nearbyMarket && (
-              <aside className="mt-4 max-w-[680px] border-l-4 border-ugavole-yellow pl-4 text-base leading-7 text-ugavole-body">
-                19–20 Aralık’ta Eleftheria Meydanı’ndaki tezgâhlar 11.00’de açılıyor. Surlariçi’nde ise{" "}
-                <Link className="font-bold underline underline-offset-4" href={`/etkinlikler#${nearbyMarket.id}`}>
-                  İplik Pazarı Sokağı’ndaki ayrı yeni yıl pazarı
-                </Link>{" "}
-                iki gün de saat {nearbyMarket.startsAt?.replace(":", ".")}’da başlıyor.
+            {notice && (
+              <aside className="mt-4 border-l-4 border-ugavole-yellow pl-4 text-sm leading-6 text-ugavole-body">
+                {notice.note}{" "}
+                <Link className="font-bold underline underline-offset-4" href={notice.href}>{notice.label}</Link>
               </aside>
             )}
 
@@ -168,7 +162,15 @@ export default async function HaberDetayPage({ params }: Props) {
               </div>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ugavole-muted">Hazırlayan</p>
-                <p className="text-sm font-extrabold text-ugavole-text">{post.author || "ugavole editörleri"}</p>
+                <p className="text-sm font-extrabold text-ugavole-text">
+                  {branded ? <Link className="underline underline-offset-4" href="/hakkimizda#yayinci">Ugavole Editörleri</Link> : post.author || "Okur katkısı"}
+                </p>
+                <p className="mt-1 text-xs leading-5 text-ugavole-body">
+                  <Link href="/yayin-ilkeleri" className="underline underline-offset-2">Yayın ilkeleri</Link>
+                  {post.updated_at && Date.parse(post.updated_at) > Date.parse(post.published_at) && (
+                    <> · Son güncelleme <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time></>
+                  )}
+                </p>
               </div>
             </div>
           </header>
@@ -240,6 +242,10 @@ export default async function HaberDetayPage({ params }: Props) {
         ) : (
           <p className="text-lg text-ugavole-body leading-relaxed">{post.excerpt}</p>
         )}
+
+          <p className="mt-8 border-t border-ugavole-border pt-5 text-sm leading-6 text-ugavole-body">
+            Bir bilgi değişti mi? <Link href="/iletisim#duzeltme" className="font-bold underline underline-offset-4">Kaynağıyla birlikte düzeltme bildir.</Link>
+          </p>
 
           <RelatedReading recommendations={suggestions} dialect={isDialectArticle} />
 

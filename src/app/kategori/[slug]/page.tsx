@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
-import { fetchSyndicatedNews, NEWS_SOURCES } from "@/lib/api/news";
 import { listPublishedArticles } from "@/lib/data/content";
 import { canonicalCategorySlug, EDITORIAL_CATEGORIES, isGeneralCategory } from "@/lib/categories";
 import { buildMetadata, breadcrumbSchema, serializeJsonLd } from "@/lib/seo";
 import { formatEventDates, getWeekendEvents, validateEventCalendar } from "@/lib/events/calendar";
 import calendar from "@/lib/events/events.json";
-import ArticleCard from "@/components/news/ArticleCard";
+import ArchiveCard from "@/components/news/ArchiveCard";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,13 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function KategoriPage({ params }: Props) {
   const { slug, name, published } = await getCategory((await params).slug);
-  const hasSyndicatedSource = NEWS_SOURCES.some((source) => canonicalCategorySlug(source.category) === slug);
-  const syndicated = hasSyndicatedSource
-    ? (await fetchSyndicatedNews().catch(() => []))
-        .filter((article) => canonicalCategorySlug(article.category) === slug)
-        .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
-    : [];
-  const articles = [...published, ...syndicated];
+  const articles = published;
   const heading = slug === "magazin" ? MAGAZINE_HEADING : `${name} Haberleri`;
 
   const market = slug === "magazin"
@@ -74,8 +67,14 @@ export default async function KategoriPage({ params }: Props) {
         {slug === "magazin" ? (
           <p className="mt-2 max-w-2xl leading-relaxed text-ugavole-body">{MAGAZINE_DESCRIPTION}</p>
         ) : (
-          <p className="text-ugavole-muted mt-1">{articles.length} haber bulundu</p>
+          <p className="text-ugavole-muted mt-1">Ugavole arşivinde {articles.length} yazı</p>
         )}
+        {slug === "saglik" && (
+          <p className="mt-3 max-w-2xl leading-7">Kuzey Kıbrıs’ta açık eczane arıyorsan <Link className="font-bold underline underline-offset-4" href="/guncel/eczaneler">bölgelere göre nöbetçi eczanelere</Link> bak. Tarihi ve nöbetin bitiş saatini kontrol et. Sağlık duyurularında hizmetin hangi bölgede verildiğine ve başvuru tarihine dikkat et.</p>
+        )}
+        {slug === "spor" && <Link className="mt-3 inline-block font-bold underline underline-offset-4" href="/spor">Lig puan durumu, fikstür ve sonuçlar</Link>}
+        {slug === "ekonomi" && <Link className="mt-3 inline-block font-bold underline underline-offset-4" href="/guncel/doviz">KKTC Merkez Bankası döviz kurları ve geçerlilik tarihleri</Link>}
+        {slug === "gezi" && <Link className="mt-3 inline-block font-bold underline underline-offset-4" href="/harita">Şehre göre rota ve etkinlik seç</Link>}
         {market && (
           <p className="mt-3">
             <Link href={`/etkinlikler#${market.id}`} className="font-bold text-ugavole-text underline underline-offset-4">
@@ -111,8 +110,8 @@ export default async function KategoriPage({ params }: Props) {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {articles.map((article, i) => (
-            <ArticleCard key={`${article.id}-${i}`} article={article} />
+          {articles.map((article) => (
+            <ArchiveCard key={article.slug} article={article} />
           ))}
         </div>
       )}

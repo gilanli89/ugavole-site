@@ -68,6 +68,10 @@ export function buildMetadata({
   };
 }
 
+export function isEditorialByline(author?: string) {
+  return /^(?:ugavole|ugavole editörleri)$/iu.test(author?.trim() || "ugavole");
+}
+
 // JSON-LD şemaları
 export function articleSchema({
   title,
@@ -95,7 +99,9 @@ export function articleSchema({
     datePublished: publishedAt,
     dateModified: modifiedAt,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    author: { "@type": author === "Ugavole Editörleri" ? "Organization" : "Person", name: author },
+    author: isEditorialByline(author)
+      ? { "@type": "Organization", name: "Ugavole Editörleri", url: `${BASE_URL}/hakkimizda#yayinci` }
+      : { "@type": "Person", name: author },
     publisher: {
       "@type": "Organization",
       name: "ugavole",
@@ -112,23 +118,10 @@ export function websiteSchema() {
     "@type": "WebSite",
     name: SITE_NAME,
     url: BASE_URL,
-    description: "Kıbrıs'ın en eğlenceli köşesi. Güncel haberler, quiz, Kıbrıslıca sözlük, anlık harita.",
+    description: "Kıbrıs’tan yerel haberler, şehir rehberleri, etkinlik takvimi ve Kıbrıslıca Sözlük.",
     potentialAction: {
       "@type": "SearchAction",
       target: { "@type": "EntryPoint", urlTemplate: `${BASE_URL}/haberler?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
-  };
-}
-
-export function siteLinksSearchBoxSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    url: BASE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${BASE_URL}/haberler?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
@@ -139,14 +132,14 @@ export function siteNavigationSchema() {
     { name: "Haberler",            url: `${BASE_URL}/haberler`          },
     { name: "Quiz",                url: `${BASE_URL}/quiz`              },
     { name: "Kıbrıslıca Sözlük",   url: `${BASE_URL}/sozluk`            },
-    { name: "Anlık Harita",        url: `${BASE_URL}/harita`            },
+    { name: "Kıbrıs rehber haritası",        url: `${BASE_URL}/harita`            },
     { name: "Gün Batımı",          url: `${BASE_URL}/gun-batimi`        },
     { name: "Spor Haberleri",      url: `${BASE_URL}/kategori/spor`     },
     { name: "Kültür Haberleri",    url: `${BASE_URL}/kategori/kultur`   },
     { name: "Nöbetçi Eczaneler",   url: `${BASE_URL}/guncel/eczaneler`         },
     { name: "Döviz Kurları",       url: `${BASE_URL}/guncel/doviz`             },
     { name: "Günlük Burç Yorumları", url: `${BASE_URL}/guncel/burclar` },
-    { name: "Hava Durumu",         url: `${BASE_URL}/hava-durumu`       },
+    { name: "Hava Durumu",         url: `${BASE_URL}/guncel/hava-durumu`       },
   ];
 
   return navItems.map((item) => ({

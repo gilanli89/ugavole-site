@@ -9,7 +9,7 @@ import WelcomeWordGameInvite from "@/components/layout/WelcomeWordGameInvite";
 import ThemeProvider from "@/components/ThemeProvider";
 import { ConsentProvider } from "@/components/privacy/ConsentProvider";
 import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
-import { serializeJsonLd, websiteSchema, siteLinksSearchBoxSchema } from "@/lib/seo";
+import { serializeJsonLd, websiteSchema } from "@/lib/seo";
 
 const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s · ugavole",
   },
   description:
-    "Kıbrıs'ın en eğlenceli köşesi. Güncel haberler, Kıbrıslıca sözlük, anlık harita, hava durumu ve döviz kurları.",
+    "Kıbrıs’tan yerel haberler, gezi rotaları ve etkinlik takvimi. Kıbrıslıca Sözlük’te kelime ara, hava durumuna ve KKTC döviz kurlarına bak.",
   keywords: ["KKTC", "Kuzey Kıbrıs", "Kıbrıs haberleri", "Kıbrıslıca", "ugavole", "haber", "gündem", "hava durumu", "döviz", "eczane"],
   authors: [{ name: "ugavole", url: BASE }],
   creator: "ugavole",
@@ -83,11 +83,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteSchema()) }}
-        />
-        {/* JSON-LD: SiteLinksSearchBox */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteLinksSearchBoxSchema()) }}
         />
       </head>
       <body className="bg-ugavole-bg min-h-screen font-sans" suppressHydrationWarning>

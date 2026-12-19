@@ -563,7 +563,7 @@ export const EDITORIAL_ARTICLES: Article[] = [
     "category": "Kültür",
     "cover_alt": "Noel ışıkları altında Akdeniz sokağında süslenmiş klasik otomobiller",
     "original_source_url": "https://allevents.in/nicosia/cyprus-christmas-parade-2026/200031165295014",
-    "content": "<p>Noel süsleriyle donatılan klasik otomobiller 13 Aralık Pazar günü Lefkoşa sokaklarına çıkacak. Cyprus Christmas Parade, sabah Makarios Hastanesi çevresinden başlayıp Engomi ve Stasikratous duraklarından geçerek Eleftheria Meydanı’nda sona erecek. Kıbrıs Klasik Otomobil Gezi Kulübü üyelerinin araçlarını görmek için konvoyun tamamını takip etmek gerekmiyor. Yol üzerindeki duraklar ve meydandaki final ücretsiz.</p>\n<h2>Lefkoşa Noel geçidinin rotası ve saatleri</h2>\n<p>Organizatörün rota listesi, saat 10.00’da Kyriakou Matsi ve Nikis caddelerinden Makarios Hastanesi’ne uzanan ilk etabı gösteriyor. Yerel duyurular, halka açık resmî açılışı aynı saatte hastanede veriyor. Rota listesine göre araçlar hastaneden yaklaşık 11.15’te ayrılacak. Acropoleos Caddesi ve Athalassas kavşağından geçerek 11.30 civarında Stavrou Caddesi’ne ulaşacak, ardından Strovolos ve Başkanlık Sarayı çevresinden Engomi’ye yönelecek.</p>\n<ul>\n<li><strong>12.00 civarı.</strong> Alphamega Engomi’de yaklaşık yarım saatlik durak ve kısa bir gösteri.</li>\n<li><strong>13.30 civarı.</strong> Stasikratous Sokağı’nda otomobilleri yakından görmek ve fotoğraflamak için ikinci durak.</li>\n<li><strong>14.00 civarı.</strong> Konvoy Stasikratous’tan ayrılıp Makarios Caddesi üzerinden eski şehre girecek. Organizatörün listesinde OXI kavşağı ve Faneromeni Kilisesi çevresi de var.</li>\n<li><strong>15.00 civarı.</strong> Eleftheria Meydanı’nda canlı müzik, dans ve kapanış töreni.</li>\n</ul>\n<p>Bu saatler Kıbrıs yerel saatiyle ve yaklaşık olarak veriliyor. Konvoyun kavşaklardan geçişi trafiğe göre öne veya geriye kayabilir. Araçların durduğu Engomi ve Stasikratous, fotoğraf çekmek için bir kavşakta konvoyu beklemekten daha elverişli. Organizatörün tam listesinde, araçların Eleftheria’dan geçip Faneromeni çevresinde tur attıktan sonra kapanış için meydana döneceği de belirtiliyor.</p>\n<h2>Çocuklarla hangi durağa gidilir?</h2>\n<p>Araçlara öncelik verenler için Engomi durağının avantajı, konvoyun yaklaşık 30 dakika kalması. Öğleden sonra merkeze çıkacak aileler Stasikratous’ta otomobilleri gördükten sonra Eleftheria Meydanı’ndaki canlı müzik ve dans programını seçebilir. Organizatörler meydanda bir halk dansları gösterisi ve kostümlü Noel karakterlerinin yer aldığı bir program duyurdu.</p>\n<p>Stasikratous’ta 12 ve 13 Aralık’ta 10.00–20.00 arasında ayrı bir sokak programı da var. Korolar, yerel stantlar ve yiyecek köşeleri, otomobil konvoyu gelmeden önce aynı bölgede vakit geçirmek isteyenlere seçenek sunuyor.</p>\n<p>Belediyenin hafta sonu takviminde cumartesi saat 17.00’de Makarios Caddesi’nden Eleftheria Meydanı’na bir çocuk geçidi de var. Aynı meydanda 12 Aralık Cumartesi <a href=\"/haber/lefkosa-fotograf-maratonu-yardim-pazari-2026\">Lefkoşa Fotoğraf Maratonu ve yardım pazarı</a> düzenlenecek. İki gün için başka durak arıyorsanız <a href=\"/etkinlikler\">Ugavole Kıbrıs etkinlik takvimindeki</a> güncel programlara bakabilirsiniz.</p>\n<h2>Kaynaklar</h2>\n<ul><li><a href=\"https://allevents.in/nicosia/cyprus-christmas-parade-2026/200031165295014\">Cyprus Christmas Parade – organizatörün tam güzergâhı</a></li><li><a href=\"https://en.politis.com.cy/culture/agenda/1080458/classic-cars-music-and-christmas-magic-set-for-nicosia-parade\">Politis – 8 Aralık, açılış ve ücretsiz final</a></li><li><a href=\"https://www.checkincyprus.com/article/90861/e-khristougenniatike-parelase-tes-leukosias-erkhetai-ten-kuriake/\">Check In Cyprus – 8 Aralık, duraklar ve meydan programı</a></li><li><a href=\"https://www.nicosia.org.cy/CMSPages/GetFile.aspx?guid=27473518-6c85-407d-8be9-837c269c7b04#page=4\">Lefkoşa Belediyesi – hafta sonu programları</a></li><li><a href=\"https://knews.kathimerini.com.cy/en/business/cyprus-business-agenda-dec-7%E2%80%9313-2026\">KNEWS – 7 Aralık, Stasikratous hafta sonu programı</a></li></ul>\n<p><em>Kapak görseli, Noel geçidi temasını yansıtan ve yapay zekâyla üretilmiş temsili bir illüstrasyondur.</em></p>",
+    "content": "<p>Noel süsleriyle donatılan klasik otomobiller 13 Aralık Pazar günü Lefkoşa sokaklarına çıkacak. Cyprus Christmas Parade, sabah Makarios Hastanesi çevresinden başlayıp Engomi ve Stasikratous duraklarından geçerek Eleftheria Meydanı’nda sona erecek. Kıbrıs Klasik Otomobil Gezi Kulübü üyelerinin araçlarını görmek için konvoyun tamamını takip etmek gerekmiyor. Yol üzerindeki duraklar ve meydandaki final ücretsiz.</p>\n<h2>Lefkoşa Noel geçidinin rotası ve saatleri</h2>\n<p>Organizatörün rota listesi, saat 10.00’da Kyriakou Matsi ve Nikis caddelerinden Makarios Hastanesi’ne uzanan ilk etabı gösteriyor. Yerel duyurular, halka açık resmî açılışı aynı saatte hastanede veriyor. Rota listesine göre araçlar hastaneden yaklaşık 11.15’te ayrılacak. Acropoleos Caddesi ve Athalassas kavşağından geçerek 11.30 civarında Stavrou Caddesi’ne ulaşacak, ardından Strovolos ve Başkanlık Sarayı çevresinden Engomi’ye yönelecek.</p>\n<ul>\n<li><strong>12.00 civarı.</strong> Alphamega Engomi’de yaklaşık yarım saatlik durak ve kısa bir gösteri.</li>\n<li><strong>13.30 civarı.</strong> Stasikratous Sokağı’nda otomobilleri yakından görmek ve fotoğraflamak için ikinci durak.</li>\n<li><strong>14.00 civarı.</strong> Konvoy Stasikratous’tan ayrılıp Makarios Caddesi üzerinden eski şehre girecek. Organizatörün listesinde OXI kavşağı ve Faneromeni Kilisesi çevresi de var.</li>\n<li><strong>15.00 civarı.</strong> Eleftheria Meydanı’nda canlı müzik, dans ve kapanış töreni.</li>\n</ul>\n<p>Bu saatler Kıbrıs yerel saatiyle ve yaklaşık olarak veriliyor. Konvoyun kavşaklardan geçişi trafiğe göre öne veya geriye kayabilir. Araçların durduğu Engomi ve Stasikratous, fotoğraf çekmek için bir kavşakta konvoyu beklemekten daha elverişli. Organizatörün tam listesinde, araçların Eleftheria’dan geçip Faneromeni çevresinde tur attıktan sonra kapanış için meydana döneceği de belirtiliyor.</p>\n<h2>Çocuklarla hangi durağa gidilir?</h2>\n<p>Araçlara öncelik verenler için Engomi durağının avantajı, konvoyun yaklaşık 30 dakika kalması. Öğleden sonra merkeze çıkacak aileler Stasikratous’ta otomobilleri gördükten sonra Eleftheria Meydanı’ndaki canlı müzik ve dans programını seçebilir. Organizatörler meydanda bir halk dansları gösterisi ve kostümlü Noel karakterlerinin yer aldığı bir program duyurdu.</p>\n<p>Stasikratous’ta 12 ve 13 Aralık’ta 10.00–20.00 arasında ayrı bir sokak programı da var. Korolar, yerel stantlar ve yiyecek köşeleri, otomobil konvoyu gelmeden önce aynı bölgede vakit geçirmek isteyenlere seçenek sunuyor.</p>\n<p>Belediyenin hafta sonu takviminde cumartesi saat 17.00’de Makarios Caddesi’nden Eleftheria Meydanı’na bir çocuk geçidi de var. Aynı meydanda 12 Aralık Cumartesi <a href=\"/haber/lefkosa-fotograf-maratonu-yardim-pazari-2026\">Lefkoşa Fotoğraf Maratonu ve yardım pazarı</a> düzenlenecek. İki gün için başka durak arıyorsanız <a href=\"/etkinlikler\">Ugavole Kıbrıs etkinlik takvimindeki</a> güncel programlara bakabilirsiniz.</p>\n<h2>Kaynaklar</h2>\n<ul><li><a href=\"https://allevents.in/nicosia/cyprus-christmas-parade-2026/200031165295014\">Cyprus Christmas Parade – organizatörün tam güzergâhı</a></li><li><a href=\"https://en.politis.com.cy/culture/agenda/1080458/classic-cars-music-and-christmas-magic-set-for-nicosia-parade\">Politis – 8 Aralık, açılış ve ücretsiz final</a></li><li><a href=\"https://www.checkincyprus.com/article/90861/e-khristougenniatike-parelase-tes-leukosias-erkhetai-ten-kuriake/\">Check In Cyprus – 8 Aralık, duraklar ve meydan programı</a></li><li><a href=\"https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=4\">Lefkoşa Belediyesi – hafta sonu programları</a></li><li><a href=\"https://knews.kathimerini.com.cy/en/business/cyprus-business-agenda-dec-7%E2%80%9313-2026\">KNEWS – 7 Aralık, Stasikratous hafta sonu programı</a></li></ul>\n<p><em>Kapak görseli, Noel geçidi temasını yansıtan ve yapay zekâyla üretilmiş temsili bir illüstrasyondur.</em></p>",
     "cover_image": "/editorial/2026-12-09/lefkosa-klasik-otomobil-noel-gecidi-13-aralik-2026.webp",
     "published_at": "2026-12-09T09:34:19+02:00"
   }),
@@ -612,7 +612,7 @@ export const EDITORIAL_ARTICLES: Article[] = [
     "category": "Kültür",
     "cover_alt": "Açık renk sergi kaidesinde metal şişe kapakları, bordo dokuma ve jüt kumaş",
     "original_source_url": "https://leventisgallery.org/event/the-afterlife-of-things/",
-    "content": "<p>Lefkoşa’daki A. G. Leventis Galerisi’nde <em>The Afterlife of Things</em> sergisi 8 Aralık Salı günü 19.00’da açılıyor. Bir sanatçının metal şişe kapaklarını dokuma gibi yan yana getirdiği sergi, Afrika ve diasporasından 13 sanatçının işlerini buluşturuyor. Geçici sergi salonu 9 Aralık’tan itibaren normal ziyaret düzenine geçecek ve sergi 23 Mayıs 2027’ye kadar sürecek.</p>\n<h2>Bir şişe kapağının galeride ne işi var?</h2>\n<p>Sergide gündelik hayattan tanıdığımız plastik, kumaş, jüt çuval ve metal parçaları heykellere ve yerleştirmelere dönüşüyor. Sergiye katılan El Anatsui’nin işinde tel ile birleştirilen metal şişe kapakları, ışığı yansıtan dokuma benzeri bir yüzey oluşturuyor. Birkaç adım yaklaşınca uzaktan bir bütün gibi görünen yüzeyin hangi parçalardan yapıldığı seçiliyor. Leilah Babirye, Ibrahim Mahama ve Tschabalala Self de sergideki isimler arasında.</p>\n<p>Sergiyi galeri ekibiyle birlikte hazırlayan küratör Maria Varnava, bu malzemeleri geçmişleriyle birlikte ele alıyor. Bir çuvalın nereden geldiği, ne taşımak için kullanıldığı ve kimin elinden geçtiği gibi sorular, serginin emek ve ticaret tarafını açıyor. Gezerken bir eserin önce malzemesine, sonra o malzemenin gündelik hayattaki işine bakmak, serginin farklı sanatçıları arasında bağlantı kurmanın bir yolu.</p>\n<h2>Ziyaret saatleri, Yunanca tur ve film</h2>\n<p>8 Aralık’taki açılışın ardından sergi çarşamba günleri 10.00–20.00, perşembeden pazara 10.00–17.00 arasında gezilebilecek. Pazartesi, salı ve resmî tatillerde galeri kapalı. Adres Anastasios G. Leventis Sokağı 5. Galerinin standart giriş ücreti 5 avro ve 18 yaş altına giriş ücretsiz. Galeride basamaksız giriş ve bütün katlara ulaşan asansör var.</p>\n<p>Sergiyi rehberle gezmek isteyenler için 13 Aralık Pazar günü 12.00–13.00 arasında Yunanca tur düzenleniyor. Kontenjan sınırlı ve rezervasyon gerekli. Galeri, hafta içi 09.00–13.00 ve 14.00–16.30 arasında +357 22 668838 numarasından ya da rsvp@leventisgallery.org adresinden rezervasyon alıyor.</p>\n<p>Serginin sinema programı da 9 Aralık Çarşamba 19.30’da, Krzysztof Kieślowski’nin <em>The Double Life of Véronique</em> filmiyle başlıyor. Aynı binadaki Constantine Leventis Salonu’nda yapılacak gösterimde Yunanca ve İngilizce altyazı bulunuyor. Film gösterimi 5 avro ve ayrıca rezervasyon gerektiriyor.</p>\n<p>Lefkoşa’da çağdaş sanatla devam etmek isteyenler <a href=\"/haber/nimac-who-owns-the-pedestals-lefkosa-2026\">NiMAC’taki Who Owns the Pedestals sergisine</a> ve <a href=\"/etkinlikler\">Ugavole Kıbrıs etkinlik takvimine</a> göz atabilir.</p>\n<p><em>Kapak, serginin malzeme temasını anlatan yapay zekâyla üretilmiş temsili bir görseldir.</em></p>\n<h2>Kaynaklar</h2>\n<ul><li><a href=\"https://leventisgallery.org/event/the-afterlife-of-things/\">A. G. Leventis Galerisi – sergi, küratör ve ziyaret saatleri</a></li><li><a href=\"https://knews.kathimerini.com.cy/en/business/cyprus-business-agenda-dec-7%E2%80%9313-2026\">KNEWS – 7 Aralık gündemi ve açılış saati</a></li><li><a href=\"https://dialogos.com.cy/wp-content/uploads/2026/11/19112026.pdf#page=16\">Dialogos – El Anatsui’nin sergideki eseri</a></li><li><a href=\"https://leventisgallery.org/visit/plan-your-visit/\">A. G. Leventis Galerisi – standart giriş ve erişilebilirlik</a></li><li><a href=\"https://leventisgallery.org/el/event/special-guided-tour-afterlife-gr/\">A. G. Leventis Galerisi – Yunanca tur ve rezervasyon</a></li><li><a href=\"https://leventisgallery.org/event/film-screening-the-double-life-of-veronique/\">A. G. Leventis Galerisi – 9 Aralık film gösterimi</a></li></ul>",
+    "content": "<p>Lefkoşa’daki A. G. Leventis Galerisi’nde <em>The Afterlife of Things</em> sergisi 8 Aralık Salı günü 19.00’da açılıyor. Bir sanatçının metal şişe kapaklarını dokuma gibi yan yana getirdiği sergi, Afrika ve diasporasından 13 sanatçının işlerini buluşturuyor. Geçici sergi salonu 9 Aralık’tan itibaren normal ziyaret düzenine geçecek ve sergi 23 Mayıs 2027’ye kadar sürecek.</p>\n<h2>Bir şişe kapağının galeride ne işi var?</h2>\n<p>Sergide gündelik hayattan tanıdığımız plastik, kumaş, jüt çuval ve metal parçaları heykellere ve yerleştirmelere dönüşüyor. Sergiye katılan El Anatsui’nin işinde tel ile birleştirilen metal şişe kapakları, ışığı yansıtan dokuma benzeri bir yüzey oluşturuyor. Birkaç adım yaklaşınca uzaktan bir bütün gibi görünen yüzeyin hangi parçalardan yapıldığı seçiliyor. Leilah Babirye, Ibrahim Mahama ve Tschabalala Self de sergideki isimler arasında.</p>\n<p>Sergiyi galeri ekibiyle birlikte hazırlayan küratör Maria Varnava, bu malzemeleri geçmişleriyle birlikte ele alıyor. Bir çuvalın nereden geldiği, ne taşımak için kullanıldığı ve kimin elinden geçtiği gibi sorular, serginin emek ve ticaret tarafını açıyor. Gezerken bir eserin önce malzemesine, sonra o malzemenin gündelik hayattaki işine bakmak, serginin farklı sanatçıları arasında bağlantı kurmanın bir yolu.</p>\n<h2>Ziyaret saatleri, Yunanca tur ve film</h2>\n<p>8 Aralık’taki açılışın ardından sergi çarşamba günleri 10.00–20.00, perşembeden pazara 10.00–17.00 arasında gezilebilecek. Pazartesi, salı ve resmî tatillerde galeri kapalı. Adres Anastasios G. Leventis Sokağı 5. Galerinin standart giriş ücreti 5 avro ve 18 yaş altına giriş ücretsiz. Galeride basamaksız giriş ve bütün katlara ulaşan asansör var.</p>\n<p>Sergiyi rehberle gezmek isteyenler için 13 Aralık Pazar günü 12.00–13.00 arasında Yunanca tur düzenleniyor. Kontenjan sınırlı ve rezervasyon gerekli. Galeri, hafta içi 09.00–13.00 ve 14.00–16.30 arasında +357 22 668838 numarasından veya galerinin etkinlik sayfasındaki e-posta adresinden rezervasyon alıyor.</p>\n<p>Serginin sinema programı da 9 Aralık Çarşamba 19.30’da, Krzysztof Kieślowski’nin <em>The Double Life of Véronique</em> filmiyle başlıyor. Aynı binadaki Constantine Leventis Salonu’nda yapılacak gösterimde Yunanca ve İngilizce altyazı bulunuyor. Film gösterimi 5 avro ve ayrıca rezervasyon gerektiriyor.</p>\n<p>Lefkoşa’da çağdaş sanatla devam etmek isteyenler <a href=\"/haber/nimac-who-owns-the-pedestals-lefkosa-2026\">NiMAC’taki Who Owns the Pedestals sergisine</a> ve <a href=\"/etkinlikler\">Ugavole Kıbrıs etkinlik takvimine</a> göz atabilir.</p>\n<p><em>Kapak, serginin malzeme temasını anlatan yapay zekâyla üretilmiş temsili bir görseldir.</em></p>\n<h2>Kaynaklar</h2>\n<ul><li><a href=\"https://leventisgallery.org/event/the-afterlife-of-things/\">A. G. Leventis Galerisi – sergi, küratör ve ziyaret saatleri</a></li><li><a href=\"https://knews.kathimerini.com.cy/en/business/cyprus-business-agenda-dec-7%E2%80%9313-2026\">KNEWS – 7 Aralık gündemi ve açılış saati</a></li><li><a href=\"https://dialogos.com.cy/wp-content/uploads/2026/11/19112026.pdf#page=16\">Dialogos – El Anatsui’nin sergideki eseri</a></li><li><a href=\"https://leventisgallery.org/visit/plan-your-visit/\">A. G. Leventis Galerisi – standart giriş ve erişilebilirlik</a></li><li><a href=\"https://leventisgallery.org/el/event/special-guided-tour-afterlife-gr/\">A. G. Leventis Galerisi – Yunanca tur ve rezervasyon</a></li><li><a href=\"https://leventisgallery.org/event/film-screening-the-double-life-of-veronique/\">A. G. Leventis Galerisi – 9 Aralık film gösterimi</a></li></ul>",
     "cover_image": "/editorial/2026-12-08/leventis-afterlife-of-things-lefkosa-2026.webp",
     "published_at": "2026-12-08T09:20:30+02:00"
   }),
@@ -635,8 +635,8 @@ export const EDITORIAL_ARTICLES: Article[] = [
     "excerpt": "Eleftheria Meydanı’nda 12 Aralık fotoğraf maratonu için kayıt 08.30’da, yarışma 10.00’da. Yardım pazarının saatleri ve katılım ayrıntıları.",
     "category": "Kültür",
     "cover_alt": "Lefkoşa’nın taş sokaklarından esinlenen fotoğraf baskıları ve ahşap masada duran makine",
-    "original_source_url": "https://www.nicosia.org.cy/CMSPages/GetFile.aspx?guid=27473518-6c85-407d-8be9-837c269c7b04#page=4",
-    "content": "<p>Lefkoşa’nın Eleftheria Meydanı, 12 Aralık 2026 Cumartesi günü hem fotoğraf çekmek hem de bir fotoğraf baskısı seçmek isteyenleri buluşturacak. Kıbrıs Fotoğraf Derneği’nin Lefkoşa şubesi, Lefkoşa Belediyesiyle birlikte beşinci uluslararası fotoğraf maratonunu düzenliyor. Aynı meydanda derneğin ilk yardım amaçlı fotoğraf pazarı da kurulacak. Yarışmaya katılacaklar için kayıt 08.30’da, baskılara bakmak isteyenler için pazar 10.00’da başlıyor.</p>\n<h2>Fotoğraf maratonuna nasıl katılınır?</h2>\n<p>Derneğin etkinlik duyurusuna göre yarışma kaydı Eleftheria Meydanı’nda <strong>08.30’da</strong> açılacak, çekim <strong>10.00’da</strong> başlayacak. Yarışmaya katılım 5 avro. Hem amatörler hem de profesyoneller telefonlarıyla veya fotoğraf makineleriyle katılabiliyor. Konular başlangıçtan hemen önce açıklanacağı için sabah meydana gelirken ne çekeceğinize karar vermeniz gerekmiyor. Organizasyon, en yüksek puan için 100 avro ödül duyurdu.</p>\n<p>Teslim saati veya çekim sınırı gibi ayrıntıları öğrenmek isteyenler, derneğin Lefkoşa şubesine <a href=\"https://cpsnicosia.com.cy/en/contact\" target=\"_blank\" rel=\"noopener noreferrer\">resmî iletişim sayfasından</a> ulaşabilir.</p>\n<h2>Yardım pazarı 10.00–20.00 arasında</h2>\n<p>Yarışmacılar çekime başlarken meydandaki bir başka program da açılacak. Yardım pazarı için dernek üyeleri ve fotoğraf dostları kendi çalışmalarını gönüllü olarak bağışladı. Ziyaretçiler bu baskılardan birini satın alabilecek. Dernek, pazar gelirinin tamamının kalp hastalığı olan çocuklara ve ailelerine destek veren Ebeveynler ve Dostlar Derneğine aktarılacağını duyurdu.</p>\n<p>Pazara uğramak isteyenler için esas saat aralığı <strong>10.00–20.00</strong>. Duyurudaki 5 avro, fotoğraf maratonuna kayıt ücreti. Pazar duyurusunda baskı fiyatları yer almıyor. Belediyenin Noel programındaki 09.00–20.00 satırı ise iki etkinliği birlikte gösteriyor. Meydana sabah erkenden gidecekseniz kayıt saatini, yalnızca baskılara göz atmayı planlıyorsanız pazarın açılışını esas alın. Saatler Kıbrıs yerel saatiyle.</p>\n<p>Belediyenin aynı meydan için duyurduğu programda 11.00’de çocuk kitabı sunumu ve masal anlatımı, 11.30’da Terra Santa korosu var. Saat 17.00’de ise çocukların Noel geçidi Makariou Caddesi’nden meydana doğru ilerleyecek. Bu programı pazar ziyaretinizle birleştirebilirsiniz.</p>\n<p>Aynı meydanda kurulan <a href=\"/haber/lefkosa-handmade-noel-pazari-2026\">Handmade Noel Pazarı</a> 12–13 Aralık’ta 11.00–20.00 arasında açık. El işi tezgâhları, fotoğraf baskılarının satıldığı yardım pazarından ayrı bir etkinlik.</p>\n<p>Lefkoşa’da aynı gün için başka bir durak arıyorsanız <a href=\"/etkinlikler\">Ugavole Kıbrıs Etkinlik Takvimi</a> üzerinden şehir ve tarihe göre programı inceleyebilirsiniz.</p>\n<p><em>Kapak yapay zekâyla oluşturulmuş temsili bir illüstrasyondur.</em></p>\n<h2>Kaynaklar</h2>\n<ul>\n<li><a href=\"https://www.nicosia.org.cy/CMSPages/GetFile.aspx?guid=27473518-6c85-407d-8be9-837c269c7b04#page=4\" target=\"_blank\" rel=\"noopener noreferrer\">Lefkoşa Belediyesi’nin 12 Aralık programı, sayfa 4</a></li>\n<li><a href=\"https://allevents.in/event/200031209541853\" target=\"_blank\" rel=\"noopener noreferrer\">Kıbrıs Fotoğraf Derneği Lefkoşa şubesinin maraton duyurusu</a></li>\n<li><a href=\"https://allevents.in/event/200031110991232\" target=\"_blank\" rel=\"noopener noreferrer\">Kıbrıs Fotoğraf Derneği Lefkoşa şubesinin yardım pazarı duyurusu</a></li>\n<li><a href=\"https://cypruseventsmap.com/events/photography-becomes-an-act-of-love/\" target=\"_blank\" rel=\"noopener noreferrer\">Cyprus Events Map’in 6 Aralık’ta kontrol ettiği pazar kaydı</a></li>\n<li><a href=\"https://pediheart.org.cy/el/what_we_do/\" target=\"_blank\" rel=\"noopener noreferrer\">Gelirin aktarılacağı derneğin destek çalışmaları</a></li>\n</ul>",
+    "original_source_url": "https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=4",
+    "content": "<p>Lefkoşa’nın Eleftheria Meydanı, 12 Aralık 2026 Cumartesi günü hem fotoğraf çekmek hem de bir fotoğraf baskısı seçmek isteyenleri buluşturacak. Kıbrıs Fotoğraf Derneği’nin Lefkoşa şubesi, Lefkoşa Belediyesiyle birlikte beşinci uluslararası fotoğraf maratonunu düzenliyor. Aynı meydanda derneğin ilk yardım amaçlı fotoğraf pazarı da kurulacak. Yarışmaya katılacaklar için kayıt 08.30’da, baskılara bakmak isteyenler için pazar 10.00’da başlıyor.</p>\n<h2>Fotoğraf maratonuna nasıl katılınır?</h2>\n<p>Derneğin etkinlik duyurusuna göre yarışma kaydı Eleftheria Meydanı’nda <strong>08.30’da</strong> açılacak, çekim <strong>10.00’da</strong> başlayacak. Yarışmaya katılım 5 avro. Hem amatörler hem de profesyoneller telefonlarıyla veya fotoğraf makineleriyle katılabiliyor. Konular başlangıçtan hemen önce açıklanacağı için sabah meydana gelirken ne çekeceğinize karar vermeniz gerekmiyor. Organizasyon, en yüksek puan için 100 avro ödül duyurdu.</p>\n<p>Teslim saati veya çekim sınırı gibi ayrıntıları öğrenmek isteyenler, derneğin Lefkoşa şubesine <a href=\"https://cpsnicosia.com.cy/en/contact\" target=\"_blank\" rel=\"noopener noreferrer\">resmî iletişim sayfasından</a> ulaşabilir.</p>\n<h2>Yardım pazarı 10.00–20.00 arasında</h2>\n<p>Yarışmacılar çekime başlarken meydandaki bir başka program da açılacak. Yardım pazarı için dernek üyeleri ve fotoğraf dostları kendi çalışmalarını gönüllü olarak bağışladı. Ziyaretçiler bu baskılardan birini satın alabilecek. Dernek, pazar gelirinin tamamının kalp hastalığı olan çocuklara ve ailelerine destek veren Ebeveynler ve Dostlar Derneğine aktarılacağını duyurdu.</p>\n<p>Pazara uğramak isteyenler için esas saat aralığı <strong>10.00–20.00</strong>. Duyurudaki 5 avro, fotoğraf maratonuna kayıt ücreti. Pazar duyurusunda baskı fiyatları yer almıyor. Belediyenin Noel programındaki 09.00–20.00 satırı ise iki etkinliği birlikte gösteriyor. Meydana sabah erkenden gidecekseniz kayıt saatini, yalnızca baskılara göz atmayı planlıyorsanız pazarın açılışını esas alın. Saatler Kıbrıs yerel saatiyle.</p>\n<p>Belediyenin aynı meydan için duyurduğu programda 11.00’de çocuk kitabı sunumu ve masal anlatımı, 11.30’da Terra Santa korosu var. Saat 17.00’de ise çocukların Noel geçidi Makariou Caddesi’nden meydana doğru ilerleyecek. Bu programı pazar ziyaretinizle birleştirebilirsiniz.</p>\n<p>Aynı meydanda kurulan <a href=\"/haber/lefkosa-handmade-noel-pazari-2026\">Handmade Noel Pazarı</a> 12–13 Aralık’ta 11.00–20.00 arasında açık. El işi tezgâhları, fotoğraf baskılarının satıldığı yardım pazarından ayrı bir etkinlik.</p>\n<p>Lefkoşa’da aynı gün için başka bir durak arıyorsanız <a href=\"/etkinlikler\">Ugavole Kıbrıs Etkinlik Takvimi</a> üzerinden şehir ve tarihe göre programı inceleyebilirsiniz.</p>\n<p><em>Kapak yapay zekâyla oluşturulmuş temsili bir illüstrasyondur.</em></p>\n<h2>Kaynaklar</h2>\n<ul>\n<li><a href=\"https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=4\" target=\"_blank\" rel=\"noopener noreferrer\">Lefkoşa Belediyesi’nin 12 Aralık programı, sayfa 4</a></li>\n<li><a href=\"https://allevents.in/event/200031209541853\" target=\"_blank\" rel=\"noopener noreferrer\">Kıbrıs Fotoğraf Derneği Lefkoşa şubesinin maraton duyurusu</a></li>\n<li><a href=\"https://allevents.in/event/200031110991232\" target=\"_blank\" rel=\"noopener noreferrer\">Kıbrıs Fotoğraf Derneği Lefkoşa şubesinin yardım pazarı duyurusu</a></li>\n<li><a href=\"https://cypruseventsmap.com/events/photography-becomes-an-act-of-love/\" target=\"_blank\" rel=\"noopener noreferrer\">Cyprus Events Map’in 6 Aralık’ta kontrol ettiği pazar kaydı</a></li>\n<li><a href=\"https://pediheart.org.cy/el/what_we_do/\" target=\"_blank\" rel=\"noopener noreferrer\">Gelirin aktarılacağı derneğin destek çalışmaları</a></li>\n</ul>",
     "cover_image": "/editorial/2026-12-07/lefkosa-fotograf-maratonu-yardim-pazari-2026.webp",
     "published_at": "2026-12-07T09:27:25+02:00"
   }),
@@ -946,7 +946,7 @@ export const EDITORIAL_ARTICLES: Article[] = [
     "published_at": "2026-12-02T09:01:57+02:00",
     "cover_image": "/editorial/2026-12-02/kibris-hafta-sonu-etkinlikleri-5-6-aralik-2026.webp",
     "original_source_url": "https://www.lakatamia.org.cy/?p=19239",
-    "content": "<p><strong>5–6 Aralık 2026 programı sona erdi.</strong> <a href=\"/etkinlikler#hafta-sonu\">Bu hafta sonunun Kıbrıs etkinliklerine göz atın.</a></p>\n<p>5–6 Aralık’ta <strong>Kıbrıs hafta sonu etkinlikleri</strong> arasında üç ayrı Noel pazarı, Girne’de oturmalı bir konser ve Lefkoşa’da Afrika müziği gecesi öne çıkıyor. Lakatamia’da cumartesi akşamı Noel ağacı aydınlatılacak. Pazar günü ise Lefkoşa’nın Eleftheria Meydanı’na Alman Noel Pazarı kuruluyor. Kuzey’de iki müzik buluşması da cumartesi akşamı. Saatler Kıbrıs yerel saatiyle.</p>\n\n<h2>Kıbrıs hafta sonu etkinlikleri | Kuzey’de cumartesi iki sahne</h2>\n<p><strong>5 Aralık Cumartesi, Girne.</strong> Serkan Nişancı, Colony Hotel’deki Misty Bar’da sahneye çıkacak. Bilet duyurusuna göre kapılar 20.30’da açılıyor ve konser oturmalı düzende. Duyurudaki saat kapı açılışına ait. Sahneye çıkış saatini öğrenmek veya masa seçeneklerine bakmak için satış sayfasındaki güncel bilgileri kontrol edin.</p>\n<p><strong>5 Aralık Cumartesi, Lefkoşa.</strong> Canlı müzik ve dans isteyenlerin durağı Cloudnine Cyprus. The Amala Hangout’un sekizinci buluşması 21.00’de başlayacak. AdaTickets programında AfroFuji başlığı altında MOZPROCLASSICBAND ve Northern Affairs Experience yer alıyor. Gecenin sunucuları Queen Yaya ve Miss Esa. Biletin üzerindeki QR kod girişte okutuluyor.</p>\n<p>İki programın saatleri birbirine yakın. Yer seçerken sahne kadar akşamın nasıl geçmesini istediğinize de bakın. Girne’de masa düzeninde bir konser, Lefkoşa’da birden fazla performansın yer aldığı bir gece var. Bilet türleri ve mekâna giriş koşulları her etkinliğin kendi duyurusunda yer alıyor.</p>\n\n<h2>Cumartesi Lakatamia’da pazar ve ağaç ışıkları</h2>\n<p>Lakatamia Noel Köyü, amfitiyatronun dışındaki <strong>Agios Georgios Parkı’nda</strong> kurulacak. Cuma günü 15.00’te açılan pazar, cumartesi ve pazar 11.00–22.00 arasında gezilebilecek. Üç gün de giriş ücretsiz. Ağacın ve park süslemelerinin ışıkları cumartesi 19.00’da yakılacak.</p>\n<p>Cumartesi 16.00–18.00 arasında pastacılık atölyesi var. Belediye bandosu ve korosu 18.30’da sahneye çıkacak. Pazar akşamı da 19.30’da Mixtape Duo çalacak.</p>\n<p>Belediyenin stant listesi alışverişi planlamayı kolaylaştırıyor. Ahşap işler, tığ işi süsler, sabun ve soya mumları aynı alanda. Alçı figür boyama gibi çocuk etkinlikleri de listede. Belediye sayfasındaki park haritası, sanat programı ve stant numaralarını birlikte açarsanız ilginizi çeken tezgâhı kalabalıkta daha kolay bulabilirsiniz.</p>\n\n<h2>Eleftheria Meydanı’nda iki günde iki ayrı pazar</h2>\n<p><strong>5 Aralık Cumartesi, 17.00.</strong> Eleftheria Meydanı’ndaki ilk buluşmayı Center for Social Innovation düzenliyor. CSI Noel Köyü’nde yerel üreticilerin el işleri, yiyecek ve içecek tezgâhları, canlı eğlence ve çocukların da katılabileceği etkinlikler var. Lakatamia’daki ağaç ışıklandırmasıyla arasında iki saat var. İkisini birden görmek isteyenlerin ulaşım süresini hesaba katması iyi olur.</p>\n<p><strong>6 Aralık Pazar, 12.00–20.00.</strong> Kıbrıs Alman Kültür Derneği’nin pazarı, Lefkoşa’nın Eleftheria Meydanı’nda. Windcraft Band ve Eleonora Roussou Duo günün müzik programında. Çocuklara yönelik el işi çalışmaları ve İngilizce, Yunanca, Almanca masal okumaları da duyuruldu. Yiyecek tezgâhları için açıklanan seçenekler arasında gulaş, sosis, vegan burger ve Noel tatlıları var.</p>\n<p>Eleftheria’daki pazar tek günlük. Lakatamia programı ise pazar akşamına kadar sürüyor. Çocuklarla plan yaparken masal okumaları için Eleftheria’ya, stant haritasından yola çıkarak dolaşmak için Lakatamia’ya bakabilirsiniz. Dışarıda zaman geçirmek istemeyenler, pazar günü 19.00’a kadar açık <a href=\"/haber/baf-mythographia-fotograf-sergisi-2026\">Baf’taki ücretsiz MYTHOgraphia sergisini</a> de değerlendirebilir.</p>\n<p><em>Kapak, hafta sonu rotalarını anlatan temsili bir illüstrasyondur.</em></p>\n<h2>Kaynaklar</h2><ul><li><a href=\"https://www.lakatamia.org.cy/?p=19239\">Lakatamia Belediyesi’nin Noel köyü programı ve stant listesi</a></li><li><a href=\"https://www.gisekibris.com/etkinlikler/serkan-nisanci-x-misty-bar-5-aralik\">Gişe Kıbrıs, Serkan Nişancı’nın Girne konseri</a></li><li><a href=\"https://kibrisetkinlikleri.com/etkinlik/the-amala-hangout-80-afrofuji-experience\">Kıbrıs Etkinlikleri ve AdaTickets, The Amala Hangout programı</a></li><li><a href=\"https://www.nicosia.org.cy/el-GR/news/events/list/2026/12/22929/\">Lefkoşa Belediyesi, Alman Noel Pazarı programı</a></li><li><a href=\"https://ink.com/articles/676319/hristoygenniatiko-horio-me-perissotera-apo-100-periptera-sti-lakatameia\">Avant Garde, 30 Kasım tarihli Lakatamia haberi</a></li><li><a href=\"https://cyprus-mail.com/2026/12/01/the-complete-guide-to-cyprus-christmas-markets\">Cyprus Mail, 1 Aralık tarihli Noel pazarları seçkisi</a></li><li><a href=\"https://csicy.com/more-event/social-christmas-village-by-csi-2026/\">Center for Social Innovation, cumartesi Noel köyü duyurusu</a></li><li><a href=\"https://www.nicosia.org.cy/el-GR/news/events/list/2026/12/22873/\">Lefkoşa Belediyesi, CSI Noel Köyü takvim kaydı</a></li></ul>",
+    "content": "<p><strong>5–6 Aralık 2026 programı sona erdi.</strong> <a href=\"/etkinlikler#hafta-sonu\">Bu hafta sonunun Kıbrıs etkinliklerine göz atın.</a></p>\n<p>5–6 Aralık’ta <strong>Kıbrıs hafta sonu etkinlikleri</strong> arasında üç ayrı Noel pazarı, Girne’de oturmalı bir konser ve Lefkoşa’da Afrika müziği gecesi öne çıkıyor. Lakatamia’da cumartesi akşamı Noel ağacı aydınlatılacak. Pazar günü ise Lefkoşa’nın Eleftheria Meydanı’na Alman Noel Pazarı kuruluyor. Kuzey’de iki müzik buluşması da cumartesi akşamı. Saatler Kıbrıs yerel saatiyle.</p>\n\n<h2>Kıbrıs hafta sonu etkinlikleri | Kuzey’de cumartesi iki sahne</h2>\n<p><strong>5 Aralık Cumartesi, Girne.</strong> Serkan Nişancı, Colony Hotel’deki Misty Bar’da sahneye çıkacak. Bilet duyurusuna göre kapılar 20.30’da açılıyor ve konser oturmalı düzende. Duyurudaki saat kapı açılışına ait. Sahneye çıkış saatini öğrenmek veya masa seçeneklerine bakmak için satış sayfasındaki güncel bilgileri kontrol edin.</p>\n<p><strong>5 Aralık Cumartesi, Lefkoşa.</strong> Canlı müzik ve dans isteyenlerin durağı Cloudnine Cyprus. The Amala Hangout’un sekizinci buluşması 21.00’de başlayacak. AdaTickets programında AfroFuji başlığı altında MOZPROCLASSICBAND ve Northern Affairs Experience yer alıyor. Gecenin sunucuları Queen Yaya ve Miss Esa. Biletin üzerindeki QR kod girişte okutuluyor.</p>\n<p>İki programın saatleri birbirine yakın. Yer seçerken sahne kadar akşamın nasıl geçmesini istediğinize de bakın. Girne’de masa düzeninde bir konser, Lefkoşa’da birden fazla performansın yer aldığı bir gece var. Bilet türleri ve mekâna giriş koşulları her etkinliğin kendi duyurusunda yer alıyor.</p>\n\n<h2>Cumartesi Lakatamia’da pazar ve ağaç ışıkları</h2>\n<p>Lakatamia Noel Köyü, amfitiyatronun dışındaki <strong>Agios Georgios Parkı’nda</strong> kurulacak. Cuma günü 15.00’te açılan pazar, cumartesi ve pazar 11.00–22.00 arasında gezilebilecek. Üç gün de giriş ücretsiz. Ağacın ve park süslemelerinin ışıkları cumartesi 19.00’da yakılacak.</p>\n<p>Cumartesi 16.00–18.00 arasında pastacılık atölyesi var. Belediye bandosu ve korosu 18.30’da sahneye çıkacak. Pazar akşamı da 19.30’da Mixtape Duo çalacak.</p>\n<p>Belediyenin stant listesi alışverişi planlamayı kolaylaştırıyor. Ahşap işler, tığ işi süsler, sabun ve soya mumları aynı alanda. Alçı figür boyama gibi çocuk etkinlikleri de listede. Belediye sayfasındaki park haritası, sanat programı ve stant numaralarını birlikte açarsanız ilginizi çeken tezgâhı kalabalıkta daha kolay bulabilirsiniz.</p>\n\n<h2>Eleftheria Meydanı’nda iki günde iki ayrı pazar</h2>\n<p><strong>5 Aralık Cumartesi, 17.00.</strong> Eleftheria Meydanı’ndaki ilk buluşmayı Center for Social Innovation düzenliyor. CSI Noel Köyü’nde yerel üreticilerin el işleri, yiyecek ve içecek tezgâhları, canlı eğlence ve çocukların da katılabileceği etkinlikler var. Lakatamia’daki ağaç ışıklandırmasıyla arasında iki saat var. İkisini birden görmek isteyenlerin ulaşım süresini hesaba katması iyi olur.</p>\n<p><strong>6 Aralık Pazar, 12.00–20.00.</strong> Kıbrıs Alman Kültür Derneği’nin pazarı, Lefkoşa’nın Eleftheria Meydanı’nda. Windcraft Band ve Eleonora Roussou Duo günün müzik programında. Çocuklara yönelik el işi çalışmaları ve İngilizce, Yunanca, Almanca masal okumaları da duyuruldu. Yiyecek tezgâhları için açıklanan seçenekler arasında gulaş, sosis, vegan burger ve Noel tatlıları var.</p>\n<p>Eleftheria’daki pazar tek günlük. Lakatamia programı ise pazar akşamına kadar sürüyor. Çocuklarla plan yaparken masal okumaları için Eleftheria’ya, stant haritasından yola çıkarak dolaşmak için Lakatamia’ya bakabilirsiniz. Dışarıda zaman geçirmek istemeyenler, pazar günü 19.00’a kadar açık <a href=\"/haber/baf-mythographia-fotograf-sergisi-2026\">Baf’taki ücretsiz MYTHOgraphia sergisini</a> de değerlendirebilir.</p>\n<p><em>Kapak, hafta sonu rotalarını anlatan temsili bir illüstrasyondur.</em></p>\n<h2>Kaynaklar</h2><ul><li><a href=\"https://www.lakatamia.org.cy/?p=19239\">Lakatamia Belediyesi’nin Noel köyü programı ve stant listesi</a></li><li><a href=\"https://www.gisekibris.com/etkinlikler/serkan-nisanci-x-misty-bar-5-aralik\">Gişe Kıbrıs, Serkan Nişancı’nın Girne konseri</a></li><li><a href=\"https://kibrisetkinlikleri.com/etkinlik/the-amala-hangout-80-afrofuji-experience\">Kıbrıs Etkinlikleri ve AdaTickets, The Amala Hangout programı</a></li><li><a href=\"https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=3\">Lefkoşa Belediyesi, Alman Noel Pazarı programı</a></li><li><a href=\"https://ink.com/articles/676319/hristoygenniatiko-horio-me-perissotera-apo-100-periptera-sti-lakatameia\">Avant Garde, 30 Kasım tarihli Lakatamia haberi</a></li><li><a href=\"https://cyprus-mail.com/2026/12/01/the-complete-guide-to-cyprus-christmas-markets\">Cyprus Mail, 1 Aralık tarihli Noel pazarları seçkisi</a></li><li><a href=\"https://csicy.com/more-event/social-christmas-village-by-csi-2026/\">Center for Social Innovation, cumartesi Noel köyü duyurusu</a></li><li><a href=\"https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=3\">Lefkoşa Belediyesi, CSI Noel Köyü takvim kaydı</a></li></ul>",
     "updated_at": "2026-12-10T14:58:38+02:00"
 }),
   editorial({
@@ -1021,8 +1021,8 @@ export const EDITORIAL_ARTICLES: Article[] = [
     "original_source_url": "https://www.uefa.com/uefaeuropaleague/match/2050196--omonia-vs-besiktas/matchinfo/",
     "published_at": "2026-11-30T08:39:38.401Z",
     "cover_image": "/editorial/2026-11-30/omonia-besiktas-maci-lefkosa-28-ocak-2027.webp",
-    "content": "<p><strong>Omonia–Beşiktaş maçı</strong>, 28 Ocak 2027 Perşembe günü Lefkoşa’daki GSP Stadyumu’nda oynanacak. UEFA Avrupa Ligi lig aşamasının son hafta karşılaşması Kıbrıs saatiyle <strong>22.00’de</strong>, Türkiye saatiyle <strong>23.00’te</strong> başlayacak. Lefkoşa’daki maç, İstanbul’un siyah-beyazlılarıyla Kıbrıs futbolunda sol geleneği ve iki toplum arasındaki bağlarıyla iz bırakmış bir kulübü buluşturuyor.</p>\n<h2>Omonia–Beşiktaş biletleri nereden alınır?</h2>\n<p><strong>11 Aralık 2026 itibarıyla:</strong> Omonia’nın bu maçı da kapsayan dört maçlık Avrupa Ligi iç saha paketinin satışı 15 Eylül’de sona erdi. Kulübün eylülde yayımladığı maç başı tarifede standart ev sahibi tribünü fiyatları bölüme göre <strong>35–67 avro</strong> arasındaydı. Bu, güncel bir satış ilanı değil; 28 Ocak için tek maçlık satışın açıldığını veya güncel fiyatı doğrulayamadık.</p>\n<p><strong>Ev sahibi tribünü:</strong> Omonia’nın <a href=\"https://www.omonoiafc.com.cy/category/ticket-news/\">resmî bilet duyurularını</a> ve <a href=\"https://omonoia.stadium-360.net/omonoia\">çevrim içi bilet sistemini</a> takip edin. Bilet sistemi OMONOIA ONE hesabıyla giriş istiyor.</p>\n<p><strong>Beşiktaş deplasman tribünü:</strong> Satış tarihi, fiyat ve kontenjan için maç özelinde resmî bir duyuru doğrulayamadık. Güncel bilgi için <a href=\"https://www.bjk.com.tr/\">Beşiktaş’ın resmî duyurularını</a> takip edin; ev sahibi paketi deplasman bileti değildir.</p>\n\n<h2>Omonia ve Beşiktaş’ın maç öncesi durumu</h2>\n<p>2 Aralık 2026 itibarıyla Avrupa Ligi’nde beş maç tamamlandı. Beşiktaş üç galibiyet, bir beraberlik ve bir mağlubiyetle <strong>10 puanda ve 7. sırada</strong>. Omonia iki galibiyet ve üç mağlubiyetle <strong>6 puanda ve 26. sırada</strong>. Siyah-beyazlıların gol dengesi 13–9, Lefkoşa ekibininki 7–11. Avrupa Ligi’nde ilk sekiz doğrudan son 16’ya çıkıyor. 9–24. sıralardaki takımlar ise play-off oynuyor.</p>\n<p>Beşiktaş son Avrupa maçında Hapoel Beer-Sheva’yı Batum’da 2–1 yendi. Junior Olaitan ve Orkun Kökçü ikinci yarıda skoru 2–0’a taşıdı. Siyah-beyazlılar ardından 30 Kasım’da Süper Lig’de Galatasaray’la 1–1 berabere kaldı. Dušan Vlahović, Barış Alper Yılmaz’ın golüne karşılık verdi. Beşiktaş, Türkiye Futbol Federasyonu’nun 2 Aralık’ta kontrol edilen tablosunda 13 maçta 26 puanla üçüncü sırada.</p>\n<p>Omonia, Avrupa Ligi’ne Celta ve Celje galibiyetleriyle başladı. Ardından üç maç kaybetti. Torino’daki son maçta Ľubomír Šatka ile öne geçse de Juventus karşılaşmayı 4–1 kazandı. Omonia, 30 Kasım’da Kıbrıs Ligi’nde Nea Salamina’yı deplasmanda 2–0 yendi. Son şampiyon, 30 Kasım sonrası Kıbrıs Futbol Federasyonu tablosunda 11 maçta 22 puanla üçüncü sıradaydı. Omonia’nın 3 Aralık’ta GSP’de Pafos’la oynadığı lig maçının sonucu ve özeti <a href=\"/haber/omonia-pafos-maci-3-aralik-2026\">Ugavole’nin maç rehberinde</a> yer alıyor.</p>\n\n<h2>Omonia’nın sol kimliği 1948’e uzanıyor</h2>\n<p>Omonia, 1948’de APOEL’de yaşanan siyasi ayrışmanın ardından Lefkoşa’da kuruldu. Yunanistan’daki iç savaş sırasında APOEL yönetiminin Atina’ya gönderdiği siyasi içerikli telgrafa karşı çıkan bazı sporcular kulüpten ayrıldı. Onların da yer aldığı bir grup, haziranda yeni kulübü oluşturdu. Omonia, o dönemde Kıbrıs’ta kurulan sol eğilimli spor kulüplerinden biriydi. Zamanla işçi hareketi ve Kıbrıs’ın sol siyasi geleneğiyle anılır oldu. Kulübün resmî kupalar listesinde 2025–26 sezonu dahil 22 Kıbrıs Ligi şampiyonluğu bulunuyor.</p>\n\n<h2>Kıbrıslı Türklerle tribünden sahaya kurulan bağ</h2>\n<p>Geçişlerin yeniden açıldığı 2003’te Cyprus Mail, derbiye bilet almak için Lefkoşa’nın güneyine geçen Kıbrıslı Türk Omonia taraftarlarıyla konuştu. Bir yıl sonra Omonia’nın eski futbolcuları, 1950’ler ve 1960’larda forma giymiş Kıbrıslı Türk oyunculardan oluşan bir takımla yardım maçı oynadı. İki toplumdan eski oyuncular, buluşmayı yakınlaşma girişimi olarak duyurmuştu.</p>\n<p>Bu bağın sahadaki örneklerinden biri <strong>Tahsin Özler</strong>. Omonia altyapısında yetişen 17 yaşındaki Kıbrıslı Türk futbolcu, Ocak 2024’te Digenis Ypsonas’a karşı Kıbrıs Kupası’nda A takım formasını giydi. Cyprus Mail’in maçın ertesi günü yayımladığı habere göre Özler, 1956–57 sezonunda oynayan İbrahim Aziz’den bu yana Omonia A takımına çıkan ilk Kıbrıslı Türk futbolcuydu.</p>\n<p>Omonia’nın o dönemki taraftar grubu Gate 9, 2014’te Ayia Napa maçında Beşiktaş’ın Çarşı grubuna destek veren Türkçe bir pankart açtı. 2018’de Omonia’nın futbol şubesinin şirketleşmesine karşı çıkan Gate 9 çevresindeki taraftarlar ayrı bir kulüp olan <strong>Omonia 29M</strong>’yi kurdu. Beşiktaş’ın 28 Ocak’taki rakibi, Avrupa Ligi’nde mücadele eden Omonia Lefkoşa.</p>\n\n<h2>KKTC bayrağı tribünde ne zaman açıldı?</h2>\n<p>Olay <strong>25 Nisan 2007’de</strong>, yine GSP’de oynanan APOEL–Omonia Kıbrıs Kupası yarı final rövanşında yaşandı. Omonia maçı 2–1 kazandı. Dönemin beIN Sports arşivine göre APOEL tribününden gelen “Türkler” tezahüratına karşılık Omonia tribünündeki bir grup iki <strong>KKTC bayrağı</strong> açtı. Cyprus Mail de o derbideki bayrak olayını kayda geçirdi.</p>\n<p>Karşılaşmanın ardından Omonia yönetimi, tribündeki hakaret içerikli pankart ve sloganları kınadı. Gate 9’un Limasol kolu, bayrak eylemine katılmadığını açıkladı. Aynı açıklamada Kıbrıslı Türklerle spor yoluyla kurdukları ilişkileri ve tribündeki birlikteliği anlattı. Dönemin kaynakları, bayrağı açanları Omonia tribünündeki bir grup olarak aktarıyor.</p>\n\n<h2>Beşiktaş’ın geçmişi ve Lefkoşa’ya giden yol</h2>\n<p>Beşiktaş’ın kökleri 1903’te İstanbul’da kurulan jimnastik kulübüne dayanıyor. Futbol, sonraki yıllarda kulübün başlıca branşlarından biri oldu. UEFA’nın kulüp tarihçesine göre Beşiktaş 1989–90, 1990–91 ve 1991–92 sezonlarında üst üste üç lig şampiyonluğu kazandı. Siyah-beyazlılar 2017–18 Şampiyonlar Ligi’nde grubunu yenilgisiz lider bitirerek son 16’ya kaldı.</p>\n<p>10 Aralık’ta Omonia GSP’de Celtic’e 3–2, Beşiktaş deplasmanda Bayer Leverkusen’e 4–0 yenildi. Lefkoşa buluşmasından önce iki takımın da birer Avrupa Ligi maçı kaldı. 21 Ocak’ta Omonia Rennes deplasmanına çıkarken Beşiktaş İstanbul’da Union Saint-Gilloise ile oynayacak.</p>\n<p>Karşılaşma <a href=\"/etkinlikler#omonia-besiktas-avrupa-ligi-2027\">Ugavole etkinlik takviminde</a> de yer alıyor.</p>\n<p><em>Kapak temsili bir futbol illüstrasyonudur.</em></p>\n\n<h2>Kaynaklar</h2>\n<ul>\n<li><a href=\"https://www.uefa.com/uefaeuropaleague/match/2050196--omonia-vs-besiktas/matchinfo/\">UEFA maç merkezi, tarih ve stat</a> · <a href=\"https://www.uefa.com/uefaeuropaleague/match/2050196/\">UEFA maç sayfası ve puan tablosu</a> · <a href=\"https://www.uefa.com/uefaeuropaleague/news/02a8-2177782493b9-69ba3288701d-1000--2026-27-uefa-europa-league-league-phase-fixtures-and-results-by-team/\">UEFA fikstürü ve sonuçlar</a></li>\n<li><a href=\"https://bjk.com.tr/tr/fikstur/4/1/718/682\">Beşiktaş Avrupa Ligi fikstürü</a> · <a href=\"https://www.bjk.com.tr/tr/mobil/mac_merkezi_canli/25524\">Beşiktaş–Galatasaray derbi kaydı</a> · <a href=\"https://www.bjk.com.tr/tr/mobil/mac_merkezi_canli/27167\">Beşiktaş’ın Hapoel Beer-Sheva maç kaydı</a> · <a href=\"https://www.tff.org/?pageID=198\">TFF Süper Lig puan tablosu</a></li>\n<li><a href=\"https://www.cfa.com.cy/En/competitions/68124755\">Kıbrıs Futbol Federasyonu, lig tablosu ve sonuçları</a> · <a href=\"https://www.omonoiafc.com.cy/match-report-12/\">Omonia’nın Juventus maç raporu</a> · <a href=\"https://www.omonoiafc.com.cy/%CF%84%CE%B9%CF%84%CE%BB%CE%BF%CE%B9/\">Omonia’nın şampiyonluk listesi</a></li>\n<li><a href=\"https://www.omonoiafc.com.cy/history/\">Omonia’nın kulüp tarihi</a> · <a href=\"https://www.uefa.com/uefaeuropaleague/news/0237-0e9667c65983-542edd0e047c-1000--ten-claims-to-fame-apoel/\">UEFA, 1948’de APOEL’den ayrılış</a> · <a href=\"https://cyprus-mail.com/2022/05/29/fragmentation-of-the-peoples-team/\">Cyprus Mail, Omonia’nın sol geleneği</a></li>\n<li><a href=\"https://archive.cyprus-mail.com/2003/04/30/tickets-for-the-big-game/\">Cyprus Mail, 2003’te Kıbrıslı Türk Omonia taraftarları</a> · <a href=\"https://archive.cyprus-mail.com/2004/11/04/match-organisers-give-into-critics/\">Cyprus Mail, 2004 yardım maçı</a> · <a href=\"https://cyprus-mail.com/2024/01/19/turkish-cypriot-footballer-makes-history-with-omonia-debut\">Cyprus Mail, Tahsin Özler’in ilk A takım maçı</a></li>\n<li><a href=\"https://www.yeniduzen.com/omoniadan-turkce-pankart-43903h.htm\">Yenidüzen, 2014 Türkçe pankartı</a> · <a href=\"https://cyprus-mail.com/2023/06/04/omonia-29m-the-fan-owned-cyprus-club-making-history/\">Cyprus Mail, Omonia 29M’nin kuruluşu</a></li>\n<li><a href=\"https://beinsports.com.tr/haber/rum-taraftarlar-kktc-bayragi-acti\">beIN Sports arşivi, 2007 KKTC bayrağı haberi</a> · <a href=\"https://archive.cyprus-mail.com/2007/05/13/tales-from-the-coffeeshop-158/\">Cyprus Mail, 2007 derbisi</a> · <a href=\"https://www.contra.gr/podosfairo/katadikazoun-omonoia-apoel/\">Contra, 2007 kulüp ve taraftar açıklamaları</a> · <a href=\"https://www.alphanews.live/sports/nterbi-aionion-sto-kypello-oi-arithmoi-lene-apoel/\">AlphaNews, derbinin tarihi ve skoru</a></li>\n<li><a href=\"https://bjk.com.tr/tr/cms/tarihce/2/81/\">Beşiktaş’ın futbol şeref tablosu</a> · <a href=\"https://www.uefa.com/uefachampionsleague/news/025a-0eaae383a37b-27097f5c9891-1000--besiktas-back-to-winning-ways/\">UEFA, Beşiktaş’ın kuruluşu ve lig tarihçesi</a> · <a href=\"https://www.uefa.com/uefachampionsleague/news/0240-0e9819def05d-4b68f54e8a8a-1000--champions-league-group-stage-at-a-glance/\">UEFA, 2017–18 Şampiyonlar Ligi grup kaydı</a></li>\n<li><a href=\"https://www.omonoiafc.com.cy/%CE%B4%CE%B9%CE%B1%CE%B8%CE%B5%CF%83%CE%B7-%CF%80%CE%B1%CE%BA%CE%B5%CF%84%CE%BF%CF%85-%CE%B5%CE%B9%CF%83%CE%B9%CF%84%CE%B7%CF%81%CE%B9%CF%89%CE%BD-%CE%B3%CE%B9%CE%B1-%CF%84%CE%BF%CF%85/\">Omonia iç saha bilet paketi ve yerel maç saatleri</a></li>\n</ul>",
-    "updated_at": "2026-12-11T20:39:57+02:00"
+    "content": "<p><strong>Omonia–Beşiktaş maçı</strong>, 28 Ocak 2027 Perşembe günü Lefkoşa’daki GSP Stadyumu’nda oynanacak. UEFA Avrupa Ligi lig aşamasının son hafta karşılaşması Kıbrıs saatiyle <strong>22.00’de</strong>, Türkiye saatiyle <strong>23.00’te</strong> başlayacak. Lefkoşa’daki maç, İstanbul’un siyah-beyazlılarıyla Kıbrıs futbolunda sol geleneği ve iki toplum arasındaki bağlarıyla iz bırakmış bir kulübü buluşturuyor.</p>\n<h2>Omonia–Beşiktaş biletleri nereden alınır?</h2>\n<p><strong>11 Aralık 2026 tarihli bilet kontrolü ·</strong> Omonia’nın bu maçı da kapsayan dört maçlık Avrupa Ligi iç saha paketinin satışı 15 Eylül’de sona erdi. Kulübün eylülde yayımladığı maç başı tarifede standart ev sahibi tribünü fiyatları bölüme göre <strong>35–67 avro</strong> arasındaydı. Bu tutarlar eylül tarifesine ait. 28 Ocak için tek maçlık bilet fiyatını bu tarifeden çıkarmak mümkün değil.</p>\n<p><strong>Ev sahibi tribünü:</strong> Omonia’nın <a href=\"https://www.omonoiafc.com.cy/category/ticket-news/\">resmî bilet duyurularını</a> ve <a href=\"https://omonoia.stadium-360.net/omonoia\">çevrim içi bilet sistemini</a> takip edin. Bilet sistemi OMONOIA ONE hesabıyla giriş istiyor.</p>\n<p><strong>Beşiktaş deplasman tribünü:</strong> Satış tarihi, fiyat ve kontenjan için <a href=\"https://www.bjk.com.tr/\">Beşiktaş’ın resmî duyurularını</a> takip edin. Omonia’nın iç saha paketi deplasman tribününü kapsamıyor.</p>\n\n<h2>İki takım Lefkoşa’ya hangi yoldan geliyor?</h2>\n<p>Omonia ve Beşiktaş’ın ortak rakibi Celtic, iki takımı da 3–2 yendi. Beşiktaş 5 Kasım’da deplasmanda, Omonia ise <a href=\"/haber/omonia-celtic-maci-10-aralik-2026\">10 Aralık’ta kendi sahasında</a> aynı skorla puan kaybetti. Lefkoşa’daki son hafta maçından önce iki ekip de 21 Ocak’ta sahaya çıkacak. Omonia Rennes’e konuk olacak, Beşiktaş İstanbul’da Union Saint-Gilloise’ı ağırlayacak.</p>\n<p>UEFA’nın ilk altı maç sonuçlarına göre Beşiktaş üç galibiyet ve bir beraberlikle <strong>10 puan</strong> topladı. Siyah-beyazlılar 26 Kasım’da Hapoel Beer-Sheva’yı 2–1 yendikten sonra 10 Aralık’ta Leverkusen’e 4–0 kaybetti.</p>\n<p>Omonia’nın <strong>6 puanı</strong> ilk iki haftadan geldi. Lefkoşa’da Celta’yı, deplasmanda Celje’yi mağlup etti. Sonraki dört maçta Benfica, N.E.C., Juventus ve Celtic’e yenildi. Omonia önceki sezonun Kıbrıs şampiyonu olarak Avrupa’ya çıktı.</p>\n<p>İlk sekiz takım doğrudan son 16 turuna, 9–24. sıralar arasındaki takımlar play-off’a gidiyor. 21 Ocak sonuçlarıyla tablo değişebileceği için Lefkoşa maçı öncesinde <a href=\"https://www.uefa.com/uefaeuropaleague/standings/\">UEFA’nın güncel sıralamasını</a> kontrol edebilirsin.</p>\n<h2>Omonia’nın sol kimliği 1948’e uzanıyor</h2>\n<p>Omonia, 1948’de APOEL’de yaşanan siyasi ayrışmanın ardından Lefkoşa’da kuruldu. Yunanistan’daki iç savaş sırasında APOEL yönetiminin Atina’ya gönderdiği siyasi içerikli telgrafa karşı çıkan bazı sporcular kulüpten ayrıldı. Onların da yer aldığı bir grup, haziranda yeni kulübü oluşturdu. Omonia, o dönemde Kıbrıs’ta kurulan sol eğilimli spor kulüplerinden biriydi. Zamanla işçi hareketi ve Kıbrıs’ın sol siyasi geleneğiyle anılır oldu. Kulübün resmî kupalar listesinde 2025–26 sezonu dahil 22 Kıbrıs Ligi şampiyonluğu bulunuyor.</p>\n\n<h2>Kıbrıslı Türklerle tribünden sahaya kurulan bağ</h2>\n<p>Geçişlerin yeniden açıldığı 2003’te Cyprus Mail, derbiye bilet almak için Lefkoşa’nın güneyine geçen Kıbrıslı Türk Omonia taraftarlarıyla konuştu. Bir yıl sonra Omonia’nın eski futbolcuları, 1950’ler ve 1960’larda forma giymiş Kıbrıslı Türk oyunculardan oluşan bir takımla yardım maçı oynadı. İki toplumdan eski oyuncular, buluşmayı yakınlaşma girişimi olarak duyurmuştu.</p>\n<p>Bu bağın sahadaki örneklerinden biri <strong>Tahsin Özler</strong>. Omonia altyapısında yetişen 17 yaşındaki Kıbrıslı Türk futbolcu, Ocak 2024’te Digenis Ypsonas’a karşı Kıbrıs Kupası’nda A takım formasını giydi. Cyprus Mail’in maçın ertesi günü yayımladığı habere göre Özler, 1956–57 sezonunda oynayan İbrahim Aziz’den bu yana Omonia A takımına çıkan ilk Kıbrıslı Türk futbolcuydu.</p>\n<p>Omonia’nın o dönemki taraftar grubu Gate 9, 2014’te Ayia Napa maçında Beşiktaş’ın Çarşı grubuna destek veren Türkçe bir pankart açtı. 2018’de Omonia’nın futbol şubesinin şirketleşmesine karşı çıkan Gate 9 çevresindeki taraftarlar ayrı bir kulüp olan <strong>Omonia 29M</strong>’yi kurdu. Beşiktaş’ın 28 Ocak’taki rakibi, Avrupa Ligi’nde mücadele eden Omonia Lefkoşa.</p>\n\n<h2>KKTC bayrağı tribünde ne zaman açıldı?</h2>\n<p>Olay <strong>25 Nisan 2007’de</strong>, yine GSP’de oynanan APOEL–Omonia Kıbrıs Kupası yarı final rövanşında yaşandı. Omonia maçı 2–1 kazandı. Dönemin beIN Sports arşivine göre APOEL tribününden gelen “Türkler” tezahüratına karşılık Omonia tribünündeki bir grup iki <strong>KKTC bayrağı</strong> açtı. Cyprus Mail de o derbideki bayrak olayını kayda geçirdi.</p>\n<p>Karşılaşmanın ardından Omonia yönetimi, tribündeki hakaret içerikli pankart ve sloganları kınadı. Gate 9’un Limasol kolu, bayrak eylemine katılmadığını açıkladı. Aynı açıklamada Kıbrıslı Türklerle spor yoluyla kurdukları ilişkileri ve tribündeki birlikteliği anlattı. Dönemin kaynakları, bayrağı açanları Omonia tribünündeki bir grup olarak aktarıyor.</p>\n\n<h2>Beşiktaş’ın geçmişi ve Lefkoşa’ya giden yol</h2>\n<p>Beşiktaş’ın kökleri 1903’te İstanbul’da kurulan jimnastik kulübüne dayanıyor. Futbol, sonraki yıllarda kulübün başlıca branşlarından biri oldu. UEFA’nın kulüp tarihçesine göre Beşiktaş 1989–90, 1990–91 ve 1991–92 sezonlarında üst üste üç lig şampiyonluğu kazandı. Siyah-beyazlılar 2017–18 Şampiyonlar Ligi’nde grubunu yenilgisiz lider bitirerek son 16’ya kaldı.</p>\n\n<p>Karşılaşma <a href=\"/etkinlikler#omonia-besiktas-avrupa-ligi-2027\">Ugavole etkinlik takviminde</a> de yer alıyor.</p>\n<p><em>Kapak temsili bir futbol illüstrasyonudur.</em></p>\n\n<h2>Kaynaklar</h2>\n<ul>\n<li><a href=\"https://www.uefa.com/uefaeuropaleague/match/2050196--omonia-vs-besiktas/matchinfo/\">UEFA maç merkezi, tarih ve stat</a> · <a href=\"https://www.uefa.com/uefaeuropaleague/match/2050196/\">UEFA maç sayfası ve puan tablosu</a> · <a href=\"https://www.uefa.com/uefaeuropaleague/news/02a8-2177782493b9-69ba3288701d-1000--2026-27-uefa-europa-league-league-phase-fixtures-and-results-by-team/\">UEFA fikstürü ve sonuçlar</a></li>\n<li><a href=\"https://bjk.com.tr/tr/fikstur/4/1/718/682\">Beşiktaş Avrupa Ligi fikstürü</a> · <a href=\"https://www.bjk.com.tr/tr/mobil/mac_merkezi_canli/27167\">Beşiktaş’ın Hapoel Beer-Sheva maç kaydı</a></li>\n<li><a href=\"https://www.cfa.com.cy/En/competitions/68124755\">Kıbrıs Futbol Federasyonu, lig tablosu ve sonuçları</a> · <a href=\"https://www.omonoiafc.com.cy/match-report-12/\">Omonia’nın Juventus maç raporu</a> · <a href=\"https://www.omonoiafc.com.cy/%CF%84%CE%B9%CF%84%CE%BB%CE%BF%CE%B9/\">Omonia’nın şampiyonluk listesi</a></li>\n<li><a href=\"https://www.omonoiafc.com.cy/history/\">Omonia’nın kulüp tarihi</a> · <a href=\"https://www.uefa.com/uefaeuropaleague/news/0237-0e9667c65983-542edd0e047c-1000--ten-claims-to-fame-apoel/\">UEFA, 1948’de APOEL’den ayrılış</a> · <a href=\"https://cyprus-mail.com/2022/05/29/fragmentation-of-the-peoples-team/\">Cyprus Mail, Omonia’nın sol geleneği</a></li>\n<li><a href=\"https://archive.cyprus-mail.com/2003/04/30/tickets-for-the-big-game/\">Cyprus Mail, 2003’te Kıbrıslı Türk Omonia taraftarları</a> · <a href=\"https://archive.cyprus-mail.com/2004/11/04/match-organisers-give-into-critics/\">Cyprus Mail, 2004 yardım maçı</a> · <a href=\"https://cyprus-mail.com/2024/01/19/turkish-cypriot-footballer-makes-history-with-omonia-debut\">Cyprus Mail, Tahsin Özler’in ilk A takım maçı</a></li>\n<li><a href=\"https://www.yeniduzen.com/omoniadan-turkce-pankart-43903h.htm\">Yenidüzen, 2014 Türkçe pankartı</a> · <a href=\"https://cyprus-mail.com/2023/06/04/omonia-29m-the-fan-owned-cyprus-club-making-history/\">Cyprus Mail, Omonia 29M’nin kuruluşu</a></li>\n<li><a href=\"https://beinsports.com.tr/haber/rum-taraftarlar-kktc-bayragi-acti\">beIN Sports arşivi, 2007 KKTC bayrağı haberi</a> · <a href=\"https://archive.cyprus-mail.com/2007/05/13/tales-from-the-coffeeshop-158/\">Cyprus Mail, 2007 derbisi</a> · <a href=\"https://www.contra.gr/podosfairo/katadikazoun-omonoia-apoel/\">Contra, 2007 kulüp ve taraftar açıklamaları</a> · <a href=\"https://www.alphanews.live/sports/nterbi-aionion-sto-kypello-oi-arithmoi-lene-apoel/\">AlphaNews, derbinin tarihi ve skoru</a></li>\n<li><a href=\"https://bjk.com.tr/tr/cms/tarihce/2/81/\">Beşiktaş’ın futbol şeref tablosu</a> · <a href=\"https://www.uefa.com/uefachampionsleague/news/025a-0eaae383a37b-27097f5c9891-1000--besiktas-back-to-winning-ways/\">UEFA, Beşiktaş’ın kuruluşu ve lig tarihçesi</a> · <a href=\"https://www.uefa.com/uefachampionsleague/news/0240-0e9819def05d-4b68f54e8a8a-1000--champions-league-group-stage-at-a-glance/\">UEFA, 2017–18 Şampiyonlar Ligi grup kaydı</a></li>\n<li><a href=\"https://www.omonoiafc.com.cy/%CE%B4%CE%B9%CE%B1%CE%B8%CE%B5%CF%83%CE%B7-%CF%80%CE%B1%CE%BA%CE%B5%CF%84%CE%BF%CF%85-%CE%B5%CE%B9%CF%83%CE%B9%CF%84%CE%B7%CF%81%CE%B9%CF%89%CE%BD-%CE%B3%CE%B9%CE%B1-%CF%84%CE%BF%CF%85/\">Omonia iç saha bilet paketi ve yerel maç saatleri</a></li>\n</ul>",
+    "updated_at": "2026-12-19T17:56:15+02:00"
   }),
   editorial({
     "slug": "kktc-6-aralik-2026-secimleri-sandik-saatleri",
@@ -1342,14 +1342,14 @@ export const EDITORIAL_ARTICLES: Article[] = [
 }),
   editorial({
     "slug": "lefkosa-handmade-noel-pazari-2026",
-    "title": "Lefkoşa’da El Emeğiyle Noel: Eleftheria Meydanı’nın Pazar Takvimi",
-    "excerpt": "Lefkoşa Noel pazarı, Handmade in Cyprus ile Eleftheria Meydanı’na dönüyor. 28 Kasım–27 Aralık arasındaki açık günler ve çocuk etkinlikleri.",
+    "title": "Lefkoşa Noel Pazarı hangi gün açık? İki adresin saatleri",
+    "excerpt": "Lefkoşa Noel Pazarı için Eleftheria Meydanı ile İplik Pazarı Sokağı’nın açılış saatlerini, 27 Aralık’a kadarki günleri ve çocuk programını karşılaştır.",
     "category": "Yaşam",
     "published_at": "2026-11-21T11:56:14+02:00",
     "cover_image": "/editorial/2026-11-21/lefkosa-handmade-noel-pazari-2026.webp",
-    "original_source_url": "https://www.nicosia.org.cy/el-GR/news/events/list/2026/12/22884-(6)/",
-    "content": "<p>Hediye seçerken ürünün arkasındaki insanla tanışmayı sevenler için Lefkoşa’da yeni bir takvim açılıyor. <strong>Handmade in Cyprus</strong>, Noel pazarını ikinci kez Eleftheria Meydanı’na taşıyor. Lefkoşa Belediyesi iş birliğindeki organizasyon, 28 Kasım–27 Aralık 2026 arasında belirli günlerde ziyaretçileri ağırlayacak. Şehir merkezindeki bu buluşmanın odağında yerel tasarımcılar, sanatçılar ve küçük üreticiler var.</p>\n<p><strong>19–20 Aralık hafta sonu</strong> Eleftheria Meydanı’nda cumartesi ve pazar alışveriş saatleri 11.00–20.00. 21–23 Aralık’ta ise tezgâhlar akşamüstü 17.00’de açılacak. Saatler Kıbrıs yerel saatiyle.</p>\n<h2>Lefkoşa Noel pazarında değişen tezgâhlar</h2>\n<p>Cyprus Mail’in 20 Kasım tarihli haberine göre sezon boyunca 200’ün üzerinde el işi üreticisinin katılması planlanıyor. Açık olunan her gün 45’ten fazla katılımcı yer alacak; üreticiler dönüşümlü olarak tezgâh açacak. Dolayısıyla toplam katılımcı sayısı, aynı anda meydanda bulunacak tezgâh sayısını ifade etmiyor.</p>\n<p>Bu dönüşümlü düzen, aralık ayında yeniden uğrayanlara farklı çalışmalarla karşılaşma olanağı sunuyor. Bir hediyeyi seçerken nasıl üretildiğini, hangi malzemelerin kullanıldığını veya bakımının nasıl yapılacağını doğrudan sorabilmek, böyle bir pazarın keyifli tarafı. Listeye yalnız alınacakları değil, merak edilen atölyeleri de eklemek ziyaretin temposunu değiştirebilir.</p>\n<h2>Çocuklara yaratıcı mola</h2>\n<p>Duyurulan programda çocuklar için ücretsiz sanat ve el işi etkinlikleri bulunuyor. Belediye de pazara eşlik edecek eğlence programını hazırlıyor. Yiyecek, içecek ve tatlı seçenekleriyle birlikte düşünüldüğünde, meydana uğramak alışveriş kadar ailece vakit geçirmek için de bir seçenek.</p>\n<p>Çocuk etkinliklerinin ücretsiz olması, pazardaki her ürün veya hizmetin ücretsiz olduğu anlamına gelmiyor. Ailelerin belirli bir atölyeyi hedeflemesi halinde güncel saatini organizatörden öğrenmesi iyi olur. Genel pazar saatleri bütün etkinliklerin kesintisiz sürdüğünü göstermiyor.</p>\n<h2>Hangi gün, hangi saatte?</h2>\n<p>Belediyenin yayımladığı ayrıntılı programa göre pazarın açık olduğu günler şöyle:</p>\n<ul><li>28–29 Kasım: 11.00–20.00.</li><li>12–13 ve 19–20 Aralık: 11.00–20.00.</li><li>21–23 Aralık: 17.00–21.00.</li><li>24 ve 27 Aralık: 11.00–20.00.</li></ul>\n<p>Bu nedenle 28 Kasım ile 27 Aralık arasındaki her gün pazar kurulacağını varsaymamak gerekiyor. Özellikle akşam ziyareti düşünenler, 21–23 Aralık için açıklanan daha geç başlangıç saatini not edebilir. Ziyaret planı yapılırken belediyenin güncel programını yeniden kontrol etmek, son dakika değişikliklerini kaçırmamayı sağlar.</p>\n<p>Noel dönemini şehir dışına uzanan bir geziyle birleştirmek isteyenler, adanın farklı noktalarındaki <a href=\"/haber/kibris-noel-koyleri-2026-takvimi\">2026 Noel köyleri takvimine</a> de bakabilir. Eleftheria’daki el işi pazarı, kendi gün ve saatleri olan ayrı bir şehir etkinliği. İki programı karşılaştırırken aynı tarihlerde açık olduklarını varsaymadan rota oluşturmak en kullanışlı yaklaşım.</p>\n<p><em>Kapak, yapay zekâyla üretilmiş temsili bir illüstrasyondur; meydanın veya pazarın gerçek fotoğrafı değildir.</em></p><h2>Kaynaklar</h2><ul><li><a href=\"https://www.nicosia.org.cy/CMSPages/GetFile.aspx?guid=27473518-6c85-407d-8be9-837c269c7b04#page=4\" target=\"_blank\" rel=\"noopener noreferrer\">Lefkoşa Belediyesi: 12 Aralık şehir programı, sayfa 4</a></li><li><a href=\"https://www.nicosia.org.cy/el-GR/news/events/list/2026/12/22884-(6)/\" target=\"_blank\" rel=\"noopener noreferrer\">Lefkoşa Belediyesi: resmî gün ve saatler</a></li><li><a href=\"https://cyprus-mail.com/2026/11/20/a-european-style-christmas-market-in-heart-of-nicosia\" target=\"_blank\" rel=\"noopener noreferrer\">Cyprus Mail, 20 Kasım 2026: pazar duyurusu</a></li></ul>",
-    "updated_at": "2026-12-15T09:05:42+02:00",
+    "original_source_url": "https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=8",
+    "content": "<p>Lefkoşa Noel Pazarı’nı ararken karşına iki adres çıkıyorsa önce saate bak. 19 ve 20 Aralık’ta <strong>İplik Pazarı Sokağı’ndaki</strong> yeni yıl pazarı saat 10.00’da, <strong>Eleftheria Meydanı’ndaki</strong> Handmade in Cyprus ise 11.00’de açılıyor.</p>\n<h2>Eleftheria Meydanı’nda tezgâhlar ne zaman açık?</h2>\n<p>Belediye programının sekizinci sayfasında iki ayrı takvim yan yana duruyor. Davila Hendeği’ndeki eğlence alanının saatleriyle meydandaki el işi pazarının saatleri farklı. Handmade in Cyprus için bakacağın başlık “Χριστουγεννιάτικη Αγορά Πλατείας Ελευθερίας”. Kıbrıs saatiyle program şöyle.</p>\n<ul><li><strong>19–20 Aralık, cumartesi ve pazar</strong> · 11.00–20.00</li><li><strong>21–23 Aralık, pazartesiden çarşambaya</strong> · 17.00–21.00</li><li><strong>24 Aralık Perşembe</strong> · 11.00–20.00</li><li><strong>27 Aralık Pazar</strong> · 11.00–20.00</li></ul>\n<p>Öğle arasında uğramayı düşünüyorsan 21, 22 ve 23 Aralık’ı ele. İş çıkışında ancak 20.00’den sonra meydana varabiliyorsan da tam tersine bu üç akşamı seç. 25 ve 26 Aralık için listede el işi pazarı görünmüyor. Önceki iki hafta sonu 28–29 Kasım ve 12–13 Aralık’tı.</p>\n<h2>Aynı tezgâhı ertesi gün bulabilir misin?</h2>\n<p>Bir seramiği beğenip sonra dönmeyi düşünüyorsan yapan kişinin adını al. Cyprus Mail’in aktardığı plana göre sezon boyunca 200’ü aşkın üretici katılıyor. Bir günde 45’ten fazla üretici yer alıyor ve ertesi gün tezgâhlar el değiştirebiliyor.</p>\n<h2>Çocuklarla gitmek için hangi saati seçmeli?</h2>\n<p>Organizatör çocuklara ücretsiz sanat ve el işi etkinlikleri duyurdu. Belirli bir etkinliğe yetişmek isteyenler için belediye kitapçığında iki örnek var. 20 Aralık Pazar 15.30’da meydanda dans gösterisi başlıyor. 27 Aralık Pazar ise 11.00–12.00 arasında etkileşimli masal anlatımı var. O gün pazar açılır açılmaz gidersen hikâyenin başını da yakalayabilirsin.</p>\n<h2>Surlariçi’ndeki pazarın farkı ne?</h2>\n<p>Lefkoşa Gençlik Derneği’nin <a href=\"/haber/lefkosa-iplik-pazari-yeni-yil-2026\">İplik Pazarı Sokağı’ndaki programı</a> iki günlük. 20 Aralık’tan sonra Eleftheria’daki saatleri bu sokağa uyarlama. Şehir dışında bir gün geçirmek istersen <a href=\"/haber/kibris-noel-koyleri-2026-takvimi\">Noel köylerinin ayrı takviminden</a> açık günleri karşılaştırabilirsin.</p>\n<p><em>Kapak, yapay zekâyla hazırlanan temsili bir çizimdir.</em></p>\n<h2>Kaynaklar</h2>\n<ul><li><a href=\"https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=8\">Lefkoşa Belediyesi, 2026 programı, 6–8. sayfalar</a></li><li><a href=\"https://www.nicosia.org.cy/el/christmas-2026\">Belediyenin Noel etkinlikleri sayfası</a></li><li><a href=\"https://lefkosagenclik.org/etkinlikler/71\">Lefkoşa Gençlik Derneği, yer ve tarih duyurusu</a></li><li><a href=\"https://cyprus-mail.com/2026/11/20/a-european-style-christmas-market-in-heart-of-nicosia\">Cyprus Mail, üreticiler ve çocuk etkinlikleri, 20 Kasım 2026</a></li></ul>",
+    "updated_at": "2026-12-19T17:56:15+02:00",
     "seo_title": "Lefkoşa Noel Pazarı 2026: Günler ve Saatler",
     "cover_alt": "Lefkoşa Noel pazarını temsilen, seramik ve sepetlerle dolu el işi tezgâhlarının illüstrasyonu"
 }),
@@ -4347,7 +4347,9 @@ export const EDITORIAL_ARTICLES: Article[] = [
 
 <p>Görev aynı zamanda yıldız ışığını bastırarak ötegezegenleri doğrudan görüntülemeyi hedefleyen koronagraf teknolojisini de sınayacak. İşlenen Roman verilerinin bilim insanları ve kamuoyu için açık biçimde paylaşılması planlanıyor.</p>
 
-<p><strong>Kaynak notu:</strong> Bilgiler NASA'nın 28 Ağustos 2026 tarihli görev güncellemesine dayanıyor. Kapak görseli NASA'ya aittir.</p>
+<p>Fırlatma hazırlığının ardından gelen aşama için <a href="/haber/roman-ilk-koronagraf-isigi-ve-hassas-yonelim">Roman’ın koronagrafla elde ettiği ilk ışık hakkındaki haberimizi</a> okuyabilirsiniz.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://science.nasa.gov/blogs/roman/2026/08/28/nasas-roman-space-telescope-go-for-launch/">NASA, Roman görevinde fırlatma öncesi son kontrol, 28 Ağustos 2026</a>. Kapak görseli NASA'ya aittir.</p>
     `,
   }),
   editorial({
@@ -4371,7 +4373,9 @@ export const EDITORIAL_ARTICLES: Article[] = [
 
 <p>Google, değişikliğin Avrupa Komisyonu ile yapılan görüşmelerin ardından hazırlandığını belirtiyor. Yayıncılar açısından en güvenli yaklaşım ise üçüncü taraf içeriğin kim tarafından üretildiğini, neden aynı alan adında bulunduğunu ve kullanıcıya gerçek bir editoryal değer sunup sunmadığını açık tutmak.</p>
 
-<p><strong>Kaynak notu:</strong> Haber, Google Search Quality ekibinin 28 Ağustos 2026 tarihli resmî duyurusundan özgün biçimde hazırlanmıştır. Kapak görseli temsilidir.</p>
+<p>İçeriğin üreticisini, kaynağını ve amacını ayırt etmek için <a href="/haber/dijital-cagda-bilgiye-erisim-ve-bilgi-butunlugu">dijital bilgiye erişim ve bilgi bütünlüğü dosyamıza</a> da bakabilirsiniz.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://developers.google.com/search/blog/2026/08/update-site-reputation-policy">Google Search Central, Avrupa Ekonomik Alanı’nda site itibarı politikası, 28 Ağustos 2026</a>. Kapak görseli temsilidir.</p>
     `,
   }),
   editorial({
@@ -4395,7 +4399,9 @@ export const EDITORIAL_ARTICLES: Article[] = [
 
 <p>Konuşmanın ana mesajı kesin bir faiz tahmini değil, veriye göre hareket etme sözüydü: Warsh'ın ifadesiyle Fed “bir karara değil, bir disipline” bağlı kalacak.</p>
 
-<p><strong>Kaynak notu:</strong> Haber, ABD Merkez Bankası'nın 28 Ağustos 2026 tarihli resmî konuşma metnine dayanıyor. Kapak görseli temsilidir.</p>
+<p>Doların TL karşılığı için <a href="/guncel/doviz">KKTC Merkez Bankası döviz alış ve satış kurlarına</a> bakabilirsiniz.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.federalreserve.gov/newsevents/speech/warsh20260828a.htm">ABD Merkez Bankası, Kevin Warsh’ın Jackson Hole konuşması, 28 Ağustos 2026</a>. Kapak görseli temsilidir.</p>
     `,
   }),
   editorial({
@@ -4407,19 +4413,20 @@ export const EDITORIAL_ARTICLES: Article[] = [
     cover_image: "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/nepal5.png",
     original_source_url: "https://apnews.com/article/1f3d0ccf432eed879020e18efcab3146",
     content: `
-<p>Nepal ile Çin'in Tibet bölgesi arasındaki Himalaya sınırında meydana gelen yıkıcı selin ardından arama kurtarma çalışmaları 28 Ağustos'ta da sürdü. Ekipler, yerleşimlerin ve yolların çamur ile moloz altında kaldığı bölgelerde kayıplara ulaşmaya çalışıyor.</p>
+<p>Nepal ile Çin'in Tibet bölgesi arasındaki Himalaya sınırında meydana gelen yıkıcı selin ardından arama kurtarma çalışmaları 28 Ağustos 2026’da da sürdü. Ekipler, yerleşimlerin ve yolların çamur ile moloz altında kaldığı bölgelerde kayıplara ulaşmaya çalışıyor.</p>
 
-<h2>Rakamlar hızla değişiyor</h2>
+<h2>28 Ağustos’ta hangi sayılar açıklanmıştı?</h2>
 <p>Associated Press'in 28 Ağustos güncellemesinde Nepal Ulusal Afet Riskini Azaltma ve Yönetim Kurumu, ülkedeki can kaybını 579; kayıp sayısını 1.924 olarak bildirdi. Nepal'de 3.700'den fazla kişi kurtarıldı. Çin devlet yayıncısı CCTV ise Tibet tarafında beş kişinin öldüğünü, 558 kişinin kayıp olduğunu aktardı.</p>
 
-<p>Bu sayılar sahadaki yeni bildirimlerle değişebileceği için anlık bir tablo olarak değerlendirilmeli. Kayıplar arasında farklı ülkelerden ziyaretçiler ve bölge sakinleri bulunuyor.</p>
+<p>Bu rakamlar 28 Ağustos’taki arama çalışmalarına ait. Nihai bilanço daha sonra değişebilir. Kayıplar arasında farklı ülkelerden ziyaretçiler ve bölge sakinleri bulunuyor.</p>
 
 <h2>Yaklaşık 100 kilometrelik yıkım hattı</h2>
 <p>ABD Jeoloji Araştırmaları Kurumu'nun ön incelemesine göre felaket, Langtang Ulusal Parkı yakınındaki buzullu bir dağ yamacında meydana gelen büyük çöküşle başladı. Eriyen buz, su, kaya ve toprak nehir yataklarında hız kazanarak yaklaşık 100 kilometre ilerledi. İlk olayın ürettiği sismik enerji 5,2 büyüklüğünde bir depreme eşdeğer ölçüldü.</p>
 
 <p>Yetkililer, yukarı havzada oluşan doğal set gölünü ve yeni taşkın ihtimalini izliyor. Çin makamları göl seviyesinin zirveden yaklaşık 10 metre gerilediğini bildirse de riskli bölgelerdeki halka daha güvenli alanlara geçme çağrısı yapıldı.</p>
 
-<p><strong>Kaynak notu:</strong> Bilanço AP'nin 28 Ağustos 2026 tarihli canlı güncellemesine, olayın bilimsel açıklaması USGS'nin 27 Ağustos ön incelemesine dayanıyor. Kapak haritası USGS tarafından kamu malı olarak yayımlanmıştır.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://apnews.com/article/1f3d0ccf432eed879020e18efcab3146">Associated Press, Nepal’de 28 Ağustos tarihli durum bilgisi</a>. <a href="https://www.aol.com/articles/latest-rescuers-search-hundreds-still-072858000.html">AP haberinin AOL arşivindeki tam metni</a> ve <a href="https://www.usgs.gov/programs/landslide-hazards/science/2026-nepal-debris-avalanche-and-flash-flood">USGS’nin 27 Ağustos tarihli ön incelemesi</a>. Kapak haritası USGS tarafından kamu malı olarak yayımlanmıştır.</p>
     `,
   }),
   editorial({
@@ -4431,7 +4438,7 @@ export const EDITORIAL_ARTICLES: Article[] = [
     cover_image: "https://upload.wikimedia.org/wikipedia/commons/4/4a/King_Harald_V_may_2026_%28cropped%29.jpg",
     original_source_url: "https://www.kongehuset.no/nyheter/kong-harald-v-er-dod",
     content: `
-<p>Norveç Kraliyet Sarayı, Kral Harald V'in 28 Ağustos Cuma sabahı Oslo'daki Rikshospitalet'te 06.35'te hayatını kaybettiğini açıkladı. Avrupa'nın en yaşlı hükümdarı olan Harald 89 yaşındaydı.</p>
+<p>Norveç Kraliyet Sarayı, Kral Harald V'in 28 Ağustos 2026 Cuma sabahı Oslo'daki Rikshospitalet'te 06.35'te hayatını kaybettiğini açıkladı. Avrupa'nın en yaşlı hükümdarı olan Harald 89 yaşındaydı.</p>
 
 <h2>Taht otomatik olarak Haakon'a geçti</h2>
 <p>Norveç anayasası uyarınca veliaht prens Haakon, babasının ölümüyle birlikte Haakon VIII adıyla kral oldu. Norveç'te monarşi büyük ölçüde sembolik bir role sahip; siyasi yetki seçilmiş parlamento ve hükümet tarafından kullanılıyor.</p>
@@ -4443,7 +4450,8 @@ export const EDITORIAL_ARTICLES: Article[] = [
 
 <p>1968'de, uzun süren bekleyişin ardından Sonja Haraldsen ile evlenmesi Norveç monarşisinin daha modern ve halka yakın bir çizgiye yönelmesinin önemli simgelerinden biri oldu.</p>
 
-<p><strong>Kaynak notu:</strong> Ölüm saati ve resmî duyuru Norveç Kraliyet Sarayı'ndan; tarihsel bilgiler Associated Press'in 28 Ağustos 2026 tarihli haberinden doğrulandı. Görsel: Prime Minister's Office, Government of India / GODL-India.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.kongehuset.no/nyheter/kong-harald-v-er-dod">Norveç Kraliyet Sarayı, Kral Harald’ın vefat duyurusu</a>. <a href="https://www.kongehuset.no/nyheter/meddelelse-i-ekstraordinaert-statsrad">Kral Haakon’un 28 Ağustos 2026 açıklaması</a> ve <a href="https://www.regjeringen.no/en/whats-new/his-majesty-king-harald-v-has-died-the-prime-ministers-speech/id3171481/">Başbakan Støre’nin konuşması</a>. Tarihsel bilgiler Associated Press'in 28 Ağustos 2026 tarihli haberinden doğrulandı. Görsel: Prime Minister's Office, Government of India / GODL-India.</p>
     `,
   }),
   editorial({
@@ -4472,30 +4480,30 @@ export const EDITORIAL_ARTICLES: Article[] = [
   }),
   editorial({
     slug: "lefkosada-bir-gun-surlarici-rotasi",
-    title: "Lefkoşa Surlariçi'nde Bir Gün: Acele Etmeden İzlenecek Rota",
-    excerpt: "Büyük Han'dan Arabahmet'e, dar sokaklardan avlulu kahvelere uzanan; haritaya değil şehrin ritmine göre hazırlanmış bir Lefkoşa yürüyüşü.",
+    title: "Lefkoşa Surlariçi’nde bir gün nasıl geçirilir?",
+    excerpt: "Büyük Han’dan Arasta ve Bandabuliya’ya, ardından Arabahmet’e yürüyün. Hanın avlusunda, çarşıda ve Derviş Paşa Konağı’nda bakılacak ayrıntılar.",
     category: "Gezi",
     published_at: "2026-08-25T09:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1684438269027-52d616164157",
+    original_source_url: "https://www.visitncy.com/discover/the-great-inn/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Lefkoşa'yı tanımanın en iyi yolu, Surlariçi'ne bir yapılacaklar listesiyle saldırmak değil; kapılardan, avlulardan ve gölgeli sokaklardan yavaşça geçmektir. Bu rota bir günde çok yer işaretlemek yerine kentin dokusunu okumak için hazırlandı.</p>
+<p>Lefkoşa’da Büyük Han’ın avlusuna girince ortadaki küçük mescide bakın. Ayaklarının altında bir şadırvan var. Surlariçi’ni yürüyerek tanımak için buradan başlayıp Arasta üzerinden Bandabuliya’ya geçebilir, günün ikinci yarısını Arabahmet’e ayırabilirsiniz.</p>
 
-<h2>Sabah: Büyük Han ve çevresi</h2>
-<p>Güne erken başlayın. Büyük Han'ın avlusu kalabalıklaşmadan taş kemerleri, dükkânları ve üst kattaki galeriyi görmek daha keyiflidir. Kahvenizi içerken yalnız binaya değil, avluya girip çıkan insanlara da bakın; Surlariçi'nin temposu burada kendini belli eder.</p>
-<p>Handan çıktıktan sonra Arasta boyunca yürüyün. Ana akıştan birkaç kez sapıp yan sokaklara girin. Bakırcılar, kumaşçılar ve küçük atölyeler şehrin yalnız turistik vitrinlerden ibaret olmadığını hatırlatır.</p>
+<h2>Büyük Han’ın iki katı ne işe yarıyordu?</h2>
+<p>1572’de yapılan hanın alt katında tüccarlar malını depolayıp alışveriş yapıyor, yolcular üst katta konaklıyordu. Avluyu dolaşırken aşağıdaki kemerli kapılardan birini seçin. Sonra tam üstündeki odaya ve avluya nereden bakabildiğine dikkat edin. Aynı binanın hem otel hem pazar gibi nasıl çalıştığını bu iki kapı anlatıyor.</p>
+<p>El işi bakacaksanız dükkânları gezmeden önce <a href="/haber/kibris-el-isleri-lefkara-sepet-ve-oruculuk">Lefkara ve Lapta işini ayıran dikişlere</a> göz atın. Çarşıya doğru yürümek isteyenler için bir sonraki işaret Arasta.</p>
 
-<h2>Öğle: Bandabuliya ve lokanta molası</h2>
-<p>Belediye Pazarı çevresi, mevsim ürünlerini ve gündelik alışveriş kültürünü gözlemlemek için doğru duraktır. Öğle yemeğinde menüsü gereğinden uzun olmayan, yerel müşterisi bulunan küçük bir lokanta seçin. Günün yemeğini sormak çoğu zaman tabeladaki en popüler seçeneği söylemekten daha iyi sonuç verir.</p>
+<h2>Öğle molası için hangi Bandabuliya?</h2>
+<p>Haritada <strong>Bandabulya Nicosia</strong> ya da Lefkoşa Belediye Pazarı adıyla arayın. Mağusa’daki adaşıyla karışmasın. 1930–1932 arasında yapılan kapalı pazar, onarımın ardından Haziran 2012’de yeniden açıldı. Binanın içinde kitapçıya veya kafeye denk gelirseniz yanlış adrese gelmediniz. Yenileme programında tezgâhlara bunlar da eşlik ediyordu.</p>
 
-<h2>Öğleden sonra: Arabahmet'in sessiz sokakları</h2>
-<p>Arabahmet bölgesine ilerledikçe sokaklar sakinleşir. Cumbalı evler, farklı dönemlerden ibadethaneler ve restore edilmiş yapılar yan yana görünür. Fotoğraf çekerken evlerin hâlâ yaşam alanı olduğunu unutmayın; kapılara ve özel avlulara saygılı mesafede kalın.</p>
+<h2>Arabahmet’e vakit kalırsa neye bakmalı?</h2>
+<p>Derviş Paşa Konağı’nı son durak yapın. Taş alt katın üstüne kerpiçle bir kat daha çıkılmış. Giriş kapısının üstündeki tarihin Miladi karşılığı 1801. Büyük Han’da iki katın işlevini karşılaştırdıktan sonra burada malzemenin nasıl değiştiğini görebilirsiniz.</p>
+<p>Az vaktiniz varsa han ile pazarı birlikte gezin. Konağın içine de girmek istiyorsanız ziyaret saatini aynı gün teyit edip gerektiğinde yürüyüşü Arabahmet’ten başlatın.</p>
 
-<h2>Rotanın sonu: Gün ışığı yumuşarken</h2>
-<p>Akşamüstünü surlara yakın bir noktada veya avlulu bir kafede tamamlayın. Lefkoşa'nın güzelliği tek bir anıtta değil; farklı dönemlerin aynı sokakta üst üste bıraktığı izlerdedir.</p>
-<blockquote><p>İyi bir Surlariçi gezisi kilometreyle değil, kaç kez durup etrafa baktığınızla ölçülür.</p></blockquote>
-
-<h2>Kısa kontrol listesi</h2>
-<ul><li>Rahat ayakkabı ve yeniden doldurulabilir su şişesi alın.</li><li>Öğle sıcağında gölgeli avluları tercih edin.</li><li>İbadethanelerin ziyaret saatlerini aynı gün kontrol edin.</li><li>Esnafı ve evleri fotoğraflamadan önce izin isteyin.</li></ul>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/the-great-inn/">Visit North Cyprus, Büyük Han</a> · <a href="https://www.visitncy.com/discover/bandabulya-nicosia/">Lefkoşa Belediye Pazarı</a> · <a href="https://www.visitncy.com/discover/dervis-pasha-mansion/">Derviş Paşa Konağı</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
@@ -4513,425 +4521,453 @@ export const EDITORIAL_ARTICLES: Article[] = [
   }),
   editorial({
     slug: "kibris-kahvaltisi-sofrasinda-ne-var",
-    title: "Kıbrıs Kahvaltısı: Sofrada Ne Var, Ne Nasıl Yenir?",
-    excerpt: "Hellimden çakıstese, zeytinden macuna; iyi bir Kıbrıs kahvaltısını ürün listesinden çıkarıp gerçek bir sofra ritüeline dönüştüren ayrıntılar.",
+    title: "Kıbrıs kahvaltısında çakıstes ve ceviz macunu nasıl yenir?",
+    excerpt: "Köy ekmeğiyle hellimin yanına kırma zeytin, tatlı olarak da ceviz macunu. Sofrayı evde kurmak için küçük bir hazırlık sırası.",
     category: "Yemek",
     published_at: "2026-08-23T09:15:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666",
+    original_source_url: "https://www.visitcyprus.com/discover-cyprus/food-drink/local-produce/olive-oil-olives/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kıbrıs kahvaltısı tek tabakta servis edilen bir öğün değil, sofraya parça parça yerleşen bir paylaşma biçimidir. İyi bir masada peynir, zeytin ve ekmek kadar mevsim, ev yapımı reçeller ve sohbetin süresi de önemlidir.</p>
+<p>Çakıstes tabağındaki zeytinin bir yanı çatlaksa nedeni hazırlanışında. Yeşil zeytin kırılarak hazırlanıyor, çekirdeği içinde kalabiliyor. Kahvaltıda köy ekmeği ve hellimin yanına küçük bir kâseyle koyun.</p>
+<h2>Elinizde sade kırma zeytin varsa ne eklenir?</h2>
+<p>Visit Cyprus’un anlattığı serviste kişniş tohumu, sarımsak, zeytinyağı ve limon var. Hazır aldığınız zeytini önce tadın. Çeşniliyse hepsini yeniden eklemeniz gerekmeyebilir. Hafifçe ezdiğiniz kişnişi ayrı tutup yarısına serperseniz iki farklı tabak hazırlayabilirsiniz.</p>
+<h2>Hellimi ne zaman tavaya koymalı?</h2>
+<p>Ekmeği dilimleyip domatesi, salatalığı ve zeytini masaya taşıdıktan sonra. Aynı kalıptan birkaç dilimi olduğu gibi sofraya koyun, kalanını <a href="/haber/hellim-rehberi">hellim pişirme rehberindeki</a> gibi iki yüzü renk alana kadar kızartın. Masaya sıcak getirdiğiniz dilimle soğuk olanı karşılaştırın. Peynirin hem dokusu hem ağzınızda bıraktığı tuz hissi farklı gelebilir.</p>
+<h2>Macundaki ceviz neden bütün?</h2>
+<p>Ceviz macunu için meyve, iç kabuğu henüz sertleşmeden yeşilken toplanıyor. Bu yüzden kavanozdaki koyu renkli cevizi, kırıp içini çıkardığınız kuru ceviz gibi düşünmeyin. Ufak bir tabağa bir tane alıp küçük çatalla tadın.</p>
+<p>Sofranın ardından cezveyi ocağa koyacaksanız şekeri önceden sorun. <a href="/haber/kibris-kahvesi-kulturu">Kıbrıs kahvesi rehberinde</a> bir fincan için başlangıç ölçüsü de var.</p>
 
-<h2>Sofranın omurgası: hellim ve zeytin</h2>
-<p>Hellim çiğ, tavada veya ızgarada gelebilir. Taze hellim daha yumuşak ve sütlü; olgun hellim daha tuzlu ve sıkıdır. Yanındaki zeytin bazen sade, bazen kişniş tohumu ve limonla ezilmiş “çakıstes” biçimindedir. Çakıstesi çekirdeğiyle yemek ve tabağa küçük parçalar hâlinde almak sofranın doğal ritmidir.</p>
-
-<h2>Ekmek, yumurta ve yeşillik</h2>
-<p>Köy ekmeği, kızarmış ekmek veya pide; hellimin tuzunu dengeler. Yumurta sade gelebileceği gibi hellimle ya da taze otlarla da pişirilebilir. Domates, salatalık, nane ve zahter gibi yeşillikler yaz sofrasını hafifletir.</p>
-
-<h2>Tatlı köşe: macun ve reçeller</h2>
-<p>Ceviz, turunç, bergamot veya karpuz kabuğu macunu küçük porsiyonlarla sunulur. Macun reçel gibi ekmeğe bolca sürülmekten çok, suyla birlikte birkaç lokmada tadılır. Ev yapımı olduğu söylendiğinde tarifini sormak çoğu zaman uzun ve güzel bir sohbet başlatır.</p>
-
-<h2>Çay mı kahve mi?</h2>
-<p>Kahvaltı boyunca çay, sonunda Kıbrıs kahvesi içmek yaygındır. Kahveyi sade, orta veya şekerli istediğinizi baştan söyleyin. Yanındaki su kahveden önce damağı temizlemek için kullanılabilir.</p>
-
-<h2>İyi kahvaltının ölçüsü</h2>
-<p>Çeşit sayısı değil, ürünlerin mevsiminde ve özenli olması belirleyicidir. Yerel üretici kullanan, hellimin nereden geldiğini söyleyebilen ve masayı gereksiz paketli ürünlerle doldurmayan mekânlar genellikle daha iyi bir deneyim sunar.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-produce/olive-oil-olives/">Visit Cyprus, kırma zeytin ve kahvaltı</a> · <a href="https://www.visitncy.com/discover/ceviz-macun/">Visit North Cyprus, ceviz macunu</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "girnede-kalabaliktan-uzak-bir-gun",
-    title: "Girne'de Kalabalıktan Uzak Bir Gün Nasıl Geçirilir?",
-    excerpt: "Liman kalabalığına sıkışmadan denizi, dağ eteklerini ve sakin mahalleleri bir güne sığdıran dengeli Girne planı.",
+    title: "Girne’de sakin bir gün için limandan nereye yürünür?",
+    excerpt: "Eski Liman’ın harnup depolarını, Girne Kalesi’ni ve Batık Gemi Müzesi’ni aynı rotada görün. Vaktinize göre iki farklı devam seçeneği var.",
     category: "Gezi",
     published_at: "2026-08-22T10:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1677023484291-005b9840132f",
+    original_source_url: "https://www.visitncy.com/discover/kyrenia-harbour/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Girne'nin en bilinen yerleri aynı zamanda en yoğun noktalarıdır. Oysa doğru saatleri seçerek ve merkezden birkaç kilometre uzaklaşarak şehrin denizle dağ arasındaki sakin karakterini görmek mümkündür.</p>
+<p>Girne’nin Eski Limanı’nda yarım ay gibi kıvrılan kıyıdan kaleye doğru yürüyün. Gününüzü yolda geçirmek istemiyorsanız sabahı burada geçirin, ardından deniz ya da köy gezisinden birini seçin.</p>
+<h2>Limanın üst katlarında kim yaşardı?</h2>
+<p>Bugün masaların sıralandığı cephede bir zamanlar mal depolanıyordu. Visit North Cyprus’un liman tarihçesine göre kayıklarla zeytin ve buğday taşınır, sonbaharın sonuyla kışın başında daha büyük gemiler harnup yüklemeye gelirdi. Liman çevresine dikilen iki katlı binalarda alt kat depo, üst kat ev olarak kullanılırdı.</p>
+<p>Kıyı boyunca bir gidiş, bir dönüş yapın. İlkinde teknelere, ikincisinde aynı teknelerin arkasındaki binaların üst katlarına bakın. Kısa bir molada limanın hangi tarafına oturduğunuz, hangisini göreceğinizi değiştirir.</p>
+<h2>Kalede neden badem aranır?</h2>
+<p>Liman girişindeki Girne Kalesi’nin Batık Gemi Müzesi’nde anlatılan ticaret gemisinin yükü arasında badem de vardı. Ahşap gövdeyle birlikte taşınan gündelik yükü düşününce müzedeki yolculukla limandaki eski depolar arasında bir bağ kuruluyor. İçeri girmek istiyorsanız kalenin ve serginin o günkü ziyaret durumunu önce kontrol edin.</p>
+<h2>Öğleden sonra köy mü, deniz mi?</h2>
+<p>Yamaç sokaklarını görmek istiyorsanız <a href="/haber/girne-sakli-koyleri">Zeytinlik ve Karaman rotasına</a> geçin. Yüzmeye gidecekseniz <a href="/haber/kktc-plajlari-rehberi">Kervansaray ve Alagadi’nin tesis farklarına</a> bakın. Sakinlik arıyorsanız özellikle akşam için yer ayırtırken canlı müzik olup olmadığını ve masanın sahneye uzaklığını sorun.</p>
 
-<h2>Güne erken başlayın</h2>
-<p>Sabahın ilk saatlerinde kıyı yürüyüşü yapın. Güneş yükselmeden hava serin, deniz yüzeyi daha sakindir. Limanı görmek istiyorsanız bunu kahvaltıdan önce yapın; servis araçları ve günübirlik ziyaretçiler gelmeden mimariyi daha rahat okuyabilirsiniz.</p>
-
-<h2>Kahvaltı için ara sokağa sapın</h2>
-<p>Manzaralı ilk sıradaki masalar yerine, merkezden biraz içeride yerel müşterisi olan küçük işletmelere bakın. Kısa menü, günlük hazırlanan ürün ve sakin servis; fotoğraftan daha iyi bir kalite işaretidir.</p>
-
-<h2>Öğle sıcağında dağ eteği</h2>
-<p>Öğlen saatlerini açık plajda geçirmek yerine Bellapais çevresindeki gölgeli sokaklara veya batıdaki köylere ayırın. Taş duvarlar ve ağaçlıklı avlular kıyıya göre daha serin bir mola sağlar. İbadethane ve tarihî yapılarda güncel ziyaret saatlerini kontrol edin.</p>
-
-<h2>Deniz için geç saat</h2>
-<p>Plaja 17.00 sonrasında gitmek hem sıcak hem kalabalık açısından avantajlıdır. Şezlong hizmeti yerine doğal kıyıyı tercih ediyorsanız su, gölge ve atık poşeti götürün. Rüzgâr yükselmişse kıyı koşullarını yerinde değerlendirin.</p>
-
-<h2>Akşamı mahallede bitirin</h2>
-<p>Günü limanın en yoğun restoranlarında değil, mahalle meyhanesinde veya küçük bir avluda tamamlayın. Rezervasyon yaparken canlı müzik ve masa düzenini sormak, aradığınız sakinliğin gerçekten olup olmadığını anlamanıza yardım eder.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/kyrenia-harbour/">Visit North Cyprus, Girne Limanı’nın ticaret geçmişi</a> · <a href="https://www.visitncy.com/discover/kyrenia-castle-shipwreck-museum/">Girne Kalesi ve Batık Gemi Müzesi</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "magusa-surlaricini-yuruyerek-kesfetme-rehberi",
-    title: "Mağusa Surlariçi'ni Yürüyerek Keşfetme Rehberi",
-    excerpt: "Taşın, gölgenin ve farklı dönemlerin iç içe geçtiği Mağusa'da; kapıdan meydana uzanan sade ve saygılı bir yürüyüş planı.",
+    title: "Mağusa Surlariçi yürüyüşü için dört durak",
+    excerpt: "Kara Kapısı’ndan Namık Kemal Meydanı’na, Deniz Kapısı’ndan Othello Kalesi’ne yürürken yönünüzü bulmanızı sağlayacak yapı ve işaretler.",
     category: "Gezi",
     published_at: "2026-08-21T12:00:00+03:00",
     cover_image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Fortress_of_Famagusta_%28Cyprus%29.jpg/1920px-Fortress_of_Famagusta_%28Cyprus%29.jpg",
+    original_source_url: "https://www.visitncy.com/discover/rivettina-bastion/",
+    cover_alt: "Mağusa surlarını ve burçlarını gösteren boyalı tarihî maket",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Mağusa Surlariçi kompakt görünür ama hızlı geçildiğinde ayrıntılarını saklar. Kentin gücü tek tek yapılardan çok, dar sokaklarda değişen ışıkta ve farklı dönemlerin yan yana duruşundadır.</p>
+<p>Mağusa Surlariçi’ne Kara Kapısı’ndan girip Namık Kemal Meydanı’na yürüyün. Oradan Deniz Kapısı ve Othello Kalesi’ne geçin. Bu sıra, eski kentin karadan ve limandan gelenleri nasıl karşıladığını aynı yürüyüşte görmenizi sağlar.</p>
+<h2>İlk iki durağı haritada nasıl bulursunuz?</h2>
+<p><strong>Kara Kapısı.</strong> Eski kentin iki ana girişinden karaya açılanı. Haritada <em>Ravelin</em> ya da <em>Rivettina</em> adıyla da karşılaşabilirsiniz. Bunlar girişin önünü koruyan tahkimatın adları. Surlara uzaktan bakıp ardından geçide yaklaştığınızda kapıyla önündeki savunma yapısının farkını görmek daha kolay.</p>
+<p><strong>Namık Kemal Meydanı.</strong> Meydanın doğu yakasındaki Lala Mustafa Paşa Camisi’nin ana cephesi batıya bakıyor. Yapı tarihî kayıtlarda Aziz Nikola Katedrali adıyla da geçiyor. Farklı adlarla karşılaştığınızda iki ayrı durak işaretlemenize gerek yok.</p>
+<h2>Deniz Kapısı’ndaki iki kanat neden farklı?</h2>
+<p><strong>Deniz Kapısı</strong> haritalarda <em>Porta del Mare</em> olarak da yer alıyor. Deniz tarafındaki demir parmaklık Venedik, kara tarafındaki demir kaplı ahşap kapı Osmanlı döneminden. Yapının iki yüzünü görmek için limanın kısıtlı alanlarına girmeyin.</p>
+<p><strong>Othello Kalesi</strong> limanı korumak için yapılmıştı. Ziyarete açıksa buradan Deniz Kapısı’nın limana bakan yüzüne de bakabilirsiniz. Dönüşte aynı yolu izlemeyi düşünüyorsanız, başladığınız Kara Kapısı’nı haritanıza kaydedin.</p>
+<p>Eski bir ulaşım hattını da incelemek isterseniz <a href="/haber/kibris-demiryolu-duraklari-haritasi">Kıbrıs demiryolu haritasında</a> Mağusa durağını bulun. İstasyon, Surlariçi’ndeki bu dört duraktan ayrı bir gezi noktası.</p>
 
-<h2>Girişte yönünüzü belirleyin</h2>
-<p>Surların içine girdikten sonra önce ana meydanı referans alın. Telefon haritasına sürekli bakmak yerine kuleleri, meydanı ve deniz yönünü zihninizde konumlandırın. Böylece ara sokaklara saparken kaybolma hissi rahatsız edici değil, keşfin parçası olur.</p>
-
-<h2>Meydanı yalnız fotoğraflamayın</h2>
-<p>Meydan çevresindeki yapıların cephelerine, taş işçiliğine ve sonradan eklenen katmanlara dikkat edin. Bir yapıyı tek kimliğe indirgemek yerine farklı dönemlerde nasıl kullanıldığını okuyun. İç mekânlarda ibadet ve ziyaret kurallarına uyun.</p>
-
-<h2>Ara sokaklarda gündelik hayat</h2>
-<p>Ana güzergâhtan ayrıldığınızda küçük atölyeler, avlular ve konutlarla karşılaşırsınız. Bu bölge açık hava dekoru değil, yaşayan bir mahalledir. Özel mülkleri fotoğraflamamak ve yüksek sesle grup hâlinde ilerlememek basit ama önemli bir saygı göstergesidir.</p>
-
-<h2>Öğle molasını doğru kurun</h2>
-<p>Yazın taş yüzeyler ısıyı artırır. Öğlen saatlerinde gölgeli bir avluda mola verin; su tüketimini yürüyüş sonuna bırakmayın. Sonbahar ve ilkbahar daha uzun rota kurmak için idealdir.</p>
-
-<h2>Gün batımına doğru surlar</h2>
-<p>Işık yumuşadığında surların rengi değişir. Güvenli ve ziyarete açık bölümlerde yürüyerek kentin ölçeğini yukarıdan okumak etkileyicidir. Kapanış saatleri mevsime göre değişebileceği için aynı gün teyit edin.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/rivettina-bastion/">Visit North Cyprus, Kara Kapısı ve Ravelin</a> · <a href="https://www.visitncy.com/discover/lala-mustafa-pasha-mosque/">Lala Mustafa Paşa Camisi</a> · <a href="https://www.visitncy.com/discover/porta-del-mare/">Deniz Kapısı</a> · <a href="https://www.visitncy.com/discover/othellos-castle/">Othello Kalesi</a></p>
+<p><em>Kapaktaki 17. yüzyıl maketinin fotoğrafı <a href="https://commons.wikimedia.org/wiki/File:Fortress_of_Famagusta_(Cyprus).jpg">Didier Descouens / Wikimedia Commons</a> imzasını taşıyor. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> lisansıyla, sayfa oranına göre kırpılmış olarak gösteriliyor.</em></p>
     `,
   }),
   editorial({
     slug: "karpaz-yolculugu-yola-cikmadan-bilmeniz-gerekenler",
-    title: "Karpaz Yolculuğu: Yola Çıkmadan Bilmeniz Gereken 12 Şey",
-    excerpt: "Uzun yollar, küçük köyler, hassas doğal alanlar ve beklenmedik molalar: Karpaz'ı tüketmeden deneyimlemek için pratik rehber.",
+    title: "Karpaz yolculuğu için 12 hazırlık ve dönüş saati hesabı",
+    excerpt: "Altınkum’da deniz molası mı, Apostolos Andreas ziyareti mi? Karpaz’a çıkmadan dönüş saatini, mola yerini ve yanınıza alacaklarınızı belirleyin.",
     category: "Gezi",
     published_at: "2026-08-20T08:30:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1643856555536-2b66caa1de1f",
+    original_source_url: "https://www.visitncy.com/discover/karpaz/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Karpaz'a gitmek haritada bir noktaya ulaşmak değil, yolun temposunu kabul etmektir. Mesafeler kısa görünse de köy geçişleri, manzara molaları ve dar yollar planı uzatır. Bu nedenle günü “kaç yer görürüz?” hesabıyla değil, güvenli ve sakin bir akışla kurun.</p>
+<p>Altınkum’da uzun uzun yüzmek mi istiyorsunuz, Apostolos Andreas Manastırı’na kadar gitmek mi? İki noktayı haritaya ayrı ayrı girin. Birini günün ana durağı, diğerini dönüş saatinize göre vazgeçebileceğiniz ikinci durak yapın.</p>
+<h2>Yola çıkmadan hangi hazırlıkları yapmalı?</h2>
+<ol><li><strong>Depoyu erkenden doldurun.</strong> Yakıt istasyonları seyrekleşebilir.</li><li><strong>Çevrimdışı harita indirin.</strong> Bazı kesimlerde bağlantı zayıflayabilir.</li><li><strong>Su ve hafif yiyecek taşıyın.</strong> Her durakta açık işletme bulacağınızı varsaymayın.</li><li><strong>Gün ışığını hesaplayın.</strong> Dönüşü karanlığa bırakmamak sürüşü kolaylaştırır.</li><li><strong>Yol üstü hayvanlara dikkat edin.</strong> Hızı düşürün; araç içinden beslemeyin.</li><li><strong>Kumsala araçla girmeyin.</strong> Aracın ve sigortanın koşullarını bilin.</li></ol>
+<h2>Altınkum ve manastırda neye dikkat etmeli?</h2>
+<p>Visit North Cyprus, Altınkum’u tesis bulunmayan bir plaj olarak tarif ediyor. Gününüzün çoğunu burada geçirecekseniz gölge ve içme suyunu önceden düşünün. Manastıra gidecekseniz de ziyaret koşullarını kontrol edip yüzme molasını ona göre planlayın.</p>
+<ol start="7"><li><strong>İşaretli yollarda kalın.</strong> Bitki örtüsünü ve yuvalama alanlarını ezmeyin.</li><li><strong>Çöpünüzü geri götürün.</strong> Küçük kutuların dolu olabileceğini hesaba katın.</li><li><strong>Yüksek sesli müziği bırakın.</strong> Yaban hayvanlarını uzaktan izleyin.</li><li><strong>İbadethanelerde kuralları sorun.</strong> Kıyafet ve fotoğraf konusunda yerel yönlendirmeyi izleyin.</li></ol>
+<h2>Dönüş için ne kadar zaman bırakmalı?</h2>
+<ol start="11"><li><strong>Köy molalarına zaman ayırın.</strong> Dipkarpaz’da yemek için duracaksanız bu zamanı sürüş süresine ekleyin.</li><li><strong>Hava ve yol koşullarını aynı gün kontrol edin.</strong> Rüzgâr, yağış ve bakım çalışmaları rotayı etkileyebilir.</li></ol>
+<p>Örneğin ışık varken dönmek istiyor ve haritada yolun iki saat sürdüğünü görüyorsanız, <a href="/gun-batimi">gün batımı saatinden</a> iki saati ve mola süresini çıkarın. Bu sizin en geç yola çıkış saatiniz. Yol çalışması ve beklenmedik duraklar için ek pay bırakın.</p>
 
-<ol><li><strong>Depoyu erkenden doldurun.</strong> Yakıt istasyonları seyrekleşebilir.</li><li><strong>Çevrimdışı harita indirin.</strong> Bazı kesimlerde bağlantı zayıflayabilir.</li><li><strong>Su ve hafif yiyecek taşıyın.</strong> Her durakta açık işletme bulacağınızı varsaymayın.</li><li><strong>Gün ışığını hesaplayın.</strong> Dönüşü karanlığa bırakmamak sürüşü kolaylaştırır.</li><li><strong>Yol üstü hayvanlara dikkat edin.</strong> Hızı düşürün; araç içinden beslemeyin.</li><li><strong>Kumlu yollara temkinli girin.</strong> Aracın ve sigortanın koşullarını bilin.</li></ol>
-
-<h2>Doğal alanlarda ziyaretçi olmak</h2>
-<ol start="7"><li><strong>İşaretli yollarda kalın.</strong> Bitki örtüsünü ve yuvalama alanlarını ezmeyin.</li><li><strong>Çöpünüzü geri götürün.</strong> Küçük kutuların dolu olabileceğini hesaba katın.</li><li><strong>Yüksek sesli müziği bırakın.</strong> Karpaz'ın deneyimi sessizlikle güçlenir.</li><li><strong>İbadethanelerde kuralları sorun.</strong> Kıyafet ve fotoğraf konusunda yerel yönlendirmeyi izleyin.</li></ol>
-
-<h2>Planı esnek bırakın</h2>
-<ol start="11"><li><strong>Köy molalarına zaman ayırın.</strong> Yolculuğun hafızada kalan kısmı çoğu zaman plansız çay molasıdır.</li><li><strong>Hava ve yol koşullarını aynı gün kontrol edin.</strong> Rüzgâr, yağış ve bakım çalışmaları rotayı etkileyebilir.</li></ol>
-
-<p>Karpaz'da iyi gezi, bölgeyi arka fon gibi kullanmak yerine onun kırılganlığına uyum sağlamaktır. Daha az durak, daha fazla dikkat çoğu zaman daha zengin bir gün bırakır.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/karpaz/">Visit North Cyprus, Karpaz Yarımadası</a> · <a href="https://www.visitncy.com/discover/beaches/">Altınkum’daki koşullar</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "kibris-mezesi-nasil-yenir",
-    title: "Kıbrıs Mezesi Nasıl Yenir? Masaya Oturmadan Önce Bilmeniz Gerekenler",
-    excerpt: "Birbirini izleyen tabakları yarışa çevirmeden, sıcakları kaçırmadan ve yerel sofranın paylaşma kültürünü anlayarak meze yemenin incelikleri.",
+    title: "Kıbrıs’ta meze siparişi verirken ne sormalı?",
+    excerpt: "Menüdeki rakam kaç kişilik? Şeftali kebabı, balık ve tatlı fiyata dahil mi? İlk tabaktan önce hesabı ve siparişi netleştirmenin yolu.",
     category: "Yemek",
     published_at: "2026-08-19T19:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1547592180-85f173990554",
+    original_source_url: "https://www.visitcyprus.com/discover-cyprus/food-drink/local-produce/mezedes/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kıbrıs mezesi, masaya aynı anda dizilen küçük tabaklardan ibaret değildir. Soğuklarla başlayıp sıcaklara ilerleyen, ritmi mutfakla masa arasında kurulan uzun bir öğündür. En yaygın hata, ilk gelenleri ana yemek sanıp gereğinden hızlı doymaktır.</p>
+<p>Menüde “iki kişilik meze” yazıyor. Altındaki rakam masanın tamamı mı, iki kişi için ayrı ayrı mı alınacak? Siparişi vermeden önce bunu sorun. Ardından soğukların peşine hangi sıcakların geleceğini öğrenin. Ana yemek seçiminiz bu iki cevaba göre değişebilir.</p>
+<h2>Bir porsiyon meze kaç tabak eder?</h2>
+<p>Visit Cyprus’un tarif ettiği sofrada ekmek ve soslar dahil 15–20 çeşit görülebiliyor. Bu bir restoran standardı değil. Bir kâse tahin ile paylaşmalık bir balık aynı listede birer çeşit sayılabiliyor. Sayıdan çok hangi tabağın kime yeteceğini sorun.</p>
+<h2>Et ve balık mezesi nerede ayrılıyor?</h2>
+<p>Zeytin, salata, ekmek ve yoğurtlu mezeler iki menüde de karşınıza çıkabilir. Balık mezesi seçerseniz ızgaranın yanında neyin kızartılarak geleceğini ve balığın ayrıca tartılıp tartılmadığını sorun. Etli menüde <a href="/haber/seftali-kebabi-adi-nereden-geliyor">şeftali kebabını</a> ayrıca isteyecekseniz önce sıcaklar arasında olup olmadığını kontrol edin.</p>
+<h2>Et yemeyen biri varsa sipariş nasıl verilir?</h2>
+<p>Yalnız ızgaraya bakmayın. Örneğin tarama balık yumurtasıyla hazırlanır. Yumurta, süt ürünü veya balık tüketmeyenler için mutfaktan ayrı tabak istemek, ortak servis geldikten sonra içindekileri ayırmaya çalışmaktan daha kolay.</p>
+<p>Hesabı bölüşecekseniz baştan üç kalem yazın. Kişi başı meze fiyatını, masaya ayrıca söylenenleri ve içecekleri ayrı tutun. Tatlının menüye dahil olup olmadığını da siparişten önce öğrenin.</p>
 
-<h2>İlk tur: iştah açan küçük tabaklar</h2>
-<p>Zeytin, çakıstes, cacık, tahin, humus, salata ve turşular masayı açar. Ekmek tüketimini baştan kontrol etmek önemlidir. Her tabaktan az almak, sonraki sıcaklara yer bırakır.</p>
-
-<h2>Ara sıcaklar ve mevsim</h2>
-<p>Hellim, börek, mantar, kabak veya çiçek dolması gibi tabaklar mevsime ve işletmeye göre değişir. İyi bir meze menüsü her gün aynı sayıyı tamamlamaya çalışmaz; mutfağın o gün iyi hazırladığı ürünleri öne çıkarır.</p>
-
-<h2>Ana sıcaklar geldiğinde</h2>
-<p>Izgara etler, şeftali kebabı veya deniz ürünleri sona doğru servis edilir. Masada yer açmak için biten tabakları toplatın. Her sıcak tabağı bekletmeden tadın; özellikle hellim ve ızgara ürünler soğuduğunda karakterini hızla kaybeder.</p>
-
-<h2>Sipariş verirken sorulacak üç soru</h2>
-<ul><li>Meze kişi başı mı, masa için mi fiyatlanıyor?</li><li>Sıcaklarda hangi ürünler var ve porsiyon sayısı nasıl?</li><li>Vejetaryen veya alerjen ihtiyacına göre uyarlama yapılabiliyor mu?</li></ul>
-
-<p>Meze masasının amacı tabak sayısını tamamlamak değil, sohbeti uzatmaktır. Yavaş yiyin, paylaşın ve mutfağın ritmine izin verin. İyi bir meze deneyiminin sonunda en çok hatırlanan şey çoğu zaman tek bir tabak değil, masanın kendisidir.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-produce/mezedes/">Visit Cyprus, meze çeşitleri ve servis sırası</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "molohiya-yemegi-ve-adanin-hafizasi",
-    title: "Molohiya: Bir Tencere Yemeğinin Taşıdığı Ada Hafızası",
-    excerpt: "Kurutulan yapraktan sabırla pişen tencereye; molohiyanın Kıbrıs mutfağındaki yerini, tadını ve sofradaki anlamını anlatan rehber.",
+    title: "Molohiya nedir, Kıbrıs’ta nasıl pişirilir?",
+    excerpt: "Yazın kurutulan yaprak kuzu eti, tavuk veya sebzeyle tencereye giriyor. Kuru molohiya alırken ve ev yemeği sipariş ederken sorulacaklar.",
     category: "Yemek",
     published_at: "2026-08-18T13:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1574484284002-952d92456975",
+    original_source_url: "https://www.visitncy.com/discover/molohiya/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Molohiya ilk kez gören için sade bir yaprak yemeği gibi durabilir. Kıbrıs'ta ise yazın toplanan ürünün kurutulması, saklanması ve serin aylarda tencereye girmesiyle mevsimleri birbirine bağlayan bir ev yemeğidir.</p>
+<p>Tezgâhtaki kuru molohiya yaprağıyla lokantanın günün yemekleri listesinde gördüğünüz molohiya aynı adı taşıyor. İlki bitki, ikincisi o yaprakla pişirilen tencere yemeği. Kıbrıs’ta yazın toplanan yapraklar kurutulup saklanıyor.</p>
+<h2>Tencereye ne giriyor?</h2>
+<p>Visit North Cyprus’un anlattığı tarifte domates, soğan, sarımsak ve limon suyu var. Sıra ete geldiğinde tek bir cevap yok. Kuzu eti ya da tavukla yapılabiliyor. Kıbrıs Türk mutfağı kitapçığında dana etli seçenek de geçiyor. Etsiz pişirenler de var.</p>
+<p>İlk kez sipariş veriyorsanız menüde tek başına “molohiya” yazdığında tencerede hangi etin olduğunu sorun. Etsiz yemek arıyorsanız pişirme suyunu da sormakta fayda var. Etin tabaktan çıkarılmasıyla baştan etsiz pişirilmesi farklı şeyler.</p>
+<h2>Kuru yaprak satın alırken hangi ölçü işe yarar?</h2>
+<p>Bir aile tarifini denerken “bir bağ” ya da “bir avuç” ölçüsünü yazmadan önce yaprağın taze mi kuru mu olduğunu öğrenin. Ardından bu ölçüyle kaç porsiyon çıktığını sorun. Paketi ilk kez açtığınızda tartıp ayırdığınız miktarı not edin. Bir sonraki tencerede suyu ya da limonu değiştirseniz bile yaprak miktarını aynı tutabilirsiniz.</p>
+<p><a href="/haber/kibrista-pazar-alisverisinin-yazilmamis-kurallari">Pazardan alışveriş yaparken</a> yaprağın hangi yaz toplandığını, ayıklanıp ayıklanmadığını ve kalanını nasıl saklayacağınızı da sorun.</p>
 
-<h2>Molohiya nedir?</h2>
-<p>Molohiya, yaprakları kullanılan bir bitkidir. Kıbrıs usulünde yapraklar çoğunlukla kurutulur; et veya tavuk, domates, soğan, sarımsak ve limonla uzun süre pişirilir. Tarif evden eve değişir. Bazı aileler ekşiliği artırır, bazıları suyu daha koyu bırakır.</p>
-
-<h2>Lezzetin anahtarı: sabır</h2>
-<p>Kuru yaprakların doğru biçimde ayıklanması ve yemeğin aceleye getirilmemesi önemlidir. Fazla karıştırmak yapıyı bozabilir; az pişirmek ise yaprağın sert kalmasına neden olur. İyi molohiya, taneli dokusunu korurken sosla bütünleşir.</p>
-
-<h2>Nasıl servis edilir?</h2>
-<p>Pirinç pilavı, yoğurt veya turşuyla servis edilebilir. Limon, yemeğin bitkisel ve etli karakterini dengeler. İlk kez deniyorsanız küçük porsiyonla başlayın; molohiyanın aroması tanıdık yemeklerden farklı olabilir.</p>
-
-<h2>Neden kültürel olarak önemli?</h2>
-<p>Molohiya yalnız restoran yemeği değildir. Kurutma hazırlığı, aile içi tarif farkları ve “kimin yaptığı daha iyi?” tartışması onu gündelik hafızanın parçası yapar. Bir tarifi öğrenirken ölçüler kadar, yemeği yapan kişinin hangi aşamayı neden öyle yaptığını dinlemek gerekir.</p>
-
-<p>Ugavole'nin notu: İyi yerel mutfak yazısı yalnız malzemeyi saymaz; o yemeğin hangi mevsimde, kimlerle ve hangi emekle sofraya geldiğini de anlatır.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/molohiya/">Visit North Cyprus, molohiya</a> · <a href="https://www.visitncy.com/wp-content/uploads/2020/04/north-cyprus-cuisine.pdf">Kıbrıs Türk mutfağı kitapçığı, et ve sebze yemekleri (PDF)</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "seftali-kebabi-adi-nereden-geliyor",
-    title: "Şeftali Kebabının Şeftaliyle İlgisi Var mı?",
-    excerpt: "Kıbrıs'ın en çok yanlış anlaşılan lezzetlerinden birinin adını, hazırlanışını ve iyi porsiyonu ayırt etmenin yollarını açıklıyoruz.",
+    title: "Şeftali kebabında meyve var mı? Adı nereden geliyor?",
+    excerpt: "Şef Ali anlatısı ile renk benzetmesi ne kadar kesin? Kıbrıs’ta şeftali kebabı ve sheftalies siparişi verirken kıymayla gömlek yağını ayrı ayrı sorun.",
     category: "Yemek",
     published_at: "2026-08-17T18:15:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd",
+    original_source_url: "https://www.visitncy.com/discover/seftali-kabab/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Şeftali kebabını ilk kez duyanların çoğu tarifte meyve arar. Oysa bu Kıbrıs klasiğinin şeftaliyle ilgisi yoktur. Yaygın anlatı, adın yemeği hazırlayan “Şef Ali”nin zamanla değişen söylenişinden geldiği yönündedir; ancak sözlü kültürde farklı anlatımlar da bulunur.</p>
+<p>Şeftali kebabında meyve yok. Kıbrıs’ta bu adı taşıyan kebap, kıymalı harcın ince bir gömlek yağına sarılıp ızgarada pişirilmesiyle hazırlanıyor. İsmi içinse iki farklı hikâye anlatılıyor.</p>
+<h2>Gerçekten Şef Ali mi buldu?</h2>
+<p>Visit North Cyprus’un aktardığı bir söylenceye göre Ali adlı bir sokak satıcısına müşterileri “Şef Ali” demiş. Kebap da zamanla şeftali adını almış. Diğer anlatı yemeğin rengi ya da dokusuyla meyve arasındaki benzerliğe dayanıyor. Rehber ikisini de olası açıklama olarak aktarıyor. Şef Ali’yi yemeğin belgelenmiş mucidi saymaya yetecek bir kayıt vermiyor.</p>
+<h2>İki menüde aynı isim, aynı et mi?</h2>
+<p>Adanın iki turizm rehberindeki tarifler bu soruya iyi bir örnek. Kuzeydeki tarifte kuzu eti, ince kıyılmış soğan ve maydanoz kuzu gömleğine sarılıyor. Visit Cyprus’un <em>sheftalies</em> tarifindeyse domuz kıyması kullanılıyor. Sarılan yağ için kuzu veya domuz seçeneği var. Tarifte tavuk kıymasına da yer veriliyor.</p>
+<p>Bu nedenle hangi eti yediğinizi bilmek istiyorsanız iki soru sorun. Kıyma hangi etten yapıldı? Dışındaki gömlek yağı hangi hayvandan?</p>
+<h2>Porsiyon mu, pide arası mı?</h2>
+<p>Salatayla pide arasına girebiliyor, tabağa başka kebapların yanına da gelebiliyor. <a href="/haber/kibris-mezesi-nasil-yenir">Meze siparişi</a> vermişseniz önce sıcakların içinde kaç adet geleceğini öğrenin. Yanına yeniden porsiyon söylemeniz gerekmeyebilir.</p>
 
-<h2>Nasıl hazırlanır?</h2>
-<p>Kıyma; soğan, maydanoz ve baharatlarla yoğrulur. Harç küçük rulolar hâline getirilip gömlek yağına sarılır ve ızgarada pişirilir. Gömlek yağı doğru ısıda eriyerek iç harcı nemli tutar, dış yüzeyde ise ince bir kızarıklık oluşturur.</p>
-
-<h2>İyi şeftali kebabı nasıl anlaşılır?</h2>
-<ul><li>Dışı yanık değil, dengeli kızarmış olmalıdır.</li><li>İç harç kuru veya aşırı yağlı kalmamalıdır.</li><li>Soğan ve maydanoz eti bastırmak yerine tamamlamalıdır.</li><li>Piştikten sonra uzun süre bekletilmeden servis edilmelidir.</li></ul>
-
-<h2>Yanına ne gelir?</h2>
-<p>Pide, soğan-maydanoz karışımı, domates, yoğurt veya meze çeşitleriyle servis edilebilir. Büyük bir meze masasının son sıcaklarından biri olarak geldiğinde porsiyonu paylaşmak daha dengeli olur.</p>
-
-<h2>Sipariş verirken</h2>
-<p>Porsiyondaki adet ve yanında gelenleri sorun. Her işletmenin ölçüsü farklıdır. Alerjen veya beslenme hassasiyetiniz varsa içeriği teyit edin; gömlek yağı tarifin temel parçasıdır.</p>
-
-<p>Şeftali kebabını özel yapan şey şaşırtıcı adı değil, basit malzemeyi doğru ısı ve oranla güçlü bir lezzete dönüştürmesidir.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/seftali-kabab/">Visit North Cyprus, kuzu etli tarif ve iki ad anlatısı</a> · <a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-recipes/sheftalies-2/">Visit Cyprus, Sheftalies tarifi</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "kibrista-pazar-alisverisinin-yazilmamis-kurallari",
-    title: "Kıbrıs'ta Pazar Alışverişinin Yazılmamış Kuralları",
-    excerpt: "Mevsimi takip etmekten ürüne dokunmadan önce sormaya; yerel pazarda daha iyi alışveriş yapmanın incelikleri.",
+    title: "Kıbrıs’ta pazardan çakıstes, molohiya ve macun alırken",
+    excerpt: "Lefkoşa Bandabuliya’da adını yeni duyduğunuz ürünü nasıl seçersiniz? Zeytinde çeşniyi, kuru yaprakta ağırlığı, ceviz macununda adedi sorun.",
     category: "Yaşam",
     published_at: "2026-08-16T10:30:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1488459716781-31db52582fe9",
+    original_source_url: "https://www.visitncy.com/discover/bandabulya-nicosia/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Semt ve belediye pazarları, adanın mevsimini en hızlı okuyabileceğiniz yerlerdir. Aynı tezgâhta sebze, ot, ev yapımı ürün ve uzun bir sohbet bulabilirsiniz. İyi alışveriş, yalnız en düşük fiyatı aramakla değil, ürünün hikâyesini anlamakla başlar.</p>
+<p>Bir tezgâhta molohiya bağla, diğerinde kuru yaprak paketle satılıyorsa etiket fiyatını karşılaştırmak yetmez. Önce hangi hâliyle pişireceğinizi, sonra o miktardan kaç tabak çıkacağını sorun. Zeytinde çeşni, macunda ise kavanozdaki adet önemli.</p>
+<h2>Lefkoşa’da hangi pazarı arayacaksınız?</h2>
+<p>Kapalı belediye pazarını arıyorsanız haritaya <strong>Bandabulya Nicosia</strong> yazın. Burası Lefkoşa Surlariçi’nde. Belirli bir ürün için gidecekseniz o gün açık olan tezgâhları önceden sorun. <a href="/haber/lefkosada-bir-gun-surlarici-rotasi">Büyük Han’dan yürüyerek gelirseniz</a> ağır alışverişi gezinin sonuna bırakın.</p>
+<h2>Tezgâh başında üç küçük fark</h2>
+<ul>
+<li><strong>Çakıstes.</strong> Sade kırma zeytin mi, kişniş ve limon eklenmiş mi? <a href="/haber/kibris-kahvaltisi-sofrasinda-ne-var">Kahvaltı sofrasında</a> kendi karışımınızı yapacaksanız sadesini seçin.</li>
+<li><strong>Molohiya.</strong> Kurutulmuş ve ayıklanmış yaprak alıyorsanız paket ağırlığını sorun. İki farklı boy paketin fiyatlarını karşılaştırmak için fiyatı gramaja bölüp 100 ile çarpın.</li>
+<li><strong>Ceviz macunu.</strong> Kavanozda şurup da bulunur. Misafire birer tane ikram edecekseniz yalnız kavanoz ağırlığını değil, yaklaşık kaç ceviz olduğunu da sorun.</li>
+</ul>
+<h2>Paketi açtıktan sonra ne yapacaksınız?</h2>
+<p>Ev yapımı üründe hazırlanma tarihini, nasıl saklanacağını ve açıldıktan sonra ne kadar sürede tüketileceğini öğrenin. Birden çok üreticiden alıyorsanız her pakete kendi notunuzu yazın. Pazara döndüğünüzde sevdiğiniz çeşidi hangi tezgâhtan aldığınızı da hatırlarsınız.</p>
 
-<h2>Erken gitmek her zaman daha iyi mi?</h2>
-<p>Sabah saatlerinde seçenek fazladır ve sıcak ürünleri daha az yorar. Kapanışa doğru bazı fiyatlar düşebilir, ancak aradığınız ürün tükenmiş olabilir. Fotoğraf ve sakin keşif için ilk saatler; esnek bütçe için gün sonu avantajlıdır.</p>
-
-<h2>Ürüne dokunmadan önce sorun</h2>
-<p>Bazı tezgâhlarda seçimi müşteri yapar, bazılarında satıcı. “Seçebilir miyim?” demek küçük ama yerinde bir nezakettir. Ezilen ürünler ve açılan paketler satıcı için doğrudan kayıptır.</p>
-
-<h2>Mevsimi takip edin</h2>
-<p>Her ürünü yıl boyunca aramak yerine o hafta neyin iyi olduğunu sorun. Yerel otlar, turunçgiller, enginar, karpuz veya üzüm gibi ürünlerin en iyi dönemi kısa olabilir. Tezgâh sahibinin önerisi çoğu zaman internet listesinden daha günceldir.</p>
-
-<h2>Ev yapımı ürünlerde üç soru</h2>
-<ul><li>Ne zaman hazırlandı?</li><li>Nasıl saklanmalı?</li><li>Açıldıktan sonra ne kadar sürede tüketilmeli?</li></ul>
-
-<h2>Yanınızda bulundurun</h2>
-<p>Bez çanta, küçük bozuk para ve yazın su taşıyın. Sıcak havada süt ürünü veya et alacaksanız pazarı son durağa bırakın ve ürünü kısa sürede soğuk ortama ulaştırın.</p>
-
-<p>Pazarın en değerli yanı yalnız alışveriş değildir. Düzenli gittiğinizde üreticiyi tanır, mevsim değişimini fark eder ve adanın gündelik hayatına daha yakından bakarsınız.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/bandabulya-nicosia/">Visit North Cyprus, Lefkoşa Bandabuliya</a> · <a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-produce/olive-oil-olives/">Visit Cyprus, çakıstes</a> · <a href="https://www.visitncy.com/discover/ceviz-macun/">Ceviz macunu</a> · <a href="https://www.visitncy.com/discover/molohiya/">Molohiya</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "adada-ogrenci-olmanin-12-kisa-yolu",
-    title: "Adada Öğrenci Olmanın 12 Kısa Yolu: İlk Ay Rehberi",
-    excerpt: "Hat, ulaşım, bütçe, ev arkadaşlığı ve sosyal çevre: Kuzey Kıbrıs'a yeni gelen öğrencilerin ilk ayını kolaylaştıracak gerçekçi öneriler.",
+    title: "Kuzey Kıbrıs’ta öğrenci için ilk ayın 12 işi",
+    excerpt: "Mağusa’da son dersiniz bittiğinde eve hangi servisle dönersiniz? Taşınma masrafları, aylık bütçe ve ev arkadaşlığı için ilk ay kontrol listesi.",
     category: "Yaşam",
     published_at: "2026-08-15T15:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644",
+    original_source_url: "https://www.emu.edu.tr/transportation",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kuzey Kıbrıs'ta öğrenciliğin ilk haftaları tatil hissiyle başlayıp ulaşım, ev ve bütçe gerçekleriyle hızla değişebilir. İyi başlangıç, her şeyi ilk günde çözmek değil; kritik işleri doğru sıraya koymaktır.</p>
-
-<ol><li><strong>İlk gün yerel telefon hattını araştırın.</strong> Kampüs ve ev çevresindeki kapsama durumunu arkadaşlarınıza sorun.</li><li><strong>Ulaşım saatlerini ekran görüntüsü olarak saklayın.</strong> Son seferler günün planını belirler.</li><li><strong>Ev-kampüs mesafesini yürüyerek test edin.</strong> Haritadaki kısa rota sıcak, yokuş veya kaldırım eksikliği nedeniyle zor olabilir.</li><li><strong>İlk ay bütçesini haftalara bölün.</strong> Depozito ve başlangıç alışverişi günlük harcama hissini yanıltır.</li><li><strong>Marketleri tek fiyatla değerlendirmeyin.</strong> Temel ürün, taze ürün ve kampanya dengesi mağazaya göre değişir.</li><li><strong>Ev arkadaşlığı kurallarını yazın.</strong> Fatura, temizlik, misafir ve ortak alışverişi baştan konuşun.</li></ol>
-
-<h2>Gündelik hayatı kolaylaştıranlar</h2>
+<p>Mağusa’da ilk dersinizin kaçta başladığını biliyorsunuz. Peki son ders bittiğinde eve hangi servisle döneceksiniz? Ev ararken iki saati yan yana yazın. Dersin çıkışıyla son servisin kalkışı arasındaki süre, durakla kapı arasındaki mesafeden daha önemli olabilir.</p>
+<h2>İlk haftada hangi güzergâhı denemeli?</h2>
+<p>Doğu Akdeniz Üniversitesi, kampüs ve şehir arasındaki otobüsleri kendi ulaşım sayfasında yayımlıyor. Kendi döneminizin çizelgesini açın. Ercan’a gitmeniz gerekirse <a href="/haber/ercan-havalimani-otobus-saatleri-kibhas">Mağusa’dan havalimanına giden otobüsün</a> kalkış noktasını ayrıca kontrol edin.</p>
+<ol><li><strong>İlk gün yerel telefon hattını araştırın.</strong> Kampüs ve ev çevresindeki kapsama durumunu arkadaşlarınıza sorun.</li><li><strong>Ulaşım saatlerini ekran görüntüsü olarak saklayın.</strong> Son seferler günün planını belirler.</li><li><strong>Ev-kampüs mesafesini yürüyerek test edin.</strong> Haritadaki kısa rota sıcak, yokuş veya kaldırım eksikliği nedeniyle zor olabilir.</li><li><strong>İlk ay bütçesini haftalara bölün.</strong> Depozito ve ilk alışverişi ayrı yazın. Kalan tutardan kira, fatura ve ulaşımı çıkarıp yalnız harcayabileceğiniz miktarı haftalara bölün.</li><li><strong>Marketleri tek fiyatla değerlendirmeyin.</strong> Temel ürün, taze ürün ve kampanya dengesi mağazaya göre değişir.</li><li><strong>Ev arkadaşlığı kurallarını yazın.</strong> Fatura, temizlik, misafir ve ortak alışverişi baştan konuşun.</li></ol>
+<h2>İlk ay bitmeden neleri tamamlamalı?</h2>
 <ol start="7"><li><strong>Yeniden doldurulabilir su şişesi taşıyın.</strong></li><li><strong>Resmî işlemler için belge kopyası hazırlayın.</strong> Güncel gereklilikleri üniversitenizden teyit edin.</li><li><strong>Kampüs kulüplerine ilk ay bakın.</strong> Sosyal çevreyi yalnız sınıfa bırakmayın.</li><li><strong>Acil numaraları ve en yakın sağlık noktasını kaydedin.</strong></li><li><strong>İkinci el gruplarında ürünü görmeden ödeme yapmayın.</strong></li><li><strong>Adayı yavaş keşfedin.</strong> Her hafta tek bir yeni mahalle veya rota seçmek bütçeyi de enerjiyi de korur.</li></ol>
+<p>Bir ev tuttuysanız teslim aldığınız eşyaları listeleyin. <a href="/haber/kuzey-kibrista-ev-kiralarken-kontrol-listesi">Ev tesliminde 18 kontrol maddesini</a> ev arkadaşınızla birlikte gözden geçirin.</p>
 
-<p>En önemli kural: Bir arkadaşın deneyimini resmî kural sanmayın. İkamet, kayıt, çalışma ve sigorta gibi konularda üniversitenizin güncel birimlerinden bilgi alın.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.emu.edu.tr/transportation">DAÜ, kampüs servis güzergâhları ve saatleri</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "kuzey-kibrista-ev-kiralarken-kontrol-listesi",
-    title: "Kuzey Kıbrıs'ta Ev Kiralarken 18 Maddelik Kontrol Listesi",
-    excerpt: "Manzaraya kapılmadan önce rutubet, su basıncı, klima, depozito ve envanteri kontrol etmek için oda oda uygulanabilir rehber.",
+    title: "Kuzey Kıbrıs’ta ev kiralarken 18 maddelik kontrol listesi",
+    excerpt: "Depozito, elektrik devri ve eşya teslimi nasıl kayda geçer? Ev gezisinden anahtar teslimine kadar yanınıza alabileceğiniz bir liste ve örnek not.",
     category: "Yaşam",
     published_at: "2026-08-14T12:30:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa",
+    original_source_url: "https://www.kibtek.com/dairemi-kiraladim-elektrigi-kiracima-nasil-devredebilirim/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Ev ilanındaki geniş açı fotoğraf ve deniz manzarası, günlük yaşam kalitesini belirleyen ayrıntıları gizleyebilir. Evi mümkünse gündüz görün; sözlü vaatleri değil, mevcut durumu ve imzalanacak metni esas alın.</p>
-
+<p>Anahtarı aldığınız gün elektrik sayacının numarasıyla endeksini aynı kareye alın. Kiralama dosyanıza teslim tarihini, önceki faturayı ve aboneliğin kimin adına olduğunu ekleyin. Ev sahibine bıraktığınız depozitoyla elektrik aboneliği için istenebilecek güvence bedelini bütçede ayrı tutun.</p>
 <h2>Binaya ve çevreye bakın</h2>
 <ol><li>Akşam ulaşımı ve sokak aydınlatmasını kontrol edin.</li><li>Telefon çekimi ve internet seçeneklerini sorun.</li><li>Otoparkın daireye tahsisli olup olmadığını öğrenin.</li><li>Ortak alan aidatının neleri kapsadığını yazılı görün.</li><li>Çöp toplama, jeneratör ve su deposu düzenini sorun.</li></ol>
-
-<h2>Evin içinde deneyin</h2>
+<h2>Dairenin içinde deneyin</h2>
 <ol start="6"><li>Tüm muslukları açıp su basıncına bakın.</li><li>Tavan, dolap arkası ve pencere çevresinde rutubet izi arayın.</li><li>Klimaları hem soğuk hem sıcak modda çalıştırın.</li><li>Priz, ocak, fırın ve sıcak su sistemini deneyin.</li><li>Pencerelerin kapanmasını ve sineklikleri kontrol edin.</li><li>Mobilyalı evde her parçanın fotoğraflı envanterini çıkarın.</li></ol>
-
-<h2>Sözleşmeden önce</h2>
+<h2>İmzadan önce neyi netleştirmeli?</h2>
 <ol start="12"><li>Kira para birimi ve ödeme gününü netleştirin.</li><li>Depozitonun iade koşullarını yazdırın.</li><li>Bakım ve arıza sorumluluğunu maddeler hâlinde görün.</li><li>Erken çıkış, yenileme ve artış koşullarını okuyun.</li><li>Aboneliklerin kimin adına olduğunu kontrol edin.</li><li>Ödeme karşılığında belge veya makbuz alın.</li><li>Anlamadığınız maddeler için bağımsız uzman görüşü alın.</li></ol>
+<h2>Teslim notuna ne yazılır?</h2>
+<p>Her sorun için oda, eşya, gözlenen durum, fotoğraf numarası, kimin ilgileneceği ve kararlaştırılan tarihi yazın. Örneğin <em>Salon, klima, kumanda eksik, fotoğraf 3, teslim edecek kişi …, tarih …</em>. Bir kopyasını iki tarafın da saklamasını isteyin.</p>
+<p>KIB-TEK’in 2015 tarihli devir açıklamasında kira sözleşmesi ile kurumun depozit dekontu ayrı belgeler olarak geçiyor. Güncel evrak ve tutarları başvuru öncesinde ilgili bölge müdürlüğünden teyit edin. Taşındıktan sonra gerekebilecek <a href="/haber/kib-tek-elektrik-ariza-telefonlari">elektrik arıza numaralarını</a> ayrıca kaydedin. Bu liste görüşmeye hazırlık içindir. Sözleşme konusunda bağımsız uzman görüşü alın.</p>
 
-<p>Bu liste hukuki danışmanlık değildir; amacı görüşmede unutulan pratik noktaları görünür kılmaktır. İmza atmadan önce sözleşmenin güncel yerel kurallara uygunluğunu yetkin bir uzmana kontrol ettirin.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.kibtek.com/dairemi-kiraladim-elektrigi-kiracima-nasil-devredebilirim/">KIB-TEK, kiracıya elektrik devri hakkında arşiv açıklaması (23 Ekim 2015)</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "kibrista-araba-kullanmanin-yazilmamis-kurallari",
-    title: "Kıbrıs'ta Araba Kullanmanın Yazılmamış Kuralları",
-    excerpt: "Soldan trafik, dar köy yolları, kavşaklar ve yaz sıcağı: direksiyona geçmeden önce bilmeniz gereken sakin sürüş rehberi.",
+    title: "Kıbrıs’ta trafik hangi taraftan akar? İlk sürüşe hazırlık",
+    excerpt: "Kıbrıs’ta trafik soldan akıyor. Kiralık araçla ilk yolculuktan önce park yerinde denenecekler ve sözleşmede kontrol edilecek ayrıntılar.",
     category: "Yaşam",
     published_at: "2026-08-13T08:45:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d",
+    original_source_url: "https://www.visitncy.com/transportation/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kıbrıs'ta araç kullanmak, soldan trafiğe alıştıktan sonra kolay görünür. Asıl fark; kavşaklarda, dar köy yollarında ve yaz sıcaklarında ortaya çıkar. Güvenli sürüş, yerel alışkanlıklara körü körüne uymak değil, beklenmeyeni hesaba katmaktır.</p>
+<p>Kıbrıs’ta trafik soldan akar. Ercan’da kiralık aracın anahtarını aldıysanız bu bilgiyi ilk kez otoparkın çıkışında uygulayacaksınız. Navigasyonu, aynaları ve kumandaları araç daha park yerindeyken ayarlayın.</p>
+<h2>Aracı teslim alırken neleri kaydetmeli?</h2>
+<p>Aracın dört köşesini, jantlarını, yakıt göstergesini ve kilometre sayacını görüntüleyin. Çizikleri teslim formunda işaretletin. Arıza hâlinde aranacak numarayla aracın dönüşte bırakılacağı noktayı telefonunuza kaydedin.</p>
+<p><a href="/haber/karpaz-yolculugu-yola-cikmadan-bilmeniz-gerekenler">Karpaz yolculuğu</a> planlıyorsanız sözleşmenin asfalt dışındaki yolları kapsayıp kapsamadığını sorun. Geçiş noktalarını kullanacağınız bir gezi planında da şirketin yazılı iznini ve sigortanın hangi bölgelerde geçerli olduğunu önceden teyit edin.</p>
+<h2>İlk denemeyi neden park yerinde yapmalı?</h2>
+<p>Sinyal ve silecek kollarının yerini, vitesin ve el freninin nasıl çalıştığını dururken kontrol edin. Kiralık aracın düzeni alıştığınız otomobilden farklı olabilir. Hareket etmeden önce ilk dönüşte hangi yöne gideceğinizi haritadan belirleyin. Yol üzerindeki okları, levhaları ve görevli yönlendirmelerini izleyin.</p>
+<h2>İlk gece araç kullanmak istemezseniz?</h2>
+<p>Uçuşunuz geç saatlere kalıyorsa <a href="/haber/ercan-havalimani-otobus-saatleri-kibhas">Ercan’dan KIBHAS seferlerine</a> bakın. Valizleri alacağınız saati ve otobüsün son durağından konaklayacağınız yere nasıl gideceğinizi de hesaba katın.</p>
 
-<h2>İlk gün için üç temel alışkanlık</h2>
-<ul><li>Dönüşlerde “sol şerit” kontrolünü sesli tekrar edin.</li><li>Kavşağa yaklaşırken yalnız sağa değil iki yöne de bakın.</li><li>Sinyal ve silecek kollarının aracınıza göre yerini hareket etmeden deneyin.</li></ul>
-
-<h2>Döner kavşaklarda acele etmeyin</h2>
-<p>Şerit işaretlerini kavşağa girmeden okuyun. Çıkışı kaçırdıysanız ani şerit değişimi yapmak yerine bir tur daha dönün. Motosiklet ve bisikletleri aynada kısa süreli kaybetmenin mümkün olduğunu unutmayın.</p>
-
-<h2>Köy ve dağ yolları</h2>
-<p>Dar yolda karşılaşınca geçiş üstünlüğünü varsaymayın; güvenli genişlikte durup iletişim kurun. Kör virajlarda hız azaltın. Yol kenarındaki hayvanlar, bisikletliler ve yürüyenler için kaçış alanı bırakın.</p>
-
-<h2>Yaz sıcağında araç</h2>
-<p>Lastik basıncı, soğutma sistemi ve klima uzun yol öncesi kontrol edilmelidir. Çocuk, hayvan veya elektronik eşyayı park hâlindeki araçta bırakmayın. Direksiyon ve metal yüzeyler kısa sürede tehlikeli derecede ısınabilir.</p>
-
-<h2>Kiralık araçta</h2>
-<p>Aracı teslim alırken mevcut hasarı video ile kaydedin; yakıt, kilometre, yol yardımı ve sigorta kapsamını okuyun. Toprak veya kumlu yollara ilişkin sınırlamalar sözleşmede ayrıca bulunabilir.</p>
-
-<p>En iyi ada sürücülüğü hızlı olmak değil, yolu başkalarıyla paylaşacak kadar öngörülü olmaktır.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/transportation/">Visit North Cyprus, ulaşım ve trafik yönü</a> · <a href="https://www.visitcyprus.com/useful-info/transportation/">Visit Cyprus, araç kiralama ve trafik bilgileri</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "kibrista-gun-batimi-izlemek-icin-7-sakin-nokta",
-    title: "Kıbrıs'ta Gün Batımını İzlemek İçin 7 Sakin Nokta Türü",
-    excerpt: "Kalabalık mekân listesi yerine batıya açık kıyı, dağ eteği ve köy meydanı gibi doğru manzarayı kendiniz bulmanızı sağlayan rehber.",
+    title: "Kıbrıs’ta gün batımı için yedi farklı manzara",
+    excerpt: "Baf’ta Faros, Girne’de liman, Mağusa’da surlar. Güneşi ufukta yakalamakla akşam ışığını fotoğraflamak için seçilecek yerler neden farklı?",
     category: "Gezi",
     published_at: "2026-08-12T17:30:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429",
+    original_source_url: "https://www.visitcyprus.com/discover-cyprus/sun-sea/beaches/faros-beach-pafos-paphos-blue-flag/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>İyi gün batımı noktası her zaman en çok paylaşılan konum değildir. Ufkun açıklığı, dönüş yolunun güvenliği ve mevsimsel güneş açısı fotoğraftan daha önemlidir. Aşağıdaki yedi nokta türü, kendi sakin yerinizi bulmanıza yardım eder.</p>
+<p>Güneşin denize değdiği anı görmek istiyorsanız önce batı yönündeki ufka bakın. Amacınız son ışığın taş duvarlara ya da teknelere vurduğu bir fotoğrafsa güneşi arkanıza almak da işe yarar. Ada çevresinde aynı saat, yedi ayrı kadraj demek.</p>
+<h2>Deniz mi, akşam ışığı mı?</h2>
+<ol>
+<li><strong>Baf, Faros Plajı.</strong> Kentin batı ucundaki kıyıda önce batış yönünün açık olduğu bir yer arayın. Dalgalar için kıyıdan pay bırakın.</li>
+<li><strong>Girne, Eski Liman.</strong> Teknelerin direkleri arasındaki boşluğu seçin. Güneş kadraja girmese de suya düşen rengi izleyebilirsiniz.</li>
+<li><strong>Mağusa, Namık Kemal Meydanı.</strong> Batıya bakan cami cephesinin üzerindeki ışığı takip edin.</li>
+<li><strong>Mağusa, Kara Kapısı.</strong> Surun dibinden ve gerisinden iki kare çekip gölgeleri karşılaştırın.</li>
+<li><strong>Lefkoşa, Büyük Han.</strong> Ziyarete açıkken kemerlerin avluya düşen gölgesine bakın. Burada ufku göremezsiniz.</li>
+<li><strong>Karaman.</strong> Yamaç sokaklarında çatılar arasındaki gökyüzünü çerçeveleyin.</li>
+<li><strong>Lapta.</strong> Köy merkezinde dağ silüetini, kıyıda denizin rengini öne alın.</li>
+</ol>
+<h2>Ne zaman yola çıkmalı?</h2>
+<p><a href="/gun-batimi">Kuzey Kıbrıs’ta şehir bazında gün batımı saatine</a> bakın. Dağın, bir binanın ya da surların arkasında ışık daha erken kesilebilir. Seyir noktanıza yarım saat önce varmayı hedefleyin. <a href="/haber/girne-sakli-koyleri">Karaman ve Lapta gezisinde</a> dönüş yolunu da aydınlıkken belirleyin.</p>
 
-<ol><li><strong>Batıya açık kıyı yürüyüşleri:</strong> Ufku bina kesmediğinde günün son ışığı uzun sürer.</li><li><strong>Alçak kayalık burunlar:</strong> Deniz ve kara çizgisini birlikte görürsünüz; dalga koşullarında kenardan uzak durun.</li><li><strong>Zeytinlik kenarları:</strong> Ağaç silüetleri fotoğrafa derinlik katar. Özel mülke girmeyin.</li><li><strong>Dağ eteğindeki seyir cepleri:</strong> Kıyıyı yukarıdan izlemek için güvenli park alanı bulunan noktaları seçin.</li><li><strong>Köy meydanları:</strong> Manzara kadar gündelik hayatı da görürsünüz; çevreyi kapatmadan oturun.</li><li><strong>Sakin balıkçı barınakları:</strong> Tekne silüetleri güçlüdür, ancak çalışma alanlarını ve geçişleri açık bırakın.</li><li><strong>Kış kıyıları:</strong> Hava daha değişken olsa da bulutlar ve düşük açıdaki ışık dramatik görüntüler yaratır.</li></ol>
-
-<h2>Gitmeden önce</h2>
-<p>Gün batımı saatini ve bulut durumunu kontrol edin. Konuma en az 30 dakika önce varın. Dönüş karanlığa kalacaksa aydınlatma ve yol durumunu hesaba katın.</p>
-
-<h2>Fotoğraf için küçük not</h2>
-<p>Güneşi doğrudan merkeze koymak zorunda değilsiniz. Ön planda taş, ağaç veya insan silüeti kullanın; birkaç kareden sonra telefonu indirip manzarayı çıplak gözle izleyin.</p>
-
-<p>Doğal alanda iz bırakmayın. Sessizlik, karanlık ve temiz ufuk bu deneyimin asıl parçasıdır.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitcyprus.com/discover-cyprus/sun-sea/beaches/faros-beach-pafos-paphos-blue-flag/">Visit Cyprus, Baf Faros Plajı</a> · <a href="https://www.visitncy.com/discover/lala-mustafa-pasha-mosque/">Visit North Cyprus, Lala Mustafa Paşa Camisi</a> · <a href="https://www.visitncy.com/discover/kyrenia-harbour/">Girne Limanı</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "kibris-kedileri-adanin-gorunmez-ev-sahipleri",
-    title: "Kıbrıs Kedileri: Adanın Görünmez Ev Sahipleri",
-    excerpt: "Avlulardan limanlara her yerde karşımıza çıkan kedilere romantik bir ada dekoru olarak değil, sorumluluk isteyen kent sakinleri olarak bakmak.",
+    title: "Kıbrıs’ta sokakta yavru kedi bulunca ne yapmalı?",
+    excerpt: "Yavru kedinin annesini beklerken nelere dikkat edilir? Girne’de belediyeye bildirim için adres, konum ve iletişim bilgileri.",
     category: "Kültür",
     published_at: "2026-08-11T14:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131",
+    original_source_url: "https://www.aspca.org/helping-people-pets/i-found-kittens-what-do-i-do",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kıbrıs'ta bir kafeye oturup birkaç dakika içinde masanın yanında kedi görmemek neredeyse şaşırtıcıdır. Kediler limanlarda, üniversite kampüslerinde, köy meydanlarında ve apartman avlularında gündelik hayatın parçasıdır. Fakat onları yalnız fotojenik ada karakterleri olarak görmek eksik kalır.</p>
+<p>Bir apartman girişinde tek başına duran yavru kedinin annesi yiyecek arıyor ya da siz yakındayken saklanıyor olabilir. Yavru güvenli bir yerdeyse uzaktan gözlemleyin. Yaralanma veya acil tehlike varsa beklemeden veterinerden yardım isteyin.</p>
+<h2>Mahallede ilk kime sormalı?</h2>
+<p>Önce yakındaki esnafa veya apartmanda düzenli olarak mama bırakan birine aynı yerde başka yavru görüp görmediğini sorun. Yavruyu ilk fark ettiğiniz saati yazın. Sonraki gözlemi başkası yapacaksa bu bilgiyi paylaşın. Annenin döneceği noktada kalabalık oluşturmayın.</p>
+<h2>Girne’de belediyeye ne bildirilir?</h2>
+<p>Girne Belediyesi genel iletişim için <strong>0392 650 01 00</strong> ve Alo 185’i yayımlıyor. Bunlar belediyenin genel hatları. Veteriner acil hattı veya her ihbara taşıma hizmeti sözü olarak düşünmeyin.</p>
+<ul><li>Mahalle ve sokakla birlikte en yakın kapı numarasını verin.</li><li>Konumun hangi tarafında olduğunu söyleyin. Bir otoparkın iki kapısı olabilir.</li><li>Kaç yavru gördüğünüzü, saatini ve yakınındaki somut tehlikeyi aktarın.</li><li>Başka biri de yardım istediyse aynı olay için daha önce kiminle konuşulduğunu ekleyin.</li></ul>
+<h2>Düzenli su bırakanlar için</h2>
+<p>Kabı araçların geçtiği yerden uzağa koyun. Suyu kimin yenileyeceğini ve çevreyi kimin temizleyeceğini komşularla kararlaştırın. <a href="/guncel/hava-durumu">Hava tahmininde</a> sıcaklık artıyorsa gün içinde bir kontrol daha planlayın.</p>
 
-<h2>Neden bu kadar görünürler?</h2>
-<p>Ilıman iklim, açık yaşam alanları ve insanlar tarafından düzenli beslenmeleri kedilerin kent içinde görünürlüğünü artırır. Bazıları belirli işletmeler veya mahalle sakinleri tarafından takip edilir; bazıları ise sağlık ve beslenme desteğine erişemez.</p>
-
-<h2>Beslemek istiyorsanız</h2>
-<ul><li>Yol ve araç geçişinden uzak, sabit bir nokta seçin.</li><li>Bozulabilecek yiyecekleri sıcak havada bırakmayın.</li><li>Temiz suyu geniş ve devrilmeyecek bir kapta sunun.</li><li>Kap ve ambalajları çevrede bırakmayın.</li><li>İşletme veya apartman sakinleriyle ortak bir düzen kurun.</li></ul>
-
-<h2>Yavru kedi gördüğünüzde</h2>
-<p>Yavruyu hemen annesinden ayrılmış varsaymayın. Güvenli mesafeden bir süre gözlemleyin. Yaralı, ciddi biçimde halsiz veya tehlikeli noktadaysa yerel veteriner ve hayvan gönüllüleriyle iletişime geçin.</p>
-
-<h2>Kalıcı çözüm</h2>
-<p>Düzenli besleme kadar kısırlaştırma, aşılama ve sağlık takibi önemlidir. Tek başına yiyecek bırakmak nüfus ve hastalık sorununu çözmez. Mahalle temelli, veteriner destekli programlar daha sürdürülebilir sonuç verir.</p>
-
-<p>Kediler adanın dekoru değil, şehir yaşamının paydaşlarıdır. İyi niyeti düzenli bakım ve sorumlu davranışla birleştirmek gerekir.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.aspca.org/helping-people-pets/i-found-kittens-what-do-i-do">ASPCA, dışarıda bulunan yavru kediler için karar rehberi</a> · <a href="https://www.girnebelediyesi.com/iletisim/">Girne Belediyesi, resmî iletişim bilgileri</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "yagmurlu-bir-kibris-gununde-yapilacak-9-sey",
-    title: "Yağmurlu Bir Kıbrıs Gününde Yapılacak 9 Şey",
-    excerpt: "Plaj planı iptal olduğunda günü kayıp saymamak için kahveden müzeye, çarşıdan ev mutfağına uzanan ada programı.",
+    title: "Kıbrıs’ta yağmurlu bir gün için evde ve dışarıda 9 fikir",
+    excerpt: "Lefkoşa’da iki kapalı durak, Girne’de bir müze ve evden çıkmadan yapılacak altı şey. Yağışa göre plan değiştirmek isteyenler için öneriler.",
     category: "Eğlence",
     published_at: "2026-08-10T10:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0",
+    original_source_url: "https://www.visitncy.com/discover/dervis-pasha-mansion/",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kıbrıs denince akla güneş gelir; bu yüzden yağmur başladığında plan tamamen bozulmuş gibi hissedilebilir. Oysa kısa kış günleri ve beklenmedik sağanaklar, adanın kapalı mekân kültürünü keşfetmek için iyi bir bahanedir.</p>
+<p>Lefkoşa’da çarşıya çıktıysanız Bandabuliya’ya, Arabahmet tarafındaysanız Derviş Paşa Konağı’na bakın. Sağanak yüzünden evden çıkmayı ertelediyseniz aynı günü kahve denemesine, aile oyununa ya da bir sonraki geziyi hazırlamaya ayırabilirsiniz.</p>
+<h2>Yol açıksa hangi kapalı durak seçilir?</h2>
+<ol><li><strong>Bandabuliya.</strong> Kapalı pazarda bir ürün seçip hangi yemekte kullanıldığını ve nasıl saklandığını sorun.</li>
+<li><strong>Derviş Paşa Konağı.</strong> Arabahmet’teki etnografya müzesinin odalarında kendi evinizde hâlâ kullanılan bir eşyanın eski hâlini arayın.</li>
+<li><strong>Girne Kalesi.</strong> Batık Gemi Müzesi’nde ahşap gövde kadar geminin taşıdığı yüke de bakın.</li></ol>
+<p>Duraklar arasındaki yürüyüşler açık havada. <a href="/guncel/hava-durumu">Bulunduğunuz ilçenin hava tahminine</a>, yerel uyarılara ve ziyaret saatlerine bakıp tek bir durak seçin.</p>
+<h2>Evden çıkmadan ne yapılır?</h2>
+<ol start="4"><li>Aynı fincan ölçüsüyle iki farklı kavrumda <a href="/haber/kibris-kahvesi-kulturu">Kıbrıs kahvesi</a> deneyin.</li>
+<li>Bir dilim hellimi soğuk, bir dilimini kızarmış tadın.</li>
+<li><a href="/quiz/kibrislica">Kıbrıs kelime oyununda</a> sırayla aynı soruya cevap verin.</li>
+<li>Ailece aynı nesneye verilen farklı isimleri küçük bir sözlüğe yazın.</li>
+<li><a href="/haber/kibris-demiryolu-duraklari-haritasi">Eski demiryolu haritasından</a> yaşadığınız yere en yakın istasyonu bulun.</li>
+<li>Bir tavla turnuvası kurun. Herkese birer rövanş hakkı verin.</li></ol>
 
-<ol><li><strong>Uzun bir kahvaltı kurun.</strong> Hızlı servis yerine avlusu kapalı veya içerisi sakin bir yer seçin.</li><li><strong>Kıbrıs kahvesi tadımı yapın.</strong> Sade, orta ve farklı kavrumları karşılaştırın.</li><li><strong>Yerel müze veya sergiye gidin.</strong> Açılış saatlerini çıkmadan önce kontrol edin.</li><li><strong>Bandabuliya ve kapalı çarşıları gezin.</strong> Islak sokaklarda koşmak yerine tek bölgede yavaşlayın.</li><li><strong>Bir sahaf veya kitapçı bulun.</strong> Ada tarihi, yemek kültürü ya da yerel yazarlar bölümüne bakın.</li><li><strong>Evde hellimli tarif deneyin.</strong> Fırın, tava veya tostla kısa bir ada mutfağı atölyesi kurun.</li><li><strong>Kıbrıslıca mini sözlük hazırlayın.</strong> O gün duyduğunuz ifadeleri not edip anlamlarını sorun.</li><li><strong>Yağmur sonrası fotoğraf yürüyüşü yapın.</strong> Zemin yansımaları ve yumuşak ışık Surlariçi'nde farklı bir atmosfer yaratır.</li><li><strong>Akşamı masa oyununa ayırın.</strong> Tavla, iskambil veya kalabalık bir quiz gecesi planlayın.</li></ol>
-
-<h2>Güvenlik notu</h2>
-<p>Şiddetli yağışta su biriken alt geçit ve yollara girmeyin. Sürüşte takip mesafesini artırın; taş sokakların ve kaldırım yüzeylerinin kayganlaşabileceğini unutmayın.</p>
-
-<p>Yağmurlu günün avantajı, normalde hızlı geçtiğiniz yerlerde daha uzun kalmaya izin vermesidir. Planı küçültün, günü değil.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.visitncy.com/discover/dervis-pasha-mansion/">Visit North Cyprus, Derviş Paşa Konağı</a> · <a href="https://www.visitncy.com/discover/bandabulya-nicosia/">Bandabuliya</a> · <a href="https://www.visitncy.com/discover/kyrenia-castle-shipwreck-museum/">Girne Kalesi ve Batık Gemi Müzesi</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "ada-zamanina-alistiginizi-gosteren-11-isaret",
-    title: "Ada Zamanına Alıştığınızı Gösteren 11 İşaret",
-    excerpt: "Mesafeyi kilometreyle değil virajla ölçüyor, kahve molasını toplantının parçası sayıyorsanız ada ritmi size de bulaşmış olabilir.",
+    title: "Ada zamanına alıştığınızı gösteren 11 işaret",
+    excerpt: "Kahve için çıktığınız evden elinizde bir torba limonla dönüyor musunuz? Kıbrıs’ta saate bakmadan günü ölçmenin 11 eğlenceli yolu.",
     category: "Eğlence",
     published_at: "2026-08-09T16:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1501139083538-0139583c060f",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Ada zamanı, hiçbir işin vaktinde yapılmaması demek değildir. Daha çok mesafeyi, sohbeti ve günü anakaradaki hızdan farklı ölçmektir. Aşağıdaki belirtilerin çoğu tanıdık geliyorsa artık yalnız Kıbrıs'ta yaşamıyor, Kıbrıs ritmiyle yaşıyor olabilirsiniz.</p>
-
-<ol><li>Bir yere olan mesafeyi kilometreyle değil, “iki kavşak sonrası” diye anlatıyorsunuz.</li><li>Kahve molasını program dışı değil, programın kendisi sayıyorsunuz.</li><li>Güneşli hava tahminini haber değeri taşımayan varsayılan durum olarak görüyorsunuz.</li><li>Deniz görmeden geçen birkaç gün size uzun geliyor.</li><li>“Hade” kelimesini hem başlarken hem vedalaşırken kullanıyorsunuz.</li><li>Bir tanıdığa rastlama ihtimalini hesaba katmadan çarşı planı yapmıyorsunuz.</li><li>En iyi hellimin nereden alınacağı konusunda güçlü ve tartışmaya kapalı bir fikriniz var.</li><li>On dakikalık yol için su şişesi, güneş gözlüğü ve klima planı yapıyorsunuz.</li><li>Bir adresi dükkân adı, eski bina veya artık var olmayan tabela üzerinden tarif ediyorsunuz.</li><li>Gün batımının saatini farkında olmadan takip ediyorsunuz.</li><li>“Uzak” kelimesini kilometreden çok o günkü trafiğe göre kullanıyorsunuz.</li></ol>
-
-<h2>İnce çizgi</h2>
-<p>Ada ritmini sevmek, başkasının zamanına saygısızlık etmek değildir. Resmî iş, randevu ve ulaşım planlarında dakik olmak hâlâ önemlidir. Asıl mesele, günün her boşluğunu verimlilik kaygısıyla doldurmamayı öğrenmektir.</p>
-
-<p>Bu listeyi okurken aklınıza bir arkadaşınız geldiyse ona gönderin. Büyük ihtimalle “ma, ben zaten böyleydim” diyecektir.</p>
+<p>Çarşıya bir kahve içmeye çıkıp eve bir torba limonla döndüyseniz ilk puan sizin. Kalan on işareti de sayın. Bu küçük mizah listesinin tek kuralı var. Kendinize değil de yanınızdakine gülerseniz puan ona yazılır.</p>
+<h2>Evden çıkış hesabı</h2>
+<ol>
+<li>Kahveye gidip limonla dönersiniz. Torbayı kimin verdiğini evdekiler sormadan bilir.</li>
+<li>Randevuya kaç dakika kaldığını hesaplarken çarşıda karşınıza çıkacak tanıdıklara da pay bırakırsınız.</li>
+<li>Arabanızı kapıya kadar götürmektense iki sokak gerideki gölgeye bırakırsınız.</li>
+<li>Adresi tarif ederken dükkânın şimdiki adını bulamaz, eski adını bir çırpıda söylersiniz.</li>
+<li>Girne’ye ne zaman varacağınız sorulur. Cevabınızda saat geçmez, hangi yoldan gittiğiniz geçer.</li>
+</ol>
+<h2>Sofrada saat kaç?</h2>
+<ol start="6">
+<li>Karpuzu kestikten sonra ilk aradığınız şey hellimdir.</li>
+<li>Kahveyi kaç şekerli içtiğinizi unutan arkadaşınızı, doğum gününüzü unutandan daha zor affedersiniz.</li>
+<li>Bir kahve daha içmeye vaktiniz yoktur. Cezve ocağa konunca bulunur.</li>
+<li>Masada hesabı kimin ödeyeceği belli olana kadar karşı masayla da tanışırsınız.</li>
+<li>İlk “hade” masada söylenir. Sonuncusu arabanın camından.</li>
+<li>On bir maddeyi bitirince puanınızı unutup limonları kimin verdiğini düşünmeye başlarsınız.</li>
+</ol>
+<p>Bu kez cevabı belli bir oyun isterseniz <a href="/quiz/kibrislica">Kıbrıslıca kelime sınavına</a> geçin. Kahve molasında denemek için <a href="/haber/kibris-agzinda-gunluk-hayati-kurtaran-15-ifade">15 kelime ve deyim</a> de hazır.</p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "koy-panayirina-ilk-kez-gidecekler-icin-rehber",
-    title: "Köy Panayırına İlk Kez Gidecekler İçin Rehber",
-    excerpt: "Tezgâhlar, müzik, kalabalık ve ev yapımı lezzetler arasında kaybolmadan; yerel etkinliğe ziyaretçi değil misafir gibi katılmanın yolları.",
+    title: "Kıbrıs’ta panayıra giderken program nasıl okunur?",
+    excerpt: "Çarşının açılışıyla rehberli turun buluşması ayrı saatlerde olabilir. Lefke Hurma Festivali örneğiyle tezgâh, gezi ve sahne planı.",
     category: "Kültür",
     published_at: "2026-08-08T12:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1506157786151-b8491531f063",
+    original_source_url: "https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/15442",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Köy panayırları, ürün satılan açık hava etkinliklerinden fazlasıdır. Köy dernekleri, üreticiler, müzisyenler ve uzun süredir birbirini görmeyen aileler aynı alanda buluşur. İlk kez gidiyorsanız küçük ayrıntılar deneyimi daha rahat ve saygılı hâle getirir.</p>
+<p>Panayır afişinde sabah dokuz buçuk yazması, rehberli yürüyüşün de o saatte başlayacağı anlamına gelmiyor. Kıbrıs’ta bir festivale özellikle tur, çocuk atölyesi veya konser için gidecekseniz ilk bakacağınız satır o etkinliğin buluşma yeri ve saati olsun.</p>
+<h2>Lefke örneğinde hangi saat neyi anlatıyor?</h2>
+<p>8 Kasım 2026 için duyurulan 17. Lefke Hurma Festivali’nin çarşı programı 09.30–17.30 arasındaydı. Tezgâhlar, halk dansları ve konserlere ek olarak rehberli bir şehir turu da duyurulmuştu. <a href="/haber/lefke-hurma-festivali-8-kasim">Arşivdeki Lefke programı</a> geçmiş bir etkinliğe ait. Yeni bir tarih arıyorsanız <a href="/etkinlikler">güncel takvimdeki</a> yılı ve organizatörün son açıklamasını kontrol edin.</p>
+<h2>Yanınıza ne almalı?</h2>
+<p>Yürüyüşe katılacaksanız ağır kavanozları turun sonuna bırakın. Küçük banknot, su ve bez çanta iş görür. Çocukla gidiyorsanız kalabalıkta kolay tarif edilecek sabit bir buluşma noktası seçin. Sahne kalabalıklaştığında bir tezgâhı yeniden bulmak zorlaşabilir.</p>
+<h2>Üreticiye ne sormalı?</h2>
+<p>Hurmada hangi türün hemen yenmeye, hangisinin beklemeye uygun olduğunu sorun. Macun alıyorsanız kavanozu açtıktan sonra nerede saklayacağınızı öğrenin. Bir el işini hediye edecekseniz ustanın adını, kullandığı tekniği ve bakım önerisini bir karta yazıp pakete ekleyin.</p>
 
-<h2>Gitmeden önce programı doğrulayın</h2>
-<p>Saat, park düzeni ve etkinlik programı değişebilir. Sosyal medya duyurusunun tarihine bakın ve mümkünse organizatörün güncel paylaşımını kontrol edin. Ana gösteriden kısa süre önce varmak yerine alan açılırken gitmek tezgâhları daha sakin görmenizi sağlar.</p>
-
-<h2>Nakit ve küçük çanta</h2>
-<p>Her tezgahta kart geçmeyebilir. Küçük banknotlar alışverişi kolaylaştırır. Bez çanta, su ve sıcak akşamlar için hafif giysi taşıyın. Tek kullanımlık ambalajı azaltmak üreticinin de işini kolaylaştırır.</p>
-
-<h2>Ürünün hikâyesini sorun</h2>
-<p>Macun, reçel, ekmek, el işi veya bitkisel ürün alırken nasıl hazırlandığını ve nasıl saklanacağını sorun. Pazarlık yapmadan önce üretimin küçük ölçekli ve emek yoğun olabileceğini hesaba katın.</p>
-
-<h2>Gösteriler sırasında</h2>
-<p>Dans ve müzik alanında geçişleri kapatmayın. Çocukları ve izleyicileri yakından fotoğraflamadan önce izin isteyin. Sahne önündeki birkaç iyi kare için başkalarının bütün gösterisini engellemeyin.</p>
-
-<h2>Köyü de görün</h2>
-<p>Panayır alanından ayrılmadan önce köy meydanında kısa bir yürüyüş yapın; ancak özel avlu ve evlere girmeyin. Etkinliğin kurulduğu yer, çoğu zaman program kadar çok şey anlatır.</p>
-
-<p>İyi panayır ziyaretçisi yalnız alışveriş yapmaz; üreticiyle konuşur, etkinliğin ritmine uyar ve geride yalnız ayak izi bırakır.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.radyoguven.gov.ct.tr/Sayfa/HaberDetay/15442">Radyo Güven, 4 Kasım 2026 tarihli Lefke Hurma Festivali duyurusu</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "kibris-el-isleri-lefkara-sepet-ve-oruculuk",
-    title: "Kıbrıs El İşlerini Tanıma Rehberi: Lefkara İşi, Sepet ve Örücülük",
-    excerpt: "Turistik raftaki üründen gerçek el emeğini ayırmak; malzemeyi, tekniği ve ustanın zamanını doğru okumak için başlangıç rehberi.",
+    title: "Lefkara işiyle Lapta işi nasıl ayırt edilir?",
+    excerpt: "Kumaştaki açıklıklara, renkli ipliğe ve kenar dikişine bakın. Lefkara danteli, Lapta hesap işi ve bitki örücülüğünü ayırt etmek için ipuçları.",
     category: "Kültür",
     published_at: "2026-08-07T11:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b",
+    original_source_url: "https://ich.unesco.org/en/RL/lefkara-laces-or-lefkaritika-00255",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Kıbrıs'ın el işleri, yalnız geçmişi temsil eden süs eşyaları değildir. Ev tekstilinden sepetlere, dantel ve örücülükten ahşap işlerine kadar birçok üretim gündelik ihtiyaçtan doğmuş, zamanla estetik bir dile dönüşmüştür.</p>
+<p>İki işlemeli örtüyü yan yana koyun. Birinde kumaşın içinden küçük parçalar çıkarılmış, öbüründe renkli ipliklerle sayılarak işlenmiş bir desen var. İlki Lefkara işini, ikincisi Lapta’nın hesap işini tanımak için birer ipucu. Kesin bilgi için işlemeyi yapan kişiye hangi tekniği kullandığını sorun.</p>
+<h2>Lefkara işinin neresine bakmalı?</h2>
+<p>UNESCO’nun 2009’da listeye aldığı Lefkara geleneğinde kumaştan iplik çekilerek yapılan dikişler, kesilerek açılmış alanlar, dolgu ve iğneyle işlenen kenarlar bir araya geliyor. Desenin ortasındaki boşluğu izleyin. Kenarını saran ipliğin nerede dolguya, nerede başka bir açık bölüme geçtiğine bakın.</p>
+<h2>Lapta’da neyin hesabı tutuluyor?</h2>
+<p>Hesap işinde kasnağa gerilen ketenin iplikleri tek tek sayılıyor. Visit North Cyprus’un tarifinde motifin dış çizgisi koyu renkli ipekle işleniyor. Yakından bakarken önce aynı motifin kaç kere tekrarlandığını, sonra iki tekrar arasındaki aralığı inceleyin.</p>
+<h2>Sepet alırken ne sorulur?</h2>
+<p>Bitki örücülüğünde sap, yaprak veya ince dal kullanılabiliyor. Bazen malzeme olduğu gibi, bazen ince şeritlere ayrılarak örülüyor. Tabanın düz durup durmadığına, taşıma sapının gövdeye bağlandığı yere ve uçların nasıl kapatıldığına bakın. Temizlik için hangi yöntemin uygun olduğunu ustadan öğrenin.</p>
+<p>Lefkoşa’da örnekleri görmek için <a href="/haber/lefkosada-bir-gun-surlarici-rotasi">Büyük Han’ı yürüyüşünüze ekleyin</a>. Ürünün satıldığı yer ile işlendiği köy aynı olmayabilir.</p>
 
-<h2>Lefkara işi</h2>
-<p>Geometrik desenler, sayılı iplik ve iki yüzü de temiz görünen işçilik bu geleneğin ayırt edici yönlerindendir. Büyük bir parçanın tamamlanması uzun zaman alabilir. Dikişlerin düzeni, kumaşın niteliği ve arka yüzün temizliği ürünü değerlendirirken bakılacak noktalardır.</p>
-
-<h2>Sepet örücülüğü</h2>
-<p>Kamış, saz veya bölgesel bitkiler kullanılarak üretilen sepetler taşıma ve saklama ihtiyacından doğar. Sapın gövdeye nasıl bağlandığı, tabanın dengesi ve uçların temiz bitirilmesi dayanıklılık hakkında fikir verir.</p>
-
-<h2>Örgü ve dantel</h2>
-<p>Masa örtüsü, yatak kenarı, başörtüsü veya dekoratif parçalarda farklı teknikler görülür. “El yapımı” etiketini yeterli saymayın; tekniği, malzemeyi ve üretim süresini sorun. Gerçek üretici bu soruları genellikle memnuniyetle anlatır.</p>
-
-<h2>Satın alırken etik yaklaşım</h2>
-<ul><li>Ucuz seri üretim ile el emeğinin aynı fiyatlanmasını beklemeyin.</li><li>Ustanın adını ve ürünün nerede yapıldığını öğrenin.</li><li>Fotoğraf çekmeden önce izin isteyin.</li><li>Bakım ve yıkama talimatını not edin.</li><li>Kullanacağınız veya uzun süre saklayacağınız ürünü seçin.</li></ul>
-
-<p>Bir el işinin değeri yalnız deseninde değil, taşıdığı bilgi ve harcanan zamandadır. En iyi hatıra, hikâyesini kimin yaptığını bilerek eve götürdüğünüz parçadır.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://ich.unesco.org/en/RL/lefkara-laces-or-lefkaritika-00255">UNESCO, Lefkara danteli ve uygulama videosu</a> · <a href="https://www.visitncy.com/discover/traditional-handicrafts/">Visit North Cyprus, hesap işi ve bitki örücülüğü</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
   editorial({
     slug: "adada-suyu-korumak-icin-10-pratik-aliskanlik",
-    title: "Ada Yaşamında Suyu Korumak İçin 10 Pratik Alışkanlık",
-    excerpt: "Büyük vaatler yerine mutfakta, banyoda, balkonda ve bahçede hemen uygulanabilecek; tüketimi görünür kılan ada dostu öneriler.",
+    title: "Evde su tüketimi nasıl ölçülür? 10 pratik adım",
+    excerpt: "Su deposu dolarken sayaç hareketini nasıl yorumlamalı? İki saatlik kaçak kontrolü ve faturadan günlük litre hesabı için örnekler.",
     category: "Yaşam",
     published_at: "2026-08-06T09:00:00+03:00",
     cover_image: "https://images.unsplash.com/photo-1538300342682-cf57afb97285",
+    original_source_url: "https://www.epa.gov/watersense/fix-leak-week",
+    updated_at: "2026-12-19T15:53:23Z",
     content: `
-<p>Adada su, musluktan geldiği için sınırsız değildir. Uzun kurak dönemler, yaz nüfusu ve altyapı üzerindeki baskı; gündelik tüketimi önemli hâle getirir. Tasarruf, konfordan tamamen vazgeçmek değil, boşa akan suyu sistemli biçimde azaltmaktır.</p>
+<p>Musluklar kapalı ama sayaç dönüyor. Evinizin su deposu o sırada doluyorsa bu hareketi hemen kaçak saymayın. Önce otomatik su alan sistemlerin işini bitirmesini bekleyin. Ardından su kullanılmayacak iki saat seçin.</p>
+<h2>Sayaçtan başlayıp bahçeye kadar nereye bakmalı?</h2>
+<ol><li><strong>Kaçağı görünür kılın.</strong> İki saatin başında ve sonunda endeksi fotoğraflayın. Hiç su kullanılmadığı hâlde değişiyorsa tesisatçıya danışın.</li><li><strong>Duş süresini ölçün.</strong> Bir sonraki duşta aynı süreyi bir dakika kısaltmayı deneyin.</li><li><strong>Musluğu sürekli açık bırakmayın.</strong> Diş fırçalama ve tıraş sırasında kapatın.</li><li><strong>Makineyi tam dolu çalıştırın.</strong> Bulaşık ve çamaşırda uygun ekonomi programını seçin.</li><li><strong>Sebze yıkama suyunu değerlendirin.</strong> Tuz veya deterjan içermiyorsa bitkilere kullanın.</li><li><strong>Sabah erken sulayın.</strong> Buharlaşmayı azaltır; bitkinin ihtiyacını toprağı kontrol ederek belirleyin.</li><li><strong>Yerel ve dayanıklı bitki seçin.</strong> Sürekli yoğun sulama isteyen peyzajdan kaçının.</li><li><strong>Aracı hortumla uzun süre yıkamayın.</strong> Kova veya kontrollü basınç kullanın.</li><li><strong>Rezervuar ve perlatörleri kontrol edin.</strong> Küçük ekipman değişiklikleri sürekli tüketimi azaltabilir.</li><li><strong>Aylık tüketimi kaydedin.</strong> Tasarruf ancak ölçüldüğünde kalıcı alışkanlığa dönüşür.</li></ol>
+<h2>Faturadaki metreküpü nasıl karşılaştırmalı?</h2>
+<p>Faturadaki tüketimi litreye çevirmek için metreküpü binle çarpın. Örneğin 30 günde 9 metreküp harcayan bir ev günde ortalama 300 litre kullanmış olur. Sonraki okuma 35 gün sonra yapılır ve 10,5 metreküp görünürse günlük tüketim yine 300 litredir.</p>
+<p>Ortak sayaç varsa bu hesap tek dairenin tüketimini vermez. Bahçenin, apartman deposunun ve dairelerin hangi sayaçtan beslendiğini yönetime sorun. Yeni taşınıyorsanız <a href="/haber/kuzey-kibrista-ev-kiralarken-kontrol-listesi">ev teslimi listenize</a> su sayacının ilk değerini de ekleyin.</p>
 
-<ol><li><strong>Kaçağı görünür kılın.</strong> Gece tüm musluklar kapalıyken sayaç hareketini kontrol edin.</li><li><strong>Duş süresini ölçün.</strong> Bir şarkılık kısalma ay sonunda ciddi fark yaratır.</li><li><strong>Musluğu sürekli açık bırakmayın.</strong> Diş fırçalama ve tıraş sırasında kapatın.</li><li><strong>Makineyi tam dolu çalıştırın.</strong> Bulaşık ve çamaşırda uygun ekonomi programını seçin.</li><li><strong>Sebze yıkama suyunu değerlendirin.</strong> Tuz veya deterjan içermiyorsa bitkilere kullanın.</li><li><strong>Sabah erken sulayın.</strong> Buharlaşmayı azaltır; bitkinin ihtiyacını toprağı kontrol ederek belirleyin.</li><li><strong>Yerel ve dayanıklı bitki seçin.</strong> Sürekli yoğun sulama isteyen peyzajdan kaçının.</li><li><strong>Aracı hortumla uzun süre yıkamayın.</strong> Kova veya kontrollü basınç kullanın.</li><li><strong>Rezervuar ve perlatörleri kontrol edin.</strong> Küçük ekipman değişiklikleri sürekli tüketimi azaltabilir.</li><li><strong>Aylık tüketimi kaydedin.</strong> Tasarruf ancak ölçüldüğünde kalıcı alışkanlığa dönüşür.</li></ol>
-
-<h2>Ortak alanlarda</h2>
-<p>Apartman deposu, bahçe sulaması ve havuz bakımı bireysel tüketimden daha büyük olabilir. Yönetimden sayaç takibi ve bakım kaydı isteyin. Görülen kaçağı “birisi bildirir” diye ertelemeyin.</p>
-
-<p>En etkili yöntem tek bir mükemmel hareket değil, her gün tekrarlanan küçük önlemlerdir. Su tasarrufu aynı zamanda enerji ve işletme maliyetini de azaltır.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.epa.gov/watersense/fix-leak-week">ABD Çevre Koruma Ajansı WaterSense, iki saatlik sayaç kontrolü</a></p>
+<p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `,
   }),
 ];

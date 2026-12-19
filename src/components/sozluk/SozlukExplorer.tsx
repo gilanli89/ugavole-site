@@ -26,6 +26,26 @@ const ZORLUK_COLORS = {
   zor: "text-red-700 bg-red-100 dark:text-red-300 dark:bg-red-950/60",
 };
 
+function WordSources({ entry }: { entry: SozlukEntry }) {
+  if (entry.source === "community" || !entry.references?.length) return null;
+  return (
+    <details className="mt-2 text-sm text-ugavole-muted">
+      <summary className="w-fit cursor-pointer font-semibold">
+        Kaynaklar<span className="sr-only"> · {entry.kibrisca}</span>
+      </summary>
+      <ul className="mt-1 space-y-1">
+        {entry.references.map((source) => (
+          <li key={source.url}>
+            <a className="inline-block py-1 leading-6 underline underline-offset-4 hover:text-ugavole-text" href={source.url}>
+              {source.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function FlipCard({ entry }: { entry: SozlukEntry }) {
   const [flipped, setFlipped] = useState(false);
   const [quizState, setQuizState] = useState<"idle" | "known" | "unknown">("idle");
@@ -34,7 +54,7 @@ function FlipCard({ entry }: { entry: SozlukEntry }) {
   return (
     <article id={`kelime-${slug}`} className="flex min-h-48 scroll-mt-24 flex-col rounded-2xl border border-ugavole-border bg-ugavole-surface p-5">
       <div className="flex items-center justify-between gap-2 text-sm">
-        <span className="capitalize text-ugavole-muted">{entry.kategori}</span>
+        <span className="capitalize text-ugavole-muted">{entry.kategori}{entry.source === "community" && " · Topluluk katkısı"}</span>
         <span className={`rounded-full px-2.5 py-1 font-bold ${ZORLUK_COLORS[entry.zorluk]}`}>{entry.zorluk}</span>
       </div>
       <button
@@ -49,6 +69,7 @@ function FlipCard({ entry }: { entry: SozlukEntry }) {
         <p className="font-semibold text-ugavole-text">{entry.anlam}</p>
         {entry.cumle && <p className="mt-1 leading-6 text-ugavole-body">“{entry.cumle}”</p>}
         {entry.aliases?.length ? <p className="mt-2 text-sm text-ugavole-muted">Diğer yazılışlar: {entry.aliases.join(", ")}</p> : null}
+        <WordSources entry={entry} />
         <div className="mt-3 flex flex-wrap gap-2">
           {([["known", "Biliyorum", CheckCircle], ["unknown", "Tekrar çalışacağım", XCircle]] as const).map(([state, label, Icon]) => (
             <button type="button" key={state} aria-pressed={quizState === state} onClick={() => setQuizState(state)}
@@ -138,9 +159,10 @@ function DictionaryList({ entries, searching }: { entries: SozlukEntry[]; search
                       )}
                       {entry.cumle && (
                         <p className="mt-2 border-l-2 border-ugavole-yellow pl-3 text-sm italic leading-6 text-ugavole-muted">
-                          &quot;{entry.cumle}&quot;
+                          “{entry.cumle}”
                         </p>
                       )}
+                      <WordSources entry={entry} />
                     </div>
                   </div>
                 </article>
@@ -234,7 +256,7 @@ export default function SozlukExplorer({ entries, featured, children }: { entrie
           <div className={styles.meta}><BookOpen size={18} aria-hidden="true" /> Kıbrıs Türkçesi · {entries.length} madde</div>
           <h1 className={styles.title}>Kıbrıslıca Sözlük</h1>
           <p className={styles.introText}>
-            Kıbrıs ağzında duyduğun kelimelerin anlamını ve örnek cümlelerini bul. Dizinle keşfet, sonra öğrendiklerini kısa bir quizle sına.
+            Kıbrıs ağzında duyduğun kelimelerin anlamını ve örnek cümlelerini bul. İstersen Türkçe karşılığını yaz. “Kazma” diye aradığında gusboyu da bulursun.
           </p>
           <form role="search" aria-label="Kıbrıslıca sözlük" className={styles.search} onSubmit={(event) => {
             event.preventDefault();

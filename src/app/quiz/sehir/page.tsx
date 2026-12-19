@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import ShareButtons from "@/components/ShareButtons";
 import { RotateCcw } from "lucide-react";
@@ -113,27 +114,27 @@ const sorular: Soru[] = [
 const sonuclar: Record<Sehir, { baslik: string; aciklama: string; emoji: string }> = {
   lefkosa: {
     baslik: "Tam bir Lefkoşalısın! 🏛️",
-    aciklama: "Trafik şikayeti yaparsın ama yine de Lefkoşa'yı bırakamazsın. Surlariçi'nde çay içmeden günün geçmez. Muhtemelen herkesi tanıyorsun.",
+    aciklama: "Planına bir kahve, iki sokak ve uzun bir sohbet sığdırırsın. Surlariçi’nde Bandabulya’dan Büyük Han’a yürümeyi dene.",
     emoji: "🏛️",
   },
   girne: {
     baslik: "Girne seni çekiyor! ⚓",
-    aciklama: "Deniz olmadan yaşayamazsın. Liman kenarında oturup saatlerce palavre yapabilirsin. Turistlerden şikayet edersin ama gizlice memnunsun.",
+    aciklama: "Denizi görmeden gün bitmesin diyorsun. Limandan sonra biraz da yukarı çıkıp Zeytinlik ile Karaman’ı gezmeye ne dersin?",
     emoji: "⚓",
   },
   gazimağusa: {
     baslik: "Mağusalısın be! 🏰",
-    aciklama: "Tarihin içinde yaşıyorsun. Kapalı Maraş seni üzer ama Mağusa surlarına bakınca her şeyi unutursun. Kimse Mağusa'nın güzelliğini anlamıyor diye içerlersin.",
+    aciklama: "Bir taş kapının ardında ne var diye merak edenlerdensin. Suriçi’ni yürüyüp eski demiryolunun ilk durağını haritada bul.",
     emoji: "🏰",
   },
   guzelyurt: {
     baslik: "Güzelyurtlusun, portakal kokar üstünden! 🍊",
-    aciklama: "Portakal bahçesi olmayan hayatı anlamlandıramazsın. Sakin, huzurlu, 'ama neden buraya gelmiyorlar' diye sorarsın. Güzelyurt'u bilenler sever, bilmeyenler kaybeder.",
+    aciklama: "Kalabalık dağılınca asıl gezi başlıyor sana göre. Güzelyurt’un narenciyesini bir zamanlar Mağusa’ya taşıyan trenin izini sür.",
     emoji: "🍊",
   },
   iskele: {
     baslik: "Karpaz ruhu sende! 🐴",
-    aciklama: "Karpaz eşeği kadar özgürsün. Sakin hayatı, denizi, doğayı seviyorsun. 'Neden herkes şehirde yaşıyor ki?' diye sorarsın. Haklısın da.",
+    aciklama: "Uzun yolu da tatilden sayıyorsun. İskele’den Karpaz’a çıkarken dönüşe gün ışığı kalsın diye son duraktan geriye doğru plan yap.",
     emoji: "🐴",
   },
 };
@@ -188,8 +189,9 @@ export default function SehirQuiz() {
       <div className="max-w-xl mx-auto px-4 py-12 text-center">
         <div className="bg-ugavole-surface border-2 border-ugavole-yellow/40 rounded-3xl p-8">
           <div className="text-7xl mb-4">{s.emoji}</div>
-          <h2 className="font-black text-ugavole-text text-2xl mb-3">{s.baslik}</h2>
+          <h1 className="font-black text-ugavole-text text-2xl mb-3">{s.baslik}</h1>
           <p className="text-ugavole-body text-base leading-relaxed mb-8">{s.aciklama}</p>
+          <Link className="mb-6 inline-block font-bold underline underline-offset-4" href={`/harita#${kazanan.replace("ğ","g")}`}>Şehrinin rotasını gör</Link>
 
           <div className="mb-6">
             <p className="text-ugavole-muted text-sm mb-3 font-bold uppercase tracking-wider">Sonucu paylaş</p>
@@ -215,7 +217,7 @@ export default function SehirQuiz() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <span className="text-ugavole-muted text-sm font-bold">{current + 1} / {sorular.length}</span>
-        <span className="text-ugavole-muted text-xs font-bold uppercase tracking-wider">Hangi Şehirlisin?</span>
+        <h1 className="font-editorial text-xl font-bold text-ugavole-text">Hangi şehirlisin?</h1>
       </div>
 
       {/* Progress */}

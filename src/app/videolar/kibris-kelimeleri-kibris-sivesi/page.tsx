@@ -56,7 +56,22 @@ export default function CyprusWordsWatchPage() {
       </div>
       <section aria-labelledby="video-overview" className="mt-7 max-w-3xl">
         <h2 id="video-overview" className="font-editorial text-2xl font-bold text-ugavole-text">Video hakkında</h2>
-        <p className="mt-2 leading-7 text-ugavole-body">Kıbrıs Türkçesini yazıdan değil, konuşurken duymak mı istiyorsun? Ugavole’nin “{originalTitle}” videosu, kanalın açıklamasında Heceleme Part 1 olarak da geçiyor. Hoşuna giden bir ifade duyarsan sözlükte anlamını ve örnek cümlesini bulabilirsin.</p>
+        <p className="mt-2 leading-7 text-ugavole-body">Ugavole’nin “{originalTitle}” videosu, kanalın açıklamasında Heceleme Part 1 olarak da geçiyor. Hoşuna giden bir ifade duyarsan sözlükte anlamını ve örnek cümlesini bulabilirsin.</p>
+      </section>
+      <section aria-labelledby="word-exercise" className="mt-7 max-w-3xl text-ugavole-body">
+        <h2 className="font-editorial text-2xl font-bold text-ugavole-text" id="word-exercise">Dinledikten sonra üç kelimeyi dene</h2>
+        <p className="my-3 leading-7">Sözlükten seçtiğimiz bu alıştırmada boşluklara gusbo, bullim ve pirilli geliyor. Cümleye hangi kelimenin uyduğunu tahmin et, sonra cevabı aç.</p>
+        {[
+          ["Bilyelerimi aldım, avluda … oynayalım.", "Pirilli", "Hem miskete hem de onunla oynanan oyuna denir.", "pirilli"],
+          ["… bir kahve de sana yapayım mı?", "Bullim", "Başta birine sesleniyorsun. Burada anlamı “canım”.", "bullim"],
+          ["Toprağı önce … ile gevşet, sonra kürekle al.", "Gusbo", "Sert zemini kırmak için kullanılan kazma. Guspo diye de duyabilirsin.", "gusbo"],
+        ].map(([sentence,word,detail,slug]) => (
+          <details className="border-t border-ugavole-border py-3" key={slug}>
+            <summary className="cursor-pointer font-semibold">{sentence}</summary>
+            <p className="mt-2 leading-7"><Link href={`/sozluk#kelime-${slug}`} className="font-bold underline underline-offset-4">{word}</Link> · {detail}</p>
+          </details>
+        ))}
+        <Link href="/quiz/kibrislica?kelimeler=pirilli,bullim,gusbo" className="mt-3 inline-block font-bold underline underline-offset-4">Bu üç kelimeyi oyunda hatırla</Link>
       </section>
       <section aria-labelledby="video-more" className="mt-7 rounded-2xl border border-ugavole-border bg-ugavole-surface p-4 sm:p-6">
         <h2 id="video-more" className="flex items-center gap-2 font-editorial text-2xl font-bold text-ugavole-text"><BookOpen aria-hidden="true" className="size-5 shrink-0 text-ugavole-yellow-dark" /> Kıbrıs Türkçesini keşfet</h2>

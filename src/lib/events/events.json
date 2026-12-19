@@ -1,6 +1,80 @@
 {
   "events": [
     {
+      "id": "eleftheria-handmade-19-aralik-2026",
+      "region": "south",
+      "title": "Handmade in Cyprus Noel Pazarı",
+      "category": "El işi ve tasarım",
+      "location": "Lefkoşa",
+      "venue": "Eleftheria Meydanı",
+      "startsOn": "2026-12-19",
+      "endsOn": "2026-12-20",
+      "startsAt": "11:00",
+      "endsAt": "20:00",
+      "description": "El işi pazarında üreticiler dönüşümlü olarak yer alıyor. 20 Aralık’ta meydandaki dans gösterisi 15.30’da başlıyor.",
+      "articleSlug": "lefkosa-handmade-noel-pazari-2026",
+      "source": {
+        "name": "Lefkoşa Belediyesi, program s. 8",
+        "url": "https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=8"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "eleftheria-handmade-21-aralik-2026",
+      "region": "south",
+      "title": "Handmade in Cyprus Noel Pazarı",
+      "category": "El işi ve tasarım",
+      "location": "Lefkoşa",
+      "venue": "Eleftheria Meydanı",
+      "startsOn": "2026-12-21",
+      "endsOn": "2026-12-23",
+      "startsAt": "17:00",
+      "endsAt": "21:00",
+      "description": "Pazartesi, salı ve çarşamba tezgâhlar akşamüstü açılıyor. Kapanış hafta sonuna göre bir saat daha geç.",
+      "articleSlug": "lefkosa-handmade-noel-pazari-2026",
+      "source": {
+        "name": "Lefkoşa Belediyesi, program s. 8",
+        "url": "https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=8"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "eleftheria-handmade-24-aralik-2026",
+      "region": "south",
+      "title": "Handmade in Cyprus Noel Pazarı",
+      "category": "El işi ve tasarım",
+      "location": "Lefkoşa",
+      "venue": "Eleftheria Meydanı",
+      "startsOn": "2026-12-24",
+      "startsAt": "11:00",
+      "endsAt": "20:00",
+      "description": "El işi tezgâhları öğleden önce açılıyor. Belediye takviminde 24 Aralık’tan sonraki ilk pazar günü 27 Aralık.",
+      "articleSlug": "lefkosa-handmade-noel-pazari-2026",
+      "source": {
+        "name": "Lefkoşa Belediyesi, program s. 8",
+        "url": "https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=8"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
+      "id": "eleftheria-handmade-27-aralik-2026",
+      "region": "south",
+      "title": "Handmade in Cyprus Noel Pazarı",
+      "category": "El işi ve tasarım",
+      "location": "Lefkoşa",
+      "venue": "Eleftheria Meydanı",
+      "startsOn": "2026-12-27",
+      "startsAt": "11:00",
+      "endsAt": "20:00",
+      "description": "Meydanda 11.00–12.00 arasında etkileşimli masal anlatımı var. Bu, belediye programındaki son el işi pazarı günü.",
+      "articleSlug": "lefkosa-handmade-noel-pazari-2026",
+      "source": {
+        "name": "Lefkoşa Belediyesi, program s. 8",
+        "url": "https://www.nicosia.org.cy/uploads/XMAS/ab8f718100.pdf#page=8"
+      },
+      "verifiedOn": "2026-12-19"
+    },
+    {
       "id": "tseri-noel-bulusmasi-20-aralik-2026",
       "region": "south",
       "title": "Tseri’de Noel buluşması",

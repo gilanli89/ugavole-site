@@ -76,7 +76,7 @@ Ana sayfa, makale, oyun ve quiz için duyarlı manuel reklam birimleri `src/lib/
 
 Dağıtımda `NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID=ca-pub-7117498587512923` ve `NEXT_PUBLIC_GOOGLE_CERTIFIED_CMP_READY=true` ile reklam betiği ve manuel birimler etkinleşir. Reklam izinlerini Google'ın yayınlanmış sertifikalı CMP mesajı yönetir. Analitik çerez tercihi ayrıca alınır.
 
-Makale alanı depodaki özgün editoryal içeriklerde ve veritabanında reklam uygunluğu verilmiş makalelerde gösterilir. `ads.txt`, `google-adsense-account` meta etiketi ve birimler aynı yayıncıya aittir.
+Makalelerde reklam varsayılan olarak kapalıdır. Depoda uygunluğu ayrı değerlendirilen rehberler `src/lib/content/ad-eligibility.ts` içinde belirtilir. Yeni bir yazı için kaynaklı özgün gövde ve açık `ad_eligible: true` kararı gerekir. Açık ret her zaman önceliklidir. Veritabanında yalnızca uygunluk verilmiş ve metni olan editoryal içerikler veya onaylı okur yazıları kapsama girer. Arama, dış akışlar, quiz seçim ekranı ve boş sonuçlara birim konmaz. `ads.txt`, `google-adsense-account` meta etiketi ve birimler aynı yayıncıya aittir.
 
 ## Üretim kapıları
 
