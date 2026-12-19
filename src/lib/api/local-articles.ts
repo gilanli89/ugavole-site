@@ -5,15 +5,16 @@
 
 import type { Article } from "./news";
 import { EDITORIAL_ARTICLES } from "./editorial-articles";
+import { addRailwayVisitGuide } from "./railway-visit-guide";
 
 export const LOCAL_ARTICLES: Article[] = [
-  ...EDITORIAL_ARTICLES,
+  ...EDITORIAL_ARTICLES.map(addRailwayVisitGuide),
   {
     id: "local-kibris-kahvesi-kulturu",
     title: "Kıbrıs Kahvesi: Bir Fincanın İçinde Saklı Kültür",
     seo_title: "Kıbrıs Kahvesi Nasıl Yapılır? Cezve ve Sipariş Rehberi",
     excerpt:
-      "Kıbrıs kahvesi nasıl pişirilir, sade ya da orta nasıl istenir? Cezveden köy kahvesine, adada küçük bir fincanın etrafında kurulan sohbete bakıyoruz.",
+      "Kıbrıs kahvesini cezvede pişirin, Türkçe ve Rumca sipariş edin. Lefkoşa’nın kavurma geleneği ve köy kahvesindeki fincanın hikâyesi.",
     content: `
 <p>Kahveyi söylemeden önce şekerini düşünün. Kıbrıs kahvesinde şeker fincan masaya geldikten sonra değil, cezvedeyken eklenir. Bir de yanında su gelirse onu kahveye katmayın. İkisi ayrı içilir; kahvenin dibinde biriken telve ise fincanda kalır. İlk siparişte bu üç ayrıntıyı bilmek yeter.</p>
 
@@ -30,22 +31,27 @@ export const LOCAL_ARTICLES: Article[] = [
 <p>Ölçü, ilk deneme için bir başlangıç noktası. Fincanınız daha büyükse aynı kaşıkla daha hafif bir sonuç alırsınız. Sonraki denemede hem suyu hem kahveyi birden değiştirmek yerine birini sabit tutun; neyin fark yarattığını anlamak daha kolay olur.</p>
 
 <h2>Kahve nasıl sipariş edilir?</h2>
-<p>Türkçe sipariş verirken “Bir sade kahve alabilir miyim?” deyin ya da ne kadar şeker istediğinizi söyleyin. Rumca bir menüde resmî turizm rehberinin verdiği karşılıklar <em>sketo</em> (şekersiz), <em>metrio</em> (orta) ve <em>glyki</em> (tatlı). Şeker ölçüsü her fincanda aynı olmayabilir; emin değilseniz sipariş verirken sorun. Sıcak ve telveli kahveyi istiyorsanız, özellikle buzlu kahvelerin de olduğu bir menüde “Kıbrıs kahvesi” diye belirtmek işinizi kolaylaştırır.</p>
+<p>Türkçe sipariş verirken “Bir sade kahve alabilir miyim?” deyin ya da ne kadar şeker istediğinizi söyleyin. Rumca sipariş için <em>éna kypriakó, skéto</em> (bir sade Kıbrıs kahvesi) diyebilirsiniz. <em>Métrio</em> orta, <em>glykí</em> tatlı demek. Visit Cyprus bu son iki seçeneği sırasıyla bir ve iki çay kaşığı şekerle tarif ediyor; fincan ve kaşık ölçüsü işletmeye göre değişebilir. Menülerde <em>frappé</em> ile de karşılaşabilirsiniz: O soğuk kahve, burada anlattığımız ise cezvede pişen ve telvesiyle fincana gelen sıcak kahve. <a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-drinks/">Visit Cyprus içecek rehberi</a>.</p>
 
 <h2>Köy kahvesinde fincandan fazlası var</h2>
-<p>Bir kahvehanede fincan küçük olabilir ama masa hemen kalkmak için kurulmamıştır. Masada açılmış bir tavla, su bardağı ve yarım kalmış bir sohbet, hızlı kahve servisinden başka bir düzeni anlatır. Her mahallenin kahvehanesi aynı değildir; durup bakmaya değer olan da bu farktır. Bir geziyi kahve molasıyla kuracaksanız en iyi fincanı aramak kadar, rahatça oturabileceğiniz bir meydan ya da çarşı seçmek de işe yarar.</p>
+<p>Judy Findlay’in 1960 tarihli <em>The Coffee Shop</em> tablosunda bir adam gazetesini açmış, bir başkası sandalyeye ters oturmuş, bir seyyar satıcı da meydanda işini yapıyor. <a href="https://cvar.severis.org/en/explore/our-blog/sneak-peek/sneak-peek-the-coffee-shop/">CVAR’ın koleksiyon kaydına</a> göre resimdeki yer Beylerbeyi ya da Lapta olabilir; kesin değil. Resim, kahvehanenin yalnızca sipariş verilen değil, haberin okunduğu ve sokağın izlendiği bir yer olduğunu da gösteriyor.</p>
+<p><a href="https://www.cyprusfoodmuseum.com/en/sylloges/trofima/items-offered-kafenio-traditional-coffee-shop">Kıbrıs Yemek Müzesi’nin kaydında</a> geleneksel kahvehanenin menüsünde kahvenin yanında lokum, çay, limonata ve badem şerbeti <em>soumada</em> da var. Bu, bugün her kahvehanede aynı şeyleri bulacağınız anlamına gelmiyor. Ama bir fincanın niye bütün masayı tarif etmeye yetmediğini anlatıyor.</p>
+<h2>Lefkoşa Surlariçi’nde kavurma geleneği</h2>
+<p>Kahvehaneyle kuru kahveci aynı iş değil: Birinde oturup kahve içersiniz, öbüründen evde cezveye koyacağınız kavrulmuş kahveyi alırsınız. Özerlat ailesi, <a href="https://www.ozerlat.com/">kendi tarihçesinde</a> başlangıcını 1917’ye ve Derviş Tahmis’in Ermou Sokağı’ndaki evine bağlıyor. Lefkoşa’nın eski sokaklarında kahve molası vermek isterseniz <a href="/haber/lefkosada-bir-gun-surlarici-rotasi">Surlariçi yürüyüş rotasına</a> bakın.</p>
 <p>Evde kahveyi kahvaltının arkasına bırakmayı sevenler için <a href="/haber/hellim-rehberi">hellim rehberimizde</a> karpuzdan ızgaraya birkaç farklı eşleşme var. Mola öncesi çarşıya uğrayacaksanız <a href="/haber/kibrista-pazar-alisverisinin-yazilmamis-kurallari">Kıbrıs’ta pazar alışverişi rehberi</a> de tezgâh başında neye bakacağınızı anlatıyor.</p>
 
 <h2>Kaynaklar</h2>
 <p>Hazırlama, servis ve sipariş terimleri: <a href="https://www.visitcyprus.com/discover-cyprus/food-drink/local-drinks/cyprus-coffee/">Visit Cyprus, Cyprus Coffee</a>. Kültürel miras kaydı: <a href="https://ich.unesco.org/en/rl/turkish-coffee-culture-and-tradition-00645">UNESCO, Türk kahvesi kültürü ve geleneği</a>.</p>
+<p><em>Kapak: <a href="https://commons.wikimedia.org/wiki/File:Cypriot_coffee_cup_(8132816258).jpg">Cypriot coffee cup</a>, Michal Osmenda / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Kırpıldı ve WebP biçimine dönüştürüldü.</em></p>
     `.trim(),
-    cover_image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80",
+    cover_image: "/editorial/2026-12-17/kibris-kahvesi-fincani.webp",
+    cover_alt: "Metal tepside, beyaz tabağın üzerinde kenarında kahve izi kalmış küçük bir Kıbrıs kahvesi fincanı",
     source_url: "https://ugavole.com/haber/kibris-kahvesi-kulturu",
     original_source_url: "https://www.visitcyprus.com/discover-cyprus/food-drink/local-drinks/cyprus-coffee/",
     source_name: "ugavole",
     category: "Kültür",
     published_at: "2026-04-03T10:00:00",
-    updated_at: "2026-12-02T18:10:47Z",
+    updated_at: "2026-12-17T19:24:50Z",
     is_ugc: false,
     author: "ugavole",
   },

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { electionIsPublic, electionRequestTime, ELECTION_EMBARGO_END } from "@/lib/election/december-2026";
 import Image from "next/image";
-import { ArrowRight, CalendarDays, Compass, Pill, Play, Sparkles, Star, TrendingUp } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Coffee, Compass, Pill, Play, Sparkles, Star, TrainFront, TrendingUp } from "lucide-react";
 import AdBanner from "@/components/AdBanner";
 import { listPublishedArticles } from "@/lib/data/content";
 import { serializeJsonLd, siteNavigationSchema } from "@/lib/seo";
@@ -136,6 +136,33 @@ function ArticleCard({ article, priority = false }: { article: Article; priority
   );
 }
 
+const CYPRUS_GUIDES = [
+  {
+    href: "/sozluk",
+    label: "Kıbrıslıca Sözlük",
+    description: "Adanın kelimeleri, anlamları ve kullanım örnekleri.",
+    Icon: BookOpen,
+  },
+  {
+    href: "/etkinlikler",
+    label: "Etkinlik Takvimi",
+    description: "Kuzey ve Güney Kıbrıs’ta yaklaşan konserler, sergiler ve pazarlar.",
+    Icon: CalendarDays,
+  },
+  {
+    href: "/haber/kibris-demiryolu-duraklari-haritasi",
+    label: "Kıbrıs’ın Kayıp Demiryolu",
+    description: "Mağusa’dan Evrihu’ya eski tren hattı, durak haritası ve arşiv fotoğrafları.",
+    Icon: TrainFront,
+  },
+  {
+    href: "/haber/kibris-kahvesi-kulturu",
+    label: "Kıbrıs Kahvesi",
+    description: "Cezvede pişirmeden kahvehanede siparişe, adanın kahve rehberi.",
+    Icon: Coffee,
+  },
+];
+
 // ── Ana Sayfa ────────────────────────────────────────────────────
 export default async function HomePage() {
   const now = electionRequestTime();
@@ -146,7 +173,7 @@ export default async function HomePage() {
     .filter((a) => a.source_name === "ugavole" && a.title && a.title.length > 3)
     .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
 
-  const [hero, ...rest] = sorted;
+  const [hero, ...rest] = sorted.slice(0, 13);
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 py-9 sm:px-6 sm:py-12">
@@ -166,9 +193,8 @@ export default async function HomePage() {
         <p className="mt-5 max-w-2xl text-base font-medium leading-7 text-ugavole-muted sm:text-lg">
           Yerel hayat, kültür, keşif ve eğlence; özenle seçilmiş, kolay okunan ve paylaşmaya değer içeriklerle.
         </p>
-        <nav aria-label="Kıbrıs günlük rehberleri" className="mt-6 flex flex-wrap gap-2">
+        <nav aria-label="Günlük bilgiler" className="mt-6 flex flex-wrap gap-2">
           {[
-            { href: "/etkinlikler", label: "Kıbrıs etkinlik takvimi", Icon: CalendarDays },
             { href: "/guncel/doviz", label: "KKTC döviz kurları", Icon: TrendingUp },
             { href: "/guncel/eczaneler", label: "Nöbetçi eczaneler", Icon: Pill },
             { href: "/guncel/burclar", label: "Günlük burç yorumları", Icon: Star },
@@ -181,6 +207,32 @@ export default async function HomePage() {
           ))}
         </nav>
       </div>
+
+      <section aria-labelledby="kibris-rehberleri" className="mb-9">
+        <h2 id="kibris-rehberleri" className="mb-4 font-editorial text-2xl font-bold tracking-tight text-ugavole-text sm:text-3xl">
+          Ugavole’nin Kıbrıs Rehberleri
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {CYPRUS_GUIDES.map(({ href, label, description, Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex gap-3 rounded-2xl border border-ugavole-border bg-ugavole-surface p-4 text-ugavole-text transition-colors hover:border-ugavole-yellow-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ugavole-yellow-dark"
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-ugavole-yellow text-black">
+                <Icon aria-hidden="true" className="size-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-editorial text-lg font-bold leading-tight group-hover:underline group-hover:decoration-ugavole-yellow-dark group-hover:underline-offset-4">
+                  {label}
+                </span>
+                <span className="mt-1 block text-xs font-medium leading-5 text-ugavole-muted">{description}</span>
+              </span>
+              <ArrowRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-ugavole-muted transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {hero && (
         <>
@@ -215,12 +267,12 @@ export default async function HomePage() {
       {rest.length > 0 && (
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_310px]">
           <section>
-            <div className="mb-6 flex items-end justify-between gap-4 border-b border-ugavole-border pb-4">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-ugavole-border pb-4">
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ugavole-yellow-dark">Yeni yayınlananlar</p>
                 <h2 className="mt-1 font-editorial text-4xl font-bold tracking-tight text-ugavole-text">Ada gündeminden seçkiler</h2>
               </div>
-              <Link href="/haberler" className="hidden items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.08em] text-ugavole-muted transition-colors hover:text-ugavole-text sm:flex">
+              <Link href="/haberler" className="flex shrink-0 items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.08em] text-ugavole-muted transition-colors hover:text-ugavole-text">
                 Tümünü gör <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -255,7 +307,7 @@ export default async function HomePage() {
       {sorted.length === 0 && (
         <div className="text-center py-20 text-ugavole-muted">
           <p className="text-4xl mb-3">📰</p>
-          <p>İçerikler yükleniyor...</p>
+          <p>Şu anda son yayınlar gösterilemiyor. Yukarıdaki Kıbrıs rehberlerine göz atabilirsin.</p>
         </div>
       )}
 

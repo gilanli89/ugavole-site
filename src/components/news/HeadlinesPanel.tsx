@@ -78,7 +78,7 @@ export default function HeadlinesPanel() {
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Globe className="w-4 h-4 text-red-400" />
-            <h2 className="font-black text-sm uppercase tracking-wider">Kıbrıs Başlıkları</h2>
+            <h2 className="font-black text-sm uppercase tracking-wider">Diğer kaynaklardan</h2>
             {loading && <RefreshCw className="w-3.5 h-3.5 animate-spin text-gray-400" />}
           </div>
           <div className="flex items-center gap-2">
@@ -125,7 +125,7 @@ export default function HeadlinesPanel() {
         {loading && articles.length === 0 ? (
           <div className="p-8 text-center text-gray-400 text-sm">
             <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-red-500" />
-            Haberler çekiliyor...
+            Diğer kaynaklar yükleniyor…
           </div>
         ) : (
           Object.entries(grouped).map(([source, items]) => (

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchAllNews, NEWS_SOURCES } from "@/lib/api/news";
 import { canonicalCategorySlug, EDITORIAL_CATEGORIES } from "@/lib/categories";
+import { listEditorialNewsPage, NEWS_PAGE_SIZE } from "@/lib/data/news-list";
 import { listPublishedArticles } from "@/lib/data/content";
 
 const ALLOWED_CATEGORIES = new Set(["tumu", ...EDITORIAL_CATEGORIES.map((category) => category.slug), "yeme-icme", "genel"]);
@@ -23,10 +24,16 @@ export async function GET(request: NextRequest) {
       { status: 400, headers: { "Cache-Control": "no-store" } }
     );
   }
-  const perPage = 20;
+  const perPage = NEWS_PAGE_SIZE;
   const category = canonicalCategorySlug(filter);
 
   try {
+    if (request.nextUrl.searchParams.get("kaynak") === "ugavole") {
+      return NextResponse.json(await listEditorialNewsPage(category, page), {
+        headers: { "Cache-Control": "s-maxage=120, stale-while-revalidate=300" },
+      });
+    }
+
     const withSyndication = category === "tumu" || NEWS_SOURCES.some(
       (source) => canonicalCategorySlug(source.category) === category
     );
