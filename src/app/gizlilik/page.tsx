@@ -101,7 +101,7 @@ export default function GizlilikPage() {
         <h3>Harita, video ve sosyal medya</h3>
         <p>
           <Link href="/harita">Kıbrıs rehber haritasını</Link> açtığınızda tarayıcınız
-          harita görüntülerini CARTO sunucularından ister. Video oynatıcısı ise YouTube’a
+          harita görüntülerini OpenStreetMap sunucularından ister. Video oynatıcısı ise YouTube’a
           bağlanır. Bu bağlantılar sırasında sağlayıcılar IP adresinizi görebilir.
         </p>
         <p>
