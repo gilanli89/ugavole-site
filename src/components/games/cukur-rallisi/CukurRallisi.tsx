@@ -1,24 +1,26 @@
 "use client";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   Flag,
-  Gauge,
-  MapPin,
-  Camera,
-  CarFront,
   Pause,
   Play,
   RotateCcw,
-  Route,
-  ShieldCheck,
   Sun,
+  Moon,
   Volume2,
   VolumeX,
-  Wrench,
-  X,
   Trophy,
+  CircleHelp,
+  UserRound,
+  ChevronsRight,
+  Rotate3D,
+  LockKeyhole,
+  X,
+  Video,
+  Wrench,
+  CarFront,
 } from "lucide-react";
 import styles from "./cukur-rallisi.module.css";
 import { DrivingSound } from "./sound";
@@ -26,9 +28,16 @@ import DrivingControls, { type Pedal } from "./DrivingControls";
 import Leaderboard from "./Leaderboard";
 import Garage from "./Garage";
 import CheckpointPanel from "./CheckpointPanel";
-import RouteMap from "./RouteMap";
+import Guide from "./Guide";
+import RallyHud from "./RallyHud";
 import { vehicleById, type VehicleId } from "./vehicles";
-import { render, type SceneAssets } from "./scene";
+import {
+  createDisplay,
+  MotionFrames,
+  type Graphics,
+  type Preferences,
+} from "./presentation";
+import release from "../../../../public/oyunlar/cukur-rallisi/build.json";
 import {
   GAME_VERSION,
   FIXED_STEP,
@@ -45,32 +54,40 @@ import {
   fresh,
   move,
   createRun,
-  nextCheckpoint,
   isStopped,
-  RADAR_LIMIT,
-  RADAR_WARNING_KM,
-  difficulty,
-  stageIndex,
-  stages,
   step,
   type GameState,
 } from "./game";
 
 export default function CukurRallisi() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const fallback = useRef<HTMLCanvasElement>(null);
+  const view = useRef<Preferences>({ night: false, bonnet: false, angle: 0 });
+  const [graphics, setGraphics] = useState<Graphics>("loading");
+  const [night, setNight] = useState(false);
+  const [bonnet, setBonnet] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [cruise, setCruise] = useState(false);
   const game = useRef(fresh());
   const [ui, setUi] = useState<GameState>(fresh());
   const [muted, setMuted] = useState(false);
   const [best, setBest] = useState(0);
   const bestRef = useRef(0);
-  const touch = useRef<{ id: number; x: number } | null>(null);
+  const touch = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    direction: number;
+  } | null>(null);
+  const touchLaunch = useRef(false);
   const audio = useRef<DrivingSound | null>(null);
   const mutedRef = useRef(false);
-  const [session, setSession] = useState(false);
+  const session = ui.status !== "ready";
   const [vehicle, setVehicle] = useState<VehicleId>("ada");
   const [garagePoints, setGaragePoints] = useState(0);
   const [garageNotice, setGarageNotice] = useState("");
   const selectVehicle = (id: VehicleId) => {
+    view.current.angle = 0;
     setVehicle(id);
     game.current = fresh(id);
     setUi({ ...game.current });
@@ -80,7 +97,7 @@ export default function CukurRallisi() {
   const [starting, setStarting] = useState(false);
   const [scoresOpen, setScoresOpen] = useState(false);
   const [saveStatus, setSaveStatus] = useState<
-    "idle" | "offline" | "saving" | "saved" | "error"
+    "guest" | "idle" | "offline" | "saving" | "saved" | "error"
   >("idle");
   const runId = useRef<string | null>(null);
   const inputs = useRef<ReplayInput[]>([]);
@@ -95,7 +112,8 @@ export default function CukurRallisi() {
   }, []);
   const submitScore = useCallback(async () => {
     const id = runId.current;
-    if (!id || replayOverflow.current) {
+    if (!id && !replayOverflow.current) return;
+    if (replayOverflow.current) {
       setSaveStatus("offline");
       return;
     }
@@ -132,6 +150,7 @@ export default function CukurRallisi() {
     [],
   );
   const unlockSound = useCallback(() => {
+    if (mutedRef.current) return;
     try {
       if (!audio.current) audio.current = new DrivingSound();
       audio.current.setMuted(mutedRef.current);
@@ -141,19 +160,28 @@ export default function CukurRallisi() {
       mutedRef.current = true;
     }
   }, []);
-  const toggleSound = () => {
-    const playing =
-      audio.current?.status().state === "running" && !mutedRef.current;
-    mutedRef.current = playing;
-    setMuted(playing);
-    if (!playing) {
+  const toggleSound = useCallback(() => {
+    const mute = !mutedRef.current;
+    mutedRef.current = mute;
+    setMuted(mute);
+    if (!mute) {
       unlockSound();
       audio.current?.effect("start");
     } else audio.current?.setMuted(true);
+    setAudioState(mute ? "muted" : audio.current?.status().state || "ready");
+  }, [unlockSound]);
+  const toggleCamera = useCallback(() => {
+    view.current.bonnet = !view.current.bonnet;
+    setBonnet(view.current.bonnet);
+  }, []);
+  const toggleNight = () => {
+    view.current.night = !view.current.night;
+    setNight(view.current.night);
   };
   const releaseControls = useCallback(() => {
     if (game.current.brake) record("brake-off");
     if (game.current.throttle) record("gas-off");
+    setCruise(false);
     heldPedals.current.brake.clear();
     heldPedals.current.throttle.clear();
     game.current.brake = false;
@@ -161,63 +189,86 @@ export default function CukurRallisi() {
     touch.current = null;
   }, [record]);
   const start = async () => {
-    if (starting) return;
+    if (
+      starting ||
+      graphics === "loading" ||
+      vehicleById(vehicle).cost > garagePoints
+    )
+      return;
     const name = parseNickname(nickname);
-    if (!name) {
+    if (nickname.trim() && !name) {
       setNameError("2–20 karakterlik bir takma ad yaz.");
       return;
     }
     setNameError("");
     setStarting(true);
+    if (document.activeElement instanceof HTMLInputElement)
+      document.activeElement.blur();
     unlockSound();
     audio.current?.effect("start");
     releaseControls();
+    const automatic =
+      touchLaunch.current || window.matchMedia("(pointer: coarse)").matches;
+    touchLaunch.current = false;
     let offline = false;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0];
-    runId.current = null;
-    setSaveStatus("idle");
-    try {
-      const r = await fetch("/api/oyunlar/cukur-rallisi/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nickname: name,
-          vehicle,
-          version: GAME_VERSION,
-        }),
-        signal: AbortSignal.timeout(6000),
-      });
-      const data = await r.json();
-      if (!r.ok) {
-        if (r.status === 403 || r.status === 429 || r.status === 400) {
-          setNameError(data.error || "Tur başlatılamadı.");
-          setStarting(false);
-          return;
+    let nextId: string | null = null;
+    if (name)
+      try {
+        const r = await fetch("/api/oyunlar/cukur-rallisi/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nickname: name,
+            vehicle,
+            version: GAME_VERSION,
+          }),
+          signal: AbortSignal.timeout(6000),
+        });
+        const data = await r.json();
+        if (!r.ok) {
+          if (r.status === 403 || r.status === 429 || r.status === 400) {
+            setNameError(data.error || "Tur başlatılamadı.");
+            setStarting(false);
+            return;
+          }
+          throw new Error("start_failed");
         }
-        throw new Error("start_failed");
+        if (!data.id || !Number.isInteger(data.seed))
+          throw new Error("start_failed");
+        nextId = data.id;
+        seed = data.seed;
+      } catch {
+        offline = true;
       }
-      runId.current = data.id;
-      seed = data.seed;
-    } catch {
-      offline = true;
-      setSaveStatus("offline");
-    }
+    // If the start request is rejected, keep the previous, paused replay
+    // intact. Only swap the run ID when we have a new playable session.
+    runId.current = nextId;
+    setSaveStatus(offline ? "offline" : name ? "idle" : "guest");
     inputs.current = [];
     frameCount.current = 0;
     replayOverflow.current = false;
     random.current = seededRandom(seed);
     game.current = {
       ...createRun(vehicle, random.current),
-      message: offline ? "Çevrimdışı tur: bu tur skor tablosuna eklenmez." : "",
+      message: offline ? "Çevrimdışı tur • Skorun kaydedilmeyecek." : "",
       messageTime: offline ? 5 : 0,
     };
-    setNickname(name);
-    setSession(true);
+    if (document.hidden) {
+      game.current.status = "paused";
+      audio.current?.quiet();
+    } else if (automatic) {
+      heldPedals.current.throttle.add("cruise");
+      game.current.throttle = true;
+      record("gas-on");
+      setCruise(true);
+    }
+    setNickname(name || "");
     setStarting(false);
     if (document.activeElement instanceof HTMLElement)
       document.activeElement.blur();
     try {
-      localStorage.setItem("cukur-nickname", name);
+      localStorage.setItem("cukur-nickname", name || "");
     } catch {}
     snapshot();
   };
@@ -239,7 +290,7 @@ export default function CukurRallisi() {
     game.current = fresh(vehicle);
     runId.current = null;
     audio.current?.quiet();
-    setSession(false);
+    setNameError("");
     snapshot();
   };
   const pause = useCallback(() => {
@@ -254,7 +305,12 @@ export default function CukurRallisi() {
   }, [snapshot, unlockSound, releaseControls]);
   const steer = useCallback(
     (d: number) => {
-      if (game.current.status !== "playing") return;
+      if (game.current.status !== "playing" || isStopped(game.current)) return;
+      if (
+        (game.current.lane === 0 && d < 0) ||
+        (game.current.lane === 2 && d > 0)
+      )
+        return;
       record(d < 0 ? "left" : "right");
       move(game.current, d);
       snapshot();
@@ -264,6 +320,18 @@ export default function CukurRallisi() {
   const pedal = useCallback(
     (name: Pedal, pressed: boolean, source: string) => {
       const held = heldPedals.current[name];
+      if (!pressed && !held.has(source)) return;
+      if (
+        pressed &&
+        name === "brake" &&
+        heldPedals.current.throttle.delete("cruise")
+      ) {
+        setCruise(false);
+        if (!heldPedals.current.throttle.size && game.current.throttle) {
+          record("gas-off");
+          game.current.throttle = false;
+        }
+      }
       if (
         pressed &&
         game.current.status === "playing" &&
@@ -275,21 +343,32 @@ export default function CukurRallisi() {
         game.current.status === "playing" &&
         !isStopped(game.current) &&
         held.size > 0;
-      if (next !== game.current[name])
-        record(
-          name === "brake"
-            ? next
-              ? "brake-on"
-              : "brake-off"
-            : next
-              ? "gas-on"
-              : "gas-off",
-        );
+      if (next === game.current[name]) return;
+      record(
+        name === "brake"
+          ? next
+            ? "brake-on"
+            : "brake-off"
+          : next
+            ? "gas-on"
+            : "gas-off",
+      );
       game.current[name] = next;
       snapshot();
     },
     [snapshot, record],
   );
+  const toggleCruise = useCallback(() => {
+    if (
+      game.current.status !== "playing" ||
+      isStopped(game.current) ||
+      game.current.brake
+    )
+      return;
+    const next = !heldPedals.current.throttle.has("cruise");
+    pedal("throttle", next, "cruise");
+    setCruise(next);
+  }, [pedal]);
   useEffect(() => {
     void fetch("/api/oyunlar/cukur-rallisi/garage", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
@@ -305,21 +384,66 @@ export default function CukurRallisi() {
       );
   }, []);
   useEffect(() => {
-    if (!session) return;
-    const viewport = window.matchMedia(
-      "(max-width: 767px), (max-height: 520px) and (max-width: 1100px)",
-    );
-    const previous = document.documentElement.style.overflow;
-    const sync = () => {
-      document.documentElement.style.overflow = viewport.matches
-        ? "hidden"
-        : previous;
+    const adjustForKeyboard = () => {
+      const active = document.activeElement;
+      if (
+        !(active instanceof HTMLInputElement) ||
+        active.id !== "driver-nickname"
+      )
+        return;
+      const viewport = window.visualViewport;
+      const form = active.form;
+      if (!form) return;
+      const bounds = form.getBoundingClientRect();
+      const top = viewport?.offsetTop || 0;
+      if (
+        bounds.top < top + 10 ||
+        bounds.bottom > top + (viewport?.height || innerHeight) - 12
+      ) {
+        form.scrollIntoView({ block: "center", behavior: "instant" });
+      }
     };
-    sync();
-    viewport.addEventListener("change", sync);
+    window.visualViewport?.addEventListener("resize", adjustForKeyboard);
+    window.addEventListener("resize", adjustForKeyboard);
     return () => {
-      document.documentElement.style.overflow = previous;
-      viewport.removeEventListener("change", sync);
+      window.visualViewport?.removeEventListener("resize", adjustForKeyboard);
+      window.removeEventListener("resize", adjustForKeyboard);
+    };
+  }, []);
+  useEffect(() => {
+    if (!session) return;
+    const html = document.documentElement;
+    const old = html.style.overflow;
+    html.style.overflow = "hidden";
+    const shell = canvas.current?.closest<HTMLElement>(".game-shell");
+    const keepFocus = (event: KeyboardEvent) => {
+      if (
+        event.key !== "Tab" ||
+        !shell ||
+        document.querySelector("#cukur-rallisi dialog[open]")
+      )
+        return;
+      const options =
+        shell.querySelectorAll<HTMLButtonElement>("button:enabled");
+      if (!options.length) {
+        event.preventDefault();
+        return;
+      }
+      const out =
+        !shell.contains(document.activeElement) ||
+        document.activeElement === shell;
+      const first = options[0],
+        last = options[options.length - 1];
+      if (out || document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    };
+    shell?.focus({ preventScroll: true });
+    window.addEventListener("keydown", keepFocus);
+    return () => {
+      html.style.overflow = old;
+      window.removeEventListener("keydown", keepFocus);
     };
   }, [session]);
   useEffect(() => {
@@ -332,7 +456,7 @@ export default function CukurRallisi() {
             typeof v === "object" &&
             "release" in v &&
             typeof v.release === "string" &&
-            v.release !== "ugavole-2026-09-07.2"
+            v.release !== release.release
           )
             setUpdateAvailable(true);
         })
@@ -348,6 +472,7 @@ export default function CukurRallisi() {
   useEffect(() => {
     const restoreName = requestAnimationFrame(() => {
       try {
+        setBest(bestRef.current);
         setNickname(
           parseNickname(localStorage.getItem("cukur-nickname")) || "",
         );
@@ -359,46 +484,32 @@ export default function CukurRallisi() {
         bestRef.current = saved;
       }
     } catch {}
-    const loadImage = (src: string) => {
-      const img = new Image();
-      img.src = src;
-      return img;
+    const c = canvas.current,
+      classic = fallback.current;
+    if (!c || !classic) return;
+    const hide = () => {
+      releaseControls();
+      audio.current?.quiet();
+      if (game.current.status === "playing") {
+        game.current.status = "paused";
+        snapshot();
+      }
     };
-    const assets: SceneAssets = {
-      landscape: loadImage("/oyunlar/cukur-rallisi/besparmak-v3.webp"),
-      nethouse: loadImage("/oyunlar/cukur-rallisi/brands/nethouse.png"),
-      zorlu: loadImage("/oyunlar/cukur-rallisi/brands/zorlu.png"),
-      ugavole: loadImage("/oyunlar/cukur-rallisi/brands/ugavole.svg"),
-    };
-    const c = canvas.current;
-    if (!c) return;
-    const ctx = c.getContext("2d");
-    if (!ctx) return;
-    let width = 1000,
-      height = 650,
-      last = 0,
+    const display = createDisplay(c, classic, setGraphics, hide);
+    const motion = new MotionFrames();
+    let last = 0,
       raf = 0,
       uiTime = 0,
       accumulator = 0;
-    const resize = () => {
-      const rect = c.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      c.width = width * dpr;
-      c.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-    const observer = new ResizeObserver(resize);
-    observer.observe(c);
-    resize();
+    let previous: GameState | null = null;
     const frame = (t: number) => {
-      const dt = Math.min(0.04, (t - last) / 1000 || 0);
+      const dt = last ? Math.min(0.125, Math.max(0, (t - last) / 1000)) : 0;
       last = t;
       const s = game.current;
+      if (s !== previous) {
+        accumulator = 0;
+        previous = s;
+      }
       const hp = s.health,
         points = s.score,
         checks = s.checkpoints,
@@ -406,11 +517,13 @@ export default function CukurRallisi() {
         dodges = s.overtakes,
         wrong = s.wrongways,
         tickets = s.radarTickets,
-        stopped = isStopped(s);
+        stopped = isStopped(s),
+        police = s.police;
       const old = s.status;
       if (s.status === "playing") {
         accumulator += dt;
         while (accumulator >= FIXED_STEP && s.status === "playing") {
+          motion.capture(s);
           step(s, FIXED_STEP, random.current);
           frameCount.current++;
           accumulator -= FIXED_STEP;
@@ -421,21 +534,22 @@ export default function CukurRallisi() {
         }
       } else accumulator = 0;
       if (!stopped && isStopped(s)) releaseControls();
-      audio.current?.update(s);
+      if (old === "playing") audio.current?.update(s);
       if (s.radarTickets > tickets) audio.current?.effect("radar");
       if (s.flashCount > flashes) audio.current?.effect("flash");
       if (s.wrongways > wrong) audio.current?.effect("horn");
       if (s.overtakes > dodges) audio.current?.effect("whoosh");
       if (s.health < hp && hp - s.health > 1) audio.current?.effect("hit");
       else if (s.checkpoints > checks) audio.current?.effect("checkpoint");
-      else if (s.score - points === 75) audio.current?.effect("repair");
+      else if (s.health > hp || s.score - points === 75)
+        audio.current?.effect("repair");
       if (old === "playing" && s.status === "won") audio.current?.effect("win");
       if (old === "playing" && s.status === "over")
         audio.current?.effect("lose");
       if (old === "playing" && (s.status === "over" || s.status === "won")) {
-        void submitScore();
+        if (runId.current) void submitScore();
         const score = totalScore(s);
-        if (score > bestRef.current) {
+        if (runId.current && score > bestRef.current) {
           bestRef.current = score;
           setBest(score);
           try {
@@ -443,10 +557,20 @@ export default function CukurRallisi() {
           } catch {}
         }
       }
-      render(ctx, width, height, s, assets, t / 1000, motionPreference.matches);
-      if (t - uiTime > 90) {
+      display.draw(
+        motion.sample(s, accumulator / FIXED_STEP),
+        view.current,
+        t / 1000,
+        dt,
+      );
+      if (
+        old === "playing" &&
+        (t - uiTime > 73 ||
+          s.status !== old ||
+          s.police !== police ||
+          isStopped(s) !== stopped)
+      ) {
         uiTime = t;
-        setBest(bestRef.current);
         const sound = audio.current?.status();
         setAudioState(sound?.state || "ready");
         setAudioLevel(sound?.level || 0);
@@ -456,6 +580,7 @@ export default function CukurRallisi() {
     };
     raf = requestAnimationFrame(frame);
     const keydown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
       const target = e.target;
       if (
         target instanceof HTMLElement &&
@@ -479,6 +604,9 @@ export default function CukurRallisi() {
           "w",
           "s",
           "p",
+          "g",
+          "c",
+          "m",
           "escape",
         ].includes(key)
       )
@@ -490,6 +618,14 @@ export default function CukurRallisi() {
       if (["arrowdown", " ", "s"].includes(key))
         pedal("brake", true, `key:${e.code}`);
       if (e.repeat) return;
+      if (
+        key === "c" &&
+        game.current.status === "playing" &&
+        c.parentElement?.dataset.graphics === "webgl"
+      )
+        toggleCamera();
+      if (key === "m") toggleSound();
+      if (key === "g") toggleCruise();
       if (key === "arrowleft" || key === "a") steer(-1);
       if (key === "arrowright" || key === "d") steer(1);
       if (key === "p" || key === "escape") pause();
@@ -497,14 +633,6 @@ export default function CukurRallisi() {
     const keyup = (e: KeyboardEvent) => {
       pedal("brake", false, `key:${e.code}`);
       pedal("throttle", false, `key:${e.code}`);
-    };
-    const hide = () => {
-      releaseControls();
-      audio.current?.quiet();
-      if (game.current.status === "playing") {
-        game.current.status = "paused";
-        snapshot();
-      }
     };
     const visibility = () => {
       if (document.hidden) hide();
@@ -516,7 +644,7 @@ export default function CukurRallisi() {
     return () => {
       cancelAnimationFrame(restoreName);
       cancelAnimationFrame(raf);
-      observer.disconnect();
+      display.dispose();
       window.removeEventListener("keydown", keydown);
       window.removeEventListener("keyup", keyup);
       window.removeEventListener("blur", hide);
@@ -524,211 +652,404 @@ export default function CukurRallisi() {
       audio.current?.close();
       audio.current = null;
     };
-  }, [pause, steer, pedal, releaseControls, snapshot, submitScore]);
-  const active = ui.status === "playing";
-  const ended = ui.status === "over" || ui.status === "won";
-  const stage = stageIndex(ui.distance);
-  const police = ui.police === "warning" || ui.police === "approach";
-  const score = totalScore(ui);
-  const level = difficulty(ui.distance, ui.vehicle).level;
-  const car = vehicleById(ui.vehicle);
+  }, [
+    pause,
+    steer,
+    pedal,
+    releaseControls,
+    snapshot,
+    submitScore,
+    toggleCruise,
+    toggleCamera,
+    toggleSound,
+  ]);
+  const active = ui.status === "playing",
+    ended = ui.status === "won" || ui.status === "over";
   const checking = isStopped(ui);
-  const radarDistance = (ui.plan.radars[ui.radarsPassed] ?? 99) - ui.distance;
-  const radarNear = radarDistance >= 0 && radarDistance <= RADAR_WARNING_KM;
+  const score = totalScore(ui);
+  const locked = vehicleById(vehicle).cost > garagePoints;
+  const three = graphics === "webgl";
+  const audioOn = !muted;
+  const soundButton = (
+    <button
+      className="tool sound"
+      type="button"
+      data-audio-state={audioState}
+      data-audio-level={audioLevel.toFixed(5)}
+      aria-label={audioOn ? "Sesi kapat" : "Sesi aç"}
+      aria-pressed={audioOn}
+      title={audioOn ? "Sesi kapat (M)" : "Sesi aç (M)"}
+      onClick={toggleSound}
+    >
+      {audioOn ? <Volume2 size={20} /> : <VolumeX size={20} />}
+    </button>
+  );
+  const scoresButton = (
+    <button
+      className="tool scores"
+      type="button"
+      disabled={starting}
+      onClick={() => setScoresOpen(true)}
+      aria-label="En iyi sürücüler"
+    >
+      <Trophy size={18} />
+      <span>Skorlar</span>
+    </button>
+  );
+  const releasePointer = (pointerId: number) => {
+    if (touch.current?.id === pointerId) touch.current = null;
+  };
   return (
     <div
       id="cukur-rallisi"
       className={styles.root}
       data-session={session}
       data-status={ui.status}
+      data-mode={graphics}
     >
-      <header className="topbar">
-        {session && (
-          <button
-            className="exit-game"
-            aria-label="Oyundan çık"
-            onClick={leave}
-          >
-            <X size={22} />
-          </button>
-        )}
-        <a href="#cukur-rallisi" className="brand" aria-label="Çukur Rallisi">
-          <span className="brand-mark">
-            <Route size={24} />
-          </span>
-          <span>
-            ÇUKUR<span className="brand-light"> RALLİSİ</span>
-            <small>KUZEY KIBRIS YOL MACERASI</small>
-          </span>
-        </a>
-        <div className="header-route">
-          <span>GİRNE</span>
-          <span className="route-dashes">
-            ······ <ArrowRight size={17} /> ······
-          </span>
-          <span>LEFKOŞA</span>
-        </div>
-        <div className="header-right">
-          <span className="weather">
-            <Sun size={18} /> Hava güzel. Yol, tartışılır.
-          </span>
-          <button
-            className="icon-button sound"
-            data-audio-state={audioState}
-            data-audio-level={audioLevel.toFixed(5)}
-            aria-label={
-              audioState === "running" && !muted
-                ? "Sesi kapat"
-                : "Sesi aç ve dene"
-            }
-            aria-pressed={audioState === "running" && !muted}
-            onClick={toggleSound}
-          >
-            {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-            <span>
-              {muted
-                ? "Ses kapalı"
-                : audioState === "running"
-                  ? "Ses açık"
-                  : "Sesi aç"}
-            </span>
-          </button>
-        </div>
-      </header>
-      {updateAvailable && (
-        <div className="update-notice" role="status">
-          Oyunun yeni sürümü hazır.
-          <button onClick={() => window.location.reload()}>
-            Güncelle ve yeniden başla
-          </button>
-        </div>
-      )}
       <section
-        className={`game-shell ${active ? "is-playing" : ""}`}
+        className="game-shell"
+        tabIndex={session ? -1 : undefined}
         aria-label="Çukur Rallisi oyun alanı"
       >
-        <canvas
-          ref={canvas}
-          aria-label="Girne Lefkoşa yolunda iki şerit, emniyet şeridi ve karşı yönden trafik"
+        <div
+          className="road-view"
+          data-graphics={graphics}
+          data-night={night && three}
           onPointerDown={(e) => {
-            if (!active) return;
-            touch.current = { id: e.pointerId, x: e.clientX };
+            if (
+              (session && (!active || checking)) ||
+              (!session && !three) ||
+              e.button !== 0 ||
+              touch.current
+            )
+              return;
+            touch.current = {
+              id: e.pointerId,
+              x: e.clientX,
+              y: e.clientY,
+              direction: 0,
+            };
             e.currentTarget.setPointerCapture(e.pointerId);
           }}
           onPointerMove={(e) => {
-            const origin = touch.current;
-            if (!origin || origin.id !== e.pointerId) return;
-            const d = e.clientX - origin.x;
-            if (Math.abs(d) > 30) {
-              steer(d > 0 ? 1 : -1);
-              touch.current = { id: e.pointerId, x: e.clientX };
+            const p = touch.current;
+            if (!p || p.id !== e.pointerId) return;
+            const delta = e.clientX - p.x;
+            if (!session) {
+              view.current.angle += delta * 0.009;
+              p.x = e.clientX;
+            } else {
+              const direction = Math.sign(delta);
+              if (p.direction === direction) p.x = e.clientX;
+              else if (
+                Math.abs(delta) > Math.min(36, window.innerWidth * 0.065)
+              ) {
+                steer(direction);
+                p.direction = direction;
+                p.x = e.clientX;
+              }
             }
           }}
-          onPointerUp={() => {
-            touch.current = null;
+          onPointerUp={(e) => {
+            const p = touch.current;
+            if (
+              active &&
+              e.pointerType === "touch" &&
+              p &&
+              p.id === e.pointerId &&
+              !p.direction &&
+              Math.hypot(e.clientX - p.x, e.clientY - p.y) < 14
+            ) {
+              steer(
+                e.clientX < e.currentTarget.getBoundingClientRect().width * 0.5
+                  ? -1
+                  : 1,
+              );
+            }
+            releasePointer(e.pointerId);
           }}
-          onPointerCancel={() => {
-            touch.current = null;
-          }}
-          onLostPointerCapture={() => {
-            touch.current = null;
-          }}
-        />
-
-        <div className="hud">
-          <div className="location-chip">
-            <span className="live-dot" />
-            <div>
-              <small>ŞU AN BURADASIN</small>
-              <strong>{stages[stage]}</strong>
-            </div>
-          </div>
-          <div className="hud-right">
-            <div className="score">
-              <small>PUAN</small>
-              <strong>{score.toLocaleString("tr-TR").padStart(5, "0")}</strong>
-            </div>
-            <div
-              className="health"
-              aria-label={`${Math.round(ui.health)} / ${car.durability} sağlamlık`}
-            >
-              <small>
-                SAĞLAMLIK <b>{Math.ceil(ui.health)}</b>
-              </small>
-              <progress value={ui.health} max={car.durability} />
-            </div>
-            <button
-              className="icon-button pause"
-              aria-label={ui.status === "paused" ? "Devam et" : "Duraklat"}
-              disabled={ui.status === "ready" || ended}
-              onClick={pause}
-            >
-              {ui.status === "paused" ? (
-                <Play size={19} />
-              ) : (
-                <Pause size={19} />
-              )}
-            </button>
-          </div>
+          onPointerCancel={(e) => releasePointer(e.pointerId)}
+          onLostPointerCapture={(e) => releasePointer(e.pointerId)}
+        >
+          <canvas
+            ref={canvas}
+            aria-label="Girne’den Lefkoşa’ya iki şeritli yol, solda emniyet şeridi ve sağda karşı trafik"
+          />
+          <canvas
+            ref={fallback}
+            className="fallback"
+            aria-label="Klasik yol görünümü"
+          />
+          {!session && !three && (
+            <Image
+              width={480}
+              height={240}
+              loading="eager"
+              unoptimized
+              draggable={false}
+              className="parked"
+              alt=""
+              src={"/oyunlar/cukur-rallisi/" + vehicle + ".webp"}
+            />
+          )}
+          {!session && graphics === "canvas" && (
+            <small className="classic-note">Klasik görünüm</small>
+          )}
         </div>
-        {session && <RouteMap distance={ui.distance} />}
-        {ui.status === "ready" && (
-          <div className="start-panel">
-            <div className="eyebrow">
-              <span /> DAĞ YOLU SEZONU / 03
+        {!session && (
+          <>
+            <div className="tools">
+              {scoresButton}
+              <button
+                className="tool help"
+                type="button"
+                disabled={starting}
+                aria-label="Nasıl oynanır?"
+                onClick={() => setGuideOpen(true)}
+              >
+                <CircleHelp size={19} />
+                <span>Nasıl oynanır?</span>
+              </button>
+              {three && (
+                <button
+                  className="tool light"
+                  type="button"
+                  aria-pressed={night}
+                  aria-label={
+                    night ? "Gündüz sürüşüne geç" : "Gece sürüşüne geç"
+                  }
+                  title={night ? "Gündüz sürüşü" : "Gece sürüşü"}
+                  onClick={toggleNight}
+                >
+                  {night ? <Sun size={21} /> : <Moon size={20} />}
+                </button>
+              )}
+              {soundButton}
             </div>
-            <h2 className="game-title">
-              Manzara şahane.
-              <br />
-              Altyapı <em>efsane.</em>
-            </h2>
-            <p>
-              Girne’den Lefkoşa’ya. İki şerit, bir emniyet şeridi.
-              <br />
-              Bol çukur. Biraz sabır. Sağlam amortisör.
-            </p>
-            <div className="intro-tags">
-              <span>
-                <Route size={14} /> 30 km
-              </span>
-              <span>
-                <CarFront size={14} /> Canlı trafik
-              </span>
-              <span>
-                <ShieldCheck size={14} /> Her tur farklı
-              </span>
+            <div className="intro">
+              <div className="route-label">
+                <span className="checks" aria-hidden="true" /> GİRNE{" "}
+                <ArrowRight size={17} /> LEFKOŞA <i /> 30 KM
+              </div>
+              <h1>
+                ÇUKUR <em>RALLİSİ</em>
+              </h1>
+              <p>Manzara şahane. Altyapı efsane.</p>
             </div>
-          </div>
+            {three && (
+              <button
+                type="button"
+                className="spin"
+                onClick={() => {
+                  view.current.angle += Math.PI * 0.5;
+                }}
+                title="Aracı döndür"
+              >
+                <Rotate3D size={18} />
+                <span>Aracı döndür</span>
+              </button>
+            )}
+            <form
+              className="launch"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void start();
+              }}
+              onPointerDown={(e) => {
+                touchLaunch.current = e.pointerType === "touch";
+              }}
+            >
+              <label htmlFor="driver-nickname">
+                <UserRound size={20} />
+                <input
+                  id="driver-nickname"
+                  name="nickname"
+                  value={nickname}
+                  disabled={starting}
+                  aria-label="Takma adın"
+                  aria-describedby="nickname-note"
+                  aria-invalid={!!nameError}
+                  autoComplete="nickname"
+                  placeholder="Takma adın"
+                  maxLength={20}
+                  enterKeyHint="go"
+                  onChange={(e) => {
+                    setNickname(e.target.value);
+                    setNameError("");
+                  }}
+                />
+              </label>
+              {locked ? (
+                <button
+                  type="button"
+                  key="unlock"
+                  className="start-button locked"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    selectVehicle("ada");
+                  }}
+                >
+                  <LockKeyhole size={20} /> ADA MİNİ’YE DÖN
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  key="launch"
+                  className="start-button"
+                  disabled={starting || graphics === "loading"}
+                >
+                  {graphics === "loading"
+                    ? "YÜKLENİYOR…"
+                    : starting
+                      ? "HAZIRLANIYOR…"
+                      : "YOLA ÇIK"}
+                  <ChevronsRight size={26} strokeWidth={3} />
+                </button>
+              )}
+              <div id="nickname-note">
+                {nameError ? (
+                  <span className="name-error" role="alert">
+                    {nameError}
+                  </span>
+                ) : locked ? (
+                  "Bu araç " +
+                  vehicleById(vehicle).cost.toLocaleString("tr-TR") +
+                  " garaj puanıyla açılır."
+                ) : (
+                  garageNotice || (
+                    <>
+                      {nickname.trim()
+                        ? "Takma adın sıralamada görünür."
+                        : "Adsız turda puan kaydedilmez."}{" "}
+                      <span className="touch-start">Gaz otomatik.</span>
+                    </>
+                  )
+                )}
+                {best > 0 && !nameError && !locked && (
+                  <b>Rekorun {best.toLocaleString("tr-TR")}</b>
+                )}
+              </div>
+            </form>
+            <Garage
+              selected={vehicle}
+              onSelect={selectVehicle}
+              points={garagePoints}
+              disabled={starting}
+            />
+          </>
+        )}
+        {active && !checking && (
+          <>
+            <RallyHud
+              state={ui}
+              cruise={cruise}
+              onCruise={toggleCruise}
+              guest={saveStatus === "guest"}
+            />
+            <div className="tools">
+              {three && (
+                <button
+                  className="tool cam"
+                  aria-pressed={bonnet}
+                  aria-label={
+                    bonnet ? "Takip kamerasına geç" : "Kaput kamerasına geç"
+                  }
+                  aria-keyshortcuts="C"
+                  title="Kamerayı değiştir (C)"
+                  onClick={toggleCamera}
+                >
+                  <Video size={21} />
+                </button>
+              )}
+              {soundButton}
+              <button
+                className="tool pause"
+                aria-label="Duraklat"
+                aria-keyshortcuts="P Escape"
+                title="Duraklat (P)"
+                onClick={pause}
+              >
+                <Pause size={20} fill="currentColor" />
+              </button>
+            </div>
+            <DrivingControls
+              state={ui}
+              onSteer={steer}
+              onPedal={pedal}
+              onTouchGas={() => {
+                if (!cruise) toggleCruise();
+              }}
+            />
+          </>
+        )}
+        {active && checking && (
+          <CheckpointPanel state={ui} onAction={checkpointAction} />
         )}
         {ui.status === "paused" && (
-          <div className="shade">
-            <div className="result-panel">
+          <div
+            className="shade"
+            role="dialog"
+            aria-label="Oyun duraklatıldı"
+            aria-modal="true"
+          >
+            <div className="result-panel pause-panel">
               <span className="result-icon">
                 <Pause />
               </span>
-              <div className="eyebrow">KISA BİR MOLA</div>
               <h2>Bir nefes al.</h2>
               <p>
-                Çukurlar bir yere gitmiyor.
-                <br />
-                Hazır olunca kaldığın yerden devam et.
+                Çukurlar bir yere gitmiyor. Kaldığın yerden devam edebilirsin.
               </p>
-              <button className="start-button" onClick={pause}>
+              {nameError && (
+                <p className="name-error" role="alert">
+                  {nameError}
+                </p>
+              )}
+              <button
+                type="button"
+                className="start-button"
+                disabled={starting}
+                onClick={pause}
+              >
                 DEVAM ET <Play size={20} />
               </button>
+              <div className="pause-options">
+                <button
+                  type="button"
+                  className="text-button"
+                  disabled={starting}
+                  onClick={() => void start()}
+                >
+                  <RotateCcw size={16} /> Baştan başla
+                </button>
+                <button
+                  type="button"
+                  className="text-button"
+                  disabled={starting}
+                  onClick={leave}
+                >
+                  <X size={17} /> Garaja dön
+                </button>
+              </div>
               <button
+                type="button"
                 className="text-button"
-                disabled={starting}
-                onClick={() => void start()}
+                onClick={() => setGuideOpen(true)}
               >
-                <RotateCcw size={16} /> Baştan başla
+                <CircleHelp size={16} /> Nasıl oynanır?
               </button>
             </div>
           </div>
         )}
         {ended && (
-          <div className="shade">
-            <div className="result-panel">
+          <div
+            className="shade"
+            role="dialog"
+            aria-label="Tur sonucu"
+            aria-modal="true"
+          >
+            <div className="result-panel finish-panel">
               <span className="result-icon">
                 {ui.status === "won" ? <Flag /> : <Wrench />}
               </span>
@@ -755,8 +1076,10 @@ export default function CukurRallisi() {
                   "Skorun kaydediliyor…"
                 ) : saveStatus === "saved" ? (
                   `${nickname}, skorun kaydedildi.`
+                ) : saveStatus === "guest" ? (
+                  "Misafir turu. Puan kazanmak için takma adınla oyna."
                 ) : saveStatus === "offline" ? (
-                  "Bu tur çevrimdışı oynandı; skor tablosuna eklenemedi."
+                  "Bu tur çevrimdışı oynandı. Skor tablosuna eklenemedi."
                 ) : saveStatus === "error" ? (
                   <button
                     className="text-button"
@@ -774,7 +1097,7 @@ export default function CukurRallisi() {
               </button>
               <div className="result-stats">
                 <span>
-                  <b>{ui.distance.toFixed(1)}</b> km yol
+                  <b>{ui.distance.toFixed(1).replace(".", ",")}</b> km yol
                 </span>
                 <span>
                   <b>{ui.dodged}</b> engel aşıldı
@@ -797,15 +1120,11 @@ export default function CukurRallisi() {
                   En iyi seri <b>{ui.bestCombo}</b>
                 </span>
               </div>
-              <p className="result-message">
-                Gerçek hayatta iyi bir yol,
-                <br />
-                reflekslerinden daha çok şey kurtarır.
-              </p>
+
               <div className="earned-points">
                 <CarFront size={17} />
                 <span>
-                  Garajın: <b>{garagePoints.toLocaleString("tr-TR")} puan</b>
+                  Garajında <b>{garagePoints.toLocaleString("tr-TR")} puan</b>
                   <small>1.800 → GT · 5.000 → 4×4 · 9.000 → Şimşek R</small>
                 </span>
               </div>
@@ -815,254 +1134,24 @@ export default function CukurRallisi() {
             </div>
           </div>
         )}
-        {active && !checking && ui.speed < 1 && !ui.throttle && !ui.brake && (
-          <div className="gas-hint">
-            <Gauge size={18} />
-            <span>
-              Hareket etmek için <b>GAZ</b> tuşunu basılı tut
-            </span>
-          </div>
-        )}
-        {active && police && (
-          <div
-            className={`police-alert ${ui.police === "warning" ? "early" : ""}`}
-            role="status"
-          >
-            <ShieldCheck size={21} />
-            <span>
-              {ui.police === "warning"
-                ? "Selektör var. Kontrol yaklaşıyor."
-                : "POLİS KONTROLÜ · TAM DUR"}
-              <small>
-                {Math.max(
-                  0,
-                  Math.round(
-                    ((nextCheckpoint(ui)?.at ?? 30) - ui.distance) * 1000,
-                  ),
-                )}{" "}
-                m · Frene basılı tut, bariyerde dur.
-              </small>
-            </span>
-          </div>
-        )}
-        {active && checking && (
-          <CheckpointPanel state={ui} onAction={checkpointAction} />
-        )}
-        {active && !checking && radarNear && !police && (
-          <div
-            className="radar-alert"
-            data-speeding={ui.speed > RADAR_LIMIT}
-            role="status"
-          >
-            <span className="speed-limit">60</span>
-            <span>
-              <strong>SABİT RADAR</strong>
-              <small>
-                {Math.max(0, Math.ceil(radarDistance * 1000))} m ·{" "}
-                {ui.speed > RADAR_LIMIT
-                  ? "Frene bas, 60’a in"
-                  : "Hızın uygun, böyle devam"}
-              </small>
-            </span>
-            <Camera size={21} />
-          </div>
-        )}
-        {active && !checking && ui.combo >= 3 && (
-          <div className="combo-badge" data-pulse={ui.comboPulse > 0}>
-            <b>{ui.combo}</b>
-            <span>
-              TEMİZ GEÇİŞ
-              <small>
-                {ui.combo >= 9 ? "Yolun ustası" : "Amortisör mutlu"}
-              </small>
-            </span>
-          </div>
-        )}
-        {active && !checking && ui.messageTime > 0 && (
-          <div className="game-message" role="status">
-            {ui.message}
-          </div>
-        )}
-        <div className="scene-bottom">
-          <span className="edition">
-            <span />{" "}
-            {ui.lane === 0
-              ? "EMNİYET ŞERİDİ · YAVAŞLA"
-              : car.name.toUpperCase()}
-          </span>
-          <span className="difficulty-badge">
-            SEVİYE {level}
-            <small>
-              {
-                ["Isınma turu", "Yol hızlanıyor", "Dikkat kesil", "Son düzlük"][
-                  level - 1
-                ]
-              }
-            </small>
-          </span>
-          <div
-            className={`speedometer ${ui.brake ? "braking" : ""}`}
-            data-speeding={radarNear && ui.speed > RADAR_LIMIT}
-          >
-            <Gauge size={21} />
-            <strong>{Math.ceil(ui.speed)}</strong>
-            <span>
-              KM/SA
-              <small>
-                {ui.brake
-                  ? "FREN"
-                  : ui.throttle
-                    ? "GAZ"
-                    : ui.speed < 1
-                      ? "HAZIR"
-                      : "SÜZÜLÜYOR"}
-              </small>
-            </span>
-          </div>
-        </div>
       </section>
-      {ui.status === "ready" && (
-        <div className="lobby">
-          <Garage
-            selected={vehicle}
-            onSelect={selectVehicle}
-            points={garagePoints}
-          />
-          {garageNotice && (
-            <p className="garage-notice" role="status">
-              {garageNotice}
-            </p>
-          )}
-          <div className="launch-row">
-            <form
-              className="driver-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void start();
-              }}
-            >
-              <label htmlFor="driver-nickname">
-                <small>02 / SÜRÜCÜ</small>Direksiyonda kim var?
-              </label>
-              <div className="launch-fields">
-                <input
-                  id="driver-nickname"
-                  name="nickname"
-                  value={nickname}
-                  onChange={(e) => {
-                    setNickname(e.target.value);
-                    setNameError("");
-                  }}
-                  placeholder="Takma adın"
-                  minLength={2}
-                  maxLength={20}
-                  required
-                  autoComplete="nickname"
-                  enterKeyHint="go"
-                  aria-describedby="nickname-note"
-                />
-                <button
-                  className="start-button"
-                  type="submit"
-                  disabled={starting}
-                >
-                  {starting ? "HAZIRLANIYOR…" : "YOLA ÇIK"}{" "}
-                  <ArrowUpRight size={23} />
-                </button>
-              </div>
-              <small id="nickname-note">
-                Takma adın skor tablosunda görünür.{" "}
-                {best > 0
-                  ? `Rekorun: ${best.toLocaleString("tr-TR")} puan.`
-                  : ""}
-              </small>
-              {nameError && (
-                <p className="name-error" role="alert">
-                  {nameError}
-                </p>
-              )}
-            </form>
-            <button
-              className="leaderboard-link"
-              onClick={() => setScoresOpen(true)}
-            >
-              <Trophy size={21} />
-              <span>
-                En iyi sürücüler<small>Dağ yolu sezonu</small>
-              </span>
-              <ArrowUpRight size={20} />
-            </button>
-          </div>
-          <div className="how-to-play">
-            <span>
-              <b>01</b>
-              <span>
-                GAZ’ı basılı tut<small>Sol / sağ ile şerit değiştir.</small>
-              </span>
-            </span>
-            <span>
-              <b>02</b>
-              <span>
-                Selektörü gör, yavaşla
-                <small>Evrakı yenile, 60 radarına dikkat.</small>
-              </span>
-            </span>
-            <span>
-              <b>03</b>
-              <span>
-                Arabanla birlikte var
-                <small>Emniyet şeridi kısa kaçış içindir.</small>
-              </span>
-            </span>
-          </div>
-        </div>
-      )}
-      {session && (
-        <div className="journey">
-          <div className="journey-title">
-            <MapPin size={18} />
-            <span>YOLCULUĞUN</span>
-            <strong>
-              {ui.distance.toFixed(1)} <small>/ 30 km</small>
-            </strong>
-          </div>
-          <progress
-            className="compact-progress"
-            max={30}
-            value={ui.distance}
-            aria-label="Lefkoşa yolculuğu"
-          />
-          <div className="route-track">
-            <div className="track-line">
-              <div style={{ width: `${(ui.distance / 30) * 100}%` }} />
-            </div>
-            {["Girne", "Boğaz", "Dağdan iniş", "Gönyeli", "Lefkoşa"].map(
-              (name, i) => (
-                <div
-                  className={`track-stop ${i <= stage ? "passed" : ""}`}
-                  key={name}
-                >
-                  <span>{i === 4 ? <Flag size={11} /> : null}</span>
-                  <small>{name}</small>
-                </div>
-              ),
-            )}
-          </div>
-        </div>
-      )}
-      {session && (
-        <DrivingControls state={ui} onSteer={steer} onPedal={pedal} />
-      )}
+      {guideOpen && <Guide close={() => setGuideOpen(false)} />}
       {scoresOpen && (
         <Leaderboard onClose={() => setScoresOpen(false)} player={nickname} />
       )}
-      <footer data-release="ugavole-2026-09-07.2">
+      {!session && updateAvailable && (
+        <div className="update-notice" role="status">
+          Oyunun yeni sürümü hazır.{" "}
+          <button onClick={() => window.location.reload()}>Güncelle</button>
+        </div>
+      )}
+      <footer data-release={release.release}>
         <span>
           Çukurları oyunda atlatıyoruz. Gerçekte çözülmesini istiyoruz.
         </span>
         <span>
-          Gerçek yol fotoğrafları ve rotadan esinlenildi; mesafe ve olaylar
-          oyunlaştırıldı. Panolar marka görselleridir; sponsorluk iddiası
+          Gerçek yol fotoğrafları ve rotadan esinlenildi. Mesafe ve olaylar
+          oyunlaştırıldı. Panolar marka görselleridir. Sponsorluk iddiası
           içermez.{" "}
           <a
             href="https://bub.gov.ct.tr/DA%C4%B0RE-VE-KURUMLAR/G%C4%B0RNE-L%C4%B0MAN-BA%C5%9EKANLI%C4%9EI/lefko%C5%9Fa-g%C4%B0rne-yolu-%C4%B0le-lefko%C5%9Fa-kuzey-199evre-yolunun-kes%C4%B0%C5%9Ft%C4%B0%C4%9F%C4%B0-noktada-%C4%B0n%C5%9Fa-ed%C4%B0lecek-olan-yonca-kav%C5%9Fa%C4%9Fin-yapim-199ali%C5%9Fmalari-ba%C5%9Fliyor"

@@ -1,0 +1,123 @@
+import {
+  BackSide,
+  Mesh,
+  PlaneGeometry,
+  ShaderMaterial,
+  SphereGeometry,
+  SRGBColorSpace,
+  Texture,
+  Vector2,
+} from "three";
+export function makeSky(landscape: HTMLImageElement) {
+  const sky = new Texture(landscape);
+  sky.colorSpace = SRGBColorSpace;
+  const uniforms = {
+    panorama: { value: sky },
+    loaded: { value: false },
+    night: { value: false },
+    horizon: { value: 0.62 },
+    pan: { value: 0 },
+    extent: { value: new Vector2(0.8, 1) },
+    aspect: { value: 1.7 },
+  };
+  const material = new ShaderMaterial({
+    depthWrite: false,
+    depthTest: false,
+    uniforms,
+    vertexShader: `
+      varying vec2 tex;
+      void main() {
+        tex = uv;
+        gl_Position = vec4(position.xy,1.,1.);
+      }`,
+    fragmentShader: `
+      varying vec2 tex;
+      uniform sampler2D panorama;
+      uniform bool loaded, night;
+      uniform float horizon, pan, aspect;
+      uniform vec2 extent;
+      float hash(vec2 p) { return fract(sin(dot(p,vec2(15.21,37.19)))*4173.6); }
+      void main() {
+        vec2 uv = vec2(.5 + pan, .427) + (tex - vec2(.5,horizon)) * extent;
+        vec3 photo = texture2D(panorama, uv).rgb;
+        float above = max(0., tex.y - horizon);
+        float blue = smoothstep(.38,.96,uv.y);
+        vec3 skyColor = mix(vec3(.99,.82,.6), vec3(.063,.34,.75),blue);
+        vec3 color = loaded ? mix(photo,skyColor,.09+.28*blue) : skyColor;
+        vec2 center = vec2(.78-pan*.85, horizon + .235);
+        float r = length((tex-center)*vec2(aspect,1.));
+        if(night) {
+          float mountain = smoothstep(.03,.38,dot(color,vec3(.22,.7,.08)));
+          color = mix(vec3(.004,.011,.032),mix(vec3(.185,.12,.233),vec3(.004,.014,.063),smoothstep(.0,.28,above)),mountain);
+          vec2 st = (tex + vec2(pan,0.)) * vec2(aspect,1.) * 172.;
+          float stars = step(.986,hash(floor(st)))*(1.-smoothstep(.02,.19,length(fract(st)-.5)));
+          color += vec3(.66,.78,1.) * (stars*blue + .08*exp(-r*11.) + .9*(1.-smoothstep(.023,.025,r)))*mountain;
+        } else {
+          color *= vec3(1.08,1.07,1.06);
+          color += vec3(1.,.79,.47) * (.55 * exp(-10.*r) + .12 * exp(-4.*r));
+        }
+        gl_FragColor = vec4(color,1.);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const mesh = new Mesh(new PlaneGeometry(2, 2), material);
+  mesh.frustumCulled = false;
+  mesh.renderOrder = -100;
+  // This sky is visible only to the reflection camera, from all directions.
+  // A separate screen-space sky keeps the real horizon aligned to the road.
+  const dome = new Mesh(
+    new SphereGeometry(96, 24, 12),
+    new ShaderMaterial({
+      side: BackSide,
+      depthWrite: false,
+      uniforms,
+      vertexShader: `
+      varying vec3 dir;
+      void main(){
+        dir = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
+      }
+    `,
+      fragmentShader: `
+      uniform sampler2D panorama;
+      uniform bool night, loaded;
+      varying vec3 dir;
+      void main(){
+        vec3 ray=normalize(dir);
+        float y=max(0.,ray.y);
+        vec3 daylight=mix(vec3(1.,.816,.666),vec3(.048,.208,.48),smoothstep(.0,.76,y));
+        if(loaded) {
+          vec2 at=vec2(.5+.43*ray.x,clamp(.427+ray.y*1.26,0.,1.));
+          daylight=mix(daylight,texture2D(panorama,at).rgb,1.-smoothstep(.09,.49,y));
+        }
+        vec3 dusk=mix(vec3(.086,.064,.159),vec3(.006,.012,.047),smoothstep(0.,.7,y));
+        gl_FragColor=vec4(night?dusk:daylight,1.);
+      }
+    `,
+    }),
+  );
+  dome.visible = false;
+  return {
+    mesh,
+    sky,
+    dome,
+    update(aspect: number, horizon: number, turn: number, night: boolean) {
+      if (
+        !uniforms.loaded.value &&
+        landscape.complete &&
+        landscape.naturalWidth
+      ) {
+        sky.needsUpdate = true;
+        uniforms.loaded.value = true;
+      }
+      uniforms.aspect.value = aspect;
+      uniforms.horizon.value = horizon;
+      uniforms.pan.value = Math.max(-0.088, Math.min(0.088, turn * 0.16));
+      uniforms.extent.value.set(
+        Math.min(0.82, 0.51 * aspect),
+        Math.min(1.19, 1.63 / aspect),
+      );
+      uniforms.night.value = night;
+    },
+  };
+}

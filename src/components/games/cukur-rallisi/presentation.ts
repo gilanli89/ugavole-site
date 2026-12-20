@@ -1,0 +1,286 @@
+import type { GameState, Obstacle } from "./game";
+import type { SceneAssets } from "./scene";
+import { loadWorldImages } from "./world/images";
+import type { View, createWorld } from "./world";
+
+export type Graphics = "loading" | "webgl" | "canvas";
+export type Preferences = Pick<View, "night" | "bonnet" | "angle">;
+
+// A 60 Hz replay is authoritative on both client and server. Keep the previous
+// transforms for the renderer only, including traffic on high-refresh screens.
+export class MotionFrames {
+  private state?: GameState;
+  private distance = 0;
+  private lane = 1;
+  private elapsed = 0;
+  private before: Pick<Obstacle, "id" | "z" | "lane">[] = [];
+  private objects: Obstacle[] = [];
+
+  capture(state: GameState) {
+    // IDs start from 1 in each run. Discard any cached optional fields
+    // (turn signals, registration plates) when the game instance changes.
+    if (this.state !== state) this.objects.length = 0;
+    this.state = state;
+    this.distance = state.distance;
+    this.lane = state.visualLane;
+    this.elapsed = state.elapsed;
+    for (let i = 0; i < state.objects.length; i++) {
+      const { id, z, lane } = state.objects[i];
+      const entry = this.before[i] ?? (this.before[i] = { id, z, lane });
+      entry.id = id;
+      entry.z = z;
+      entry.lane = lane;
+    }
+    this.before.length = state.objects.length;
+  }
+
+  sample(current: GameState, fraction: number): GameState {
+    if (
+      this.state !== current ||
+      current.status !== "playing" ||
+      current.speed === 0
+    )
+      return current;
+    const blend = (a: number, b: number) => a + (b - a) * fraction;
+    const distance = blend(this.distance, current.distance);
+    for (let i = 0; i < current.objects.length; i++) {
+      const o = current.objects[i];
+      const prev =
+        this.before[i]?.id === o.id
+          ? this.before[i]
+          : this.before.find((v) => v.id === o.id);
+      const visual = this.objects[i] ?? (this.objects[i] = { ...o });
+      // New objects must not inherit a previous car's turn signal or plate.
+      if (visual.id !== o.id) this.objects[i] = { ...o };
+      else Object.assign(visual, o);
+      if (prev) {
+        this.objects[i].z = blend(prev.z, o.z);
+        this.objects[i].lane = blend(prev.lane, o.lane);
+      }
+    }
+    this.objects.length = current.objects.length;
+    return {
+      ...current,
+      distance,
+      travel: distance * 2.5,
+      elapsed: blend(this.elapsed, current.elapsed),
+      visualLane: blend(this.lane, current.visualLane),
+      objects: this.objects,
+    };
+  }
+}
+
+// Sustained frame time, not a single slow frame during compilation, drives
+// internal resolution. UI and the deterministic physics clock stay unchanged.
+export class Resolution {
+  private seconds = 0;
+  private frames = 0;
+  private scale = 1;
+  measure(dt: number) {
+    if (dt <= 0 || dt > 0.25) return;
+    this.seconds += dt;
+    this.frames++;
+    if (this.seconds < 1.6) return;
+    const fps = this.frames / this.seconds;
+    if (fps < 46) this.scale = Math.max(0.56, this.scale - 0.14);
+    if (fps > 57) this.scale = Math.min(1, this.scale + 0.05);
+    this.frames = this.seconds = 0;
+  }
+  ratio(width: number, height: number, dpr: number) {
+    const high = Math.min(
+      1.8,
+      dpr,
+      Math.sqrt(2_300_000 / Math.max(1, width * height)),
+    );
+    return this.scale * high;
+  }
+}
+
+function sceneAssets(): SceneAssets {
+  const picture = (path: string) => {
+    const image = new Image();
+    image.src = "/oyunlar/cukur-rallisi/" + path;
+    return image;
+  };
+  return {
+    landscape: picture("besparmak-v3.webp"),
+    nethouse: picture("brands/nethouse.png"),
+    zorlu: picture("brands/zorlu.png"),
+    ugavole: picture("brands/ugavole.svg"),
+  };
+}
+
+export function createDisplay(
+  primary: HTMLCanvasElement,
+  fallback: HTMLCanvasElement,
+  ready: (mode: Graphics) => void,
+  lost: () => void,
+) {
+  const assets = sceneAssets();
+  let world: ReturnType<typeof createWorld> | undefined;
+  let backup: typeof import("./scene").render | undefined;
+  let ctx: CanvasRenderingContext2D | null = null;
+  let disposed = false,
+    loadingBackup = false,
+    mode: Graphics = "loading";
+  const quality = new Resolution();
+  let width = 0,
+    height = 0,
+    visible = true,
+    dirty = true,
+    lastDraw = 0,
+    previous = "";
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function size() {
+    const rect = primary.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    dirty = true;
+  }
+  const observer = new ResizeObserver(size);
+  observer.observe(primary);
+  size();
+  const visibility = new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    dirty = true;
+  });
+  visibility.observe(primary);
+  for (const img of Object.values(assets) as HTMLImageElement[])
+    img.onload = () => {
+      dirty = true;
+    };
+
+  async function classic() {
+    if (disposed || loadingBackup) return;
+    loadingBackup = true;
+    world?.dispose();
+    world = undefined;
+    const scene = await import("./scene");
+    if (disposed) return;
+    ctx = fallback.getContext("2d");
+    backup = scene.render;
+    dirty = true;
+  }
+  const onLost = (event: Event) => {
+    event.preventDefault();
+    if (!disposed && !loadingBackup) {
+      lost();
+      void classic();
+    }
+  };
+  primary.addEventListener("webglcontextlost", onLost);
+  async function load() {
+    try {
+      if (!window.WebGL2RenderingContext) return classic();
+      const context = primary.getContext("webgl2", {
+        antialias: true,
+        alpha: false,
+        powerPreference: "high-performance",
+      });
+      if (!context) return classic();
+      const [{ createWorld }, images] = await Promise.all([
+        import("./world"),
+        loadWorldImages(),
+      ]);
+      if (disposed || loadingBackup) return;
+      world = createWorld(primary, context, assets, images);
+      dirty = true;
+    } catch {
+      await classic();
+    }
+  }
+  // A Strict Mode setup that is immediately unmounted need not allocate a GPU.
+  queueMicrotask(() => {
+    if (!disposed) void load();
+  });
+
+  function draw(
+    state: GameState,
+    options: Preferences,
+    time: number,
+    dt: number,
+  ) {
+    if (
+      !visible ||
+      document.hidden ||
+      width < 1 ||
+      height < 1 ||
+      (!world && !backup)
+    )
+      return;
+    const playing = state.status === "playing";
+    if (!playing) {
+      const key = [
+        state.status,
+        state.vehicle,
+        options.night,
+        options.bonnet,
+        options.angle,
+      ].join(":");
+      // A parked car needs no continuous rendering outside the small idle pan.
+      if (
+        !dirty &&
+        key === previous &&
+        (state.status !== "ready" ||
+          motion.matches ||
+          !world ||
+          time - lastDraw < 1 / 26)
+      )
+        return;
+      previous = key;
+    } else {
+      previous = "";
+      quality.measure(dt);
+    }
+    const ratio = quality.ratio(width, height, window.devicePixelRatio || 1);
+    let next: Graphics;
+    if (world) {
+      try {
+        world.draw(state, {
+          ...options,
+          width,
+          height,
+          time,
+          dt,
+          ratio,
+          reduced: motion.matches,
+        });
+      } catch {
+        lost();
+        void classic();
+        return;
+      }
+      next = "webgl";
+    } else if (backup && ctx) {
+      if (
+        fallback.width !== Math.round(width * ratio) ||
+        fallback.height !== Math.round(height * ratio)
+      ) {
+        fallback.width = Math.round(width * ratio);
+        fallback.height = Math.round(height * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+      backup(ctx, width, height, state, assets, time, motion.matches);
+      next = "canvas";
+    } else return;
+    if (mode !== next) {
+      mode = next;
+      ready(mode);
+    }
+    lastDraw = time;
+    dirty = false;
+  }
+
+  return {
+    draw,
+    dispose() {
+      disposed = true;
+      primary.removeEventListener("webglcontextlost", onLost);
+      observer.disconnect();
+      visibility.disconnect();
+      world?.dispose();
+      for (const img of Object.values(assets) as HTMLImageElement[])
+        img.onload = null;
+    },
+  };
+}

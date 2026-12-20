@@ -289,13 +289,16 @@ export function render(
     c.drawImage(bg, bx, by, iw, ih);
     c.globalAlpha = 1;
   }
-  const center = (t: number) => w * 0.475 + bend * Math.pow(1 - t, 2);
+  const center = (t: number) => w * 0.505 + bend * Math.pow(1 - t, 2);
+  // Reserve an unobstructed area for the pedals in the fallback too. Keep
+  // depth .08 at the tyre contact point and extend the road below it.
+  const span = w < h * 0.94 ? 0.429 : 0.493;
   const project = (z: number) => {
     const t = Math.pow(Math.max(0, 1 - z), 2);
     return {
       t,
       x: center(t),
-      y: hy + t * h * 0.7,
+      y: hy + h * (span * t + (0.7 - span) * t ** 12),
       half: w * (0.004 + t * 0.37),
     };
   };
@@ -686,10 +689,11 @@ export function render(
       }
     }
   }
+  if (s.status === "ready") return;
   const p = project(0.08),
     car = vehicleById(s.vehicle),
     cx = p.x + lanePosition(s.visualLane) * p.half,
-    cw = Math.max(33, Math.min(104, p.half * 0.55));
+    cw = Math.max(33, Math.min(110, h * 0.208, p.half * 0.55));
   if (!reducedMotion && s.speed > 110) {
     for (let i = 0; i < 8; i++) {
       const phase = (time * (s.speed / 80) + i * 0.137) % 1,

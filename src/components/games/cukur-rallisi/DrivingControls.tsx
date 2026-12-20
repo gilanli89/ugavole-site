@@ -6,10 +6,16 @@ export type Pedal = "brake" | "throttle";
 type Props = {
   state: GameState;
   onSteer: (direction: number) => void;
+  onTouchGas: () => void;
   onPedal: (pedal: Pedal, pressed: boolean, source: string) => void;
 };
 
-export default function DrivingControls({ state, onSteer, onPedal }: Props) {
+export default function DrivingControls({
+  state,
+  onSteer,
+  onPedal,
+  onTouchGas,
+}: Props) {
   const active = state.status === "playing" && !isStopped(state);
   return (
     <div className="controls-row" aria-label="Sürüş kontrolleri">
@@ -79,7 +85,9 @@ export default function DrivingControls({ state, onSteer, onPedal }: Props) {
                 if (event.pointerType === "mouse" && event.button !== 0) return;
                 event.preventDefault();
                 event.currentTarget.setPointerCapture(event.pointerId);
-                onPedal(pedal, true, `pointer:${event.pointerId}`);
+                if (pedal === "throttle" && event.pointerType === "touch")
+                  onTouchGas();
+                else onPedal(pedal, true, `pointer:${event.pointerId}`);
               }}
               onPointerUp={(event) =>
                 onPedal(pedal, false, `pointer:${event.pointerId}`)
@@ -117,7 +125,7 @@ export default function DrivingControls({ state, onSteer, onPedal }: Props) {
               ) : (
                 <ChevronsUp size={30} strokeWidth={2.8} />
               )}
-              <strong>{pedal === "brake" ? "DUR" : "GAZ"}</strong>
+              <strong>{pedal === "brake" ? "FREN" : "GAZ"}</strong>
               <small>{pedal === "brake" ? "FREN" : "HIZLAN"}</small>
             </button>
           ))}

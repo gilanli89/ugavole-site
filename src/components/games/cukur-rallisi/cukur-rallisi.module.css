@@ -1,1023 +1,1627 @@
 .root {
-  --ink: #243d34;
-  --paper: #f4f2e9;
-  --line: #d7ddce;
-  --gold: #efc258;
-  color: var(--ink);
-  background: var(--paper);
+  --gold: #ffce1f;
+  --void: #101217;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  color: #fff;
   font-family: var(--font-ugavole-sans), Arial, sans-serif;
-  color-scheme: light;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  max-width: 1440px;
-  margin: auto;
-  padding: 0 24px;
-  overflow: hidden;
+  color-scheme: dark;
 }
 .root :global(*) {
   box-sizing: border-box;
-}
-.root :global(button),
-.root :global(input) {
-  font: inherit;
 }
 .root :global(button) {
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border-color 0.16s,
+    transform 0.16s;
 }
 .root :global(button:disabled) {
-  opacity: 0.45;
   cursor: default;
+  opacity: 0.5;
 }
 .root :global(button:focus-visible),
 .root :global(a:focus-visible),
 .root :global(input:focus-visible) {
-  outline: 3px solid #df9b34;
-  outline-offset: 4px;
-}
-.root :global(a) {
-  color: inherit;
-  text-decoration: none;
-}
-.root :global(p) {
-  line-height: 1.6;
-}
-.root :global(button) {
-  color: inherit;
-}
-.root :global(.topbar) {
-  height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-.root :global(.brand) {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 900;
-  letter-spacing: -1px;
-  font-size: 21px;
-  font-style: italic;
-  line-height: 1.1;
-}
-.root :global(.brand-mark) {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--gold);
-  display: grid;
-  place-items: center;
-  transform: rotate(-5deg);
-}
-.root :global(.brand-light) {
-  font-weight: 500;
-}
-.root :global(.brand small) {
-  display: block;
-  font-style: normal;
-  font-size: 8px;
-  letter-spacing: 1.6px;
-  margin-top: 6px;
-}
-.root :global(.header-route) {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 700;
-}
-.root :global(.route-dashes) {
-  display: flex;
-  gap: 8px;
-  color: #93a08b;
-}
-.root :global(.header-right) {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.root :global(.weather) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  color: #707c6b;
-}
-.root :global(.icon-button) {
-  border: 1px solid #cdd5c6;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-}
-.root :global(.sound) {
-  width: auto;
-  padding: 0 12px;
-  gap: 6px;
-  border-radius: 25px;
-  font-size: 11px;
-  white-space: nowrap;
-}
-.root :global(.sound[data-audio-state="running"]) {
-  background: #e5ecdd;
-  border-color: #a9bd9d;
-}
-.root :global(.exit-game) {
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.root :global(.update-notice) {
-  padding: 10px 14px;
-  background: #f2da98;
-  font-size: 13px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-.root :global(.update-notice button) {
-  background: #2b4f3c;
-  color: #fff;
-  border: 0;
-  border-radius: 4px;
-  padding: 6px 10px;
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 .root :global(.game-shell) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: min(650px, 72vh);
-  min-height: 440px;
-  background: #a6c7ce;
-  border-radius: 14px;
-  box-shadow: 0 5px 25px #1f392414;
+  width: 100%;
+  height: clamp(586px, calc(100svh - 112px), 1080px);
+  background: linear-gradient(160deg, #5f879c, #3d4546 59%, #20242a);
+  container: rally / size;
+  --inset: clamp(25px, 5.6vw, 140px);
 }
-.root :global(.game-shell canvas) {
+.root[data-session="true"] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  /* Keep the pedals reachable throughout a run. The site's consent
+     notice remains available in the garage with its choices unchanged. */
+  z-index: 101;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.root[data-session="true"] :global(.game-shell) {
+  height: 100%;
+  outline: none;
+}
+.root[data-session="true"] :global(footer) {
+  display: none;
+}
+.root :global(.road-view),
+.root :global(.road-view canvas) {
   width: 100%;
   height: 100%;
+  position: absolute;
+  inset: 0;
   display: block;
+}
+.root :global(.road-view) {
+  touch-action: pan-y;
+  cursor: grab;
+  overflow: hidden;
+  user-select: none;
+}
+.root :global(.road-view:active) {
+  cursor: grabbing;
+}
+.root :global(.road-view[data-graphics="canvas"]) {
+  cursor: default;
+}
+.root :global(.road-view .parked) {
+  position: absolute;
+  top: 45%;
+  left: 70%;
+  width: min(51%, 93cqh);
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 12px 10px #060611a1);
+  pointer-events: none;
+}
+.root :global(.classic-note) {
+  position: absolute;
+  right: 4%;
+  bottom: 28%;
+  color: #fffcf5;
+  font-size: 11px;
+  font-weight: 800;
+  text-shadow: 0 2px 6px #000;
+}
+.root[data-session="true"] :global(.road-view) {
   touch-action: none;
+  cursor: default;
 }
-.root[data-status="ready"] :global(.game-shell) {
-  height: 330px;
-  min-height: 0;
+.root :global(.road-view canvas) {
+  opacity: 0;
+  pointer-events: none;
 }
-.root[data-status="ready"] :global(.game-shell)::after {
+.root :global(.road-view[data-graphics="webgl"] canvas:first-child),
+.root :global(.road-view[data-graphics="canvas"] .fallback) {
+  opacity: 1;
+}
+.root :global(.road-view[data-graphics="loading"]) {
+  background: center 38% / cover url("/oyunlar/cukur-rallisi/besparmak-v3.webp");
+}
+.root :global(.road-view::after) {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
-  background: linear-gradient(90deg, #193e36ec, #234c397a 44%, transparent 72%);
   pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 10, 16, 0.95),
+      rgba(10, 13, 19, 0.79) 22%,
+      rgba(11, 13, 18, 0.26) 44%,
+      transparent 64%
+    ),
+    linear-gradient(
+      0deg,
+      #090b10 0%,
+      #0d1016ed 13%,
+      #10121890 26%,
+      transparent 41%,
+      transparent 80%,
+      #0e151e3b
+    );
 }
-.root[data-status="ready"] :global(.hud),
-.root[data-status="ready"] :global(.scene-bottom) {
-  display: none;
-}
-.root :global(.start-panel) {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 55%;
-  padding: 35px 38px;
-  color: #f8f4df;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  pointer-events: none;
-}
-.root :global(.eyebrow) {
-  font-size: 9px;
-  letter-spacing: 2px;
-  font-weight: 800;
-  color: #ddbb63;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.root :global(.eyebrow > span) {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ddbb63;
-}
-.root :global(.game-title) {
-  font-size: clamp(32px, 3.6vw, 52px);
-  line-height: 1.07;
-  letter-spacing: -2px;
-  font-weight: 800;
-  margin: 18px 0 12px;
-}
-.root :global(.game-title em) {
-  color: #f0c464;
-}
-.root :global(.start-panel p) {
-  font-size: 13px;
-  line-height: 1.65;
-  color: #e1e6d3;
-  margin: 0;
-}
-.root :global(.intro-tags) {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 22px;
-  font-size: 10px;
-  color: #ede9cd;
-}
-.root :global(.intro-tags span) {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.root :global(.garage) {
-  padding: 27px 0 0;
-}
-.root :global(.garage-heading) {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-.root :global(.garage-heading small),
-.root :global(.driver-form label small) {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: #7f8b76;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-.root :global(.garage-heading h3) {
-  font-size: 24px;
-  letter-spacing: -0.8px;
-  font-weight: 750;
-  margin: 0;
-}
-.root :global(.garage-points) {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 0 6px;
-  align-items: center;
-  text-align: right;
-  font-size: 18px;
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
-}
-.root :global(.garage-points svg) {
-  color: #a57c28;
-}
-.root :global(.garage-points small) {
-  grid-column: 1/-1;
-  font-size: 8px;
-  margin: 3px 0 0;
-}
-.root :global(.vehicle-grid) {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.root :global(.vehicle-card) {
-  position: relative;
-  border: 1px solid #d6ddce;
-  border-radius: 13px;
-  background: #ebece3;
-  text-align: left;
-  padding: 10px 16px 0;
-  overflow: hidden;
-  transition:
-    border-color 0.15s,
-    background 0.15s,
-    transform 0.15s;
-}
-.root :global(.vehicle-card:hover) {
-  border-color: #98ad8c;
-}
-.root :global(.vehicle-card[data-selected="true"]) {
-  background: #e4ebdc;
-  border: 2px solid #3f6f52;
-  padding: 9px 15px 0;
-  box-shadow: 0 0 0 3px #3f6f520c;
-}
-.root :global(.vehicle-card[data-locked="true"]) {
-  background: repeating-linear-gradient(
-    135deg,
-    #eeeee6,
-    #eeeee6 8px,
-    #ebebe3 8px,
-    #ebebe3 9px
+.root[data-session="true"] :global(.road-view::after) {
+  background: linear-gradient(
+    180deg,
+    #08111ba8,
+    transparent 20%,
+    transparent 78%,
+    #070b14ad
   );
 }
-.root :global(.vehicle-check) {
+.root :global(.tools) {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  border: 1px solid #d0d6c6;
-  border-radius: 50%;
-  width: 21px;
-  height: 21px;
-  display: grid;
-  place-items: center;
-  color: #818974;
-}
-.root :global(.vehicle-card[data-selected="true"] .vehicle-check) {
-  background: #3b6d50;
-  border-color: #3b6d50;
-  color: #fff;
-}
-.root :global(.car-portrait) {
-  height: 95px;
-  width: 155px;
-  max-width: 100%;
-  display: block;
-  margin: 0 auto -1px;
-  object-fit: contain;
-}
-.root :global(.vehicle-card > strong) {
-  display: block;
-  font-size: 17px;
-  letter-spacing: -0.5px;
-}
-.root :global(.vehicle-tag) {
-  display: block;
-  font-size: 10px;
-  color: #7d8673;
-  min-height: 26px;
-  padding-top: 3px;
-}
-.root :global(.vehicle-stats) {
-  display: grid;
-  gap: 7px;
-  margin: 9px 0 15px;
-}
-.root :global(.vehicle-stats > div > span) {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  color: #717d67;
-}
-.root :global(.vehicle-stats b) {
-  color: #3b5244;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-.root :global(.vehicle-stats small) {
-  font-weight: 400;
-  font-size: 8px;
-  margin-left: 3px;
-}
-.root :global(.vehicle-stats i) {
-  display: block;
-  height: 3px;
-  background: #d4ddcc;
-  border-radius: 10px;
-  margin-top: 3px;
-  overflow: hidden;
-}
-.root :global(.vehicle-stats i i) {
-  margin: 0;
-  background: #819c70;
-}
-.root :global(.vehicle-card[data-selected="true"] .vehicle-stats i i) {
-  background: #507a52;
-}
-.root :global(.vehicle-access) {
-  border-top: 1px solid #d6dece;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-  min-height: 35px;
-  font-size: 8px;
-  font-weight: 750;
-  letter-spacing: 1px;
-}
-.root :global(.vehicle-card[data-selected="true"] .vehicle-access) {
-  color: #42623a;
-}
-.root :global(.vehicle-card[data-locked="true"] .vehicle-access) {
-  color: #877c5d;
-  letter-spacing: 0;
-}
-.root :global(.garage-note) {
-  font-size: 10px;
-  color: #7a8572;
-  margin: 12px 0 0;
-}
-.root :global(.garage-navigation) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 16px 0 12px;
-  font-size: 12px;
-  color: #66765d;
-}
-.root :global(.garage-navigation > span),
-.root :global(.garage-navigation > div) {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.root :global(.garage-navigation button) {
-  width: 44px;
-  height: 44px;
-  border: 1px solid #d1dac8;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #fcfcf4;
-  color: #385a41;
-}
-.root :global(.garage-navigation button:disabled) {
-  opacity: 0.3;
-}
-.root :global(.vehicle-carousel) {
-  position: relative;
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  padding: 4px 4px 12px;
-  scrollbar-width: none;
-  scroll-padding-left: 4px;
-  -webkit-overflow-scrolling: touch;
-}
-.root :global(.vehicle-carousel::-webkit-scrollbar) {
-  display: none;
-}
-.root :global(.vehicle-carousel::after) {
-  content: "";
-  flex: 0 0 calc(100% - 306px);
-}
-.root :global(.vehicle-carousel .vehicle-card) {
-  flex: 0 0 290px;
-  scroll-snap-align: start;
-  padding: 16px 22px 0;
-  border-width: 2px;
-}
-.root :global(.vehicle-carousel .vehicle-card[data-selected="true"]) {
-  padding: 16px 22px 0;
-}
-.root :global(.vehicle-carousel .car-portrait) {
-  width: 230px;
-  height: 140px;
-  background: radial-gradient(ellipse at 50% 80%, #ccd5bf88, transparent 60%);
-  margin: 0 auto 8px;
-}
-.root :global(.vehicle-carousel .vehicle-card > strong) {
-  font-size: 22px;
-}
-.root :global(.vehicle-carousel .vehicle-tag) {
-  font-size: 12px;
-}
-.root :global(.vehicle-carousel .vehicle-stats) {
-  gap: 12px;
-  margin: 12px 0 20px;
-}
-.root :global(.vehicle-carousel .vehicle-stats > div > span) {
-  font-size: 12px;
-}
-.root :global(.vehicle-carousel .vehicle-stats i) {
-  height: 5px;
-}
-.root :global(.vehicle-carousel .vehicle-access) {
-  min-height: 42px;
-  font-size: 10px;
-}
-.root :global(.garage-dots) {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-}
-.root :global(.garage-dots button) {
-  width: 32px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-}
-.root :global(.garage-dots span) {
-  width: 6px;
-  height: 6px;
-  border-radius: 9px;
-  background: #bbc7b1;
-}
-.root :global(.garage-dots button[aria-current] span) {
-  width: 22px;
-  background: #426c4c;
-}
-.root :global(.garage-notice) {
-  font-size: 12px;
-  color: #957136;
-}
-.root :global(.launch-row) {
-  display: grid;
-  grid-template-columns: 1fr 250px;
-  gap: 40px;
-  align-items: center;
-  margin: 26px 0;
-  border-top: 1px solid var(--line);
-  padding-top: 23px;
-}
-.root :global(.driver-form label) {
-  font-size: 16px;
-  font-weight: 700;
-  display: block;
-  margin-bottom: 12px;
-}
-.root :global(.launch-fields) {
-  display: flex;
-  gap: 10px;
-}
-.root :global(.driver-form input) {
-  min-width: 0;
-  width: 50%;
-  height: 50px;
-  background: #fffdf5;
-  color: #2c483b;
-  padding: 0 15px;
-  border: 1px solid #cbd6c2;
-  border-radius: 8px;
-  font-size: 16px;
-}
-.root :global(.driver-form > small) {
-  font-size: 10px;
-  color: #7f8c77;
-  display: block;
-  margin-top: 9px;
-}
-.root :global(.name-error) {
-  color: #a83f29;
-  font-size: 12px;
-}
-.root :global(.start-button) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  width: 100%;
-  padding: 16px 20px;
-  background: linear-gradient(120deg, #f4d279, #e9b849);
-  color: #293d2c;
-  border: 0;
-  border-radius: 8px;
-  box-shadow: 0 3px 0 #ab852e;
-  font-size: 13px;
-  letter-spacing: 1px;
-  font-weight: 800;
-  min-height: 49px;
-}
-.root :global(.start-button:hover) {
-  filter: brightness(1.04);
-}
-.root :global(.launch-fields .start-button) {
-  width: 50%;
-}
-.root :global(.leaderboard-link) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: transparent;
-  border: 1px solid #cdd8c3;
-  border-radius: 10px;
-  padding: 16px;
-  font-weight: 650;
-  font-size: 12px;
-}
-.root :global(.leaderboard-link small) {
-  display: block;
-  text-align: left;
-  font-weight: 400;
-  font-size: 10px;
-  color: #7d8a70;
-  margin-top: 4px;
-}
-.root :global(.how-to-play) {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  border-top: 1px solid var(--line);
-  padding: 19px 0 22px;
-}
-.root :global(.how-to-play > span) {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 11px;
-  font-weight: 650;
-}
-.root :global(.how-to-play b) {
-  color: #a2af92;
-  font-size: 11px;
-  letter-spacing: -1px;
-}
-.root :global(.how-to-play small) {
-  display: block;
-  color: #7e8a72;
-  font-size: 10px;
-  font-weight: 400;
-  margin-top: 4px;
-}
-.root :global(.hud) {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  top: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  pointer-events: none;
-}
-.root :global(.location-chip) {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #f5f3e8ec;
-  border: 1px solid #ffffff55;
-  border-radius: 9px;
-  padding: 11px 14px;
-  color: #294d3a;
-}
-.root :global(.live-dot) {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #448761;
-}
-.root :global(.location-chip small),
-.root :global(.hud-right small) {
-  display: block;
-  font-size: 8px;
-  letter-spacing: 1px;
-  margin-bottom: 5px;
-}
-.root :global(.location-chip strong) {
-  font-size: 13px;
-}
-.root :global(.hud-right) {
-  background: #203f35ed;
-  border: 1px solid #829b7455;
-  color: #f4f1dd;
-  border-radius: 10px;
-  padding: 11px 13px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.root :global(.hud-right small) {
-  color: #b5c5ac;
-}
-.root :global(.score strong) {
-  font-family: ui-monospace, monospace;
-  font-size: 22px;
-  line-height: 1;
-}
-.root :global(.health) {
-  border-left: 1px solid #587452;
-  padding-left: 14px;
-  width: 102px;
-}
-.root :global(.health small) {
-  display: flex;
-  justify-content: space-between;
-}
-.root :global(.health b) {
-  color: #f4ca64;
-}
-.root :global(.health progress) {
-  width: 100%;
-  height: 6px;
-  appearance: none;
-  display: block;
-}
-.root :global(progress::-webkit-progress-bar) {
-  background: #78906644;
-  border-radius: 10px;
-}
-.root :global(progress::-webkit-progress-value) {
-  background: #eac05d;
-  border-radius: 10px;
-}
-.root :global(progress::-moz-progress-bar) {
-  background: #eac05d;
-  border-radius: 10px;
-}
-.root :global(.pause) {
-  color: #f7efdb;
-  border-color: #587657;
-  pointer-events: auto;
-  width: 33px;
-  height: 33px;
-}
-.root :global(.scene-bottom) {
-  position: absolute;
-  bottom: 16px;
-  left: 20px;
-  right: 20px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px;
-  pointer-events: none;
-  color: #fff4d4;
-}
-.root :global(.edition) {
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-shadow: 0 1px 4px #142720;
-}
-.root :global(.difficulty-badge) {
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-align: center;
-  background: #284938cf;
-  border: 1px solid #8aa07833;
-  padding: 9px 13px;
-  border-radius: 8px;
-}
-.root :global(.difficulty-badge small) {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 0;
-  color: #c3d0b9;
-  margin-top: 3px;
-}
-.root :global(.speedometer) {
   display: flex;
   gap: 9px;
   align-items: center;
-  background: #1d3a31ed;
-  padding: 11px 16px;
-  border: 1px solid #8ba47944;
-  border-radius: 10px;
+  z-index: 3;
+  right: max(3.2cqw, env(safe-area-inset-right));
+  top: max(3.6cqh, env(safe-area-inset-top));
 }
-.root :global(.speedometer strong) {
-  font-family: ui-monospace, monospace;
-  font-size: 31px;
-  line-height: 1;
-  font-weight: 500;
-}
-.root :global(.speedometer > span) {
-  font-size: 8px;
-  letter-spacing: 1px;
-}
-.root :global(.speedometer small) {
-  display: block;
-  font-size: 7px;
-  color: #bdd0af;
-  margin-top: 5px;
-}
-.root :global(.speedometer.braking) {
-  background: #754a36;
-}
-.root :global(.game-message),
-.root :global(.police-alert),
-.root :global(.gas-hint) {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
+.root :global(.tool),
+.root :global(.round),
+.root :global(.spin) {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background: #fcf7e8f0;
-  border: 1px solid #fff8;
-  box-shadow: 0 5px 20px #20332526;
-  border-radius: 10px;
-  padding: 12px 17px;
-  font-size: 12px;
-  max-width: 90%;
-  width: max-content;
-  text-align: center;
+  gap: 8px;
+  background: #12151dc2;
+  backdrop-filter: blur(9px);
+  border: 1px solid #ffffff38;
+  font-size: 13px;
+  font-weight: 750;
+  height: 43px;
+  min-width: 43px;
+  color: white;
+  border-radius: 11px;
 }
-.root :global(.game-message) {
-  bottom: 88px;
+.root :global(.tool.scores),
+.root :global(.tool.help) {
+  padding: 0 15px;
 }
-.root :global(.police-alert) {
-  top: 91px;
-  background: #f1c85f;
-  font-weight: 800;
+.root :global(.scores svg) {
+  color: var(--gold);
 }
-.root :global(.police-alert.early) {
-  background: #def0d6;
+.root :global(.tool.cam[aria-pressed="true"]),
+.root :global(.light[aria-pressed="true"]) {
+  color: var(--gold);
+  border-color: #ffce1fb3;
 }
-.root :global(.police-alert small) {
-  display: block;
-  font-weight: 500;
-  font-size: 10px;
-  margin-top: 4px;
+.root :global(.intro) {
+  position: absolute;
+  top: clamp(53px, 11cqh, 137px);
+  left: var(--inset);
+  pointer-events: none;
+  user-select: none;
 }
-.root :global(.gas-hint) {
-  bottom: 115px;
-  max-width: 85%;
-  font-size: 12px;
-}
-.root :global(.journey) {
+.root :global(.route-label) {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 16px 18px;
-  margin-top: 15px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #e9ece1;
+  gap: 11px;
+  font-weight: 850;
+  font-size: clamp(11px, 1.6cqh, 16px);
+  letter-spacing: 0.12em;
+  color: #ffda44;
+  text-shadow: 0 2px 6px #0007;
 }
-.root :global(.journey-title) {
+.root :global(.route-label i) {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffd830;
+}
+.root :global(.checks) {
+  width: 32px;
+  height: 20px;
+  display: inline-block;
+  transform: skew(-13deg);
+  margin-right: 4px;
+  background: repeating-conic-gradient(var(--gold) 0 25%, transparent 0 50%) 0
+    0 / 13px 13px;
+}
+.root :global(.intro h1) {
+  font: italic 900 clamp(96px, min(12.6cqw, 17.5cqh), 206px) / 0.977
+    var(--display);
+  letter-spacing: -0.028em;
+  margin: 2.9cqh 0 0 -0.028em;
+  color: #fffcf5;
+  text-shadow:
+    0 4px 0 #0003,
+    0 10px 32px #0003;
+  transform: skew(-3deg);
+}
+.root :global(.intro em) {
+  display: block;
+  color: var(--gold);
+  margin-left: -0.02em;
+}
+.root :global(.intro p) {
+  margin: 2.9cqh 0 0;
+  color: #fffdf6;
+  font-size: clamp(14px, min(1.5cqw, 2.15cqh), 23px);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  text-shadow: 0 1px 6px #000b;
+}
+.root :global(.spin) {
+  position: absolute;
+  bottom: 27cqh;
+  left: 68.4%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 11px;
+  border-radius: 30px;
+  height: 34px;
+  padding: 0 14px;
+  background: #1519217a;
+  backdrop-filter: blur(6px);
+  border-color: #ffffff42;
+}
+.root :global(.launch) {
+  position: absolute;
+  bottom: 27.8cqh;
+  left: var(--inset);
+  width: min(38cqw, 505px);
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 11px;
+}
+.root :global(.launch label) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  background: #0c1019a6;
+  border: 1px solid #fff6;
+  padding: 0 16px;
+  border-radius: 11px;
+  backdrop-filter: blur(8px);
+  color: #e0e3e9;
+}
+.root :global(.launch label:focus-within) {
+  border-color: var(--gold);
+}
+.root :global(.launch) {
+  scroll-margin-block: 28px;
+}
+.root :global(.launch input:focus-visible) {
+  outline: none;
+}
+.root :global(.launch input) {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 650;
+  color: white;
+  outline: none;
+}
+.root :global(.launch input::placeholder) {
+  color: #eee;
+  font-weight: 500;
+  font-size: 14px;
+}
+.root :global(.start-button) {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  font: italic 900 clamp(22px, 3.4cqh, 33px) / 1 var(--display);
+  letter-spacing: 0.02em;
+  height: clamp(55px, 7.6cqh, 74px);
+  background: var(--gold);
+  color: #151618;
+  border-radius: 11px;
+  box-shadow:
+    inset 0 -4px #cc890b63,
+    0 5px 16px #09090926;
+  padding: 0 10px;
+}
+.root :global(.start-button.locked) {
+  font-size: clamp(16px, 1.6cqw, 23px);
+  gap: 7px;
+}
+.root :global(.start-button:active:not(:disabled)) {
+  transform: translateY(2px);
+}
+.root :global(.launch > div) {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  color: #d4d7dc;
+  font-weight: 500;
+  text-shadow: 0 1px 3px #0007;
+}
+.root :global(.launch b) {
+  color: var(--gold);
+  font-weight: 750;
+}
+.root :global(.name-error) {
+  color: #ff947d;
+  font-weight: 750;
+}
+.root :global(.garage) {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 24cqh;
+  padding: 1.95cqh var(--inset) 3.6cqh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.82fr) minmax(265px, 1fr);
+  gap: clamp(28px, 5.15cqw, 90px);
+  align-items: stretch;
+  background: linear-gradient(0deg, #0e1017 5%, #0d1018c4 77%, #0b101660);
+  border-top: 1px solid #ffffff35;
+}
+.root :global(.garage-rail) {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.38cqh;
+}
+.root :global(.garage-heading),
+.root :global(.specs-heading),
+.root :global(.garage-heading > span) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.root :global(.garage-heading h2) {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+}
+.root :global(.garage-heading h2 span) {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #a9b0bb;
+  margin-left: 8px;
+}
+.root :global(.garage-heading > span) {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--gold);
+  font-weight: 750;
+}
+.root :global(.vehicle-list) {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(7px, 0.89cqw, 18px);
+  flex: 1;
+}
+.root :global(.vehicle-card) {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(168deg, #343a43a9, #1a1e25b3);
+  border: 1px solid #ffffff2b;
+  border-radius: 11px;
+}
+.root :global(.vehicle-card img) {
+  width: 98%;
+  height: 75%;
+  object-fit: contain;
+  pointer-events: none;
+  position: absolute;
+  top: 7%;
+  left: 1%;
+  filter: drop-shadow(0 4px 4px #0004);
+  transition: transform 0.2s ease;
+}
+.root :global(.vehicle-card[aria-pressed="true"]) {
+  border-color: var(--gold);
+  background: linear-gradient(142deg, #534524, #282317);
+  box-shadow: inset 0 0 0 1px var(--gold);
+  color: var(--gold);
+}
+.root :global(.vehicle-card[data-locked="true"] img) {
+  opacity: 0.74;
+}
+.root :global(.vehicle-number),
+.root :global(.vehicle-card svg) {
+  position: absolute;
+  top: 8px;
+  z-index: 1;
+  color: #e2e5e8;
+}
+.root :global(.vehicle-number) {
+  left: 10px;
+  color: #ffffff9e;
+  font-size: 10px;
+  font-weight: 850;
+}
+.root :global(.vehicle-card svg) {
+  right: 9px;
+}
+.root :global(.vehicle-card[aria-pressed="true"] svg),
+.root :global(.vehicle-card[aria-pressed="true"] .vehicle-number) {
+  color: var(--gold);
+}
+.root :global(.vehicle-name) {
+  position: absolute;
+  left: 0;
+  bottom: 6.1%;
+  width: 100%;
+  font-size: clamp(10px, min(1.1cqw, 1.55cqh), 15px);
+  font-weight: 750;
+}
+.root :global(.specs) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1.6cqh 0 1cqh;
+  align-self: stretch;
+}
+.root :global(.round) {
+  width: 37px;
+  min-width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #ffffff0a;
+}
+.root :global(.round svg) {
+  width: 20px;
+  height: 20px;
+}
+.root :global(.specs-heading div) {
+  text-align: center;
+}
+.root :global(.specs-heading h3) {
+  font: italic 900 clamp(26px, 4.85cqh, 58px) / 1 var(--display);
+  padding-bottom: 5px;
+}
+.root :global(.specs-heading span) {
+  display: block;
+  color: #d7d9de;
+  font-size: clamp(11px, 1.51cqh, 14px);
+}
+.root :global(.stats) {
+  display: grid;
+  grid-template-columns: 0.91fr 0.77fr 1fr;
+  gap: clamp(10px, 1.5cqw, 30px);
+}
+.root :global(.stats span) {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  justify-content: space-between;
+  font-size: clamp(10px, 0.825cqw, 15px);
+  color: #d1d5da;
+}
+.root :global(.stats b) {
+  color: white;
+  font-size: clamp(12px, 1cqw, 16px);
+  font-weight: 800;
+}
+.root :global(.stats small) {
+  font-size: 9px;
+  font-weight: 600;
+}
+.root :global(.stats i) {
+  display: block;
+  height: 4px;
+  background: #ffffff3b;
+  border-radius: 3px;
+  margin-top: 6px;
+}
+.root :global(.stats i i) {
+  background: var(--gold);
+  transition: width 0.26s;
+}
+.root :global(footer) {
+  display: flex;
+  justify-content: space-between;
+  gap: 4vw;
+  width: min(100%, 1490px);
+  padding: 24px var(--fgap, 5.6vw);
+  margin: auto;
+  font-size: 11px;
+  color: var(--ugmuted);
+  line-height: 1.65;
+}
+.root :global(footer span:first-child) {
+  font-weight: 750;
+  color: var(--ugbody);
+  flex-shrink: 0;
+}
+.root :global(footer a),
+.root :global(.update-notice button) {
+  text-decoration: underline;
+}
+.root :global(.update-notice) {
+  text-align: center;
+  background: #131720;
+  padding: 16px;
+  color: white;
+  font-size: 13px;
+}
+@media (hover: hover) {
+  .root :global(.tool:hover),
+  .root :global(.spin:hover),
+  .root :global(.round:hover) {
+    background: #292f3a;
+    border-color: #ffe776;
+    color: var(--gold);
+  }
+  .root :global(.vehicle-card:hover) {
+    border-color: var(--gold);
+  }
+  .root :global(.vehicle-card:hover img) {
+    transform: scale(1.064);
+  }
+  .root :global(.start-button:not(:disabled):hover) {
+    background: #ffdf5d;
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 1050px) {
+  .root :global(.game-shell) {
+    --inset: 3.3vw;
+  }
+  .root :global(.launch) {
+    width: 42vw;
+    gap: 7px;
+  }
+  .root :global(.launch label) {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .root :global(.launch > div) {
+    font-size: 11px;
+  }
+  .root :global(.vehicle-number) {
+    display: none;
+  }
+  .root :global(.stats small) {
+    display: none;
+  }
+  .root :global(.garage) {
+    grid-template-columns: minmax(0, 1.8fr) minmax(228px, 1fr);
+    gap: 3.5vw;
+  }
+  .root :global(footer) {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+@media (max-width: 759px), (max-aspect-ratio: 9/10) {
+  .root[data-session="false"] :global(.game-shell) {
+    height: clamp(634px, calc(100svh - 140px), 1024px);
+  }
+}
+@container rally ((max-width:759px) and (min-height:520px)) or (aspect-ratio < 94/100) {
+  .root[data-session="false"] :global(.road-view::after) {
+    background: linear-gradient(
+      180deg,
+      #091724c9,
+      #09172452 22%,
+      transparent 32%,
+      transparent 43%,
+      #0d111a93 53%,
+      #0d1019f0 67%,
+      #10131b 85%
+    );
+  }
+  .root :global(.road-view .parked) {
+    top: 40%;
+    left: 50%;
+    width: min(94%, 57cqh);
+  }
+  .root :global(.classic-note) {
+    bottom: 46%;
+  }
+  .root[data-session="false"] :global(.tools) {
+    top: 8px;
+    right: 12px;
+    gap: 6px;
+  }
+  .root :global(.tool.scores),
+  .root :global(.tool.help) {
+    padding: 0;
+  }
+  .root :global(.tool span) {
+    display: none;
+  }
+  .root[data-session="false"] :global(.tool) {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .root[data-session="false"] :global(.tool svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .root :global(.round) {
+    width: 44px;
+    height: 44px;
+  }
+  .root :global(.intro) {
+    top: max(57px, 8.6cqh);
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .root :global(.intro h1) {
+    font-size: min(16.2cqw, 10cqh);
+    line-height: 0.85;
+    margin: 1.02cqh 0;
+    text-shadow:
+      0 3px 0 #1412079e,
+      0 4px 14px #0007;
+  }
+  .root :global(.intro em) {
+    display: inline;
+  }
+  .root :global(.intro p) {
+    font-size: clamp(12px, 1.82cqh, 19px);
+    margin-top: 1.55cqh;
+    font-weight: 700;
+    text-shadow:
+      0 1px 6px #000,
+      0 1px 15px #000c;
+  }
+  .root :global(.route-label) {
+    font-size: clamp(10px, 1.49cqh, 15px);
+    justify-content: center;
+    color: white;
+    gap: 9px;
+    text-shadow: 0 1px 4px #0008;
+  }
+  .root :global(.checks) {
+    display: none;
+  }
+  .root :global(.spin) {
+    bottom: 46%;
+    left: auto;
+    right: 4%;
+    transform: none;
+    width: 38px;
+    height: 38px;
+    min-width: 0;
+    padding: 0;
+  }
+  .root :global(.spin span) {
+    display: none;
+  }
+  .root :global(.launch) {
+    width: min(92%, 560px);
+    left: 50%;
+    bottom: 33.16cqh;
+    transform: translateX(-50%);
+    gap: 8px;
+  }
+  .root :global(.start-button) {
+    height: clamp(48px, 6.8cqh, 65px);
+    font-size: 23px;
+    gap: 6px;
+  }
+  .root :global(.launch label) {
+    padding-inline: 12px;
+    gap: 7px;
+  }
+  .root :global(.launch input::placeholder) {
+    font-size: 13px;
+  }
+  .root :global(.launch > div) {
+    font-size: 11px;
+    line-height: 1.3;
+    justify-content: center;
+    text-align: center;
+  }
+  .root :global(.launch b) {
+    display: none;
+  }
+  .root :global(.garage) {
+    display: flex;
+    flex-direction: column;
+    height: 31.25%;
+    padding: 1.3cqh 4cqw 2.5cqh;
+    gap: 1.1cqh;
+    background: none;
+  }
+  .root :global(.garage-rail) {
+    gap: 1.05cqh;
+    flex: 1;
+  }
+  .root :global(.garage-heading h2) {
+    font-size: 11px;
+  }
+  .root :global(.garage-heading > span) {
+    font-size: 11px;
+  }
+  .root :global(.vehicle-list) {
+    gap: 1.3cqw;
+  }
+  .root :global(.vehicle-name),
+  .root :global(.vehicle-number) {
+    display: none;
+  }
+  .root :global(.vehicle-card) {
+    border-radius: 8px;
+  }
+  .root :global(.vehicle-card svg) {
+    width: 11px;
+    top: 3px;
+    right: 6px;
+  }
+  .root :global(.vehicle-card img) {
+    height: 80%;
+    top: 14%;
+    width: 122%;
+    left: -11%;
+  }
+  .root :global(.vehicle-card) {
+    max-height: 124px;
+  }
+  .root :global(.specs) {
+    gap: 0.9cqh;
+    padding: 0;
+  }
+  .root :global(.specs-heading h3) {
+    font-size: clamp(23px, 3.6cqh, 39px);
+    padding: 0;
+  }
+  .root :global(.specs-heading span) {
+    font-size: clamp(10px, 1.45cqh, 14px);
+    margin-top: 0.4cqh;
+  }
+  .root :global(.stats) {
+    gap: 4.25cqw;
+  }
+  .root :global(.stats span) {
+    font-size: clamp(10px, 1.54cqh, 15px);
+  }
+  .root :global(.stats small) {
+    display: none;
+  }
+  .root :global(.stats i) {
+    height: 4px;
+    margin-top: 3px;
+  }
+}
+@media (min-width: 550px) and (max-height: 550px) {
+  .root[data-session="false"] :global(.game-shell) {
+    height: max(405px, calc(100svh + 46px));
+    --inset: 4vw;
+  }
+  .root[data-session="false"] :global(.road-view) {
+    height: calc(100% - 142px);
+  }
+  .root[data-session="false"] :global(.road-view::after) {
+    background:
+      linear-gradient(90deg, #08111cef, #0a1018ad 33%, transparent 64%),
+      linear-gradient(0deg, #0e1017, transparent 25%);
+  }
+  .root :global(.road-view .parked) {
+    top: 53%;
+    left: 71%;
+    width: min(51%, 84cqh);
+  }
+  .root :global(.classic-note) {
+    bottom: 6%;
+  }
+  .root[data-session="false"] :global(.tools) {
+    top: 10px;
+    right: 14px;
+    gap: 6px;
+  }
+  .root[data-session="false"] :global(.tool) {
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    border-radius: 9px;
+  }
+  .root[data-session="false"] :global(.tool span),
+  .root :global(.spin span),
+  .root :global(.intro p) {
+    display: none;
+  }
+  .root :global(.intro) {
+    top: 19px;
+  }
+  .root :global(.intro h1) {
+    font-size: clamp(45px, min(13.7cqh, 9cqw), 72px);
+    margin-top: 9px;
+  }
+  .root :global(.route-label) {
+    gap: 7px;
+    font-size: 10px;
+  }
+  .root :global(.checks) {
+    width: 22px;
+    height: 14px;
+    background-size: 9px 9px;
+  }
+  .root :global(.spin) {
+    bottom: 155px;
+    left: auto;
+    right: 14px;
+    transform: none;
+    width: 36px;
+    min-width: 36px;
+  }
+  .root :global(.launch) {
+    bottom: 161px;
+    width: 43cqw;
+    gap: 6px;
+  }
+  .root :global(.launch label) {
+    padding: 0 9px;
+  }
+  .root :global(.launch input::placeholder),
+  .root :global(.launch > div) {
+    font-size: 11px;
+  }
+  .root :global(.launch b) {
+    display: none;
+  }
+  .root :global(.launch .start-button) {
+    height: 43px;
+    font-size: 18px;
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .root :global(.launch svg) {
+    width: 17px;
+  }
+  .root :global(.garage) {
+    height: 142px;
+    padding: 13px var(--inset) 16px;
+    background: #0e1017;
+    gap: 23px;
+    grid-template-columns: 1.6fr 1fr;
+  }
+  .root :global(.vehicle-name) {
+    font-size: 9px;
+  }
+  .root :global(.vehicle-card img) {
+    height: 64%;
+    top: 11%;
+  }
+  .root :global(.vehicle-list) {
+    gap: 6px;
+  }
+  .root :global(.vehicle-card svg) {
+    width: 11px;
+    top: 3px;
+    right: 4px;
+  }
+  .root :global(.specs-heading h3) {
+    font-size: 22px;
+  }
+  .root :global(.specs-heading span) {
+    font-size: 10px;
+  }
+  .root :global(.specs) {
+    gap: 8px;
+    padding: 11px 0 5px;
+  }
+}
+@media (min-width: 550px) and (max-height: 550px) and (max-width: 750px) {
+  .root :global(.stats span) {
+    font-size: 9px;
+    display: grid;
+  }
+  .root :global(.vehicle-name),
+  .root :global(.checks) {
+    display: none;
+  }
+  .root :global(.garage) {
+    gap: 16px;
+  }
+  .root :global(.vehicle-card img) {
+    width: 115%;
+    left: -7%;
+  }
+  .root :global(.specs-heading span) {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (min-height: 551px) and (max-height: 745px) {
+  .root :global(.intro) {
+    top: 9cqh;
+  }
+  .root :global(.intro h1) {
+    font-size: min(12cqw, 16.9cqh);
+  }
+}
+
+/* Race instruments */
+.root[data-session="true"] :global(.tools) {
+  top: max(22px, env(safe-area-inset-top));
+  right: max(26px, env(safe-area-inset-right));
+}
+.root :global(.hud-score),
+.root :global(.journey),
+.root :global(.mini-route),
+.root :global(.speed),
+.root :global(.combo) {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.root :global(.hud-score) {
+  top: max(20px, env(safe-area-inset-top));
+  left: max(28px, env(safe-area-inset-left));
+  width: 155px;
+  filter: drop-shadow(0 1px 4px #0006);
+}
+.root :global(.hud-score > div) {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  line-height: 1;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  font-weight: 800;
+}
+.root :global(.hud-score strong) {
+  font: italic 900 46px/0.84 var(--display);
+  letter-spacing: 0;
+}
+.root :global(.hud-score > div > span) {
+  padding-bottom: 3px;
+}
+.root :global(.hud-score label) {
+  --hp: #75ecac;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #10151ee0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  color: var(--hp);
+  font-weight: 800;
+  font-size: 12px;
+}
+.root :global(.hud-score label[data-critical="true"]) {
+  --hp: #ff7750;
+}
+.root :global(.hud-score progress) {
+  border: 0;
+  border-radius: 6px;
+  appearance: none;
+  overflow: hidden;
+  background: #ffffff38;
+  height: 5px;
+  width: 0;
+  flex: 1;
+  color: var(--hp);
+}
+.root :global(.hud-score progress::-webkit-progress-bar) {
+  background: transparent;
+}
+.root :global(.hud-score progress::-webkit-progress-value) {
+  background: var(--hp);
+  border-radius: 6px;
+}
+.root :global(.hud-score progress::-moz-progress-bar) {
+  background: var(--hp);
+  border-radius: 6px;
+}
+.root :global(.journey) {
+  top: max(25px, env(safe-area-inset-top));
+  width: clamp(274px, 35vw, 510px);
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 3px #0008);
+}
+.root :global(.location) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.root :global(.location b) {
+  font-weight: 800;
+}
+.root :global(.location small) {
+  opacity: 0.83;
+  font-size: 10px;
+}
+.root :global(.location span) {
+  margin-left: auto;
+  font-weight: 750;
+}
+.root :global(.location svg) {
+  color: var(--gold);
+}
+.root :global(.route-line) {
+  margin: 12px 4px 0;
+  height: 4px;
+  background: #f7faff87;
+  position: relative;
+  border-radius: 5px;
+}
+.root :global(.route-line i) {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+.root :global(.route-line > span) {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: #fff;
+}
+.root :global(.route-line > span[data-passed="true"]) {
+  background: var(--gold);
+}
+.root :global(.mini-route) {
+  left: max(28px, env(safe-area-inset-left));
+  bottom: max(36px, env(safe-area-inset-bottom));
+  padding: 12px 6px 10px;
+  background: #0a1120ab;
+  border-radius: 14px;
+  border: 1px solid #fff2;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: #e8eff4;
+}
+.root :global(.mini-route svg) {
+  height: clamp(94px, 15cqh, 176px);
+  width: 65px;
+  grid-row: 2;
+}
+.root :global(.mini-route small) {
+  font-size: inherit;
+}
+.root :global(.mini-route > span) {
+  grid-row: 1;
+}
+.root :global(.combo) {
+  top: 118px;
+  left: 30px;
+  font-weight: 800;
+  font-size: 13px;
   display: flex;
   align-items: center;
   gap: 8px;
-  white-space: nowrap;
-  font-size: 9px;
-  letter-spacing: 1px;
+  text-shadow: 0 1px 5px #000a;
 }
-.root :global(.journey-title strong) {
-  font-family: ui-monospace, monospace;
-  font-size: 14px;
-  margin-left: 12px;
+.root :global(.combo b) {
+  font: italic 900 29px/0.96 var(--display);
+  color: var(--gold);
 }
-.root :global(.journey-title small) {
-  font-size: 11px;
-  color: #859176;
-  font-weight: 400;
+.root :global(.combo[data-pulse="true"]) {
+  color: var(--gold);
 }
-.root :global(.route-track) {
-  flex: 1;
-  display: flex;
-  justify-content: space-between;
-  position: relative;
-}
-.root :global(.track-line) {
+.root :global(.alert-stack) {
   position: absolute;
-  top: 5px;
-  left: 6px;
-  right: 6px;
-  height: 2px;
-  background: #ccd6c2;
-}
-.root :global(.track-line > div) {
-  height: 100%;
-  background: #53885d;
-}
-.root :global(.track-stop) {
-  position: relative;
-  text-align: center;
-}
-.root :global(.track-stop > span) {
+  left: 50%;
+  transform: translateX(-50%);
+  top: max(85px, calc(env(safe-area-inset-top) + 53px));
   display: grid;
-  place-items: center;
-  width: 12px;
-  height: 12px;
-  border: 2px solid #c2d0b6;
-  border-radius: 50%;
-  margin: auto;
-  background: #e9ece1;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+  width: min(455px, 68%);
+  line-height: 1.2;
 }
-.root :global(.track-stop.passed > span) {
-  background: #598762;
-  border-color: #598762;
-  color: #fff;
-}
-.root :global(.track-stop small) {
-  font-size: 10px;
-  color: #829076;
-  display: block;
-  margin-top: 5px;
-}
-.root :global(.compact-progress) {
-  display: none;
-}
-.root :global(.controls-row) {
-  display: grid;
-  grid-template-columns: 166px 194px 1fr;
-  gap: 26px;
-  align-items: end;
-  padding: 17px 0;
-}
-.root :global(.control-caption) {
+.root :global(.alert) {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 18px;
-  margin-bottom: 7px;
-  font-size: 9px;
-  letter-spacing: 1px;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+  background: #0b131dec;
+  box-shadow: 0 5px 24px #0002;
   font-weight: 800;
-  color: #697c5f;
+  font-size: 16px;
+  padding: 10px 19px;
+  border-radius: 10px;
+  border: 1px solid #fff3;
 }
-.root :global(.control-caption small) {
-  font-size: 10px;
-  letter-spacing: 0;
-  font-weight: 400;
+.root :global(.alert > svg) {
+  color: var(--gold);
 }
-.root :global(.lane-indicator) {
-  display: flex;
-  gap: 3px;
-}
-.root :global(.lane-indicator i) {
+.root :global(.alert small) {
   display: block;
-  background: #c6d1bd;
-  width: 6px;
-  height: 11px;
-  border-radius: 3px;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 650;
 }
-.root :global(.lane-indicator i:first-child) {
-  width: 4px;
-  background: #cfbb86;
+.root :global(.alert.danger) {
+  background: #a1291ef2;
 }
-.root :global(.lane-indicator i[data-current="true"]) {
-  background: #477548;
+.root :global(.alert.safe) {
+  background: #116147ed;
+}
+.root :global(.alert.message) {
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+.root :global(.speed-limit) {
+  background: white;
+  color: #20232b;
+  border: 4px solid #e33929;
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.root :global(.gas-hint) {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  display: grid;
+  gap: 3px;
+  white-space: nowrap;
+  background: #0d121de6;
+  border-radius: 12px;
+  padding: 11px 24px;
+  box-shadow: 0 5px 28px #0813232b;
+  line-height: 1.3;
+}
+.root :global(.gas-hint b) {
+  color: var(--gold);
+  font-size: 16px;
+}
+.root :global(.gas-hint span) {
+  font-size: 12px;
+}
+.root :global(.touch-hint) {
+  display: none;
+}
+.root :global(.speed) {
+  --accent: var(--gold);
+  bottom: max(30px, env(safe-area-inset-bottom));
+  right: max(26px, env(safe-area-inset-right));
+  width: clamp(135px, 13vw, 185px);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  outline-offset: 4px;
+  filter: drop-shadow(0 3px 6px #0007);
+}
+.root :global(.speed[aria-pressed="true"]) {
+  --accent: #7af6af;
+}
+.root :global(.speed[data-brake="true"]) {
+  --accent: #ff744e;
+  opacity: 1;
+}
+.root :global(.dial) {
+  position: relative;
+  display: grid;
+  width: 100%;
+  place-items: center;
+  background: radial-gradient(
+    ellipse closest-side,
+    #070c17aa,
+    #070c1730 80%,
+    transparent
+  );
+}
+.root :global(.dial svg) {
+  width: 100%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6px;
+}
+.root :global(.dial .dial-track) {
+  stroke: #fff5;
+}
+.root :global(.dial .dial-ticks) {
+  stroke-width: 4;
+  stroke: #fffa;
+}
+.root :global(.dial div) {
+  position: absolute;
+  top: 30%;
+  display: grid;
+  gap: 5px;
+}
+.root :global(.dial strong) {
+  font: italic 900 clamp(49px, 4.85vw, 68px) / 0.94 var(--display);
+}
+.root :global(.dial div span) {
+  font-size: 10px;
+  letter-spacing: 1.35px;
+  font-weight: 800;
+}
+.root :global(.cruise) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 7px 10px;
+  color: var(--accent);
+  background: #080f19db;
+  border: 1px solid #fff2;
+  white-space: nowrap;
+}
+.root :global(.speed[aria-pressed="true"] .cruise) {
+  background: #19442f;
+}
+.root :global(.drive-effects),
+.root :global(.flash) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.root :global(.drive-effects) {
+  background: radial-gradient(transparent 50%, #ff4e2399);
+}
+.root :global(.flash) {
+  background: #fff;
+}
+.root :global(.controls-row) {
+  position: absolute;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 .root :global(.steering-buttons),
 .root :global(.pedal-buttons) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   gap: 8px;
 }
 .root :global(.steer-button),
 .root :global(.pedal-button) {
-  width: 100%;
-  min-width: 0;
-  height: 78px;
-  border: 1px solid #d0d9c7;
-  border-bottom: 4px solid #b6c4ac;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #fffef5, #e6eadc);
-  color: #31513c;
+  height: 58px;
+  min-width: 74px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 7px;
+  border-radius: 12px;
+  border: 1px solid #fff5;
+  background: #11151cc7;
+  color: #fff;
+  pointer-events: auto;
   touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  padding: 7px 4px;
-}
-.root :global(.steer-button span) {
-  font-size: 9px;
-  letter-spacing: 1px;
+  box-shadow: 0 4px 16px #0002;
+  padding: 7px 14px;
   font-weight: 800;
+  font-size: 11px;
 }
-.root :global(.pedal-button strong) {
-  font-size: 12px;
-  letter-spacing: 1px;
+.root :global(.steer-button svg),
+.root :global(.pedal-button svg) {
+  width: 21px;
+  height: 21px;
 }
-.root :global(.pedal-button small) {
-  font-size: 7px;
-  letter-spacing: 1px;
+.root :global(.pedal-button small),
+.root :global(.control-caption),
+.root :global(.keyboard-hint) {
+  display: none;
 }
 .root :global(.gas-button) {
-  background: linear-gradient(145deg, #f6d478, #e6bb55);
-  border-color: #d7ad4b;
-  border-bottom-color: #ad8633;
+  background: var(--gold);
+  color: #181913;
+  border-color: transparent;
+  min-width: 89px;
 }
 .root :global(.brake-button) {
-  background: linear-gradient(145deg, #eec7ad, #dca482);
-  border-color: #d5a687;
-  border-bottom-color: #af7e5a;
-  color: #684532;
+  background: #a42d24cf;
 }
-.root :global(.steer-button:active:not(:disabled)),
+.root :global(.steer-button:active),
 .root :global(.pedal-button[aria-pressed="true"]) {
-  transform: translateY(2px);
-  border-bottom-width: 2px;
-  filter: brightness(0.94);
+  transform: scale(0.935);
+  border-color: #fff;
+  box-shadow: inset 0 0 0 2px white;
 }
-.root :global(.keyboard-hint) {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  color: #7b8a70;
-  justify-self: end;
-  margin: 0 0 20px;
+.root :global(.pedal-button[aria-pressed="true"].gas-button) {
+  background: #ffe884;
 }
 .root :global(kbd) {
-  font-family: inherit;
-  font-size: 10px;
-  border: 1px solid #c4cebc;
+  background: #ffffff22;
+  border: 1px solid #fff5;
+  padding: 2px 5px;
+  font: 700 10px/1.2 var(--font-ugavole-sans);
   border-radius: 4px;
-  padding: 2px 4px;
 }
+@media (pointer: coarse), (max-width: 760px) {
+  .root :global(.gas-hint .keys),
+  .root :global(.cruise kbd) {
+    display: none;
+  }
+  .root :global(.gas-hint .touch-hint) {
+    display: inline;
+  }
+  .root :global(.controls-row) {
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
+    transform: none;
+    justify-content: space-between;
+  }
+  .root :global(.mini-route) {
+    display: none;
+  }
+  .root :global(.speed) {
+    bottom: max(128px, calc(env(safe-area-inset-bottom) + 104px));
+    width: 124px;
+  }
+  .root :global(.steer-button),
+  .root :global(.pedal-button) {
+    flex-direction: column;
+    height: 86px;
+    min-width: 74px;
+    gap: 3px;
+  }
+  .root :global(.steer-button svg),
+  .root :global(.pedal-button svg) {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 830px), (max-height: 550px) {
+  .root :global(.mini-route) {
+    display: none;
+  }
+  .root[data-session="true"] :global(.tools) {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    gap: 6px;
+  }
+  .root[data-session="true"] :global(.tool) {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+  .root :global(.hud-score) {
+    top: max(11px, env(safe-area-inset-top));
+    left: max(15px, env(safe-area-inset-left));
+    width: 120px;
+  }
+  .root :global(.hud-score label) {
+    margin-top: 6px;
+    font-size: 10px;
+    gap: 6px;
+    padding: 4px 7px;
+  }
+  .root :global(.hud-score strong) {
+    font-size: 32px;
+  }
+  .root :global(.hud-score > div > span) {
+    font-size: 9px;
+  }
+  .root :global(.gas-hint) {
+    top: 24%;
+    padding: 9px 13px;
+  }
+  .root :global(.gas-hint b) {
+    font-size: 14px;
+  }
+  .root :global(.gas-hint span) {
+    font-size: 11px;
+  }
+  .root :global(.alert) {
+    font-size: 13px;
+    padding: 7px 11px;
+    gap: 8px;
+  }
+  .root :global(.alert small) {
+    font-size: 10px;
+  }
+  .root :global(.alert.message) {
+    font-size: 11px;
+  }
+  .root :global(.combo) {
+    top: 72px;
+    left: max(15px, env(safe-area-inset-left));
+    font-size: 10px;
+  }
+  .root :global(.combo b) {
+    font-size: 23px;
+  }
+  .root :global(.controls-row) {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    gap: 8px;
+    transform: none;
+    justify-content: space-between;
+  }
+  .root :global(.steer-button),
+  .root :global(.pedal-button) {
+    width: clamp(52px, 20cqw, 82px);
+    min-width: 0;
+    height: clamp(66px, 11cqh, 90px);
+    padding: 4px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .root :global(.steering-buttons),
+  .root :global(.pedal-buttons) {
+    gap: clamp(5px, 2.05cqw, 10px);
+  }
+  .root :global(.steer-button svg),
+  .root :global(.pedal-button svg) {
+    width: 27px;
+    height: 27px;
+  }
+  .root :global(.speed) {
+    right: max(11px, env(safe-area-inset-right));
+    bottom: max(122px, calc(103px + env(safe-area-inset-bottom)));
+    width: 101px;
+  }
+  .root :global(.dial strong) {
+    font-size: 36px;
+  }
+  .root :global(.dial div) {
+    gap: 2px;
+  }
+  .root :global(.dial div span) {
+    font-size: 8px;
+  }
+  .root :global(.cruise) {
+    font-size: 11px;
+    gap: 4px;
+    padding: 7px 10px;
+  }
+  .root :global(.cruise kbd) {
+    display: none;
+  }
+}
+@media (max-width: 675px) and (min-height: 501px) {
+  .root :global(.journey) {
+    width: calc(100% - 34px);
+    top: max(78px, calc(64px + env(safe-area-inset-top)));
+  }
+  .root :global(.location) {
+    font-size: 11px;
+  }
+  .root :global(.route-line) {
+    margin-top: 8px;
+    height: 3px;
+  }
+  .root :global(.route-line > span) {
+    height: 6px;
+    width: 6px;
+  }
+  .root :global(.alert-stack) {
+    width: 90%;
+    top: max(126px, calc(109px + env(safe-area-inset-top)));
+  }
+  .root :global(.combo) {
+    top: auto;
+    bottom: max(120px, calc(101px + env(safe-area-inset-bottom)));
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .root :global(.gas-hint) {
+    top: 25%;
+  }
+  .root :global(.speed) {
+    bottom: max(115px, calc(104px + env(safe-area-inset-bottom)));
+  }
+}
+@media (max-height: 540px) {
+  .root :global(.journey) {
+    top: max(14px, env(safe-area-inset-top));
+    width: 35%;
+    min-width: 0;
+  }
+  .root :global(.location) {
+    font-size: 11px;
+  }
+  .root :global(.location small) {
+    display: none;
+  }
+  .root :global(.route-line) {
+    margin-top: 7px;
+    height: 3px;
+  }
+  .root :global(.alert-stack) {
+    width: 48%;
+    top: max(53px, calc(40px + env(safe-area-inset-top)));
+  }
+  .root :global(.gas-hint) {
+    top: 17%;
+  }
+  .root :global(.steer-button),
+  .root :global(.pedal-button) {
+    width: clamp(46px, 10vw, 84px);
+    height: clamp(51px, 17dvh, 78px);
+  }
+}
+@media (max-height: 540px), (max-width: 490px) and (max-height: 762px) {
+  .root :global(.speed) {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(94px, calc(78px + env(safe-area-inset-bottom)));
+    width: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #0f121dba;
+    border-radius: 8px;
+    padding: 5px 7px;
+  }
+  .root :global(.dial) {
+    width: auto;
+  }
+  .root :global(.dial svg) {
+    display: none;
+  }
+  .root :global(.dial div) {
+    position: static;
+    gap: 1px;
+  }
+  .root :global(.dial strong) {
+    font-size: 26px;
+  }
+  .root :global(.cruise) {
+    border: none;
+    background: none;
+    font-size: 10px;
+    padding: 3px;
+  }
+}
+@media (max-width: 490px) and (min-height: 541px) and (max-height: 762px) {
+  .root :global(.speed),
+  .root :global(.combo) {
+    bottom: calc(
+      max(16px, env(safe-area-inset-bottom)) + clamp(66px, 11cqh, 90px) + 10px
+    );
+    min-height: 45px;
+  }
+}
+@media (min-width: 550px) and (max-height: 345px) {
+  .root[data-session="false"] :global(.game-shell) {
+    height: 380px;
+  }
+  .root :global(.intro) {
+    top: 12px;
+  }
+  .root :global(.intro h1) {
+    font-size: 42px;
+  }
+  .root :global(.launch) {
+    bottom: 163px;
+  }
+  .root :global(.launch .start-button) {
+    height: 44px;
+  }
+}
+@media (max-width: 550px) and (max-height: 540px) {
+  .root :global(.journey),
+  .root :global(.mini-route) {
+    display: none;
+  }
+  .root :global(.alert-stack) {
+    width: 60%;
+    top: 68px;
+  }
+  .root :global(.gas-hint) {
+    top: 23%;
+  }
+  .root :global(.speed) {
+    bottom: 90px;
+  }
+}
+
 .root :global(.shade) {
   position: absolute;
   inset: 0;
@@ -1026,13 +1630,13 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: #14382d77;
+  background: #0c111c8c;
   backdrop-filter: blur(5px);
   overflow: auto;
 }
 .root :global(.result-panel) {
   width: min(430px, 100%);
-  background: #203d32;
+  background: #151a24;
   color: #f7f1da;
   border: 1px solid #7c916466;
   border-radius: 17px;
@@ -1049,7 +1653,7 @@
   display: grid;
   place-items: center;
   margin: 0 auto 15px;
-  background: #eec05b;
+  background: var(--gold);
   color: #2c4634;
 }
 .root :global(.result-panel .eyebrow) {
@@ -1064,13 +1668,13 @@
 }
 .root :global(.result-panel p) {
   font-size: 12px;
-  color: #c2d0b5;
+  color: #c2c8d6;
   margin: 10px 0 16px;
 }
 .root :global(.result-score) {
   font-family: ui-monospace, monospace;
   font-size: 40px;
-  color: #efc56a;
+  color: var(--gold);
 }
 .root :global(.result-score small) {
   font-size: 10px;
@@ -1127,63 +1731,6 @@
   font-size: 9px;
   color: #9bb890;
   margin-top: 5px;
-}
-.root :global(.document-list) {
-  display: grid;
-  gap: 8px;
-  text-align: left;
-  margin: 20px 0;
-}
-.root :global(.document-list > span) {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  border: 1px solid #75946644;
-  border-radius: 8px;
-  padding: 11px;
-  background: #2b4b3e;
-  color: #d9e6c8;
-  font-size: 12px;
-}
-.root :global(.document-list b) {
-  font-size: 9px;
-  color: #a2c38b;
-  letter-spacing: 1px;
-  margin-left: auto;
-}
-.root :global(.checkpoint-note) {
-  display: block;
-  margin-top: 15px;
-  font-size: 10px;
-  color: #9db791;
-}
-.root :global(.checking-progress progress) {
-  width: 100%;
-  height: 7px;
-  appearance: none;
-}
-.root :global(.checking-progress span) {
-  display: block;
-  font-size: 11px;
-  color: #d8c47d;
-  margin-top: 10px;
-}
-.root :global(footer) {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  border-top: 1px solid var(--line);
-  padding: 17px 0;
-  color: #89957c;
-  font-size: 9px;
-  line-height: 1.6;
-}
-.root :global(footer span:first-child) {
-  color: #647858;
-  font-size: 10px;
-}
-.root :global(footer a) {
-  text-decoration: underline;
 }
 .root :global(.scores-dialog) {
   border: 1px solid #cbd5bf;
@@ -1306,609 +1853,12 @@
   background: #e8edda;
   border-radius: 8px;
 }
-@media (max-width: 1000px) {
-  .root :global(.weather) {
-    display: none;
-  }
-  .root :global(.header-route) {
-    gap: 10px;
-    font-size: 9px;
-  }
-  .root :global(.vehicle-card) {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  .root :global(.vehicle-card[data-selected="true"]) {
-    padding-left: 11px;
-    padding-right: 11px;
-  }
-  .root :global(.controls-row) {
-    grid-template-columns: 166px 194px;
-  }
-  .root :global(.keyboard-hint) {
-    display: none;
-  }
-  .root :global(.launch-row) {
-    gap: 20px;
-    grid-template-columns: 1fr 210px;
-  }
-}
-@media (max-width: 767px) {
-  .root {
-    padding: 0 12px;
-    border-radius: 14px;
-  }
-  .root :global(.topbar) {
-    height: 64px;
-    gap: 8px;
-  }
-  .root :global(.brand) {
-    font-size: 17px;
-    gap: 7px;
-  }
-  .root :global(.brand-mark) {
-    width: 33px;
-    height: 33px;
-    border-radius: 10px;
-  }
-  .root :global(.brand small) {
-    font-size: 6px;
-    letter-spacing: 1.1px;
-  }
-  .root :global(.header-route) {
-    display: none;
-  }
-  .root :global(.sound) {
-    font-size: 9px;
-    padding: 0 8px;
-    height: 34px;
-    gap: 4px;
-  }
-  .root :global(.sound svg) {
-    width: 16px;
-  }
-  .root[data-status="ready"] :global(.game-shell) {
-    height: 265px;
-  }
-  .root[data-status="ready"] :global(.game-shell)::after {
-    background: linear-gradient(90deg, #193b33e8, #284b3966 80%);
-  }
-  .root :global(.start-panel) {
-    width: 100%;
-    padding: 22px;
-  }
-  .root :global(.game-title) {
-    font-size: 36px;
-    margin: 14px 0 11px;
-  }
-  .root :global(.start-panel p) {
-    font-size: 11px;
-  }
-  .root :global(.intro-tags) {
-    font-size: 9px;
-    gap: 12px;
-    margin-top: 18px;
-  }
-  .root :global(.eyebrow) {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-  }
-  .root :global(.garage) {
-    padding-top: 23px;
-  }
-  .root :global(.garage-heading h3) {
-    font-size: 21px;
-  }
-  .root :global(.garage-points) {
-    font-size: 17px;
-  }
-  .root :global(.vehicle-grid) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .root :global(.car-portrait) {
-    height: 78px;
-    width: 135px;
-  }
-  .root :global(.vehicle-card > strong) {
-    font-size: 15px;
-  }
-  .root :global(.vehicle-tag) {
-    font-size: 9px;
-    min-height: 23px;
-  }
-  .root :global(.vehicle-stats) {
-    gap: 6px;
-    margin: 6px 0 12px;
-  }
-  .root :global(.vehicle-access) {
-    font-size: 7px;
-    min-height: 31px;
-  }
-  .root :global(.garage-note) {
-    font-size: 10px;
-    line-height: 1.55;
-  }
-  .root :global(.launch-row) {
-    display: block;
-    margin: 22px 0;
-    padding-top: 20px;
-  }
-  .root :global(.launch-row > .leaderboard-link) {
-    width: 100%;
-    margin-top: 20px;
-    border: 0;
-    padding: 10px;
-    font-size: 12px;
-  }
-  .root :global(.leaderboard-link small) {
-    display: none;
-  }
-  .root :global(.launch-fields) {
-    gap: 8px;
-  }
-  .root :global(.launch-fields .start-button) {
-    font-size: 11px;
-    padding: 14px;
-  }
-  .root :global(.driver-form input) {
-    padding: 0 12px;
-  }
-  .root :global(.how-to-play) {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 18px 0;
-  }
-  .root :global(.how-to-play > span) {
-    font-size: 11px;
-  }
-  .root :global(.how-to-play small) {
-    display: inline;
-    margin-left: 5px;
-    font-size: 10px;
-  }
-  .root :global(.game-shell) {
-    height: 560px;
-    min-height: 0;
-  }
-  .root :global(.hud) {
-    left: 10px;
-    right: 10px;
-    top: 10px;
-    gap: 6px;
-  }
-  .root :global(.location-chip) {
-    padding: 9px;
-    gap: 6px;
-  }
-  .root :global(.location-chip strong) {
-    font-size: 11px;
-  }
-  .root :global(.location-chip small) {
-    font-size: 6px;
-    letter-spacing: 0.8px;
-  }
-  .root :global(.hud-right) {
-    padding: 9px;
-    gap: 9px;
-  }
-  .root :global(.hud-right small) {
-    font-size: 6px;
-    letter-spacing: 0.7px;
-  }
-  .root :global(.score strong) {
-    font-size: 18px;
-  }
-  .root :global(.health) {
-    padding-left: 9px;
-    width: 71px;
-  }
-  .root :global(.health progress) {
-    height: 5px;
-  }
-  .root :global(.pause) {
-    width: 28px;
-    height: 28px;
-  }
-  .root :global(.pause svg) {
-    width: 15px;
-  }
-  .root :global(.scene-bottom) {
-    bottom: 13px;
-    left: 12px;
-    right: 12px;
-  }
-  .root :global(.edition) {
-    font-size: 7px;
-    max-width: 78px;
-    line-height: 1.5;
-  }
-  .root :global(.difficulty-badge) {
-    font-size: 7px;
-    padding: 6px 9px;
-  }
-  .root :global(.difficulty-badge small) {
-    display: none;
-  }
-  .root :global(.speedometer) {
-    padding: 9px 10px;
-    gap: 7px;
-  }
-  .root :global(.speedometer > svg) {
-    display: none;
-  }
-  .root :global(.speedometer strong) {
-    font-size: 27px;
-  }
-  .root :global(.speedometer > span) {
-    font-size: 7px;
-  }
-  .root :global(.speedometer small) {
-    font-size: 6px;
-  }
-  .root :global(.police-alert) {
-    top: 75px;
-    padding: 9px 12px;
-    font-size: 10px;
-    max-width: 91%;
-  }
-  .root :global(.police-alert small) {
-    font-size: 9px;
-  }
-  .root :global(.game-message) {
-    font-size: 10px;
-    padding: 9px 12px;
-    bottom: 78px;
-  }
-  .root :global(.gas-hint) {
-    bottom: 105px;
-    font-size: 10px;
-    padding: 10px 12px;
-  }
-  .root :global(.controls-row) {
-    grid-template-columns: 1fr 1.16fr;
-    gap: 22px;
-    padding: 12px 0;
-  }
-  .root :global(.control-caption) {
-    font-size: 8px;
-    height: 13px;
-    margin-bottom: 7px;
-  }
-  .root :global(.control-caption small) {
-    font-size: 8px;
-  }
-  .root :global(.steer-button),
-  .root :global(.pedal-button) {
-    height: 73px;
-    border-radius: 15px;
-  }
-  .root :global(.steer-button svg) {
-    width: 27px;
-  }
-  .root :global(.pedal-button svg) {
-    height: 24px;
-  }
-  .root :global(.journey) {
-    padding: 12px;
-    margin-top: 12px;
-    display: block;
-  }
-  .root :global(.journey-title) {
-    font-size: 8px;
-    margin-bottom: 10px;
-  }
-  .root :global(.journey-title strong) {
-    margin-left: auto;
-  }
-  .root :global(.track-stop small) {
-    font-size: 9px;
-  }
-  .root :global(.result-panel) {
-    padding: 22px;
-  }
-  .root :global(.result-panel h2) {
-    font-size: 25px;
-  }
-  .root :global(.document-list) {
-    margin: 17px 0;
-  }
-  .root :global(.result-score) {
-    font-size: 35px;
-  }
-}
-/* During a run, the browser's usable viewport belongs to the road and thumb dock. */
-@media (max-width: 767px), (max-height: 520px) and (max-width: 1100px) {
-  .root[data-session="true"] {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    border: 0;
-    border-radius: 0;
-    margin: 0;
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    padding: 0 max(10px, env(safe-area-inset-right))
-      max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-    display: flex;
-    flex-direction: column;
-    background: #f2f2e8;
-    isolation: isolate;
-  }
-  .root[data-session="true"] :global(.topbar) {
-    flex: 0 0 48px;
-    height: 48px;
-    padding-top: env(safe-area-inset-top);
-    gap: 7px;
-  }
-  .root[data-session="true"] :global(.brand) {
-    font-size: 15px;
-  }
-  .root[data-session="true"] :global(.brand small) {
-    display: none;
-  }
-  .root[data-session="true"] :global(.brand-mark) {
-    height: 26px;
-    width: 26px;
-    border-radius: 7px;
-  }
-  .root[data-session="true"] :global(.brand-mark svg) {
-    width: 17px;
-  }
-  .root[data-session="true"] :global(.header-route),
-  .root[data-session="true"] :global(.weather) {
-    display: none;
-  }
-  .root[data-session="true"] :global(.header-right) {
-    margin-left: auto;
-  }
-  .root[data-session="true"] :global(.exit-game) {
-    width: 29px;
-    height: 29px;
-  }
-  .root[data-session="true"] :global(.exit-game svg) {
-    width: 17px;
-  }
-  .root[data-session="true"] :global(.game-shell) {
-    flex: 1;
-    min-height: 0;
-    height: auto;
-    border-radius: 12px;
-  }
-  .root[data-session="true"] :global(.journey) {
-    flex: 0 0 36px;
-    height: 36px;
-    margin: 0;
-    padding: 8px 3px 0;
-    border: 0;
-    border-radius: 0;
-    position: relative;
-    background: transparent;
-  }
-  .root[data-session="true"] :global(.journey-title) {
-    font-size: 7px;
-    margin: 0;
-  }
-  .root[data-session="true"] :global(.journey-title > svg) {
-    height: 13px;
-  }
-  .root[data-session="true"] :global(.journey-title strong) {
-    font-size: 11px;
-    margin-left: auto;
-  }
-  .root[data-session="true"] :global(.journey-title small) {
-    font-size: 9px;
-  }
-  .root[data-session="true"] :global(.compact-progress) {
-    display: block;
-    position: absolute;
-    bottom: 0;
-    left: 3px;
-    right: 3px;
-    width: calc(100% - 6px);
-    height: 3px;
-    appearance: none;
-  }
-  .root[data-session="true"] :global(.route-track),
-  .root[data-session="true"] :global(footer) {
-    display: none;
-  }
-  .root[data-session="true"] :global(.controls-row) {
-    flex: 0 0 auto;
-    padding: 10px 3px 0;
-    gap: 28px;
-  }
-  .root[data-session="true"] :global(.update-notice) {
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    top: 47px;
-    z-index: 20;
-    font-size: 10px;
-  }
-}
-@media (max-height: 520px) and (max-width: 1100px) {
-  .root[data-session="true"] {
-    padding-left: 100px;
-    padding-right: 110px;
-    padding-bottom: 8px;
-  }
-  .root[data-session="true"] :global(.topbar) {
-    flex-basis: 34px;
-    height: 34px;
-  }
-  .root[data-session="true"] :global(.controls-row) {
-    position: absolute;
-    inset: 50px 10px 8px;
-    display: flex;
-    justify-content: space-between;
-    pointer-events: none;
-    padding: 0;
-    align-items: flex-end;
-  }
-  .root[data-session="true"] :global(.steering-group) {
-    width: 81px;
-    pointer-events: auto;
-  }
-  .root[data-session="true"] :global(.pedal-group) {
-    width: 90px;
-    pointer-events: auto;
-  }
-  .root[data-session="true"] :global(.steering-buttons),
-  .root[data-session="true"] :global(.pedal-buttons) {
-    grid-template-columns: 1fr;
-    gap: 9px;
-  }
-  .root[data-session="true"] :global(.steer-button),
-  .root[data-session="true"] :global(.pedal-button) {
-    height: 76px;
-  }
-  .root[data-session="true"] :global(.control-caption) {
-    display: none;
-  }
-  .root[data-session="true"] :global(.journey) {
-    flex-basis: 27px;
-    height: 27px;
-    padding-top: 3px;
-  }
-  .root[data-session="true"] :global(.result-panel) {
-    padding: 16px;
-    max-width: 410px;
-  }
-  .root[data-session="true"] :global(.result-icon) {
-    display: none;
-  }
-  .root[data-session="true"] :global(.result-panel h2) {
-    font-size: 22px;
-    margin: 9px 0;
-  }
-  .root[data-session="true"] :global(.result-panel p) {
-    font-size: 10px;
-    margin: 6px 0;
-  }
-  .root[data-session="true"] :global(.document-list) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin: 12px 0;
-  }
-  .root[data-session="true"] :global(.document-list > span) {
-    padding: 9px;
-    font-size: 10px;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .root[data-session="true"] :global(.checkpoint-note) {
-    margin-top: 10px;
-  }
-  .root[data-session="true"] :global(.health) {
-    width: 90px;
-  }
-  .root[data-session="true"] :global(.hud-right) {
-    gap: 8px;
-    padding: 8px;
-  }
-  .root[data-session="true"] :global(.location-chip) {
-    padding: 8px;
-  }
-  .root[data-session="true"] :global(.hud) {
-    top: 8px;
-    left: 10px;
-    right: 10px;
-  }
-  .root[data-session="true"] :global(.game-message) {
-    bottom: 58px;
-    font-size: 10px;
-    padding: 7px 12px;
-  }
-  .root[data-session="true"] :global(.police-alert) {
-    top: 65px;
-    padding: 7px 12px;
-    font-size: 10px;
-  }
-  .root[data-session="true"] :global(.scene-bottom) {
-    bottom: 10px;
-  }
-  .root[data-session="true"] :global(.speedometer) {
-    padding: 7px 10px;
-  }
-  .root[data-session="true"] :global(.speedometer strong) {
-    font-size: 23px;
-  }
-  .root[data-session="true"] :global(.edition) {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .root :global(*),
-  .root :global(*::before),
-  .root :global(*::after) {
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-.root :global(.mini-route) {
-  position: absolute;
-  left: 20px;
-  top: 100px;
-  width: 66px;
-  height: 150px;
-  pointer-events: none;
-  border: 1px solid #dce6ce30;
-  border-radius: 10px;
-  background: #24493799;
-  backdrop-filter: blur(3px);
-  color: #d9e4c8;
-  padding: 12px 5px 10px;
-}
-.root :global(.mini-route svg) {
-  height: 100%;
-  width: 100%;
-}
-.root :global(.mini-route > span),
-.root :global(.mini-route > small) {
-  position: absolute;
-  left: 6px;
-  font-size: 6px;
-  letter-spacing: 0.5px;
-  font-weight: 700;
-}
-.root :global(.mini-route > span) {
-  top: 7px;
-}
-.root :global(.mini-route > small) {
-  bottom: 6px;
-}
-.root[data-status="over"] :global(.mini-route),
-.root[data-status="won"] :global(.mini-route) {
-  display: none;
-}
-@media (max-width: 767px) {
-  .root :global(.mini-route) {
-    top: 74px;
-    left: 10px;
-    width: 44px;
-    height: 106px;
-    padding: 10px 2px;
-  }
-  .root :global(.mini-route > span),
-  .root :global(.mini-route > small) {
-    font-size: 5px;
-    left: 4px;
-  }
-}
-@media (max-height: 520px) and (max-width: 1100px) {
-  .root :global(.mini-route) {
-    display: none;
-  }
-}
-/* Road season 03: tactile paperwork, a single phone joker, visible radar rules. */
 .root :global(.checkpoint-shade) {
   z-index: 30;
   overflow: auto;
   align-items: safe center;
   padding: 14px;
-  background: #112d2bbf;
+  background: #0e1423b8;
   backdrop-filter: blur(7px);
 }
 .root :global(.checkpoint-card) {
@@ -2024,7 +1974,7 @@
   font-size: 12px;
 }
 .root :global(.paperwork-detail i) {
-  font-size: 6px;
+  font-size: 9px;
   font-style: normal;
   letter-spacing: 0.4px;
   color: #816a4e;
@@ -2171,91 +2121,6 @@
 .root :global(.is-calling) {
   color: #a77e37;
 }
-.root :global(.radar-alert) {
-  position: absolute;
-  top: 100px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #f8f4e7f2;
-  color: #3a554b;
-  box-shadow: 0 8px 28px #153a3322;
-  border: 1px solid #fff9;
-  border-radius: 14px;
-  padding: 10px 15px;
-  min-width: 260px;
-  z-index: 4;
-}
-.root :global(.radar-alert strong) {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-.root :global(.radar-alert small) {
-  display: block;
-  font-size: 11px;
-  margin-top: 4px;
-}
-.root :global(.speed-limit) {
-  height: 38px;
-  width: 38px;
-  flex: 0 0 38px;
-  display: grid;
-  place-items: center;
-  background: white;
-  border: 4px solid #cd624c;
-  border-radius: 50%;
-  color: #293c35;
-  font-size: 19px;
-  font-weight: 800;
-}
-.root :global(.radar-alert[data-speeding="true"]) {
-  background: #fbe8d8f5;
-  color: #9d4d34;
-}
-.root :global(.speedometer[data-speeding="true"]) {
-  background: #7e3e2ceb;
-  outline: 1px solid #efb08b;
-}
-.root :global(.combo-badge) {
-  position: absolute;
-  left: 18px;
-  bottom: 87px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #fff4d4;
-  background: #355843c9;
-  border: 1px solid #dbe3a54a;
-  border-radius: 9px;
-  padding: 8px 11px;
-  pointer-events: none;
-}
-.root :global(.combo-badge > b) {
-  font-size: 27px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-.root :global(.combo-badge span) {
-  font-size: 8px;
-  letter-spacing: 0.8px;
-  font-weight: 750;
-}
-.root :global(.combo-badge small) {
-  display: block;
-  font-size: 8px;
-  letter-spacing: 0;
-  opacity: 0.65;
-  margin-top: 2px;
-  font-weight: 450;
-}
-.root :global(.combo-badge[data-pulse="true"]) {
-  color: #ffe098;
-  border-color: #e9c368;
-  background: #526342e8;
-}
 .root :global(.run-receipt) {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2269,24 +2134,12 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 10px;
-  color: #8c947e;
+  color: #c5c8d4;
 }
 .root :global(.run-receipt b) {
-  color: #536249;
+  color: #fff9e4;
 }
 @media (max-width: 767px) {
-  .root :global(.vehicle-carousel .vehicle-card) {
-    flex-basis: calc(100% - 36px);
-    min-width: 220px;
-    max-width: 290px;
-  }
-  .root :global(.vehicle-carousel::after) {
-    flex-basis: 20px;
-  }
-  .root :global(.garage-navigation) {
-    font-size: 11px;
-    margin-top: 12px;
-  }
   .root :global(.checkpoint-shade) {
     padding: 9px;
   }
@@ -2338,95 +2191,401 @@
   .root :global(.phone-joker strong) {
     font-size: 15px;
   }
-  .root :global(.radar-alert) {
-    top: 100px;
-    min-width: 240px;
-    padding: 8px 12px;
-    gap: 9px;
-  }
-  .root :global(.combo-badge) {
-    bottom: 74px;
-    left: 12px;
-    padding: 6px 8px;
-  }
 }
-@media (max-height: 520px) and (max-width: 1100px) {
-  .root[data-session="true"] :global(.checkpoint-shade) {
-    position: fixed;
-    inset: 34px 10px 8px;
+.root :global(.shade) {
+  overscroll-behavior: contain;
+}
+.root :global(.result-panel .eyebrow) {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+.root :global(.result-panel .start-button),
+.root :global(.scores-dialog .start-button) {
+  font-size: 24px;
+  height: 54px;
+  margin-top: 18px;
+}
+.root :global(.pause-options) {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.root :global(.pause-options button),
+.root :global(.text-button) {
+  color: #e6e8f3;
+  min-height: 36px;
+}
+.root :global(.leaderboard-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #fff2;
+  border-radius: 9px;
+}
+.root :global(.result-panel p.name-error) {
+  color: #ff9d92;
+}
+.root :global(.scores-dialog) {
+  color: #222735;
+  background: #fffdf6;
+  border: 0;
+  overscroll-behavior: contain;
+}
+.root :global(.scores-dialog::backdrop) {
+  background: #0e1425ab;
+}
+.root :global(.trophy-mark) {
+  background: var(--gold);
+  color: #1d2330;
+}
+.root :global(.scores-heading small),
+.root :global(.scores-intro) {
+  color: #606674;
+}
+.root :global(.scores-intro) {
+  margin-top: 12px;
+}
+.root :global(.guide ul) {
+  display: grid;
+  gap: 15px;
+  margin: 18px 0;
+}
+.root :global(.guide li) {
+  display: flex;
+  gap: 13px;
+}
+.root :global(.guide li svg) {
+  flex: none;
+  width: 21px;
+  color: #896017;
+}
+.root :global(.guide b) {
+  display: block;
+  font-size: 14px;
+}
+.root :global(.guide p) {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #505560;
+}
+.root :global(.guide > p) {
+  margin-top: 11px;
+}
+.root :global(.checkpoint-card) {
+  color-scheme: light;
+}
+.root :global(.paperwork-submit) {
+  font-size: 18px;
+}
+.root :global(.paperwork-submit:disabled) {
+  opacity: 1;
+  color: #67705f;
+}
+.root :global(.paperwork-note) {
+  font-size: 11px;
+  color: #576052;
+}
+.root :global(.checkpoint-card .paperwork-detail small) {
+  color: #6c5a45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root :global(*) {
+    transition: none !important;
+    animation: none !important;
   }
-  .root[data-session="true"] :global(.checkpoint-card) {
-    max-width: 640px;
-    padding: 16px 20px;
-  }
-  .root[data-session="true"] :global(.paperwork-list) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .root[data-session="true"] :global(.paperwork-item) {
-    flex-wrap: wrap;
-  }
-  .root[data-session="true"] :global(.paperwork-icon) {
+  .root :global(.drive-effects),
+  .root :global(.flash) {
     display: none;
   }
-  .root[data-session="true"] :global(.renew-button) {
-    flex: 1;
+}
+.root :global(.touch-start),
+.root :global(.touch-tutorial) {
+  display: none;
+}
+@media (pointer: coarse) {
+  .root :global(.launch > div) {
+    display: block;
   }
-  .root[data-session="true"] :global(.radar-alert) {
-    top: 64px;
-    min-width: 240px;
+  .root :global(.touch-start) {
+    display: inline;
+  }
+  .root :global(.touch-tutorial) {
+    display: block;
+    position: absolute;
+    top: 21%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 89%;
+    pointer-events: none;
+    padding: 8px 14px;
+    color: white;
+    background: #131621cc;
+    font-size: 12px;
+    text-align: center;
+    font-weight: 700;
+    border-radius: 12px;
+  }
+  .root :global(.gas-hint .touch-hint) {
+    display: block;
+  }
+}
+@media (max-height: 520px) and (pointer: coarse) {
+  .root :global(.touch-tutorial) {
+    top: 16%;
+    font-size: 11px;
+  }
+}
+
+/* Keep the inspection, joker and resume actions within reach when the phone
+   is held horizontally. Longer text can still scroll with larger font sizes. */
+@media (max-height: 540px) and (min-width: 540px) {
+  .root :global(.shade) {
+    padding: max(8px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  .root :global(.checkpoint-card) {
+    max-width: 775px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 13px 17px;
+    border-radius: 17px;
+  }
+  .root :global(.checkpoint-card > *) {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .root :global(.checkpoint-card .paperwork-heading) {
+    display: none;
+  }
+  .root :global(.checkpoint-card .paperwork-list) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .root :global(.paperwork-item) {
+    padding: 6px;
+    gap: 4px;
+    min-height: 60px;
+  }
+  .root :global(.paperwork-detail strong) {
+    font-size: 11px;
+    line-height: 1.15;
+    gap: 3px;
+  }
+  .root :global(.paperwork-detail small) {
+    margin-top: 1px;
+    font-size: 10px;
+  }
+  .root :global(.paperwork-detail i) {
+    font-size: 8px;
+  }
+  .root :global(.paperwork-icon) {
+    display: none;
+  }
+  .root :global(.renew-button) {
+    min-height: 44px;
+    flex-basis: 66px;
+  }
+  .root :global(.valid-document) {
+    font-size: 10px;
+    gap: 3px;
+  }
+  .root :global(.checkpoint-emblem) {
+    width: 36px;
+    height: 36px;
+  }
+  .root :global(.checkpoint-header h2) {
+    font-size: 19px;
+  }
+  .root :global(.checkpoint-header small) {
+    font-size: 9px;
+  }
+  .root :global(.officer-quote) {
+    font-size: 12px;
+  }
+  .root :global(.paperwork-note) {
+    font-size: 10px;
+  }
+  .root :global(.inspection-task) {
+    min-height: 44px;
+  }
+  .root :global(.checkpoint-card .paperwork-submit) {
+    grid-column: 1;
+    min-height: 48px;
+    height: 100%;
+    padding: 7px 10px;
+    font-size: 16px;
+  }
+  .root :global(.checkpoint-card .phone-joker-row) {
+    grid-column: 2;
+    border: 0;
+    padding: 0;
+  }
+  .root :global(.phone-joker) {
+    min-height: 48px;
     padding: 6px 10px;
+    gap: 8px;
   }
-  .root[data-session="true"] :global(.radar-alert .speed-limit) {
-    height: 30px;
-    width: 30px;
-    flex-basis: 30px;
+  .root :global(.phone-joker small) {
+    margin-top: 0;
+  }
+  .root :global(.phone-joker strong) {
+    font-size: 13px;
+  }
+  .root :global(.finish-panel) {
+    width: min(100%, 760px);
+    padding: 17px;
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    align-items: center;
+    gap: 6px 20px;
+  }
+  .root :global(.finish-panel > *) {
+    grid-column: 1;
+  }
+  .root :global(.finish-panel .result-icon),
+  .root :global(.pause-panel .result-icon) {
+    display: none;
+  }
+  .root :global(.finish-panel h2) {
+    font-size: 23px;
+    margin: 0;
+  }
+  .root :global(.finish-panel p),
+  .root :global(.finish-panel .score-save) {
+    margin: 0;
+  }
+  .root :global(.finish-panel .leaderboard-link) {
+    margin: 0 auto;
+    min-height: 42px;
+  }
+  .root :global(.finish-panel .result-stats) {
+    grid-column: 2;
+    grid-row: 1/3;
+    padding: 6px 0;
+    margin: 0;
+  }
+  .root :global(.finish-panel .run-receipt) {
+    grid-column: 2;
+    grid-row: 3/5;
+    padding: 7px 0;
+    margin: 0;
+    gap: 6px 12px;
+  }
+  .root :global(.finish-panel .earned-points) {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+    gap: 3px;
+  }
+  .root :global(.finish-panel .start-button) {
+    grid-column: 2;
+    grid-row: 6;
+    margin: 0;
+    height: 46px;
+  }
+  .root :global(.pause-panel) {
+    padding: 12px 20px;
+  }
+  .root :global(.pause-panel h2) {
+    margin: 4px 0;
+    font-size: 23px;
+  }
+  .root :global(.pause-panel p) {
+    margin: 5px 0;
+  }
+  .root :global(.pause-panel button) {
+    margin-top: 8px;
+    min-height: 40px;
+  }
+}
+@media (max-height: 362px) and (min-width: 540px) {
+  .root :global(.checkpoint-card),
+  .root :global(.finish-panel) {
+    padding: 10px;
+    gap: 6px;
+  }
+  .root :global(.officer-quote) {
+    display: none;
+  }
+  .root :global(.checkpoint-card .paperwork-submit) {
     font-size: 15px;
-    border-width: 3px;
   }
-  .root[data-session="true"] :global(.combo-badge) {
-    bottom: 55px;
-  }
-}
-@media (max-height: 520px) and (max-width: 1100px) {
-  .root[data-session="true"] :global(.inspection-progress) {
-    padding: 16px 0;
-    gap: 12px;
-  }
-  .root[data-session="true"] :global(.checkpoint-header h2) {
-    font-size: 20px;
-  }
-  .root[data-session="true"] :global(.officer-quote) {
-    margin: 10px 0 14px;
+  .root :global(.finish-panel .result-score) {
+    font-size: 31px;
   }
 }
-.root :global(.super-car-badge) {
-  position: absolute;
-  left: 18px;
-  top: 14px;
-  color: #bd333a;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-  border: 1px solid #d7474e55;
-  background: #fff3e9;
-  padding: 5px 7px;
-  border-radius: 5px;
-}
-.root :global(.vehicle-carousel .vehicle-card[data-super="true"]) {
-  border-color: #d5747580;
-  background: linear-gradient(155deg, #fbede1, #ece4dc);
-}
-.root
-  :global(.vehicle-carousel .vehicle-card[data-super="true"] .car-portrait) {
-  background: radial-gradient(ellipse at 50% 80%, #d5777150, transparent 64%);
-}
-.root :global(.vehicle-card[data-super="true"] .vehicle-stats i i) {
-  background: #c65752;
-}
-.root
-  :global(
-    .vehicle-carousel .vehicle-card[data-super="true"][data-selected="true"]
-  ) {
-  border-color: #c84245;
-  box-shadow: 0 0 0 3px #c8424514;
+@media (max-width: 539px) and (max-height: 715px) {
+  .root :global(.result-panel) {
+    padding: 17px;
+  }
+  .root :global(.finish-panel .result-icon) {
+    display: none;
+  }
+  .root :global(.finish-panel h2) {
+    font-size: 24px;
+    margin: 7px 0;
+  }
+  .root :global(.finish-panel p),
+  .root :global(.finish-panel .earned-points) {
+    margin: 8px 0;
+  }
+  .root :global(.finish-panel .leaderboard-link) {
+    margin: 6px auto;
+  }
+  .root :global(.result-stats),
+  .root :global(.run-receipt) {
+    margin-top: 6px;
+    padding: 8px 0;
+  }
+  .root :global(.result-panel .start-button) {
+    margin-top: 8px;
+    height: 48px;
+  }
+  .root :global(.checkpoint-card) {
+    padding: 12px;
+  }
+  .root :global(.paperwork-list) {
+    gap: 5px;
+  }
+  .root :global(.paperwork-heading) {
+    display: none;
+  }
+  .root :global(.paperwork-note) {
+    margin: 5px 0;
+    font-size: 10px;
+  }
+  .root :global(.checkpoint-card .paperwork-item) {
+    min-height: 53px;
+    padding: 5px 8px;
+  }
+  .root :global(.paperwork-icon) {
+    display: none;
+  }
+  .root :global(.renew-button) {
+    min-height: 44px;
+  }
+  .root :global(.inspection-task) {
+    margin-bottom: 6px;
+  }
+  .root :global(.phone-joker-row) {
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .root :global(.phone-joker) {
+    min-height: 51px;
+  }
+  .root :global(.checkpoint-card .paperwork-submit) {
+    min-height: 47px;
+    height: auto;
+    padding: 10px 12px;
+  }
 }

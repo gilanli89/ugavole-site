@@ -125,8 +125,8 @@ export default function CheckpointPanel({
                       </strong>
                       <small>
                         {expired
-                          ? "Süresi doldu · Yenileme gerekli"
-                          : `${(s.documents[doc.id] - s.distance).toFixed(1)} km daha geçerli`}
+                          ? "Süresi doldu"
+                          : `${(s.documents[doc.id] - s.distance).toFixed(1).replace(".", ",")} km geçerli`}
                       </small>
                     </span>
                     {expired ? (
@@ -149,8 +149,8 @@ export default function CheckpointPanel({
               })}
             </div>
             <small className="paperwork-note">
-              Yenilemeler oyun puanıyla alınır. Puanın yetmezse kalan bedel bu
-              turdaki kazancından düşülür.
+              Yenileme ücreti tur puanından düşülür. Yalnızca istenen evrakı
+              yenilemen yeterli.
             </small>
             {variant.task && (
               <button
