@@ -1,6 +1,110 @@
 {
   "events": [
     {
+      "id": "kakopetria-canta-baski-21-aralik-2026",
+      "region": "south",
+      "title": "Kakopetria’da hediye çantasına baskı atölyesi",
+      "category": "Sanat atölyesi",
+      "location": "Kakopetria, Lefkoşa",
+      "venue": "Kakopetria Fındıkkıran Noel Köyü",
+      "startsOn": "2026-12-21",
+      "startsAt": "13:00",
+      "endsAt": "15:00",
+      "description": "Altı yaş ve üzeri katılımcılar oyma ve baskı teknikleriyle kendi Noel hediyesi çantalarını hazırlayacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kakopetria programı, s. 15",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kakopetria-programme.pdf#page=15"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "kakopetria-krep-atolyesi-22-aralik-2026",
+      "region": "south",
+      "title": "Kakopetria’da Noel krepleri atölyesi",
+      "category": "Gastronomi atölyesi",
+      "location": "Kakopetria, Lefkoşa",
+      "venue": "Kakopetria Fındıkkıran Noel Köyü",
+      "startsOn": "2026-12-22",
+      "startsAt": "17:00",
+      "endsAt": "18:30",
+      "description": "Noel köyünde salı akşamı krep yapımı öğretiliyor. Bir buçuk saatlik atölyeye 12 yaş ve üzeri katılımcılar kabul ediliyor.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kakopetria programı, s. 16",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kakopetria-programme.pdf#page=16"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "baf-markideio-kulkedisi-29-aralik-2026",
+      "region": "south",
+      "title": "Baf’ta müzikli Külkedisi",
+      "category": "Müzikal komedi",
+      "location": "Baf",
+      "venue": "Markideio Belediye Tiyatrosu",
+      "startsOn": "2026-12-29",
+      "startsAt": "18:00",
+      "endsAt": "19:10",
+      "description": "Alpha Square ve Humart’ın Külkedisi uyarlamasında üvey kardeşlerden biri sosyal medya yıldızı, diğeri sahne sanatçısı olmayı hayal ediyor. Gösteri 70 dakika sürüyor.",
+      "source": {
+        "name": "Technopolis 20 • Σταχτοπούτα",
+        "url": "https://www.technopolis20.com/event-details/musical-comedy-stachtopouta"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "limasol-deborah-de-luca-1-ocak-2027",
+      "region": "south",
+      "title": "Deborah De Luca Limasol’da",
+      "category": "Elektronik müzik",
+      "location": "Limasol",
+      "venue": "Hangar ETKO",
+      "startsOn": "2027-01-01",
+      "startsAt": "19:00",
+      "scheduleNote": "Program 19.00’da başlıyor. Giriş 18 yaş ve üzeri için.",
+      "description": "İtalyan DJ Deborah De Luca 2027’nin ilk akşamında Hangar ETKO’da çalacak. Programda African Stevenson, Dalton, Paradise X ve Elenkrig de var.",
+      "source": {
+        "name": "ETKO • Deborah De Luca",
+        "url": "https://etkocyprus.com/events/deborahdeluca"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "yanlislik-lefkosa-8-ocak-2027",
+      "region": "north",
+      "title": "Kızılbaş’ta Camus’nün Yanlışlık oyunu",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2027-01-08",
+      "startsAt": "20:00",
+      "scheduleNote": "Gişe Kıbrıs’ta bu seansın bilet fiyatı 210 TL.",
+      "description": "Albert Camus’nün oyununda yıllar önce evden ayrılan bir adam, annesiyle kız kardeşinin işlettiği otele geri döner. Nehir Demirel’in yönettiği oyunu Ayberk Erkay Türkçeye çevirdi.",
+      "source": {
+        "name": "Gişe Kıbrıs • 8 Ocak seansı",
+        "url": "https://www.gisekibris.com/etkinlikler/yanlislik-8-ocak"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "bir-ihtimal-kabare-lefkosa-11-ocak-2027",
+      "region": "north",
+      "title": "Bir İhtimal Kabare’nin 11 Ocak temsili",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2027-01-11",
+      "startsAt": "20:00",
+      "scheduleNote": "11 Ocak temsili için bilet fiyatı 210 TL.",
+      "description": "Aliye Ummanel’in yazıp yönettiği oyunda farklı kökenlerden insanlar bir kabarede buluşur. Hikâye 1958 ile 1963 arasında Lefkoşa’da geçiyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • 11 Ocak seansı",
+        "url": "https://www.gisekibris.com/etkinlikler/bir-ihtimal-kabare-11-ocak"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
       "id": "baf-anavargos-noel-20-aralik-2026",
       "region": "south",
       "title": "Anavargos Meydanı’nda çocuklar için Noel etkinlikleri",
