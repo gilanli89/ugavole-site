@@ -1,6 +1,172 @@
 {
   "events": [
     {
+      "id": "baf-anavargos-noel-20-aralik-2026",
+      "region": "south",
+      "title": "Anavargos Meydanı’nda çocuklar için Noel etkinlikleri",
+      "category": "Meydan etkinliği",
+      "location": "Baf",
+      "venue": "Anavargos Meydanı",
+      "startsOn": "2026-12-20",
+      "startsAt": "11:00",
+      "endsAt": "14:00",
+      "description": "Baf Belediyesinin pazar günkü Noel programında çocuklar için el işi etkinlikleri ve gösteriler var.",
+      "source": {
+        "name": "Baf Belediyesi",
+        "url": "https://pafos.org.cy/events/%ce%bc%ce%b1%ce%b3%ce%b9%ce%ba%ce%b1-%cf%87%cf%81%ce%b9%cf%83%cf%84%ce%bf%cf%85%ce%b3%ce%b5%ce%bd%ce%bd%ce%b1-%cf%83%cf%84%ce%bf%ce%bd-%ce%b1%ce%bd%ce%b1%ce%b2%ce%b1%cf%81%ce%b3%ce%bf/"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "baf-attikon-cinema-in-concert-21-aralik-2026",
+      "region": "south",
+      "title": "Attikon’da film müzikleri konseri",
+      "category": "Konser",
+      "location": "Baf",
+      "venue": "Attikon Kültür Merkezi",
+      "startsOn": "2026-12-21",
+      "startsAt": "20:00",
+      "endsAt": "22:00",
+      "description": "Orchestra Lumiere, John Williams, Hans Zimmer ve Howard Shore’un film müziklerini görüntüler eşliğinde seslendirecek. Giriş ücretsiz. Belediyenin duyurusunda yer ayırtma formu var.",
+      "articleSlug": "baf-attikon-film-muzikleri-21-aralik-2026",
+      "source": {
+        "name": "Baf Belediyesi • Cinema in Concert",
+        "url": "https://pafos.org.cy/events/cinema-in-concert-christmas-edition/"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "baf-teknopolis-muzikal-atolyesi-23-aralik-2026",
+      "region": "south",
+      "title": "Fındıkkıran’dan esinlenen çocuk tiyatrosu atölyesi",
+      "category": "Çocuk atölyesi",
+      "location": "Baf",
+      "venue": "Technopolis 20",
+      "startsOn": "2026-12-23",
+      "startsAt": "11:30",
+      "endsAt": "13:00",
+      "description": "8–14 yaşındaki çocuklar Fındıkkıran’dan esinlenen atölyede oyunculuk, şarkı ve doğaçlama çalışacak. Katılım ücreti çocuk başına 20 avro.",
+      "source": {
+        "name": "Technopolis 20",
+        "url": "https://www.technopolis20.com/event-details/christougenniatiko-ergasteri-mousikou-theatrou"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "baf-markideio-muzik-okulu-konseri-23-aralik-2026",
+      "region": "south",
+      "title": "Baf Müzik Okulu’nun Noel konseri",
+      "category": "Konser",
+      "location": "Baf",
+      "venue": "Markideio Belediye Tiyatrosu",
+      "startsOn": "2026-12-23",
+      "startsAt": "18:00",
+      "scheduleNote": "20 Aralık kontrolünde 18.00 ve 20.00 seanslarının ikisi için de kontenjan doluydu.",
+      "description": "Baf Müzik Okulu öğrencileri sahneyi bir bariton ve bir sopranoyla paylaşacak. Ücretsiz konser için ön rezervasyon zorunlu.",
+      "source": {
+        "name": "Baf Belediyesi • Müzik Okulu",
+        "url": "https://pafos.org.cy/events/%cf%87%cf%81%ce%b9%cf%83%cf%84%ce%bf%cf%85%ce%b3%ce%b5%ce%bd%ce%bd%ce%b9%ce%b1%cf%84%ce%b9%ce%ba%ce%b7-%cf%83%cf%85%ce%bd%ce%b1%cf%85%ce%bb%ce%b9%ce%b1-%cf%84%ce%bf%cf%85-%ce%b4%ce%b7%ce%bc%ce%bf/"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "girne-oguzhan-sasaali-geceler-26-aralik-2026",
+      "region": "north",
+      "title": "Golden Cage’de Oğuzhan’la Şaşaalı Geceler",
+      "category": "Müzik ve dans",
+      "location": "Girne",
+      "venue": "Golden Cage, Cratos",
+      "startsOn": "2026-12-26",
+      "startsAt": "20:00",
+      "description": "Oğuzhan’ın yemekli programında dans ve perküsyon gösterileri var. 13 yaş altı kabul edilmiyor. 13–18 yaş arasındaki konuklara ebeveynlerinin eşlik etmesi gerekiyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Golden Cage",
+        "url": "https://www.gisekibris.com/etkinlikler/oguzhan-la-sasaali-geceler-26aralik"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "gazimagusa-boeing-boeing-gala-8-ocak-2027",
+      "region": "north",
+      "title": "MağuSahne’den Boeing Boeing galası",
+      "category": "Tiyatro",
+      "location": "Gazimağusa",
+      "venue": "Ada Kent Üniversitesi Konferans Salonu",
+      "startsOn": "2027-01-08",
+      "startsAt": "20:00",
+      "description": "Şenay Karaaslan’ın yönettiği komedide Bernard aynı anda üç kabin görevlisiyle çıkıyor. Uçuş saatleri değişince planı bozuluyor. Oyun 12 yaş ve üzeri için.",
+      "source": {
+        "name": "Gişe Kıbrıs • MağuSahne",
+        "url": "https://www.gisekibris.com/etkinlikler/boeing-boeing-gala"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "gazimagusa-findikkiran-muzikali-9-ocak-2027",
+      "region": "north",
+      "title": "Fındıkkıran Müzikali Mağusa’da",
+      "category": "Çocuk müzikali",
+      "location": "Gazimağusa",
+      "venue": "KÜKOM, Rauf Raif Denktaş Kültür ve Kongre Sarayı",
+      "startsOn": "2027-01-09",
+      "startsAt": "11:00",
+      "description": "Clara’nın yılbaşı gecesi canlanan oyuncağıyla çıktığı yolculuk müzik ve dansla sahneye taşınıyor. Üç yaş ve üzeri için bilet gerekiyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Gazimağusa",
+        "url": "https://www.gisekibris.com/etkinlikler/findikkiran-muzikali-x-magusa-9-ocak"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "girne-findikkiran-muzikali-9-ocak-2027",
+      "region": "north",
+      "title": "Fındıkkıran Müzikali Girne’de",
+      "category": "Çocuk müzikali",
+      "location": "Girne",
+      "venue": "GAÜ Spectrum",
+      "startsOn": "2027-01-09",
+      "startsAt": "14:00",
+      "description": "Çocuk müzikali cumartesi öğleden sonra GAÜ Spectrum’da sahnelenecek. Üç yaş ve üzeri izleyicilere bilet alınması gerekiyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Girne",
+        "url": "https://www.gisekibris.com/etkinlikler/findikkiran-muzikali-x-girne-9-ocak"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "gazimagusa-boeing-boeing-9-ocak-2027",
+      "region": "north",
+      "title": "Boeing Boeing’in cumartesi temsili",
+      "category": "Tiyatro",
+      "location": "Gazimağusa",
+      "venue": "Ada Kent Üniversitesi Konferans Salonu",
+      "startsOn": "2027-01-09",
+      "startsAt": "20:00",
+      "description": "MağuSahne, Marc Camoletti’nin Boeing Boeing adlı komedisini galanın ertesi akşamı aynı salonda yeniden sahneleyecek. Yaş sınırı 12.",
+      "source": {
+        "name": "Gişe Kıbrıs • MağuSahne",
+        "url": "https://www.gisekibris.com/etkinlikler/boeing-boeing-1"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "lefkosa-findikkiran-muzikali-10-ocak-2027",
+      "region": "north",
+      "title": "Fındıkkıran Müzikali Lefkoşa’da",
+      "category": "Çocuk müzikali",
+      "location": "Lefkoşa",
+      "venue": "Mısırlızade Sahnesi",
+      "startsOn": "2027-01-10",
+      "startsAt": "14:00",
+      "scheduleNote": "Gösteriler 14.00 ve 16.00’da başlıyor.",
+      "description": "Mağusa ve Girne gösterilerinden sonra Clara ile Fındıkkıran’ın öyküsü pazar günü Lefkoşa’da iki kez sahnelenecek. Üç yaş ve üzeri için bilet gerekiyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Lefkoşa",
+        "url": "https://www.gisekibris.com/etkinlikler/findikkiran-muzikali-10-ocak"
+      },
+      "verifiedOn": "2026-12-20"
+    },
+    {
       "id": "kyperounta-satranc-20-aralik-2026",
       "region": "south",
       "title": "Kyperounta’da satranç atölyesi",
