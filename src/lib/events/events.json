@@ -1,6 +1,213 @@
 {
   "events": [
     {
+      "id": "lofou-koy-yuruyusu-22-aralik-2026",
+      "region": "south",
+      "title": "Lofou sokaklarında rehberli yürüyüş",
+      "category": "Köy gezisi",
+      "location": "Lofou, Limasol",
+      "venue": "Akis Theodorou Meydanı",
+      "startsOn": "2026-12-22",
+      "startsAt": "11:00",
+      "endsAt": "12:00",
+      "description": "Stella Agathokleous eşliğindeki bir saatlik yürüyüş köy meydanında başlıyor. Güzergâh Lofou’nun ara sokaklarından geçiyor.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 17",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=17"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "agros-meydan-konseri-22-aralik-2026",
+      "region": "south",
+      "title": "Agros’ta meydan konseri",
+      "category": "Konser",
+      "location": "Agros, Limasol",
+      "venue": "Kaouras Meydanı",
+      "startsOn": "2026-12-22",
+      "startsAt": "17:00",
+      "endsAt": "19:00",
+      "description": "Michalis Evgeniou ile Konstantinos Konstantinou, Agros Noel Köyü’nde iki saatlik bir konser verecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Agros programı, s. 3",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/AGROS-BROCHURE-2026-ENG.pdf#page=3"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "asomatos-noel-22-aralik-2026",
+      "region": "south",
+      "title": "Asomatos’ta kilise avlusunda Noel buluşması",
+      "category": "Noel etkinliği",
+      "location": "Asomatos, Limasol",
+      "venue": "İsa’nın Doğuşu Kilisesi avlusu",
+      "startsOn": "2026-12-22",
+      "startsAt": "18:00",
+      "endsAt": "22:00",
+      "description": "Kourion Belediyesi ile Asomatos İlkokulu Aile Birliği, salı akşamı köy halkını kilisenin avlusunda bir araya getiriyor.",
+      "source": {
+        "name": "Limasol Turizm Kurulu • Asomatos programı",
+        "url": "https://www.limassoltourism.com/events/christmas-celebrations-in-asomatos-22-december-2026/"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "kakopetria-vourka-dans-23-aralik-2026",
+      "region": "south",
+      "title": "Kakopetria’da Yunan dansları atölyesi",
+      "category": "Dans atölyesi",
+      "location": "Kakopetria, Lefkoşa",
+      "venue": "Kakopetria Fındıkkıran Noel Köyü",
+      "startsOn": "2026-12-23",
+      "startsAt": "15:00",
+      "endsAt": "17:00",
+      "description": "Vourka Dans Okulu’nun iki saatlik dersinde katılımcılar Yunan danslarını öğrenecek. Atölye 12 yaş ve üzeri için.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kakopetria programı, s. 17",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kakopetria-programme.pdf#page=17"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "ktsyd-kadinlar-finali-23-aralik-2026",
+      "region": "north",
+      "title": "KTSYD kadınlar finali • Mağusa Canbulat–Ada Spor",
+      "category": "Basketbol",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Atatürk Spor Salonu",
+      "startsOn": "2026-12-23",
+      "startsAt": "18:00",
+      "scheduleNote": "Kıbrıs saatiyle 18.00, Türkiye saatiyle 19.00.",
+      "description": "Yarı finalde Doğu Akdeniz Üniversitesi’ni 92–37 yenen Ada Spor, kadınlar kupası için Mağusa Canbulat’la karşılaşacak.",
+      "articleSlug": "ktsyd-basketbol-kupasi-2026",
+      "source": {
+        "name": "KTSYD • 21 Aralık final programı",
+        "url": "https://www.ktsyd.org/2026/12/21/ktsyd-kupasinda-finallerin-adi-kondu"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "ktsyd-erkekler-finali-23-aralik-2026",
+      "region": "north",
+      "title": "KTSYD erkekler finali • Mağusa Canbulat–Ada Spor",
+      "category": "Basketbol",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Atatürk Spor Salonu",
+      "startsOn": "2026-12-23",
+      "startsAt": "20:00",
+      "scheduleNote": "Kıbrıs saatiyle 20.00, Türkiye saatiyle 21.00.",
+      "description": "Ada Spor, Koop Spor’u bir sayı farkla geçti. Rakibi Mağusa Canbulat ise Soyer Gelişim’i 88–85 yenerek finale çıktı.",
+      "articleSlug": "ktsyd-basketbol-kupasi-2026",
+      "source": {
+        "name": "KTSYD • 21 Aralık final programı",
+        "url": "https://www.ktsyd.org/2026/12/21/ktsyd-kupasinda-finallerin-adi-kondu"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lofou-truf-atolyesi-26-aralik-2026",
+      "region": "south",
+      "title": "Lofou’da aromatik otlarla trüf atölyesi",
+      "category": "Gastronomi atölyesi",
+      "location": "Lofou, Limasol",
+      "venue": "Lofou İlkokulu, batı salonu",
+      "startsOn": "2026-12-26",
+      "startsAt": "15:00",
+      "endsAt": "16:30",
+      "description": "Panagiota Economidou ile katılımcılar farklı otların tat ve kokularını bir araya getirerek kendi trüflerini hazırlayacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 21",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=21"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lofou-nar-urunleri-27-aralik-2026",
+      "region": "south",
+      "title": "Lofou’da nardan yapılan ürünlerin tadımı",
+      "category": "Gastronomi",
+      "location": "Lofou, Limasol",
+      "venue": "Agrovino Wine Bar, Stavrou Sokağı No. 3",
+      "startsOn": "2026-12-27",
+      "startsAt": "15:30",
+      "endsAt": "16:30",
+      "description": "Dimitris Violaris’in bir saatlik turunda nar reçelinin yanı sıra nardan yapılan zivaniya, şarap ve likör tadılacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 22",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=22"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lefkosa-necati-ve-saykolar-15-ocak-2027",
+      "region": "north",
+      "title": "Necati ve Saykolar konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "MOD Café & Bistro, İkinci Selim Caddesi No. 44",
+      "startsOn": "2027-01-15",
+      "startsAt": "22:00",
+      "description": "Necati ve Saykolar, Ledra Palace sınır kapısı yakınındaki MOD’da sahneye çıkacak. Tek kişilik ilk pakette giriş ve bir içecek var.",
+      "source": {
+        "name": "Kıbrıs Biletcim • MOD Café & Bistro",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/necati-ve-saykolar-mod-caf-bistro"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lefkosa-badem-22-ocak-2027",
+      "region": "north",
+      "title": "Badem konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "MOD Café & Bistro, İkinci Selim Caddesi No. 44",
+      "startsOn": "2027-01-22",
+      "startsAt": "22:00",
+      "description": "Badem’in cuma konserinde tek kişilik ve dört kişilik paketler var. Biletler girişte telefon ekranından gösterilebiliyor.",
+      "source": {
+        "name": "Kıbrıs Biletcim • MOD Café & Bistro",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/badem-mod-caf-bistro"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lefkosa-melis-karaduman-29-ocak-2027",
+      "region": "north",
+      "title": "Melis Karaduman konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "MOD Café & Bistro, İkinci Selim Caddesi No. 44",
+      "startsOn": "2027-01-29",
+      "startsAt": "22:00",
+      "description": "Ocak ayının son cuma akşamı MOD’da Melis Karaduman sahnede. İkinci bilet paketinde içeceğin yanında meyve, peynir ve çerez de var.",
+      "source": {
+        "name": "Kıbrıs Biletcim • MOD Café & Bistro",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/melis-karaduman-mod-caf-bistro"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "girne-ahmed-arif-7-subat-2027",
+      "region": "north",
+      "title": "Girne’de Ahmed Arif oyunu",
+      "category": "Tiyatro",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Oda Tiyatrosu, Terminal Binası",
+      "startsOn": "2027-02-07",
+      "startsAt": "20:30",
+      "description": "Mert Şahin’in yazıp yönettiği ve sahneye tek başına çıktığı Ahmed Arif, 70 dakikalık tek perde halinde oynanacak.",
+      "source": {
+        "name": "Kıbrıs Biletcim • Ahmed Arif",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/ahmet-arif"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
       "id": "lefkosa-sehirde-yeni-yil-zahra-22-27-aralik-2026",
       "region": "north",
       "title": "Şehirde Yeni Yıl",
@@ -1654,20 +1861,20 @@
     {
       "id": "ktsyd-basketbol-kupasi-guzelyurt-17-aralik-2026",
       "region": "north",
-      "title": "KTSYD Basketbol Kupası açılış maçları",
+      "title": "KTSYD Basketbol Kupası erkekler ön elemesi",
       "category": "Basketbol",
-      "location": "Güzelyurt",
-      "venue": "Güzelyurt Spor Salonu",
-      "startsOn": "2026-12-17",
-      "startsAt": "18:30",
-      "scheduleNote": "Doğu Akdeniz ile Ada’nın kadınlar yarı finalinin ardından erkekler ön elemesi oynanacak.",
-      "description": "Kadınlar maçını kazanan takım finalde Canbulat ile karşılaşacak. Erkeklerde Canbulat ile Soyer Spor yarı finale çıkmak için oynayacak.",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Atatürk Spor Salonu",
+      "startsOn": "2026-12-18",
+      "startsAt": "19:00",
+      "scheduleNote": "Güzelyurt’ta 17 Aralık için duyurulan açılış, elektrik kesintilerinin ardından 18 Aralık’ta Lefkoşa’ya alındı.",
+      "description": "Mağusa Canbulat, Soyer Spor’u 84–68 yenerek yarı finale yükseldi. Kadınlar yarı finali 20 Aralık’ta UKÜ Arena’da oynandı.",
+      "articleSlug": "ktsyd-basketbol-kupasi-2026",
       "source": {
-        "name": "Kıbrıs Objektif • 16 Aralık basın toplantısı",
-        "url": "https://www.kibrisobjektif.com/basketbolda-ktsyd-kupasi-heyecani/"
+        "name": "Spor Yeni • Güncellenen maç programı",
+        "url": "https://www.sporyeni.com/ktsyd-basketbol-kupasinda-yeni-takvim-belli-oldu-32795h.htm"
       },
-      "verifiedOn": "2026-12-16",
-      "articleSlug": "ktsyd-basketbol-kupasi-2026"
+      "verifiedOn": "2026-12-21"
     },
     {
       "id": "arada-fotograf-sergisi-lefkosa-4-19-aralik-2026",
