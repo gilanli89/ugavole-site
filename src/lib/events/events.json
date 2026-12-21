@@ -1,6 +1,179 @@
 {
   "events": [
     {
+      "id": "lefkosa-harmonia-cypria-22-aralik-2026",
+      "region": "north",
+      "title": "Harmonia Cypria Yeni Yıl Konseri",
+      "category": "Koro konseri",
+      "location": "Lefkoşa",
+      "venue": "Cumhurbaşkanlığı Mavi Salon",
+      "startsOn": "2026-12-22",
+      "startsAt": "20:00",
+      "description": "Fatoş Özçelik’in yöneteceği çok sesli koroya piyanoda Demet Alkan eşlik edecek. Konser halka açık ve ücretsiz.",
+      "articleSlug": "lefkosa-harmonia-cypria-yeni-yil-konseri-2026",
+      "source": {
+        "name": "Harmonia Cypria • OsdoYuro konser afişi",
+        "url": "https://osdoyuro.com/tr/events/harmonia-cypria-yeni-yil-konseri-cumhurbaskanligi-mavi-salon-22-dec"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "girne-raskolnikov-8-ocak-2027",
+      "region": "north",
+      "title": "Raskolnikov",
+      "category": "Tiyatro",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Oda Tiyatrosu, Terminal Binası",
+      "startsOn": "2027-01-08",
+      "startsAt": "20:30",
+      "description": "Kendini Raskolnikov sanan bir genç, intikam planını tiyatro sahnesinde kuruyor. Ufuk Aydoğan’ın yazıp yönettiği oyunda Oğuzhan Kaya ve Gözdem Şahinler rol alıyor.",
+      "articleSlug": "girne-oda-tiyatrosu-robin-raskolnikov",
+      "source": {
+        "name": "Kıbrıs Biletcim • 8 Ocak seansı",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/raskolnikov"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lefkosa-murat-mermer-8-ocak-2027",
+      "region": "north",
+      "title": "Murat Mermer konseri",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "MOD Café & Bistro, İkinci Selim Caddesi No. 44",
+      "startsOn": "2027-01-08",
+      "startsAt": "22:00",
+      "description": "Murat Mermer, Ledra Palace sınır kapısının yanındaki MOD’da sahne alacak. Tek kişilik giriş paketine bir içecek dahil.",
+      "source": {
+        "name": "Kıbrıs Biletcim • MOD Café & Bistro",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/murat-mermer-mod-caf-bistro-3"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lefkosa-serenad-bagcan-huseyin-kirmizi-9-ocak-2027",
+      "region": "north",
+      "title": "Serenad Bağcan ve Hüseyin Kırmızı",
+      "category": "Konser",
+      "location": "Lefkoşa",
+      "venue": "Yakın Doğu Üniversitesi, AKKM",
+      "startsOn": "2027-01-09",
+      "startsAt": "20:30",
+      "description": "Serenad Bağcan ve Hüseyin Kırmızı, cumartesi akşamı YDÜ kampüsünde birlikte sahne alacak. Biletler 1.100 TL’den başlıyor.",
+      "source": {
+        "name": "Kıbrıs Biletcim • YDÜ AKKM",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/serenad-bagcan-huseyin-kirmizi"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "girne-raskolnikov-22-ocak-2027",
+      "region": "north",
+      "title": "Raskolnikov",
+      "category": "Tiyatro",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Oda Tiyatrosu, Terminal Binası",
+      "startsOn": "2027-01-22",
+      "startsAt": "20:30",
+      "description": "Oğuzhan Kaya ve Gözdem Şahinler, 8 Ocak’taki temsilin ardından Raskolnikov’la yeniden sahnede. Bu seans için ayrı bilet satılıyor.",
+      "articleSlug": "girne-oda-tiyatrosu-robin-raskolnikov",
+      "source": {
+        "name": "Kıbrıs Biletcim • 22 Ocak seansı",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/raskolnikov-2"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lofou-avlos-21-aralik-2026",
+      "region": "south",
+      "title": "Lofou’da Kıbrıs flütü yapımı",
+      "category": "Atölye",
+      "location": "Lofou, Limasol",
+      "venue": "Lofou İlkokulu, batı salonu",
+      "startsOn": "2026-12-21",
+      "startsAt": "15:00",
+      "endsAt": "16:30",
+      "description": "Charalambos Charalambous, Kıbrıs’ın geleneksel üflemeli çalgısı avlosun nasıl yapıldığını gösterecek. Atölye yetişkinlere açık.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 16",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=16"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lofou-orkestra-22-aralik-2026",
+      "region": "south",
+      "title": "Lofou’da kendi orkestranı kur",
+      "category": "Müzik atölyesi",
+      "location": "Lofou, Limasol",
+      "venue": "Lofou İlkokulu, doğu salonu",
+      "startsOn": "2026-12-22",
+      "startsAt": "14:00",
+      "endsAt": "16:00",
+      "description": "FESTIVARTE ekibi müzik oyunlarıyla katılımcıları bir araya getirecek. Çalgılar okulda hazır olacak. Müzik bilgisi gerekmiyor.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 17",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=17"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lofou-giannis-margaris-23-aralik-2026",
+      "region": "south",
+      "title": "Giannis Margaris ve Tonia Konstantinou konseri",
+      "category": "Konser",
+      "location": "Lofou, Limasol",
+      "venue": "Lofou İlkokulu",
+      "startsOn": "2026-12-23",
+      "startsAt": "18:00",
+      "endsAt": "21:00",
+      "description": "Çarşamba akşamı Giannis Margaris, Tonia Konstantinou ve orkestra okulda sahneye çıkacak. Konser üç saat sürecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 18",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=18"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "lofou-tarhana-24-aralik-2026",
+      "region": "south",
+      "title": "Lofou’da tarhana atölyesi",
+      "category": "Gastronomi",
+      "location": "Lofou, Limasol",
+      "venue": "Ioannis Stavrianou Sokağı No. 4, evin avlusu",
+      "startsOn": "2026-12-24",
+      "startsAt": "11:30",
+      "endsAt": "13:00",
+      "description": "Zoe Pougiouka, evinin avlusunda Kıbrıs tarhanasının nasıl hazırlandığını gösterecek. Atölye bir buçuk saat sürecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Lofou programı, s. 19",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=19"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "kalopanayiotis-caz-26-aralik-2026",
+      "region": "south",
+      "title": "Kalopanayiotis’te manastır avlusunda caz",
+      "category": "Konser",
+      "location": "Kalopanayiotis, Lefkoşa bölgesi",
+      "venue": "Lampadistis Manastırı, üst avlu",
+      "startsOn": "2026-12-26",
+      "startsAt": "16:00",
+      "endsAt": "18:00",
+      "description": "Michalis Messios, Christos Gerolatsitis ve Christina Christofi piyano, bas ve vokalle caz parçaları seslendirecek. Konser, aynı avludaki Kıbrıs dansları gösterisinin ardından başlayacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kalopanayiotis programı, s. 22",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/ENG_Kalopanag_Christmas_Programme_2026_2027.pdf#page=22"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
       "id": "kakopetria-canta-baski-21-aralik-2026",
       "region": "south",
       "title": "Kakopetria’da hediye çantasına baskı atölyesi",
@@ -508,17 +681,17 @@
       "title": "Lofou’da melomakarona atölyesi",
       "category": "Gastronomi",
       "location": "Lofou, Limasol",
-      "venue": "Köy konukevi",
+      "venue": "Panagia Chrysolofitissa, Archontariki salonu",
       "startsOn": "2026-12-23",
       "startsAt": "11:00",
       "endsAt": "12:30",
-      "description": "Papaz Fotios, köy konukevinde geleneksel Noel tatlısı melomakaronanın nasıl yapıldığını gösterecek. Atölye bir buçuk saat sürecek.",
+      "description": "Papaz Fotios, geleneksel Noel tatlısı melomakaronanın yapımını gösterecek. Atölye kilisenin misafir salonunda bir buçuk saat sürecek.",
       "articleSlug": "kibris-noel-koyleri-2026-takvimi",
       "source": {
         "name": "Visit Cyprus • Lofou programı, s. 18",
-        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Lofou_Christmas_Village_2026-2027_EN-1.pdf#page=18"
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=18"
       },
-      "verifiedOn": "2026-12-19"
+      "verifiedOn": "2026-12-21"
     },
     {
       "id": "lofou-karagoz-23-aralik-2026",
@@ -526,17 +699,17 @@
       "title": "Lofou’da kukla atölyesi ve Karagöz",
       "category": "Gölge oyunu",
       "location": "Lofou, Limasol",
-      "venue": "Akis Theodorou Meydanı",
+      "venue": "Lofou İlkokulu",
       "startsOn": "2026-12-23",
-      "startsAt": "15:30",
-      "endsAt": "17:30",
-      "description": "Giannis Pafios önce gölge oyunu için kukla yapımını gösterecek. Atölyenin ardından aynı meydanda 16.30’da Karagöz gösterisi başlayacak.",
+      "startsAt": "14:30",
+      "endsAt": "16:30",
+      "description": "Giannis Pafios, saat 14.30’da okulun batı salonunda gölge oyunu figürleri yapmayı öğretecek. Karagöz gösterisi aynı okulda 15.30’da başlayacak.",
       "articleSlug": "kibris-noel-koyleri-2026-takvimi",
       "source": {
         "name": "Visit Cyprus • Lofou programı, s. 18",
-        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Lofou_Christmas_Village_2026-2027_EN-1.pdf#page=18"
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/Lofou_Christmas_Village_2026-2027_EN.pdf#page=18"
       },
-      "verifiedOn": "2026-12-19"
+      "verifiedOn": "2026-12-21"
     },
     {
       "id": "pano-lefkara-ahsap-baski-24-aralik-2026",
@@ -2247,15 +2420,17 @@
       "title": "ROBİN",
       "category": "Tiyatro",
       "location": "Girne",
-      "venue": "Girne Belediyesi Oda Tiyatrosu",
+      "venue": "Girne Belediyesi Oda Tiyatrosu, Terminal Binası",
       "startsOn": "2026-12-25",
       "startsAt": "20:30",
       "description": "Ufuk Aydoğan’ın yazıp yönettiği, Robin Hood efsanesinden esinlenen tek perdelik oyun 53 dakika sürüyor.",
       "source": {
-        "name": "Girne Belediyesi",
-        "url": "https://www.girnebelediyesi.com/girne-belediyesi-oda-tiyatrosu-robin-ile-perde-aciyor/"
+        "name": "Kıbrıs Biletcim • 25 Aralık seansı",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/robin-aralik25"
       },
-      "verifiedOn": "2026-12-07"
+      "verifiedOn": "2026-12-21",
+      "scheduleNote": "Oyundan sonra saat 21.45’te yeni yıl programı müzik dinletisiyle sürecek.",
+      "articleSlug": "girne-oda-tiyatrosu-robin-raskolnikov"
     },
     {
       "id": "gayb-lefkosa-18-aralik-2026",
