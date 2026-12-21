@@ -16,7 +16,13 @@ export default function GamesPage() {
   return (
     <>
       <CukurRallisi />
-      <AdBanner placement="game" eligible className="mx-auto mt-40 max-w-3xl" />
+      {/* A slot loaded in landscape may retain its original width. Keep
+          that width local to the slot when a phone rotates back. */}
+      <AdBanner
+        placement="game"
+        eligible
+        className="mx-auto mt-40 max-w-3xl overflow-x-auto"
+      />
     </>
   );
 }
