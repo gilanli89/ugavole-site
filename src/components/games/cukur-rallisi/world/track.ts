@@ -13,6 +13,18 @@ export const lampPositions = Array.from(
   { length: Math.floor((ROAD_END - 28) / 37) + 1 },
   (_, i) => 28 + 37 * i,
 ).filter((s) => s < 350 || s > 1690);
+export const directionSigns = [
+  [0.33, "LEFKOŞA", 30],
+  [4.4, "BOĞAZ", 1],
+  [12.55, "GÖNYELİ", 8],
+  [20.6, "GÖNYELİ", 1],
+  [26.46, "LEFKOŞA", 3],
+] as const;
+export const roadsideBoards = [
+  [3.8, "nethouse"],
+  [15.8, "zorlu"],
+  [27.2, "ugavole"],
+] as const;
 export const roadX = (lane: number) =>
   lane > 2 ? 6.79 + (lane - 3) * LANE : lanePosition(lane) * LANE;
 export const depthMetres = (depth: number) => ((depth - 0.08) * 340) / 3.6;

@@ -9,7 +9,7 @@ export const metadata = buildMetadata({
   description:
     "Girne’den Lefkoşa’ya 30 km’lik 3D sürüş oyunu. Aracını seç, gündüz veya gece trafiğe çık, çukurları atlat ve en yüksek skoru yap.",
   path: "/oyunlar",
-  ogImage: "/oyunlar/cukur-rallisi/ralli-3d.jpg",
+  ogImage: "/oyunlar/cukur-rallisi/ralli-3d.jpg?v=2",
 });
 
 export default function GamesPage() {

@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { stat } from "node:fs/promises";
+import { names } from "../src/components/games/cukur-rallisi/world/images";
+import {
+  plantRoadside,
+  woodland,
+} from "../src/components/games/cukur-rallisi/world/vegetation";
+import {
+  directionSigns,
+  roadsideBoards,
+  METRES,
+  FINISH,
+} from "../src/components/games/cukur-rallisi/world/track";
+import { groundAt } from "../src/components/games/cukur-rallisi/world/road";
+
+const terrain = plantRoadside();
+const trees = terrain.plants.filter(
+  (p) => p.kind !== "mastic" && p.kind !== "oats",
+);
+const signs = [...directionSigns, ...roadsideBoards].map(([km]) => km * METRES);
+
+test("the pass is pine woodland and opens into a drier plain on the way to Gönyeli", () => {
+  assert.deepEqual(
+    new Set(trees.map((p) => p.kind)),
+    new Set(["redPine", "widePine", "olive", "cypress"]),
+  );
+  const count = (start: number, end: number) =>
+    trees.filter(
+      (p) =>
+        p.s >= start * METRES &&
+        p.s < end * METRES &&
+        (p.kind === "widePine" || p.kind === "redPine"),
+    ).length;
+  assert.ok(count(6, 11) > 3 * count(21, 26));
+  assert.ok(count(0, 3) > 0);
+  assert.ok(woodland(8 * METRES) > woodland(16 * METRES));
+  assert.equal(woodland(21 * METRES), 0);
+  for (let s = 0; s < FINISH; s += 2)
+    assert.ok(Math.abs(woodland(s + 2) - woodland(s)) < 0.02);
+  assert.deepEqual(terrain.plants, plantRoadside().plants);
+});
+
+test("trees stay off the shoulder, clear of signs and outside of the limestone", () => {
+  for (const p of trees) {
+    assert.ok(p.d >= 5);
+    assert.equal(terrain.rockSize(p.s, p.side, p.d, 3.2), 0);
+    const shade = terrain.shadeAt(p.s, p.side, p.d);
+    assert.ok(shade > 0 && shade < 1);
+    const y = groundAt(p.s, p.side, p.d);
+    assert.ok(Number.isFinite(y));
+    assert.ok(Math.abs(y - groundAt(p.s + 0.001, p.side, p.d)) < 0.01);
+  }
+  for (const sign of signs) {
+    assert.ok(
+      !terrain.plants.some(
+        (p) =>
+          p.side < 0 &&
+          p.d < 9 &&
+          p.s > sign - 13 &&
+          p.s < sign + 4 &&
+          p.kind !== "oats" &&
+          (p.kind !== "mastic" || p.size > 0.87),
+      ),
+    );
+  }
+});
+
+test("both renderers have local textures and WebGL skips the Canvas tree sheet", async () => {
+  const files = names.map((name) => name + ".webp");
+  assert.ok(files.includes("yamac-bitkileri.webp"));
+  assert.ok(!files.includes("agaclar.webp"));
+  for (const file of [...files, "agaclar.webp"]) {
+    assert.ok((await stat("public/oyunlar/cukur-rallisi/" + file)).size > 0);
+  }
+});

@@ -155,6 +155,12 @@ export function createDisplay(
     loadingBackup = true;
     world?.dispose();
     world = undefined;
+    // The six pre-rendered tree and verge views are only needed on Canvas.
+    const trees = (assets.trees = new Image());
+    trees.onload = () => {
+      dirty = true;
+    };
+    trees.src = "/oyunlar/cukur-rallisi/agaclar.webp";
     const scene = await import("./scene");
     if (disposed) return;
     ctx = fallback.getContext("2d");

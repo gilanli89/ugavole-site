@@ -22,6 +22,7 @@ import {
 } from "./track";
 import { surfaceUV, type WorldMaterials } from "./maps";
 import { seededRandom } from "../replay";
+import { type Roadside, woodland } from "./vegetation";
 
 function asphalt() {
   const size = 1024,
@@ -87,11 +88,11 @@ function asphalt() {
         c.fillRect(u + (u < 0 || u === 5 ? -0.35 : 0.12), y, 0.22, 0.08);
       }
     }
-    for (const u of [NEAR_EDGE, FAR_EDGE - 0.35]) {
-      for (let y = 0; y < 24; y += 1.5) {
-        c.fillStyle = y % 3 ? "#d35239" : "#f8edcf";
-        c.fillRect(u, y, 0.35, 1.5);
-      }
+    // Gravel at the outside of the shoulder. Painted kerbs belong to
+    // the central reservation on this road.
+    for (const u of [NEAR_EDGE + 0.12, FAR_EDGE - 0.12]) {
+      c.fillStyle = "#dcdace";
+      c.fillRect(u - 0.05, 0, 0.1, 24);
     }
     c.fillStyle = "#2523216b";
     c.fillRect(3.97, 0, 0.78, 24);
@@ -135,7 +136,33 @@ function ribbon(start: number, end: number, material: MeshPhongMaterial) {
   return mesh;
 }
 
-export function terrainHeight(s: number, side: number, distance: number) {
+const offsets = [
+  -0.1, 0.33, 0.87, 1.5, 2.3, 3.2, 4.3, 5.5, 7, 8.8, 11, 14, 17, 21, 27, 35, 44,
+  60, 80,
+];
+
+// Use the same triangle split as the embankment when seating a root on a
+// steep cut. Sampling the continuous function can leave small plants floating.
+export function groundAt(s: number, side: number, d: number) {
+  const at = Math.floor(s / 2) * 2;
+  let i = 1;
+  while (i < offsets.length - 1 && offsets[i] < d) i++;
+  const l = offsets[i - 1],
+    r = offsets[i];
+  const u = (d - l) / (r - l),
+    v = (s - at) / 2;
+  const sample = (t: number, offset: number) =>
+    pointAt(t).y + terrainHeight(t, side, offset);
+  const a = sample(at, l),
+    c = sample(at + 2, r);
+  const y =
+    u > v
+      ? (1 - u) * a + (u - v) * sample(at, r) + v * c
+      : (1 - v) * a + (v - u) * sample(at + 2, l) + u * c;
+  return y - pointAt(s).y;
+}
+
+function terrainHeight(s: number, side: number, distance: number) {
   const pass = Math.max(0, Math.min(1, (s - 280) / 210, (1570 - s) / 230));
   const v = side * Math.sin(s / 65);
   const bank =
@@ -152,39 +179,58 @@ export function terrainHeight(s: number, side: number, distance: number) {
   );
 }
 
-function embankment(batch: Parts, start: number, end: number, side: number) {
+// Shared vertices let the transitions between gravel, straw and woodland
+// shade follow the slope, without visible triangles or separate shadow decals.
+function embankment(
+  start: number,
+  end: number,
+  side: number,
+  planting: Roadside,
+) {
   const edge = side < 0 ? NEAR_EDGE : FAR_EDGE;
-  const offsets = [-0.1, 0.6, 1.5, 3, 5, 8, 12, 18, 27, 39, 55, 80];
-  const random = seededRandom(885 + start * 4 + side);
-  const row = (s: number) =>
-    offsets.map((d) => cross(s, edge + side * d, terrainHeight(s, side, d)));
-  let prev = row(start);
-  const ochre = new Color("#e3b87b"),
-    hay = new Color("#edd099"),
-    olive = new Color("#b0b870"),
-    rock = new Color("#ebceb6"),
-    gravel = new Color("#dbc6aa");
+  const positions: number[] = [],
+    colors: number[] = [],
+    indices: number[] = [];
+  const straw = new Color("#ffe5b2"),
+    olive = new Color("#919e67"),
+    stone = new Color("#fff1da"),
+    gravel = new Color("#fffbf4");
   const tone = new Color();
-  for (let s = start + 2; s <= end; s += 2) {
-    const next = row(s);
-    const pass = s > 370 && s < 1380;
-    for (let i = 1; i < offsets.length; i++) {
-      const bank =
-        (next[i][1] - next[i - 1][1]) / (offsets[i] - offsets[i - 1]);
-      tone.copy(i < 3 ? gravel : bank > 0.42 ? rock : pass ? olive : hay);
-      tone
-        .lerp(ochre, random() * 0.26)
-        .multiplyScalar(0.963 + random() * 0.095);
-      batch.triangle(prev[i - 1], prev[i], next[i], tone);
-      batch.triangle(
-        prev[i - 1],
-        next[i],
-        next[i - 1],
-        tone.multiplyScalar(0.957 + random() * 0.071),
+  for (let s = start; s <= end; s += 2) {
+    const cover = woodland(s);
+    for (let i = 0; i < offsets.length; i++) {
+      const d = offsets[i],
+        k = positions.length / 3;
+      const y = terrainHeight(s, side, d);
+      positions.push(...cross(s, edge + side * d, y));
+      const green =
+        0.44 +
+        0.25 * Math.sin(s * 0.09 + side + d * 0.3) +
+        0.17 * Math.cos(s * 0.46 + d * 0.39) +
+        0.14 * Math.sin(d * 0.71 - s * 0.23);
+      const slope =
+        terrainHeight(s, side, d + 0.5) - terrainHeight(s, side, d - 0.5);
+      tone.copy(straw).lerp(olive, Math.min(1, green * (0.89 + cover * 0.72)));
+      tone.lerp(stone, Math.min(0.93, Math.max(0, (slope - 0.39) * 1.5)));
+      tone.lerp(gravel, Math.max(0, Math.min(1, (1.64 - d) * 0.83)));
+      tone.multiplyScalar(
+        planting.shadeAt(s, side, d) *
+          (0.93 + 0.14 * Math.sin(d * 1.36 + s * 0.71)),
       );
+      colors.push(tone.r, tone.g, tone.b);
+      if (i && s > start) {
+        const j = k - offsets.length;
+        indices.push(j - 1, j, k, j - 1, k, k - 1);
+      }
     }
-    prev = next;
   }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(positions, 3));
+  g.setAttribute("color", new Float32BufferAttribute(colors, 3));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  g.setAttribute("uv", new Float32BufferAttribute(surfaceUV(g, false), 2));
+  return g;
 }
 
 function guardRails(parts: Parts, start: number, end: number) {
@@ -199,31 +245,48 @@ function guardRails(parts: Parts, start: number, end: number) {
       for (const dir of x === MEDIAN ? [-1, 1] : [x < 0 ? 1 : -1]) {
         const v = (d: number, h: number, w: number) =>
           cross(s + d, x + w * dir, h);
-        parts.quad(
-          v(0, 0.47, 0.15),
-          v(0, 0.69, 0.15),
-          v(4, 0.69, 0.15),
-          v(4, 0.47, 0.15),
-          "#939ca5",
-        );
-        parts.quad(
-          v(0, 0.69, 0.15),
-          v(0, 0.76, 0.1),
-          v(4, 0.76, 0.1),
-          v(4, 0.69, 0.15),
-          "#e0e1df",
-        );
-        parts.quad(
-          v(0, 0.76, 0.1),
-          v(0, 0.76, 0.02),
-          v(4, 0.76, 0.02),
-          v(4, 0.76, 0.1),
-          "#e0ddcc",
-        );
+        // Folded steel beam, including its darker channel and top lip.
+        const strip = (
+          y0: number,
+          z0: number,
+          y1: number,
+          z1: number,
+          tone: string,
+        ) =>
+          parts.quad(
+            v(0, y0, z0),
+            v(0, y1, z1),
+            v(4, y1, z1),
+            v(4, y0, z0),
+            tone,
+          );
+        strip(0.46, 0.09, 0.51, 0.168, "#5c656e");
+        strip(0.51, 0.168, 0.563, 0.169, "#969fa6");
+        strip(0.563, 0.169, 0.611, 0.096, "#c7cbd0");
+        strip(0.611, 0.096, 0.676, 0.17, "#626b75");
+        strip(0.676, 0.17, 0.727, 0.168, "#a2adb5");
+        strip(0.727, 0.168, 0.773, 0.074, "#d9dedf");
       }
       if (s % 12 === 0)
-        parts.box(p.x, p.y + 0.83, p.z, 0.18, 0.1, 0.16, "#ff9d24", p.yaw);
+        parts.box(p.x, p.y + 0.824, p.z, 0.144, 0.082, 0.13, "#ff9d24", p.yaw);
     }
+    for (const x of [MEDIAN - 0.26, MEDIAN + 0.26]) {
+      const color = s % 8 ? "#e0dfda" : "#2c3035";
+      parts.quad(
+        cross(s, x, 0),
+        cross(s + 4, x, 0),
+        cross(s + 4, x, 0.128),
+        cross(s, x, 0.128),
+        color,
+      );
+    }
+    parts.quad(
+      cross(s, MEDIAN - 0.26, 0.128),
+      cross(s + 4, MEDIAN - 0.26, 0.128),
+      cross(s + 4, MEDIAN + 0.26, 0.128),
+      cross(s, MEDIAN + 0.26, 0.128),
+      s % 8 ? "#edebe4" : "#37393b",
+    );
     if (!mountain && s % 12 === 0) {
       const p = pointAt(s, NEAR_EDGE - 0.42);
       parts.box(p.x, p.y + 0.38, p.z, 0.14, 0.95, 0.14, "#f9eee0", p.yaw);
@@ -237,23 +300,21 @@ export function makeRoad(
   scene: Scene,
   matte: MeshLambertMaterial,
   maps: WorldMaterials,
+  planting: Roadside,
 ) {
   const material = maps.asphalt(asphalt());
   const sections: { start: number; mesh: Group }[] = [];
   const span = 80;
   for (let start = -40; start < ROAD_END; start += span) {
     const mesh = new Group(),
-      terrain = new Parts(),
       rails = new Parts();
     const end = start + span;
     mesh.add(ribbon(start, end, material));
-    embankment(terrain, start, end, -1);
-    embankment(terrain, start, end, 1);
-    const earth = terrain.attach(mesh, maps.soil, false).geometry;
-    earth.setAttribute(
-      "uv",
-      new Float32BufferAttribute(surfaceUV(earth, false), 2),
-    );
+    for (const side of [-1, 1]) {
+      const bank = new Mesh(embankment(start, end, side, planting), maps.soil);
+      bank.receiveShadow = true;
+      mesh.add(bank);
+    }
     guardRails(rails, start, end);
     rails.attach(mesh, matte);
     scene.add(mesh);

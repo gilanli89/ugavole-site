@@ -15,7 +15,7 @@ import {
 import type { SceneAssets } from "../scene";
 import { painted, Parts, place } from "./geometry";
 import { barricade } from "./obstacles";
-import { FINISH, METRES, roadX } from "./track";
+import { FINISH, METRES, roadX, directionSigns, roadsideBoards } from "./track";
 import type { Finishes } from "./vehicles";
 
 const steel = "#667684",
@@ -297,21 +297,11 @@ export function makeSigns(
     model.rotation.y += turn;
     stationary.push({ model, at });
   };
-  for (const [km, title, remaining] of [
-    [0.33, "LEFKOŞA", 30],
-    [4.4, "BOĞAZ", 1],
-    [12.55, "GÖNYELİ", 8],
-    [20.6, "GÖNYELİ", 1],
-    [26.46, "LEFKOŞA", 3],
-  ] as const) {
+  for (const [km, title, remaining] of directionSigns) {
     const item = board(finish, routeArt(title, remaining), 4.82, 2.41, 1.7);
     fixed(item.model, km * METRES, -8.84, 0.237);
   }
-  for (const [km, brand] of [
-    [3.8, "nethouse"],
-    [15.8, "zorlu"],
-    [27.2, "ugavole"],
-  ] as const) {
+  for (const [km, brand] of roadsideBoards) {
     const item = board(finish, brandArt(assets[brand]), 6.636, 2.45, 2.124);
     fixed(item.model, km * METRES, -9.94, 0.355);
   }

@@ -175,7 +175,8 @@ function plant(
   id: number,
   side: number,
   dry: number,
-  town: boolean,
+  at: number,
+  trees: SceneAssets["trees"],
 ) {
   const seed = hash(id),
     x = p.x + p.half * side,
@@ -183,7 +184,7 @@ function plant(
     y = p.y;
   if (size < 0.5) return;
   oval(c, x + size * 0.3, y, size * 1.1, size * 0.18, "#43514328");
-  if (town && seed > 0.68) {
+  if (at > 21 && seed > 0.68) {
     const bw = size * 2.3,
       bh = size * (2.5 + hash(id + 12) * 2);
     c.fillStyle = seed > 0.8 ? "#ece3cf" : "#cfcab8";
@@ -223,24 +224,53 @@ function plant(
       }
     c.fillStyle = "#7b9491";
     c.fillRect(x - size * 0.3, y - bh - size * 0.19, size * 0.5, size * 0.17);
-  } else if (seed > 0.65 && dry < 0.8) {
-    const ph = size * (3.7 + hash(id + 2) * 1.7);
-    c.fillStyle = "#7d7655";
-    c.fillRect(x - size * 0.075, y - ph * 0.62, size * 0.15, ph * 0.62);
-    for (let j = 0; j < 3; j++) {
-      const top = y - ph + j * ph * 0.23,
-        width = size * (0.6 + j * 0.35);
-      shape(
-        c,
-        [x - width, top + ph * 0.5, x + width, top + ph * 0.5, x, top],
-        j % 2 ? "#486849" : "#365a43",
-      );
-      shape(
-        c,
-        [x, top, x - width, top + ph * 0.5, x - width * 0.3, top + ph * 0.4],
-        "#70906055",
+  } else if (trees?.complete && trees.naturalWidth) {
+    // Each cell is an orthographic view of the same 3D models as the
+    // WebGL scene. Use world distance so species never change mid-frame.
+    const wooded = at > 2.1 && at < 17.7;
+    const specimen = hash(id + 37);
+    const cell =
+      seed < 0.19
+        ? 5
+        : seed < (wooded ? 0.32 : 0.43)
+          ? 4
+          : specimen < 0.09
+            ? 3
+            : specimen < (wooded ? 0.18 : 0.58)
+              ? 2
+              : specimen > 0.78
+                ? 0
+                : 1;
+    const width = Math.min(
+      size * (cell < 2 ? 4.61 : cell === 2 ? 3.95 : cell === 3 ? 4.67 : 2.54),
+      p.half * (Math.abs(side) - (side < 0 ? 1.54 : 3.38)) * 1.91,
+    );
+    c.drawImage(
+      trees,
+      (cell % 3) * 256,
+      Math.floor(cell / 3) * 256,
+      256,
+      256,
+      x - width / 2,
+      y - width,
+      width,
+      width,
+    );
+    if (cell < 4) {
+      const tuft = size * 1.51;
+      c.drawImage(
+        trees,
+        512,
+        256,
+        256,
+        256,
+        x - tuft * 0.6,
+        y - tuft * 0.97,
+        tuft,
+        tuft,
       );
     }
+    return;
   } else if (seed > 0.32) {
     c.fillStyle = "#7e7857";
     c.fillRect(x - size * 0.085, y - size * 1.1, size * 0.17, size * 1.1);
@@ -390,13 +420,13 @@ export function drawScenery(
         offset = side < 0 ? -(2.05 + hash(id) * 1.4) : 3.7 + hash(id) * 1.6;
       items.push({
         z,
-        draw: (p) => plant(c, p, id, offset, dry, s.distance > 21),
+        draw: (p) => plant(c, p, id, offset, dry, at, assets.trees),
       });
-      if (i % 2 === 0)
+      if (i % 2 === 0 || (at > 2 && at < 18))
         items.push({
           z: z + 0.014,
           draw: (p) =>
-            plant(c, p, id + 147, side < 0 ? -5.8 : 7, dry, s.distance > 21),
+            plant(c, p, id + 147, side < 0 ? -5.8 : 7, dry, at, assets.trees),
         });
     }
   }

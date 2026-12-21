@@ -19,6 +19,7 @@ import { VEHICLES } from "../vehicles";
 import { materials } from "./maps";
 import type { WorldImages } from "./images";
 import { makeLandscape } from "./landscape";
+import { plantRoadside } from "./vegetation";
 import { makeEffects } from "./effects";
 import { makeObstacles } from "./obstacles";
 import { makeSigns } from "./signs";
@@ -87,8 +88,9 @@ export function createWorld(
   const textures = new Set<Texture>([sky.sky]);
   let reflectedNight: boolean | undefined;
   const maps = materials(images, textures);
-  const road = makeRoad(scene, finish.matte, maps);
-  const landscape = makeLandscape(scene, finish.matte, maps);
+  const planting = plantRoadside();
+  const road = makeRoad(scene, finish.matte, maps, planting);
+  const landscape = makeLandscape(scene, finish.matte, maps, planting);
   const effects = makeEffects(scene);
   const obstacles = makeObstacles(scene, finish, effects);
   const signs = makeSigns(scene, finish, assets, textures);
@@ -113,13 +115,13 @@ export function createWorld(
   function light(night: boolean) {
     if (lastNight === night) return;
     lastNight = night;
-    sun.color.set(night ? 0x96bfff : 0xffe4c4);
+    sun.color.set(night ? 0x96bfff : 0xffecd3);
     sun.intensity = night ? 1.18 : 2.21;
-    fill.color.set(night ? 0x93a5d7 : 0xe7f3ff);
+    fill.color.set(night ? 0x93a5d7 : 0xe6f2ff);
     fill.groundColor.set(night ? 0x6f5283 : 0xedd7c3);
-    fill.intensity = night ? 1.13 : 1.81;
-    fog.color.set(night ? 0x3e416d : 0xe9e3cd);
-    fog.density = night ? 0.012 : 0.00965;
+    fill.intensity = night ? 1.13 : 1.96;
+    fog.color.set(night ? 0x3e416d : 0xa6b8c3);
+    fog.density = night ? 0.012 : 0.00732;
     finish.glass.reflectivity = night ? 0.285 : 0.212;
     finish.lacquer.reflectivity = night ? 0.12 : 0.103;
     finish.metal.reflectivity = night ? 0.276 : 0.335;
@@ -261,10 +263,10 @@ export function createWorld(
       horizon = 0.5 + Math.tan(pitch) / scale;
     }
     camera.updateProjectionMatrix();
-    sky.update(aspect, horizon, garage ? 0 : p.yaw, night);
+    sky.update(aspect, horizon, garage ? 0 : p.yaw, night, s);
     const anchor = garage ? p : front;
     sun.target.position.set(anchor.x, anchor.y, anchor.z);
-    sun.position.set(anchor.x + 29, anchor.y + 34, anchor.z + 13);
+    sun.position.set(anchor.x - 31, anchor.y + 26, anchor.z - 9);
     beams.intensity = night ? (garage ? 48 : 195) : 0;
     beams.position.set(p.x, p.y + 1.16, p.z);
     beams.target.position.set(front.x, front.y - 0.21, front.z);

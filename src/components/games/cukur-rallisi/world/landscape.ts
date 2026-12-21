@@ -19,9 +19,10 @@ import {
   lampPositions,
   MEDIAN,
 } from "./track";
-import { terrainHeight } from "./road";
+import { groundAt } from "./road";
 
-import { Plant, cypress, pine, palm, bushes, grass, Limestone } from "./growth";
+import { Plant, cypress, pine, olive, scrub, grass, Limestone } from "./growth";
+import { type Roadside, woodland } from "./vegetation";
 import type { WorldMaterials } from "./maps";
 
 class Building extends Parts {
@@ -185,7 +186,13 @@ class Grove {
       matrix: new Matrix4().compose(
         new Vector3(p.x, p.y + y, p.z),
         new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), turn),
-        new Vector3(size, size, size),
+        this.model instanceof Plant
+          ? new Vector3(
+              size * (0.95 + 0.14 * Math.cos(s * 1.49)),
+              size * (0.96 + 0.13 * Math.sin(s * 2.76)),
+              size * (0.93 + 0.12 * Math.cos(s * 2.96)),
+            )
+          : new Vector3(size, size, size),
       ),
     });
   }
@@ -203,7 +210,12 @@ class Grove {
       while (this.items[i].at - this.items[begin].at > this.range + 45) begin++;
       capacity = Math.max(capacity, i - begin + 1);
     }
-    const main = this.model instanceof Limestone ? maps.stone : material;
+    const main =
+      this.model instanceof Limestone
+        ? maps.stone
+        : this.model instanceof Plant
+          ? maps.bark
+          : material;
     const mesh = (this.mesh = new InstancedMesh(
       this.model.geometry(),
       main,
@@ -243,7 +255,7 @@ class Grove {
     let to = from;
     while (to < this.items.length && this.items[to].at < s + this.range) to++;
     if (from === this.cursor && to === this.last) return;
-    this.mesh.visible = to > from;
+    this.mesh.visible = to > from && !!this.mesh.geometry.index?.count;
     this.mesh.count = to - from;
     if (this.overlayMesh) {
       this.overlayMesh.visible = to > from;
@@ -261,6 +273,7 @@ export function makeLandscape(
   scene: Scene,
   matte: MeshLambertMaterial,
   maps: WorldMaterials,
+  planting: Roadside,
 ) {
   const random = seededRandom(363),
     field = new Group();
@@ -273,30 +286,31 @@ export function makeLandscape(
       -22,
       new Grove(villa(urban, true), 208, false, 78),
     );
-  const pines = new Grove(pine(false), 150),
-    olives = new Grove(pine(true), 135),
-    spires = new Grove(cypress(), 179),
-    palms = new Grove(palm(), 164),
-    shrubs = new Grove(bushes(false), 94),
-    pink = new Grove(bushes(true), 85),
-    tufts = new Grove(grass(), 58, false),
-    rocks = new Grove(stone, 130),
+  const trees = (wide: boolean) =>
+    new Grove(
+      pine(wide),
+      77,
+      true,
+      -24,
+      new Grove(pine(wide, true), 182, false, 77),
+    );
+  const plants = {
+    redPine: trees(false),
+    widePine: trees(true),
+    olive: new Grove(olive(), 145),
+    cypress: new Grove(cypress(), 163),
+    mastic: new Grove(scrub(), 102),
+    oats: new Grove(grass(), 59, false),
+  };
+  const rocks = new Grove(stone, 134),
     homes = buildings(false),
     city = buildings(true),
     posts = new Grove(lamp(), 182);
-  const layers = [
-    pines,
-    olives,
-    spires,
-    palms,
-    shrubs,
-    pink,
-    tufts,
-    rocks,
-    homes,
-    city,
-    posts,
-  ];
+  const layers = [...Object.values(plants), rocks, homes, city, posts];
+  for (const { kind, side, s, d, size, angle } of planting.plants) {
+    const edge = side < 0 ? NEAR_EDGE : FAR_EDGE;
+    plants[kind].add(s, edge + d * side, groundAt(s, side, d), size, angle);
+  }
   for (const side of [-1, 1]) {
     const edge = side < 0 ? NEAR_EDGE : FAR_EDGE;
     const add = (
@@ -306,63 +320,37 @@ export function makeLandscape(
       size: number,
       angle = random() * Math.PI * 2,
     ) => {
-      // The second lobe of a rotated rock extends 2.43 radii. Keep the
-      // complete silhouette clear of the shoulder, even on an inside bend.
-      const safeD = group === rocks ? Math.max(d, size * 2.54 + 0.95) : d;
-      group.add(
-        s,
-        edge + safeD * side,
-        terrainHeight(s, side, safeD),
-        size,
-        angle,
-      );
+      const scale =
+        group === rocks ? planting.rockSize(s, side, d, size) : size;
+      if (scale < 0.29) return;
+      group.add(s, edge + d * side, groundAt(s, side, d), scale, angle);
     };
-    for (let s = -14; s < ROAD_END; s += 2.1 + random() * 2.7) {
-      const pass = s > 330 && s < 1530,
-        town = s < 294 || s > 1730;
-      add(tufts, s, 0.72 + random() * 0.9, 0.55 + random() * 0.74);
-      if (random() < 0.68)
-        add(tufts, s + 0.9, 1.3 + random() * 2, 0.65 + random());
-      if (random() < 0.51)
+    for (let s = -14; s < ROAD_END; s += 2.8 + random() * 3.3) {
+      const cover = woodland(s);
+      if (random() < 0.11 + 0.41 * cover)
         add(
-          town && random() < 0.38 ? pink : shrubs,
+          rocks,
           s,
-          1.6 + random() * 3,
-          0.48 + random() * 0.72,
+          3.6 + random() * 4.2,
+          0.38 + random() * (0.44 + cover * 1.52),
         );
-      if (random() < (pass ? 0.49 : 0.14))
-        add(rocks, s, 2.8 + random() * 5, 0.6 + random() * (pass ? 2.1 : 0.72));
-      if (pass && random() < 0.6)
-        add(rocks, s, 9 + random() * 13, 1.9 + random() * 3.3);
-      if (random() < (pass ? 0.82 : 0.49))
-        add(
-          pass ? pines : random() < 0.52 ? olives : spires,
-          s,
-          4.9 + random() * 6,
-          0.76 + random() * 0.706,
-        );
-      if (!town && random() < 0.7)
-        add(
-          random() < 0.53 ? spires : pines,
-          s,
-          13 + random() * 22,
-          0.93 + random() * 0.85,
-        );
+      if (random() < 0.61 * cover)
+        add(rocks, s, 10.2 + random() * 13, 1.45 + random() * 3.72);
     }
-    for (let s = -5; s < ROAD_END; s += 15 + random() * 10) {
-      if (s < 296 || s > 1720) {
+    for (let s = -5; s < ROAD_END; s += 16 + random() * 18) {
+      if (s < 163 || s > 1820) {
+        const urban = s > 2130;
+        if (!urban && s > 1800 && random() < 0.59) continue;
         add(
-          s > 1990 ? city : homes,
+          urban ? city : homes,
           s,
-          17 + random() * 18,
-          0.87 + random() * 0.65,
+          20 + random() * 18,
+          0.81 + random() * 0.51,
           random() * 0.85,
         );
-        if (s > 2050)
+        if (urban)
           add(city, s + 4, 38 + random() * 23, 1.1 + random(), random() * 2);
       }
-      if (s < 270 || s > 2130)
-        add(palms, s + 1, 2.3 + random() * 1.5, 0.85 + random() * 0.43);
     }
   }
   for (const s of lampPositions) posts.add(s, MEDIAN, 0, 1, 0);

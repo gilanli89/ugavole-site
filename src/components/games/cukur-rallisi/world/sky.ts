@@ -17,6 +17,7 @@ export function makeSky(landscape: HTMLImageElement) {
     night: { value: false },
     horizon: { value: 0.62 },
     pan: { value: 0 },
+    openPlain: { value: 0 },
     extent: { value: new Vector2(0.8, 1) },
     aspect: { value: 1.7 },
   };
@@ -34,17 +35,18 @@ export function makeSky(landscape: HTMLImageElement) {
       varying vec2 tex;
       uniform sampler2D panorama;
       uniform bool loaded, night;
-      uniform float horizon, pan, aspect;
+      uniform float horizon, pan, aspect, openPlain;
       uniform vec2 extent;
       float hash(vec2 p) { return fract(sin(dot(p,vec2(15.21,37.19)))*4173.6); }
       void main() {
-        vec2 uv = vec2(.5 + pan, .427) + (tex - vec2(.5,horizon)) * extent;
+        vec2 uv = vec2(.5 + pan, .434 + .14*openPlain) + (tex - vec2(.5,horizon)) * extent;
+        uv.y += (uv.y-.55)*openPlain*.4;
         vec3 photo = texture2D(panorama, uv).rgb;
         float above = max(0., tex.y - horizon);
         float blue = smoothstep(.38,.96,uv.y);
         vec3 skyColor = mix(vec3(.99,.82,.6), vec3(.063,.34,.75),blue);
         vec3 color = loaded ? mix(photo,skyColor,.09+.28*blue) : skyColor;
-        vec2 center = vec2(.78-pan*.85, horizon + .235);
+        vec2 center = vec2(.22-pan*.85, horizon + .251);
         float r = length((tex-center)*vec2(aspect,1.));
         if(night) {
           float mountain = smoothstep(.03,.38,dot(color,vec3(.22,.7,.08)));
@@ -56,6 +58,10 @@ export function makeSky(landscape: HTMLImageElement) {
           color *= vec3(1.08,1.07,1.06);
           color += vec3(1.,.79,.47) * (.55 * exp(-10.*r) + .12 * exp(-4.*r));
         }
+        // The road terminates in the same haze as the lower foothills.
+        float veil = 1.-smoothstep(.017,.159,tex.y-horizon);
+        vec3 haze=night?vec3(.049,.053,.153):vec3(.382,.48,.546);
+        color=mix(color,haze,veil*.93+.06*openPlain*(1.-blue));
         gl_FragColor = vec4(color,1.);
         #include <colorspace_fragment>
       }`,
@@ -101,7 +107,13 @@ export function makeSky(landscape: HTMLImageElement) {
     mesh,
     sky,
     dome,
-    update(aspect: number, horizon: number, turn: number, night: boolean) {
+    update(
+      aspect: number,
+      horizon: number,
+      turn: number,
+      night: boolean,
+      distance: number,
+    ) {
       if (
         !uniforms.loaded.value &&
         landscape.complete &&
@@ -118,6 +130,8 @@ export function makeSky(landscape: HTMLImageElement) {
         Math.min(1.19, 1.63 / aspect),
       );
       uniforms.night.value = night;
+      const descent = Math.min(1, Math.max(0, (distance - 1110) / 655));
+      uniforms.openPlain.value = descent * descent * (3 - 2 * descent);
     },
   };
 }

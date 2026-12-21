@@ -11,6 +11,7 @@ import { drawScenery } from "./scenery";
 import { vehicleById, type Vehicle } from "./vehicles";
 export type SceneAssets = {
   landscape: HTMLImageElement;
+  trees?: HTMLImageElement;
   nethouse: HTMLImageElement;
   zorlu: HTMLImageElement;
   ugavole: HTMLImageElement;
