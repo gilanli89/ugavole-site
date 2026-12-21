@@ -1,6 +1,24 @@
 {
   "events": [
     {
+      "id": "lefkosa-sehirde-yeni-yil-zahra-22-27-aralik-2026",
+      "region": "north",
+      "title": "Şehirde Yeni Yıl",
+      "category": "Konser ve atölye",
+      "location": "Lefkoşa",
+      "venue": "Zahra Sosyal Aktivite Alanı, Çetinkaya altı",
+      "startsOn": "2026-12-22",
+      "endsOn": "2026-12-27",
+      "scheduleNote": "Açılış hafta içi 16.00, hafta sonu 11.00",
+      "description": "Altı gün boyunca konserler, çocuk gösterileri ve atölyeler ücretsiz. Fikri Karayel 26 Aralık’ta, REVA 27 Aralık’ta saat 20.00’de sahnede.",
+      "articleSlug": "lefkosa-sehirde-yeni-yil-zahra-programi-2026",
+      "source": {
+        "name": "Lefkoşa Türk Belediyesi, program afişi",
+        "url": "https://d.yeniduzen.com/news/155512.jpg"
+      },
+      "verifiedOn": "2026-12-21"
+    },
+    {
       "id": "lefkosa-harmonia-cypria-22-aralik-2026",
       "region": "north",
       "title": "Harmonia Cypria Yeni Yıl Konseri",
