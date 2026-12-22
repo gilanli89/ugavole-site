@@ -1,6 +1,211 @@
 {
   "events": [
     {
+      "id": "girne-wild-essence-eski-belediye-24-aralik-2026",
+      "region": "north",
+      "title": "Didem Onurlu’nun Wild Essence sergisi",
+      "category": "Fotoğraf sergisi",
+      "location": "Girne",
+      "venue": "Eski Girne Belediye Binası, Ramadan Cemil Meydanı",
+      "startsOn": "2026-12-24",
+      "endsOn": "2026-12-27",
+      "startsAt": "17:30",
+      "scheduleNote": "24 Aralık’ta açılış. 25–27 Aralık’ta ziyaret saatleri 12.00–19.00.",
+      "description": "Girne Yeni Yıl Pazarı’yla aynı meydanda, eski belediye binasında Didem Onurlu’nun fotoğrafları sergilenecek. Sergi ocakta yeni belediye binasına taşınacak.",
+      "articleSlug": "girne-yeni-yil-pazari-2026",
+      "source": {
+        "name": "Girne Belediyesi",
+        "url": "https://www.girnebelediyesi.com/didem-onurlunun-wild-essence-kyrenia-edition-fotograf-sergisi-sanatseverlerle-bulusuyor/"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "gazimagusa-salamis-gypsy-brothers-24-aralik-2026",
+      "region": "north",
+      "title": "Salamis’te Noel gecesi ve Gypsy Brothers",
+      "category": "Canlı müzik",
+      "location": "Gazimağusa",
+      "venue": "Salamis Bay Conti, Salamis Hall",
+      "startsOn": "2026-12-24",
+      "startsAt": "19:00",
+      "description": "Gala bir trioyla başlayacak. Saat 20.00’deki akrobasi ve 20.30’daki dans gösterisinin ardından Gypsy Brothers 21.00’de sahne alacak.",
+      "source": {
+        "name": "Salamis Bay Conti • OsdoYuro’daki program afişi",
+        "url": "https://osdoyuro.com/tr/events/christmas-night-salamis-bay-conti"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "lefkosa-pembe-marmara-merdivenler-25-aralik-2026",
+      "region": "north",
+      "title": "Pembe Marmara için Merdivenler gecesi",
+      "category": "Kitap tanıtımı ve anma",
+      "location": "Lefkoşa",
+      "venue": "Arabahmet Kültür Evi (ARKHE)",
+      "startsOn": "2026-12-25",
+      "startsAt": "19:00",
+      "description": "Şairin 101. doğum gününde Merdivenler kitabı tanıtılacak. Neşe Yaşın ve Emel Kaya, Marmara’nın yaşamını ve şiirini anlatacak. Güneş Kozal da şiir performansıyla geceye katılacak.",
+      "source": {
+        "name": "Kıbrıs Türk Belediyeler Birliği • Lefkoşa",
+        "url": "https://ktbb.org/merdivenler-kitap-lansmani-ve-anma-gecesi-arkhede-duzenlenecek"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "kyperounta-seramik-satranc-26-aralik-2026",
+      "region": "south",
+      "title": "Kyperounta’da çömlek ve satranç atölyeleri",
+      "category": "Atölye",
+      "location": "Kyperounta, Limasol",
+      "venue": "Köy meydanındaki Elves’ Workshop",
+      "startsOn": "2026-12-26",
+      "startsAt": "11:00",
+      "scheduleNote": "Çömlek 11.00–13.00 ve 14.00–17.00. Satranç 12.00–14.00 ve 15.00–18.00.",
+      "description": "Lavrentis Kozaridis katılımcılara kille çalışmayı gösterecek. Satranç öğrenmek isteyenler aynı meydanda Pambos Zacharoplastis’le masaya oturabilecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kyperounta programı, s. 36",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kyperounta-christmas-village-2026-2027.pdf#page=39"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "kakopetria-cocuk-atolyeleri-27-aralik-2026",
+      "region": "south",
+      "title": "Kakopetria’da çocuklar için kart ve süs atölyesi",
+      "category": "Atölye",
+      "location": "Kakopetria, Lefkoşa",
+      "venue": "Kakopetria Fındıkkıran Noel Köyü",
+      "startsOn": "2026-12-27",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "description": "Üç yaş ve üzeri çocuklar Noel kartı ve süs yapabilecek. Aynı saatlerde yedi yaş ve üzeri için de macun yapımı atölyesi var.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Kakopetria programı, s. 21",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/kakopetria-programme.pdf#page=21"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "girne-wild-essence-yeni-belediye-4-ocak-2027",
+      "region": "north",
+      "title": "Wild Essence yeni belediye binasında",
+      "category": "Fotoğraf sergisi",
+      "location": "Girne",
+      "venue": "Girne Belediyesi Yeni Hizmet Binası Sergi Salonu",
+      "startsOn": "2027-01-04",
+      "endsOn": "2027-01-08",
+      "startsAt": "08:00",
+      "endsAt": "15:00",
+      "scheduleNote": "7 Ocak Perşembe günü kapanış 17.30.",
+      "description": "Didem Onurlu’nun fotoğrafları, Ramadan Cemil Meydanı’ndaki ilk gösterimin ardından yeni hizmet binasında beş gün boyunca görülebilecek.",
+      "source": {
+        "name": "Girne Belediyesi",
+        "url": "https://www.girnebelediyesi.com/didem-onurlunun-wild-essence-kyrenia-edition-fotograf-sergisi-sanatseverlerle-bulusuyor/"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "larnaka-yol-kosulari-17-ocak-2027",
+      "region": "south",
+      "title": "Larnaka’da Cyprus Road Races Grand Prix",
+      "category": "Koşu",
+      "location": "Larnaka",
+      "venue": "Kimonas Meydanı, Finikoudes",
+      "startsOn": "2027-01-17",
+      "startsAt": "09:00",
+      "description": "Serinin ilk etabında 10 kilometre koşacaklar saat 09.00’da, 5 kilometre koşacaklar 09.10’da yola çıkacak. Çocuklar ve aileler için birer kilometrelik koşular 10.30’da başlayacak.",
+      "source": {
+        "name": "Cyprus Road Races Grand Prix • Larnaka",
+        "url": "https://cyprusroadracesgp.org.cy/larnaka/"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "lefkosa-leventis-nausicaa-20-ocak-2027",
+      "region": "south",
+      "title": "Leventis’te Miyazaki’den Rüzgârlı Vadi",
+      "category": "Sinema",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi, Constantine Leventis Salonu",
+      "startsOn": "2027-01-20",
+      "startsAt": "19:30",
+      "scheduleNote": "Bilet 5 avro. Önceden rezervasyon gerekiyor.",
+      "description": "Hayao Miyazaki’nin 1984 yapımı Nausicaä of the Valley of the Wind filmi Japonca gösterilecek. 117 dakikalık filmde Yunanca ve İngilizce altyazı var.",
+      "source": {
+        "name": "A. G. Leventis Galerisi • Life Persists",
+        "url": "https://leventisgallery.org/event/film-screenings-life-persists/"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "lefkosa-kadin-altan-erkekli-veysel-diker-30-ocak-2027",
+      "region": "north",
+      "title": "Altan Erkekli ve Veysel Diker’den Kadın",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "YDÜ Kampüsü, Atatürk Kültür ve Kongre Merkezi",
+      "startsOn": "2027-01-30",
+      "startsAt": "20:30",
+      "scheduleNote": "Oyun başladıktan sonra salona seyirci alınmayacak.",
+      "description": "Veysel Diker’in yazdığı oyunda iki oyuncu kadınların farklı dönemlerde verdiği mücadeleleri anlatıyor. Sahnede anlatıya canlı müzik eşlik ediyor.",
+      "source": {
+        "name": "Kıbrıs Biletcim",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/kadin-altan-erkekli-veysel-diker"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "lefkosa-leventis-kis-cazi-31-ocak-2027",
+      "region": "south",
+      "title": "Leventis’te küçük çocuklar için kış cazı",
+      "category": "Aile konseri",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi",
+      "startsOn": "2027-01-31",
+      "startsAt": "10:15",
+      "scheduleNote": "0–2 yaş için 10.15–11.15, 3–5 yaş için 11.45–12.45.",
+      "description": "Çocuklar ve onlara eşlik eden yetişkinler, Marios Toumbas’ın üçlüsü ve Ioanna Troullidou ile sesleri kullanarak doğaçlama yapacak. Yunanca ve İngilizce etkinlikte kişi başı ücret 10 avro.",
+      "source": {
+        "name": "A. G. Leventis Galerisi • Winter Jazz Melodies",
+        "url": "https://leventisgallery.org/event/family-concert-winter-jazz-melodies/"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "baf-gun-batimi-kosusu-27-subat-2027",
+      "region": "south",
+      "title": "Baf Kalesi’nden gün batımı koşusu",
+      "category": "Koşu",
+      "location": "Baf",
+      "venue": "Baf Kalesi Meydanı",
+      "startsOn": "2027-02-27",
+      "startsAt": "16:00",
+      "description": "TUI Kıbrıs Maratonu hafta sonu beş kilometrelik koşuyla açılacak. Koşucular cumartesi öğleden sonra kale önünden yola çıkacak.",
+      "source": {
+        "name": "Visit Cyprus • TUI Cyprus Marathon yarış programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Program-Schedule-of-2027-TUI-Cyprus-Marathon.pdf"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "baf-tui-kibris-maratonu-28-subat-2027",
+      "region": "south",
+      "title": "TUI Kıbrıs Maratonu",
+      "category": "Koşu",
+      "location": "Baf bölgesi",
+      "venue": "Afrodit Kayası (Petra tou Romiou)",
+      "startsOn": "2027-02-28",
+      "startsAt": "07:00",
+      "description": "Maratoncular sabah Afrodit Kayası’ndan yola çıkacak. Yarı maraton saat 08.00’de, 10 kilometre yarışı ise 08.20’de Baf Kalesi Meydanı’ndan başlayacak.",
+      "source": {
+        "name": "Visit Cyprus • TUI Cyprus Marathon yarış programı",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/11/Program-Schedule-of-2027-TUI-Cyprus-Marathon.pdf"
+      },
+      "verifiedOn": "2026-12-22"
+    },
+    {
       "id": "gazimagusa-bandabuliya-sali-pazari-22-aralik-2026",
       "region": "north",
       "title": "Bandabuliya Salı Pazarı",
@@ -3028,12 +3233,13 @@
       "venue": "The Arkın İskele Hotel",
       "startsOn": "2026-12-24",
       "startsAt": "18:00",
-      "description": "Otelde Noel arifesine özel bir gala yemeği ve canlı müzik programı düzenleniyor.",
+      "description": "İskele Long Beach’te otelin Noel arifesi gala yemeğine canlı müzik eşlik edecek.",
       "source": {
-        "name": "AdaTickets",
-        "url": "https://adatickets.com/etkinlik-detay/christmas-eve-2026-the-arkin-iskele-hotel"
+        "name": "The Arkın İskele Hotel • OsdoYuro’daki otel afişi",
+        "url": "https://osdoyuro.com/tr/events/christmas-eve-2026-the-arkin-iskele-hotel"
       },
-      "verifiedOn": "2026-11-30"
+      "verifiedOn": "2026-12-22",
+      "scheduleNote": "Program gece yarısında sona erecek."
     },
     {
       "id": "agros-noel-koyu-2026-2027",
