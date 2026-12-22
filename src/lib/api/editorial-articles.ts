@@ -54,6 +54,18 @@ function editorial(input: EditorialArticle): Article {
 
 export const EDITORIAL_ARTICLES: Article[] = [
   editorial({
+    "slug": "emrullah-turanli-unal-ustel-2-milyon-dolar-rusvet-iddiasi",
+    "title": "Turanlı’dan Üstel’e 2 milyon dolarlık rüşvet iddiası",
+    "seo_title": "Ercan’da Emrullah Turanlı’dan Ünal Üstel’e rüşvet iddiası",
+    "excerpt": "Özgür Gazete’den Pınar Barut’a konuşan Emrullah Turanlı, Ünal Üstel’in Cemil Kazancı aracılığıyla 2 milyon dolar istediğini ve bu talebi reddettiğini öne sürdü.",
+    "category": "Siyaset",
+    "cover_alt": "Turanlı’nın iddiasını konu alan temsili karikatürde Ünal Üstel, Ercan Havalimanı önünde Cemil Kazancı’yı simgeleyen kuklanın iplerini tutuyor. Balonda “2 milyon $?” yazıyor.",
+    "original_source_url": "https://ozgurgazetekibris.com/siyaset/220411-turanlidan-muthis-iddialar-kazanci-araciligiyla-benden-2-milyon-dolar-rusvet-istedi.html",
+    "content": "<p><strong>Özel röportaj</strong> · <a href=\"https://ozgurgazetekibris.com/siyaset/220411-turanlidan-muthis-iddialar-kazanci-araciligiyla-benden-2-milyon-dolar-rusvet-istedi.html\">Pınar Barut / Özgür Gazete</a> · 22 Aralık 2026</p><p>Ercan Havalimanı’nı işleten T&amp;T’nin büyük ortağı Emrullah Turanlı, UBP Genel Başkanı Ünal Üstel’in kendisinden <strong>2 milyon dolar rüşvet istediğini</strong> iddia etti. Turanlı, talebi kendisine iş insanı Cemil Kazancı’nın ilettiğini ve parayı vermediğini söyledi.</p><h2>Turanlı, Kazancı ile görüşmesini nasıl anlattı?</h2><p>Turanlı’nın Pınar Barut’a anlattığına göre Kazancı, iki seçimin aynı döneme denk gelmesini gerekçe göstererek paraya ihtiyaç duyulduğunu söyledi. Turanlı, talebi geri çevirince aralarında tartışma çıktığını aktardı.</p><p>Görüşmeye ilişkin ses kayıtları bulunduğunu söyleyen Turanlı, konuyu Türkiye’deki yetkililere bildirdiğini de ifade etti. Ugavole bu kayıtları dinlemedi ve iddiayı bağımsız olarak doğrulayamadı.</p><h2>Ercan’daki vergi tartışmasıyla nasıl bir bağ kurdu?</h2><p>Turanlı, görüşmenin ertesi günü şirketine resen vergi bildirimi geldiğini ileri sürdü. Vergi işlemini para talebini reddetmesine bağlayan Turanlı, şirketin vergi borcu bulunduğuna da itiraz etti.</p><p>Üstel, 17 Aralık’ta <a href=\"/haber/ercan-unal-ustel-tasyapi-t-t-haciz-uyarisi\">T&amp;T’ye gönderilen haciz uyarısıyla ilgili açıklamasında</a> borçların ödenmemesi halinde haciz işlemlerinin başlayacağını bildirdiklerini söylemişti. <a href=\"https://www.yeniduzen.com/turanlidan-ustel-ve-berovaya-suclama-ustelden-haciz-yaniti-202867h.htm\">Yenidüzen’in aktardığı bu açıklama</a>, Barut’un röportajından önce yapılmıştı.</p><p><em>Kapaktaki kukla sahnesi, Turanlı’nın iddiasını konu alan temsili bir siyasi karikatürdür. Ugavole için yapay zekâyla hazırlandı.</em></p>",
+    "cover_image": "/editorial/2026-12-22/emrullah-turanli-unal-ustel-2-milyon-dolar-rusvet-iddiasi.webp",
+    "published_at": "2026-12-22T08:37:51+02:00"
+  }),
+  editorial({
     "slug": "sila-usar-incirli-unal-ustel-dokunulmazlik-aciklamasi",
     "title": "Üstel’in dokunulmazlığı soruldu, İncirli “ciddi bir suçlama” koşulunu vurguladı",
     "seo_title": "İncirli, Üstel’in dokunulmazlığı sorusuna ne yanıt verdi?",
