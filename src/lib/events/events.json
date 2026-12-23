@@ -1,6 +1,278 @@
 {
   "events": [
     {
+      "id": "lefkosa-ktff-super-kupa-25-aralik-2026",
+      "region": "north",
+      "title": "KTFF Süper Kupa finali",
+      "category": "Futbol",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Atatürk Stadı",
+      "startsOn": "2026-12-25",
+      "startsAt": "18:00",
+      "scheduleNote": "Maç Kıbrıs saatiyle 18.00’de, Türkiye saatiyle 19.00’da başlayacak.",
+      "description": "China Bazaar Gençlik Gücü TSK ile Cihangir GSK, sezon başında ertelenen Süper Kupa finalinde karşılaşacak.",
+      "articleSlug": "ktff-super-kupa-genclik-gucu-cihangir-2026",
+      "source": {
+        "name": "Kıbrıs Türk Futbol Federasyonu",
+        "url": "https://ktff.org/haber/super-kupada-final-heyecani"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "girne-cihan-cobanoglu-lyra-25-aralik-2026",
+      "region": "north",
+      "title": "Cihan Çobanoğlu, Lyra sahnesinde",
+      "category": "Canlı müzik",
+      "location": "Girne",
+      "venue": "Rocks Lyra Musical Club",
+      "startsOn": "2026-12-25",
+      "startsAt": "20:00",
+      "description": "Cihan Çobanoğlu’nun sahne alacağı akşamın menüsünde ballı baldırcan ve narlı pancar da var.",
+      "source": {
+        "name": "Birbiletal",
+        "url": "https://www.birbiletal.com/etkinlik/cihan-cobanoglu-rocks-lyra-musical-girne-25-aralik"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "girne-cati-bar-noel-25-aralik-2026",
+      "region": "north",
+      "title": "Çatı Bar’da Noel partisi",
+      "category": "Müzik ve eğlence",
+      "location": "Girne",
+      "venue": "Çatı Bar",
+      "startsOn": "2026-12-25",
+      "startsAt": "21:00",
+      "description": "CampeDiem KKTC ile Çatı Bar’ın düzenlediği gecede DJ seti, canlı müzik ve Noel oyunları var.",
+      "source": {
+        "name": "Birbiletal",
+        "url": "https://www.birbiletal.com/etkinlik/christmas-party-campediem-cati-bar-girne-etkinlikleri"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "guzelyurt-kent-park-yeni-yil-pazari-26-aralik-2026",
+      "region": "north",
+      "title": "Güzelyurt Kent Park’ta yeni yıl pazarı",
+      "category": "Yeni yıl pazarı",
+      "location": "Güzelyurt",
+      "venue": "Kent Park, Kent Park Cafe karşısı",
+      "startsOn": "2026-12-26",
+      "startsAt": "11:00",
+      "endsAt": "17:00",
+      "description": "Güzelyurt Gençlik Derneği cumartesi günü Kent Park’ta pazar kuruyor. Tezgâhları akşamüstü beşe kadar gezebilirsiniz.",
+      "source": {
+        "name": "Gençlik Federasyonu • Güzelyurt Gençlik Derneği",
+        "url": "https://genclikfederasyonu.org/tr/etkinlikler/115"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "iskele-ido-tatlises-26-aralik-2026",
+      "region": "north",
+      "title": "İskele’de İdo Tatlıses konseri",
+      "category": "Konser",
+      "location": "İskele",
+      "venue": "Club Lounge by Arkın",
+      "startsOn": "2026-12-26",
+      "startsAt": "20:00",
+      "scheduleNote": "Program 20.00’de başlıyor. Konser için ayrı bir saat açıklanmadı.",
+      "description": "İdo Tatlıses cumartesi akşamı Club Lounge’da sahne alacak. Mekân konser gecesi için özel bir menü hazırladı.",
+      "source": {
+        "name": "Birbiletal",
+        "url": "https://www.birbiletal.com/etkinlik/ido-tatlises-club-lounge-the-house-iskele-etkinlikleri"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "ayia-napa-marina-sinema-27-aralik-2026",
+      "region": "south",
+      "title": "Grinç ve Evde Tek Başına",
+      "category": "Sinema",
+      "location": "Ayia Napa",
+      "venue": "Ayia Napa Marina • Christmas Village",
+      "startsOn": "2026-12-27",
+      "startsAt": "17:00",
+      "endsAt": "21:00",
+      "scheduleNote": "İlk film 17.00–19.00, ikinci film 19.00–21.00.",
+      "description": "İlk seansta Grinç, ikincisinde evde yalnız kalan Kevin’ın hırsızlarla mücadelesi perdeye gelecek.",
+      "source": {
+        "name": "Ayia Napa Marina • Starlit Screens",
+        "url": "https://marinaayianapa.com/christmas-village-x-cinema-27-12/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "ayia-napa-marina-sinema-28-aralik-2026",
+      "region": "south",
+      "title": "Afacan Dennis ve Yunanca Noel filmi",
+      "category": "Sinema",
+      "location": "Ayia Napa",
+      "venue": "Ayia Napa Marina • Christmas Village",
+      "startsOn": "2026-12-28",
+      "startsAt": "17:00",
+      "endsAt": "21:00",
+      "scheduleNote": "İlk film 17.00–19.00, ikinci film 19.00–21.00.",
+      "description": "Afacan Dennis’in ardından Noel öyküsünün Yunanca uyarlaması Τα Κάλαντα των Χριστουγέννων gösterilecek.",
+      "source": {
+        "name": "Ayia Napa Marina • Starlit Screens",
+        "url": "https://marinaayianapa.com/christmas-village-x-cinema-28-12/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "ayia-napa-artwalk-kumas-atolyesi-28-aralik-2026",
+      "region": "south",
+      "title": "Kumaştan Noel ağacı atölyesi",
+      "category": "Atölye",
+      "location": "Ayia Napa",
+      "venue": "Ayia Napa Marina • Christmas Village",
+      "startsOn": "2026-12-28",
+      "startsAt": "17:00",
+      "endsAt": "18:30",
+      "description": "Artwalk’un yetişkinlere yönelik atölyesinde katılımcılar kumaştan Noel ağacı yapacak. Kayıt bağlantısı marinanın programında.",
+      "source": {
+        "name": "Ayia Napa Marina • Atölye programı",
+        "url": "https://marinaayianapa.com/christmas-village-at-ayia-napa-marina/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "ayia-napa-kart-kurabiye-atolyesi-29-aralik-2026",
+      "region": "south",
+      "title": "Çocuklar için kart ve kurabiye süsleme",
+      "category": "Çocuk atölyesi",
+      "location": "Ayia Napa",
+      "venue": "Ayia Napa Marina • Christmas Village",
+      "startsOn": "2026-12-29",
+      "startsAt": "15:00",
+      "endsAt": "17:00",
+      "scheduleNote": "Kart süsleme 15.00 ve 15.30’da, kurabiye süsleme 16.00 ve 16.30’da. Her seans yarım saat.",
+      "description": "Marinadaki çocuk atölyeleri ücretsiz. Aileler seansları ve kayıt formlarını program sayfasında bulabilir.",
+      "source": {
+        "name": "Ayia Napa Marina • Atölye programı",
+        "url": "https://marinaayianapa.com/christmas-village-at-ayia-napa-marina/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "ayia-napa-marina-sinema-29-aralik-2026",
+      "region": "south",
+      "title": "Kutup Ekspresi ve Last Holiday",
+      "category": "Sinema",
+      "location": "Ayia Napa",
+      "venue": "Ayia Napa Marina • Christmas Village",
+      "startsOn": "2026-12-29",
+      "startsAt": "17:00",
+      "endsAt": "21:00",
+      "scheduleNote": "İlk film 17.00–19.00, ikinci film 19.00–21.00.",
+      "description": "Kuzey Kutbu’na bir tren yolculuğuyla başlayan akşam, Queen Latifah’nın başrolünde olduğu Last Holiday ile sürecek.",
+      "source": {
+        "name": "Ayia Napa Marina • Starlit Screens",
+        "url": "https://marinaayianapa.com/christmas-village-x-cinema-29-12/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "ayia-napa-marina-santa-run-30-aralik-2026",
+      "region": "south",
+      "title": "Ayia Napa Marina’da Santa Run",
+      "category": "Koşu ve yürüyüş",
+      "location": "Ayia Napa",
+      "venue": "Ayia Napa Marina",
+      "startsOn": "2026-12-30",
+      "startsAt": "16:15",
+      "scheduleNote": "Isınma 16.00’da, koşu 16.15’te başlayacak.",
+      "description": "Her yaştan katılımcı marinadaki parkuru koşarak ya da yürüyerek tamamlayabilir. Katılım ücretsiz, kırmızı şapkaları organizatörler dağıtacak.",
+      "source": {
+        "name": "Ayia Napa Marina • Santa Run",
+        "url": "https://marinaayianapa.com/ayia-napa-marina-santa-run-the-last-run-of-2026/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "girne-turkan-arslan-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Türkan Arslan ile yılbaşı gecesi",
+      "category": "Yılbaşı programı",
+      "location": "Girne",
+      "venue": "Sıralı Et by Rocks",
+      "startsOn": "2026-12-31",
+      "startsAt": "20:00",
+      "scheduleNote": "Kapılar 20.00’de açılıyor. Türkan Arslan 22.00’den 1 Ocak saat 00.15’e kadar sahnede.",
+      "description": "Sıralı Et’te yılbaşı yemeğine Zenne Hasan ile The House of Shows’un dans gösterileri eşlik edecek. Ardından Türkan Arslan sahneye çıkacak.",
+      "source": {
+        "name": "Birbiletal",
+        "url": "https://www.birbiletal.com/etkinlik/turkan-arslan-ile-yilbasi-galasi-2027"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "girne-cihan-cobanoglu-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Cihan Çobanoğlu ile yılbaşı gecesi",
+      "category": "Yılbaşı programı",
+      "location": "Girne",
+      "venue": "Catch Seafood, Rocks Hotel",
+      "startsOn": "2026-12-31",
+      "startsAt": "20:00",
+      "scheduleNote": "Kapılar 20.00’de açılıyor. Cihan Çobanoğlu 22.00’den 1 Ocak saat 00.15’e kadar sahnede.",
+      "description": "Catch Seafood’da yemek servisi DJ Yusuf Kaplan’ın setiyle başlayacak. Dans gösterilerinden sonra mikrofonu Cihan Çobanoğlu alacak.",
+      "source": {
+        "name": "Birbiletal",
+        "url": "https://www.birbiletal.com/etkinlik/cihan-cobanoglu-ile-yilbasi-galasi-2027-"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "lefkosa-hangar-retromade-23-ocak-2027",
+      "region": "north",
+      "title": "Hangar’da Retromade Showcase",
+      "category": "Müzik ve dans",
+      "location": "Lefkoşa",
+      "venue": "Hangar Culture Space",
+      "startsOn": "2027-01-23",
+      "startsAt": "15:00",
+      "description": "GIO ve Hangar’ın buluşmasında Retromade ile Küfi & Emre sahne alacak. Dans gösterileri ve dövme stantları da programda.",
+      "source": {
+        "name": "Birbiletal",
+        "url": "https://www.birbiletal.com/etkinlik/gio-x-hangar-presents-a-retromade-showcase"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "lefkosa-ilker-gumusoluk-13-subat-2027",
+      "region": "north",
+      "title": "İlker Gümüşoluk’un tek kişilik gösterisi",
+      "category": "Stand-up",
+      "location": "Lefkoşa",
+      "venue": "Mısırlızade Sahnesi, Nuri Efendi Sokak",
+      "startsOn": "2027-02-13",
+      "startsAt": "20:00",
+      "description": "Apartman Sohbetleri’nden tanınan İlker Gümüşoluk, bu kez ikili ilişkilerden ve günlük hayattan hikâyelerini Lefkoşa’da anlatacak.",
+      "source": {
+        "name": "Kıbrıs Biletcim",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/ilker-gumusoluk-tek-kisilik-gosteri"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "lefkosa-alper-kul-cok-tatli-bi-hikaye-19-subat-2027",
+      "region": "north",
+      "title": "Alper Kul ile Çok Tatlı Bi Hikaye",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Mısırlızade Sahnesi, Nuri Efendi Sokak",
+      "startsOn": "2027-02-19",
+      "startsAt": "20:00",
+      "description": "Alper Kul’un yazıp yönettiği oyun, 45 yaşındaki İsmail’in gözünden evliliğe, arkadaşlığa ve bir türlü konuşulamayan meselelere bakıyor.",
+      "source": {
+        "name": "Kıbrıs Biletcim",
+        "url": "https://kibrisbiletcim.com/tr/etkinlikler/cok-tatli-bi-hikaye-alper-kul"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
       "id": "girne-wild-essence-eski-belediye-24-aralik-2026",
       "region": "north",
       "title": "Didem Onurlu’nun Wild Essence sergisi",
@@ -45,11 +317,12 @@
       "startsOn": "2026-12-25",
       "startsAt": "19:00",
       "description": "Şairin 101. doğum gününde Merdivenler kitabı tanıtılacak. Neşe Yaşın ve Emel Kaya, Marmara’nın yaşamını ve şiirini anlatacak. Güneş Kozal da şiir performansıyla geceye katılacak.",
+      "articleSlug": "pembe-marmara-merdivenler-lefkosa",
       "source": {
         "name": "Kıbrıs Türk Belediyeler Birliği • Lefkoşa",
         "url": "https://ktbb.org/merdivenler-kitap-lansmani-ve-anma-gecesi-arkhede-duzenlenecek"
       },
-      "verifiedOn": "2026-12-22"
+      "verifiedOn": "2026-12-23"
     },
     {
       "id": "kyperounta-seramik-satranc-26-aralik-2026",
@@ -3084,8 +3357,8 @@
         "name": "Kıbrıs Biletcim • 25 Aralık seansı",
         "url": "https://kibrisbiletcim.com/tr/etkinlikler/robin-aralik25"
       },
-      "verifiedOn": "2026-12-21",
-      "scheduleNote": "Oyundan sonra saat 21.45’te yeni yıl programı müzik dinletisiyle sürecek.",
+      "verifiedOn": "2026-12-23",
+      "scheduleNote": "Kıbrıs Biletcim’de 25 Aralık seansının biletleri tükendi. Oyundan sonra saat 21.45’te müzik dinletisi var.",
       "articleSlug": "girne-oda-tiyatrosu-robin-raskolnikov"
     },
     {
