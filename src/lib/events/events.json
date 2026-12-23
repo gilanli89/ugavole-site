@@ -1,6 +1,237 @@
 {
   "events": [
     {
+      "id": "lefkosa-arucad-berk-yagli-24-aralik-2026",
+      "region": "north",
+      "title": "Berk Yağlı ile elektroakustik müzik ve metal",
+      "category": "Müzik semineri",
+      "location": "Lefkoşa",
+      "venue": "ARUCAD Bandabuliya Kampüsü, BA CLA01, Uray Sokak No. 14",
+      "startsOn": "2026-12-24",
+      "startsAt": "11:00",
+      "description": "Besteci ve gitarist Dr. Berk Yağlı, metal ve elektroakustik müziği aynı bestede nasıl buluşturduğunu öğrencilerle paylaşacak. Semineri Ataman Kınış yönetecek.",
+      "source": {
+        "name": "ARUCAD • Ses Sanatları Tasarımı Bölümü",
+        "url": "https://arucad.edu.tr/event/seminer-elektroakustik-muzik-ve-metal-muzigin-melezlesmesi/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "paralimni-kapparis-noel-24-aralik-2026",
+      "region": "south",
+      "title": "Kapparis’te çocuklar için Noel atölyeleri",
+      "category": "Çocuk etkinliği",
+      "location": "Paralimni",
+      "venue": "Kapparis Caddesi, Just Italian yanındaki otopark",
+      "startsOn": "2026-12-24",
+      "startsAt": "14:00",
+      "endsAt": "19:00",
+      "description": "Çocuklar zencefilli kurabiye ve el işi atölyelerine katılabilir. Yüz boyama ve Noel Baba ile fotoğraf çekimi de aynı saatlerde.",
+      "source": {
+        "name": "Visit Famagusta • Kapparis Christmas Fair",
+        "url": "https://events.visitfamagusta.com.cy/events/kapparis-christmas-fair-2026/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "lefkosa-arucad-crossover-24-aralik-2026",
+      "region": "north",
+      "title": "Rüstem Kitabevi’nde CROSSOVER öğrenci sanat fuarı",
+      "category": "Sanat fuarı",
+      "location": "Lefkoşa",
+      "venue": "Rüstem Kitabevi",
+      "startsOn": "2026-12-24",
+      "startsAt": "18:00",
+      "description": "ARUCAD Sanat Fakültesi’nden 25 öğrencinin yaklaşık 70 çalışması sergilenecek. Baskı, resim, fotoğraf, seramik, cam işleri ve kartpostallar satışa da çıkacak.",
+      "source": {
+        "name": "ARUCAD • Sanat Fakültesi",
+        "url": "https://arucad.edu.tr/event/crossover-sanat-fakultesi-ogrenci-sanat-fuari/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "paralimni-kapparis-noel-26-aralik-2026",
+      "region": "south",
+      "title": "Kapparis’te çocuklar için zumba ve sihirbaz gösterisi",
+      "category": "Aile etkinliği",
+      "location": "Paralimni",
+      "venue": "Kapparis Caddesi, Just Italian yanındaki otopark",
+      "startsOn": "2026-12-26",
+      "startsAt": "16:00",
+      "endsAt": "23:00",
+      "scheduleNote": "Zumba 16.30’da, sihirbaz gösterisi 17.00’de, konser 18.00’de ve DJ seti 20.00’de.",
+      "description": "Kapparis’te çocuk atölyeleriyle başlayan programa Pantelina Paschali’nin konseri ve DJ Zack’in seti de eşlik edecek.",
+      "source": {
+        "name": "Visit Famagusta • Kapparis Christmas Fair",
+        "url": "https://events.visitfamagusta.com.cy/events/kapparis-christmas-fair-2026/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "vrysoulles-eski-kuyular-27-aralik-2026",
+      "region": "south",
+      "title": "Vrysoulles’te eski kuyuların izinde",
+      "category": "Kültür gezisi",
+      "location": "Vrysoulles",
+      "venue": "Agios Dimitrios Kilisesi önünde buluşma",
+      "startsOn": "2026-12-27",
+      "startsAt": "14:30",
+      "scheduleNote": "Rezervasyon için 23 811 000.",
+      "description": "Rehberli gezi köyün eski ticaret merkezinden geçecek. Duraklardan biri de kuyularıyla anılan Agios Georgios Kilisesi.",
+      "source": {
+        "name": "Visit Cyprus • Deryneia programı, s. 1",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/DERYNEIA-PROGRAMME.pdf#page=1"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "deryneia-cilekli-paluze-27-aralik-2026",
+      "region": "south",
+      "title": "Deryneia’da çilekli paluze yapımı",
+      "category": "Yerel mutfak",
+      "location": "Deryneia",
+      "venue": "Panagia Meydanı, Christmas Strawberry Land",
+      "startsOn": "2026-12-27",
+      "startsAt": "15:00",
+      "endsAt": "17:00",
+      "description": "Deryneia’nın Noel pazarında geleneksel üzüm tatlısı paluzenin nasıl yapıldığı gösterilecek. Bu kez üzüme çilek de eşlik edecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Deryneia programı, s. 1",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/DERYNEIA-PROGRAMME.pdf#page=1"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "paralimni-kapparis-noel-27-aralik-2026",
+      "region": "south",
+      "title": "Kapparis’te Noel pazarının son günü",
+      "category": "Yeni yıl pazarı",
+      "location": "Paralimni",
+      "venue": "Kapparis Caddesi, Just Italian yanındaki otopark",
+      "startsOn": "2026-12-27",
+      "startsAt": "16:00",
+      "endsAt": "21:00",
+      "scheduleNote": "DJ seti 16.00–18.00, canlı müzik 18.00–21.00.",
+      "description": "DJ Zack’in ardından sahneyi Aimili Charalambous alacak. Çocuk atölyeleri ve Noel Baba ile fotoğraf çekimi 20.00’ye kadar sürecek.",
+      "source": {
+        "name": "Visit Famagusta • Kapparis Christmas Fair",
+        "url": "https://events.visitfamagusta.com.cy/events/kapparis-christmas-fair-2026/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "deryneia-karagoz-sarkici-28-aralik-2026",
+      "region": "south",
+      "title": "Deryneia’da Karagöz şarkıcı oluyor",
+      "category": "Gölge oyunu",
+      "location": "Deryneia",
+      "venue": "Panagia Meydanı, Christmas Strawberry Land",
+      "startsOn": "2026-12-28",
+      "startsAt": "17:15",
+      "endsAt": "18:15",
+      "description": "Gölge oyunu sanatçısı Giannis Pafios, bu kez Karagöz’ü şarkıcı olarak perdeye çıkaracak. Gösteri bir saat sürecek.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Deryneia programı, s. 3",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/DERYNEIA-PROGRAMME.pdf#page=3"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "deryneia-loukas-giorkas-30-aralik-2026",
+      "region": "south",
+      "title": "Deryneia’da Loukas Giorkas konseri",
+      "category": "Canlı müzik",
+      "location": "Deryneia",
+      "venue": "Mouseio Cafe Bar Resto",
+      "startsOn": "2026-12-30",
+      "startsAt": "21:30",
+      "description": "Loukas Giorkas, Deryneia’nın Noel programında 30 Aralık akşamı Mouseio Cafe Bar Resto’da sahne alacak.",
+      "articleSlug": "kibris-noel-koyleri-2026-takvimi",
+      "source": {
+        "name": "Visit Cyprus • Deryneia programı, s. 6",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/DERYNEIA-PROGRAMME.pdf#page=6"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "lefkosa-leventis-afterlife-tur-13-ocak-2027",
+      "region": "south",
+      "title": "Leventis’te Yunanca The Afterlife of Things turu",
+      "category": "Rehberli sergi turu",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi, geçici sergi salonu",
+      "startsOn": "2027-01-13",
+      "startsAt": "18:00",
+      "endsAt": "19:00",
+      "scheduleNote": "Yunanca tur için rezervasyon gerekiyor.",
+      "description": "Çarşamba akşamı rehber eşliğinde The Afterlife of Things sergisi gezilecek. Ziyaretçiler, 13 sanatçının atılmış eşyaları nasıl değerlendirdiğini inceleyecek.",
+      "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
+      "source": {
+        "name": "A. G. Leventis Galerisi • Rehberli tur",
+        "url": "https://leventisgallery.org/event/the-afterlife-of-things-gr-eng/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "lefkosa-leventis-afterlife-tur-15-ocak-2027",
+      "region": "south",
+      "title": "Leventis’te İngilizce The Afterlife of Things turu",
+      "category": "Rehberli sergi turu",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi, geçici sergi salonu",
+      "startsOn": "2027-01-15",
+      "startsAt": "12:00",
+      "endsAt": "13:00",
+      "scheduleNote": "İngilizce tur için rezervasyon gerekiyor.",
+      "description": "Cuma günkü öğle turunda rehber, Afrika ve diasporasından sanatçıların buluntu nesnelerle ürettiği işleri İngilizce anlatacak.",
+      "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
+      "source": {
+        "name": "A. G. Leventis Galerisi • Rehberli tur",
+        "url": "https://leventisgallery.org/event/guided-tour-afterlife-eng-eng/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "lefkosa-leventis-afterlife-tur-23-ocak-2027",
+      "region": "south",
+      "title": "Leventis’te Yunanca The Afterlife of Things turu",
+      "category": "Rehberli sergi turu",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi, geçici sergi salonu",
+      "startsOn": "2027-01-23",
+      "startsAt": "12:00",
+      "endsAt": "13:00",
+      "scheduleNote": "Yunanca tur için rezervasyon gerekiyor.",
+      "description": "Cumartesi turunda sanatçıların eserlerine giren gündelik eşyaların geçmişi ve bu eşyaların ne zaman atık sayıldığı konuşulacak.",
+      "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
+      "source": {
+        "name": "A. G. Leventis Galerisi • Rehberli tur",
+        "url": "https://leventisgallery.org/event/the-afterlife-of-things-gr-eng-2/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
+      "id": "lefkosa-leventis-maske-atolyesi-24-ocak-2027",
+      "region": "south",
+      "title": "Leventis’te eski eşyalardan maske atölyesi",
+      "category": "Aile atölyesi",
+      "location": "Lefkoşa",
+      "venue": "A. G. Leventis Galerisi",
+      "startsOn": "2027-01-24",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "scheduleNote": "Yunanca atölyeye 6–11 yaşındaki çocuklar bir yetişkinle katılabilir. Ücret 10 avro, rezervasyon gerekiyor.",
+      "description": "Çocuklar önce Romuald Hazoumè’nin plastik bidonlarla yaptığı işleri inceleyecek. Ardından eski eşyalardan kendi maskelerini tasarlayacaklar.",
+      "articleSlug": "leventis-afterlife-of-things-lefkosa-2026",
+      "source": {
+        "name": "A. G. Leventis Galerisi • One Object, a Thousand Faces",
+        "url": "https://leventisgallery.org/event/one-object-a-thousand-faces-eng-2/"
+      },
+      "verifiedOn": "2026-12-23"
+    },
+    {
       "id": "lefkosa-ktff-super-kupa-25-aralik-2026",
       "region": "north",
       "title": "KTFF Süper Kupa finali",
@@ -438,13 +669,13 @@
       "venue": "A. G. Leventis Galerisi",
       "startsOn": "2027-01-31",
       "startsAt": "10:15",
-      "scheduleNote": "0–2 yaş için 10.15–11.15, 3–5 yaş için 11.45–12.45.",
+      "scheduleNote": "0–2 yaş için 10.15–11.15, 3–5 yaş için 11.45–12.45. Rezervasyon gerekiyor.",
       "description": "Çocuklar ve onlara eşlik eden yetişkinler, Marios Toumbas’ın üçlüsü ve Ioanna Troullidou ile sesleri kullanarak doğaçlama yapacak. Yunanca ve İngilizce etkinlikte kişi başı ücret 10 avro.",
       "source": {
         "name": "A. G. Leventis Galerisi • Winter Jazz Melodies",
         "url": "https://leventisgallery.org/event/family-concert-winter-jazz-melodies/"
       },
-      "verifiedOn": "2026-12-22"
+      "verifiedOn": "2026-12-23"
     },
     {
       "id": "baf-gun-batimi-kosusu-27-subat-2027",
