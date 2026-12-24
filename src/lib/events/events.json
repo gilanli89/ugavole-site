@@ -1,6 +1,141 @@
 {
   "events": [
     {
+      "id": "lefkosa-ontour-25-aralik-2026",
+      "region": "south",
+      "title": "OnTour’un Noel konseri",
+      "category": "Canlı müzik",
+      "location": "Lefkoşa",
+      "venue": "DownTown Live, Emmanouil Roidi 2",
+      "startsOn": "2026-12-25",
+      "startsAt": "23:00",
+      "scheduleNote": "Kapılar 22.00’de açılacak, konser 23.00’te başlayacak.",
+      "description": "Noel akşamı Lefkoşa’da OnTour sahne alacak. Mekân cuma gecesi için rezervasyon alıyor.",
+      "source": {
+        "name": "DownTown Live • OnTour",
+        "url": "https://downtownnicosia.live/event/ontour-25-december-2026/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "limasol-etko-noel-festivali-26-aralik-2026",
+      "region": "south",
+      "title": "ETKO’da iki sahneli Noel festivali",
+      "category": "Müzik festivali",
+      "location": "Limasol",
+      "venue": "ETKO, Hangar ve Garden sahneleri",
+      "startsOn": "2026-12-26",
+      "startsAt": "19:00",
+      "scheduleNote": "Etkinlik 19 yaş ve üzeri için. Girişte geçerli kimlik belgesinin aslı isteniyor.",
+      "description": "Hangar’da DEVV ve MARYME, 2000’lerden ve 2010’lardan parçalar çalacak. Aynı biletle bahçedeki Mix FM Diskotek programına da girilebilecek.",
+      "source": {
+        "name": "ETKO • Xmas Festival",
+        "url": "https://etkocyprus.com/events/xmasfestival"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "iskele-last-port-yeni-yil-bilgi-yarismasi-26-aralik-2026",
+      "region": "north",
+      "title": "İskele’de yeni yıl temalı bilgi yarışması",
+      "category": "Bilgi yarışması",
+      "location": "İskele",
+      "venue": "Last Port",
+      "startsOn": "2026-12-26",
+      "startsAt": "20:00",
+      "endsAt": "21:30",
+      "description": "İskele Gençlik Derneği cumartesi akşamı Last Port’ta bir pub quiz düzenliyor. Katılımcılar kendi takımlarını kurup yarışacak.",
+      "source": {
+        "name": "Gençlik Federasyonu • İskele Gençlik Derneği",
+        "url": "https://genclikfederasyonu.org/tr/etkinlikler/126"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "lefkosa-prospectus-26-aralik-2026",
+      "region": "south",
+      "title": "Prospectus Lefkoşa’da sahnede",
+      "category": "Canlı müzik",
+      "location": "Lefkoşa",
+      "venue": "DownTown Live, Emmanouil Roidi 2",
+      "startsOn": "2026-12-26",
+      "startsAt": "23:00",
+      "scheduleNote": "Kapılar 22.30’da açılacak, konser 23.00’te başlayacak.",
+      "description": "Prospectus cumartesi gecesi DownTown Live’a dönüyor. Sahnede Frideriki Tompazou, Savvas Chrysostomou ve Christos Katsounotos var.",
+      "source": {
+        "name": "DownTown Live • Prospectus",
+        "url": "https://downtownnicosia.live/event/prospectus-26-12-26/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "lefkosa-hangover-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Hangover Club’da yılbaşı gecesi",
+      "category": "Yılbaşı",
+      "location": "Lefkoşa",
+      "venue": "Hangover Club, H. Ilgaz Sokak",
+      "startsOn": "2026-12-31",
+      "startsAt": "22:00",
+      "scheduleNote": "Kapılar 22.00’de açılacak. DJ’lerin sahne saatleri ayrı ayrı açıklanmadı.",
+      "description": "Yılın son gecesinde Lefkoşa’da Deniz Narin, ODY ve Özcan Dinç çalacak.",
+      "source": {
+        "name": "Gişe Kıbrıs • Hangover X Yılbaşı",
+        "url": "https://www.gisekibris.com/etkinlikler/hangover-x-yilbasi-1-ocak"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "limasol-oliver-koletzki-svet-23-ocak-2027",
+      "region": "south",
+      "title": "Oliver Koletzki, S.V.E.T gecesinde",
+      "category": "Elektronik müzik",
+      "location": "Limasol",
+      "venue": "Hangar ETKO",
+      "startsOn": "2027-01-23",
+      "startsAt": "19:00",
+      "scheduleNote": "Program 19.00’da başlıyor. Giriş 18 yaş ve üzeri için.",
+      "description": "Berlinli DJ Oliver Koletzki, S.V.E.T’in Limasol’daki konuğu olacak. KOSTYN ve R.A.N ise müziği ışık ve üç boyutlu görüntülerle buluşturacak.",
+      "source": {
+        "name": "ETKO • S.V.E.T ve Oliver Koletzki",
+        "url": "https://etkocyprus.com/events/svetoliver"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "limasol-korolova-6-subat-2027",
+      "region": "south",
+      "title": "Korolova Limasol’a dönüyor",
+      "category": "Elektronik müzik",
+      "location": "Limasol",
+      "venue": "Hangar ETKO",
+      "startsOn": "2027-02-06",
+      "startsAt": "19:00",
+      "description": "Şubat ayının ilk cumartesi akşamı Hangar ETKO’da Korolova çalacak. DJ, setinde melodik house ve tekno parçalarını bir araya getirecek.",
+      "source": {
+        "name": "ETKO • Korolova",
+        "url": "https://etkocyprus.com/events/korolova"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "limasol-mathame-19-subat-2027",
+      "region": "south",
+      "title": "Mathame ve Sky Novel, Hangar ETKO’da",
+      "category": "Elektronik müzik",
+      "location": "Limasol",
+      "venue": "Hangar ETKO",
+      "startsOn": "2027-02-19",
+      "startsAt": "19:00",
+      "scheduleNote": "Program 19.00’da başlıyor. Giriş 18 yaş ve üzeri için.",
+      "description": "Amedeo ve Matteo kardeşlerin kurduğu İtalyan ikili Mathame, melodik tekno setiyle Limasol’a geliyor. Gecede Sky Novel da çalacak.",
+      "source": {
+        "name": "ETKO • Mathame",
+        "url": "https://etkocyprus.com/events/mathame"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
       "id": "polis-noel-arifesi-24-aralik-2026",
       "region": "south",
       "title": "Polis Meydanı’nda tiyatro ve müzik",
