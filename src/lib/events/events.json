@@ -1,6 +1,228 @@
 {
   "events": [
     {
+      "id": "polis-noel-arifesi-24-aralik-2026",
+      "region": "south",
+      "title": "Polis Meydanı’nda tiyatro ve müzik",
+      "category": "Noel programı",
+      "location": "Polis Chrysochous, Baf",
+      "venue": "Polis Meydanı",
+      "startsOn": "2026-12-24",
+      "startsAt": "11:00",
+      "endsAt": "23:00",
+      "scheduleNote": "Tiyatro 12.00’de, futbol gösterisi 14.30’da. DJ Mr. Cause 20.00’de başlayacak.",
+      "description": "Piccolo Tiyatrosu öğlen Scrooge’u sahneleyecek. Ardından meydanda serbest stil futbol gösterisi ve canlı müzik var.",
+      "source": {
+        "name": "Visit Pafos • Polis Chrysochous programı",
+        "url": "https://www.visitpafos.org.cy/events/24-december-2026-christmas-eve-at-polis-chrysochous-christmas-village/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "gazimagusa-dau-yeni-yil-senligi-24-aralik-2026",
+      "region": "north",
+      "title": "DAÜ Yeni Yıl Şenliği",
+      "category": "Yeni yıl şenliği",
+      "location": "Gazimağusa",
+      "venue": "DAÜ, Eski İletişim Fakültesi Park Alanı",
+      "startsOn": "2026-12-24",
+      "startsAt": "12:00",
+      "scheduleNote": "Şenlik gece yarısına kadar sürecek. Dans gösterileri 16.30–17.30, DAÜ Müzik Kulübü konseri 18.00–20.00.",
+      "description": "Kampüsteki şenlik halka açık. Dilek ağacına yeni yıl dileğinizi asabilir, saat 15.00’teki atölyede kendi anahtarlığınızı tasarlayabilirsiniz.",
+      "articleSlug": "gazimagusa-dau-yeni-yil-senligi",
+      "source": {
+        "name": "Doğu Akdeniz Üniversitesi • Etkinlik programı",
+        "url": "https://activity.emu.edu.tr/tr/haberler/etkinlikler?itemId=144"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "polis-noel-muzik-25-aralik-2026",
+      "region": "south",
+      "title": "Polis’te Nikos Georgiou ve Sokratis Charalambous",
+      "category": "Canlı müzik",
+      "location": "Polis Chrysochous, Baf",
+      "venue": "Polis Meydanı",
+      "startsOn": "2026-12-25",
+      "startsAt": "17:00",
+      "endsAt": "21:00",
+      "description": "Meydandaki Noel buluşması Nikos Georgiou ve Sokratis Charalambous’un canlı performansıyla başlayacak. Saat 19.00’da müziği DJ Spyros K devralacak.",
+      "source": {
+        "name": "Visit Pafos • Polis Chrysochous programı",
+        "url": "https://www.visitpafos.org.cy/events/25-december-2026-christmas-day-at-polis-chrysochous-christmas-village/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "lapta-chill-house-of-two-25-aralik-2026",
+      "region": "north",
+      "title": "Lapta’da House of Two ile Noel gecesi",
+      "category": "Müzik ve yemek",
+      "location": "Lapta",
+      "venue": "CHILL Beach Bar",
+      "startsOn": "2026-12-25",
+      "startsAt": "18:00",
+      "scheduleNote": "Yemek 18.00’de, House of Two 21.00’de başlayacak.",
+      "description": "Lapta’daki Noel yemeğini House of Two’nun müzik programı izleyecek. Mekân, yalnızca müzik için gelmek isteyenleri de davet ediyor.",
+      "source": {
+        "name": "CHILL Beach Bar • Program duyurusu",
+        "url": "https://www.instagram.com/chill.ncy/p/Dg4ub55DSVD/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "iskele-yahya-erenkoy-fogo-25-aralik-2026",
+      "region": "north",
+      "title": "Yahya Erenköy, Fogo Live sahnesinde",
+      "category": "Canlı müzik",
+      "location": "İskele",
+      "venue": "Fogo Live, Grand Sapphire Resort",
+      "startsOn": "2026-12-25",
+      "startsAt": "20:00",
+      "scheduleNote": "Kapılar 20.00’de açılacak. Sanatçının sahne saati ayrıca belirtilmedi.",
+      "description": "Yahya Erenköy cuma akşamı İskele’de dinleyicilerle buluşacak. Mekân gece için sabit menü hazırladı.",
+      "source": {
+        "name": "Fogo Live • Program duyurusu",
+        "url": "https://www.instagram.com/fogo.live/reel/Dg15F7GpfoF/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "ilgaz-natalia-radinov-caz-25-aralik-2026",
+      "region": "north",
+      "title": "Ilgaz’da Natalia Radinov ile caz gecesi",
+      "category": "Caz",
+      "location": "Ilgaz, Girne",
+      "venue": "Gillham Vineyard Hotel, Wine Bar",
+      "startsOn": "2026-12-25",
+      "startsAt": "20:30",
+      "scheduleNote": "Rezervasyon için otelle iletişime geçilebilir.",
+      "description": "Natalia Radinov, cuma akşamı otelin Wine Bar bölümünde sahne alacak. Caz gecesine giriş ücretsiz.",
+      "source": {
+        "name": "Gillham Vineyard Hotel • Program duyurusu",
+        "url": "https://www.instagram.com/gillham_vineyard/p/DhA5rBADSe5/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "gazimagusa-arda-gunduz-serdar-demir-25-aralik-2026",
+      "region": "north",
+      "title": "Mağusa’da Arda Gündüz ve Serdar Demir",
+      "category": "Canlı müzik",
+      "location": "Gazimağusa",
+      "venue": "No 8 Lounge Kitchen & Bar, Nadir Sokak",
+      "startsOn": "2026-12-25",
+      "startsAt": "22:00",
+      "description": "Arda Gündüz ve Serdar Demir cuma akşamı Palm Beach bölgesindeki No 8’de birlikte sahne alacak.",
+      "source": {
+        "name": "Andas Production • Program duyurusu",
+        "url": "https://www.instagram.com/andasproduction/reel/Dg2ozJXxKon/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "lefkosa-mod-kiwi-25-aralik-2026",
+      "region": "north",
+      "title": "Lefkoşa’da Kiwi sahnede",
+      "category": "Canlı müzik",
+      "location": "Lefkoşa",
+      "venue": "MOD Cafe & Bistro",
+      "startsOn": "2026-12-25",
+      "startsAt": "22:00",
+      "description": "MOD’un cuma gecesi konuğu Kiwi. Cumartesi aynı saatte sahneye Nafiz Dölek ve orkestrası çıkacak.",
+      "source": {
+        "name": "MOD Cafe & Bistro • Program duyurusu",
+        "url": "https://www.instagram.com/modcafecyprus/p/DhLY83YgSw9/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "girne-hakan-urkmez-ysabel-25-aralik-2026",
+      "region": "north",
+      "title": "Girne’de DJ Hakan Ürkmez",
+      "category": "DJ performansı",
+      "location": "Girne",
+      "venue": "YSABEL Club",
+      "startsOn": "2026-12-25",
+      "startsAt": "23:00",
+      "scheduleNote": "23.00 kapı açılış saati.",
+      "description": "Hakan Ürkmez cuma gecesi Girne’deki YSABEL Club’da kabine geçecek. Mekân rezervasyon bilgilerini duyurusunda paylaştı.",
+      "source": {
+        "name": "YSABEL Club • Program duyurusu",
+        "url": "https://www.instagram.com/ysabelcyprus/p/DhNJtl6GPlr/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "polis-karagoz-atolyesi-26-aralik-2026",
+      "region": "south",
+      "title": "Polis’te önce kukla atölyesi, sonra Karagöz",
+      "category": "Gölge oyunu",
+      "location": "Polis Chrysochous, Baf",
+      "venue": "Polis Meydanı",
+      "startsOn": "2026-12-26",
+      "startsAt": "16:00",
+      "endsAt": "18:00",
+      "scheduleNote": "Atölye 16.00–17.00, gösteri 17.00–18.00.",
+      "description": "Giannis Pafios’un ekibi katılımcılara gölge oyunu figürlerinin nasıl yapıldığını gösterecek. Ardından Karagöz’ün Noel macerası perdeye taşınacak.",
+      "source": {
+        "name": "Visit Pafos • Polis Chrysochous programı",
+        "url": "https://www.visitpafos.org.cy/events/47087/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "polis-teukros-neokleous-27-aralik-2026",
+      "region": "south",
+      "title": "Polis’te Teukros Neokleous ve Louis Night Show Band",
+      "category": "Konser",
+      "location": "Polis Chrysochous, Baf",
+      "venue": "Polis Meydanı",
+      "startsOn": "2026-12-27",
+      "startsAt": "19:00",
+      "endsAt": "21:00",
+      "description": "Pazar akşamı Teukros Neokleous ve Louis Night Show Band, Polis Meydanı’nda Noel programı kapsamında sahne alacak.",
+      "source": {
+        "name": "Visit Pafos • Polis Chrysochous programı",
+        "url": "https://www.visitpafos.org.cy/events/fun-activities-polis-chrysochous/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "gazimagusa-dau-spor-saglikli-yasam-paneli-28-aralik-2026",
+      "region": "north",
+      "title": "DAÜ’de Spor ve Sağlıklı Yaşam Paneli",
+      "category": "Panel",
+      "location": "Gazimağusa",
+      "venue": "Doğu Akdeniz Üniversitesi Aktivite Merkezi, Aktivite Salonu",
+      "startsOn": "2026-12-28",
+      "startsAt": "15:30",
+      "description": "Sporu günlük hayata katmanın yolları ve spor alanlarının erişilebilirliği konuşulacak. Halka açık panel Türkçe yapılacak, eş zamanlı çeviri de sunulacak.",
+      "source": {
+        "name": "Doğu Akdeniz Üniversitesi • Etkinlik programı",
+        "url": "https://activity.emu.edu.tr/tr/haberler/etkinlikler?itemId=146"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "polis-golge-oyunu-diapason-28-aralik-2026",
+      "region": "south",
+      "title": "Polis’te gölge oyunu ve Diapason konseri",
+      "category": "Tiyatro ve müzik",
+      "location": "Polis Chrysochous, Baf",
+      "venue": "Polis Meydanı",
+      "startsOn": "2026-12-28",
+      "startsAt": "16:00",
+      "endsAt": "21:00",
+      "scheduleNote": "Gölge oyunu 16.00–17.00, konser 18.00–21.00.",
+      "description": "Charalambos Charalambous’un gölge tiyatrosu Sihirli Noel Ağacı’nı oynayacak. Bir saatlik aranın ardından Diapason sahneye çıkacak.",
+      "source": {
+        "name": "Visit Pafos • Polis Chrysochous programı",
+        "url": "https://www.visitpafos.org.cy/events/shadow-theatre-performance-christmas-celebrations-polis-chrysochous/"
+      },
+      "verifiedOn": "2026-12-24"
+    },
+    {
       "id": "lefkosa-arucad-berk-yagli-24-aralik-2026",
       "region": "north",
       "title": "Berk Yağlı ile elektroakustik müzik ve metal",
@@ -43,11 +265,12 @@
       "startsOn": "2026-12-24",
       "startsAt": "18:00",
       "description": "ARUCAD Sanat Fakültesi’nden 25 öğrencinin yaklaşık 70 çalışması sergilenecek. Baskı, resim, fotoğraf, seramik, cam işleri ve kartpostallar satışa da çıkacak.",
+      "articleSlug": "lefkosa-crossover-ogrenci-sanat-fuari",
       "source": {
         "name": "ARUCAD • Sanat Fakültesi",
         "url": "https://arucad.edu.tr/event/crossover-sanat-fakultesi-ogrenci-sanat-fuari/"
       },
-      "verifiedOn": "2026-12-23"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "paralimni-kapparis-noel-26-aralik-2026",
