@@ -21,7 +21,9 @@ async function source(url: string, priority: "high" | "low" | "auto") {
 function detail(name: WorldImage, priority: "low" | "auto") {
   return source("/oyunlar/cukur-rallisi/" + name + ".webp", priority);
 }
-export async function loadWorldImages(): Promise<WorldImages> {
+export async function loadWorldImages(
+  onProgress: (fraction: number) => void,
+): Promise<WorldImages> {
   const images = {} as WorldImages;
   try {
     const sheet = await source(FIRST_MAPS, "high");
@@ -36,11 +38,14 @@ export async function loadWorldImages(): Promise<WorldImages> {
       ctx.drawImage(sheet, x, y, w, h, 0, 0, w, h);
       images[name] = tile;
     }
+    onProgress(1);
   } catch {
     // A missing or outdated atlas must not disable the original 3D route.
+    let complete = 0;
     await Promise.all(
       names.map(async (name) => {
         images[name] = await detail(name, "auto");
+        onProgress(++complete / names.length);
       }),
     );
   }

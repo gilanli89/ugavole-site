@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { POST as begin } from "../src/app/api/oyunlar/cukur-rallisi/start/route";
+import { GET as leaderboard } from "../src/app/api/oyunlar/cukur-rallisi/leaderboard/route";
 import { POST as finish } from "../src/app/api/oyunlar/cukur-rallisi/finish/route";
 import { drive } from "./helpers/cukur-driver";
 import { drive as drive4 } from "./helpers/legacy-v4-driver";
@@ -25,6 +26,7 @@ const request = (path: string, body: unknown, cookie = "") =>
   });
 type Run = {
   id: string;
+  nickname: string;
   seed: number;
   garage_id: string;
   version: number;
@@ -64,6 +66,7 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
       const id = randomUUID();
       runs.set(id, {
         id,
+        nickname: p.p_nickname,
         seed: p.p_seed,
         vehicle_id: p.p_vehicle,
         garage_id: p.p_garage_id,
@@ -86,6 +89,7 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
         stamps++;
         return Response.json({ id: run.id });
       }
+      assert.ok(q.get("select")?.split(",").includes("nickname"));
       return Response.json(run ? [run] : []);
     }
     if (path === "rpc/finish_cukur_rallisi_v4") {
@@ -102,9 +106,31 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
       points += p.p_score;
       return Response.json({ saved: true, score: p.p_score, points });
     }
+    if (path === "cukur_rallisi_leaderboard") {
+      assert.equal(q.get("nickname"), "not.ilike.juju26");
+      assert.equal(q.get("limit"), "10");
+      return Response.json([
+        { nickname: "Yolcu", score: 200, distance: 2, won: false },
+      ]);
+    }
     if (path === "cukur_rallisi_garages") return Response.json([{ points }]);
     throw Error("unexpected path " + path);
   };
+  for (const version of [undefined, 2, 3, 4, 5]) {
+    for (const nickname of ["juju26", " JuJu26 "]) {
+      const response = await begin(
+        request("start", { nickname, vehicle: "ada", version }),
+      );
+      assert.equal(response.status, 403);
+      assert.equal(response.headers.get("set-cookie"), null);
+      assert.equal((await response.json()).id, undefined);
+    }
+  }
+  assert.equal(runs.size, 0);
+  const board = await leaderboard();
+  assert.equal(board.status, 200);
+  assert.equal((await board.json()).entries[0].nickname, "Yolcu");
+
   const name = "Sürüş testi";
   assert.equal(
     (
@@ -163,6 +189,17 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
       ).status,
       400,
     );
+    // A pre-existing run with the reserved name may not earn points,
+    // even if a client submits a different nickname along with the replay.
+    const earned = points;
+    run.nickname = "JUJU26";
+    const reserved = await finish(
+      request("finish", { ...body, nickname: name }, cookie),
+    );
+    assert.equal(reserved.status, 403);
+    assert.equal(run.score, null);
+    assert.equal(points, earned);
+    run.nickname = name;
     const result = await finish(request("finish", body, cookie));
     assert.equal(result.status, 200);
     const saved = await result.json();

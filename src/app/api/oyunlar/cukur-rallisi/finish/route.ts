@@ -1,3 +1,4 @@
+import { isFreeDriveName } from "@/components/games/cukur-rallisi/garage-access";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSameOrigin, noStoreJson, readJsonBody } from "@/lib/http/security";
 import {
@@ -29,7 +30,9 @@ export async function POST(request: Request) {
     const admin = createAdminClient();
     const { data: run, error } = await admin
       .from("cukur_rallisi_runs")
-      .select("id,seed,version,started_at,score,distance,garage_id,vehicle_id")
+      .select(
+        "id,nickname,seed,version,started_at,score,distance,garage_id,vehicle_id",
+      )
       .eq("id", runId)
       .maybeSingle();
     if (error) throw error;
@@ -38,6 +41,13 @@ export async function POST(request: Request) {
     if (run.version >= 3 && garageCookie(request) !== run.garage_id)
       return noStoreJson(
         { error: "Bu tur başka bir garaja ait." },
+        { status: 403 },
+      );
+    // Also cover unfinished runs created by an older client before this name
+    // was reserved. Only the nickname stored with the run is authoritative.
+    if (isFreeDriveName(run.nickname))
+      return noStoreJson(
+        { error: "Serbest sürüş sıralamaya girmez." },
         { status: 403 },
       );
     if (run.score !== null) {

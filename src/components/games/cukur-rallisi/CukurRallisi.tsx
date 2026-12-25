@@ -27,6 +27,9 @@ import { DrivingSound } from "./sound";
 import DrivingControls, { type Pedal } from "./DrivingControls";
 import Leaderboard from "./Leaderboard";
 import Garage from "./Garage";
+import LoadingScreen from "./LoadingScreen";
+import { opening, type Preparation } from "./preparation";
+import { garageAccess, isFreeDriveName } from "./garage-access";
 import CheckpointPanel from "./CheckpointPanel";
 import { DuelRoom, roomCode, type DuelView } from "./duel";
 import DuelLobby from "./DuelLobby";
@@ -90,6 +93,13 @@ export default function CukurRallisi() {
     angle: 0,
   });
   const [graphics, setGraphics] = useState<Graphics>("loading");
+  const [preparation, setPreparation] = useState<Preparation | null>(opening);
+  useEffect(() => {
+    if (graphics === "loading") return;
+    // Controls are live immediately. Only keep the outgoing art for the fade.
+    const remove = window.setTimeout(() => setPreparation(null), 190);
+    return () => window.clearTimeout(remove);
+  }, [graphics]);
   const [dusk, setDusk] = useState(true);
   const [night, setNight] = useState(false);
   const [camera, setCamera] = useState<Preferences["camera"]>("chase");
@@ -149,6 +159,9 @@ export default function CukurRallisi() {
     }
   };
   const [nickname, setNickname] = useState("");
+  const access = garageAccess(garagePoints, nickname);
+  const locked = access.isLocked(vehicleById(vehicle));
+  const freeDriveRun = useRef(false);
   const [nameError, setNameError] = useState("");
   const [starting, setStarting] = useState(false);
   const [scoresOpen, setScoresOpen] = useState(false);
@@ -166,7 +179,7 @@ export default function CukurRallisi() {
   }, []);
   const submitScore = useCallback(async () => {
     const id = runId.current;
-    if (!id && !replayOverflow.current) return;
+    if (!id || freeDriveRun.current) return;
     if (replayOverflow.current) {
       setSaveStatus("offline");
       return;
@@ -327,6 +340,7 @@ export default function CukurRallisi() {
   const startRace = useCallback(
     (m: DuelRoom) => {
       runId.current = null;
+      freeDriveRun.current = false;
       setCode("");
       releaseControls();
       setSaveStatus("idle");
@@ -353,12 +367,11 @@ export default function CukurRallisi() {
   );
   const start = async (target?: Challenge) => {
     if (starting || room.current || graphics === "loading") return;
-    // Test drives and link races never open a scored run or touch the
-    // stored nickname. Points and ranked unlocks remain server-checked.
-    const practice = !target && vehicleById(vehicle).cost > garagePoints;
-    const ranked = !target && !practice;
-    const name = ranked ? parseNickname(nickname) : null;
-    if (ranked && nickname.trim() && !name) {
+    // A free drive can remember the nickname, but gets no ranked run ID.
+    const takesNickname = !target && !locked;
+    const freeDrive = takesNickname && access.freeDrive;
+    const name = takesNickname ? parseNickname(nickname) : null;
+    if (takesNickname && nickname.trim() && !name) {
       setNameError("2–20 karakterlik bir takma ad yaz.");
       return;
     }
@@ -377,7 +390,7 @@ export default function CukurRallisi() {
     let offline = false;
     let seed = target?.seed ?? crypto.getRandomValues(new Uint32Array(1))[0];
     let nextId: string | null = null;
-    if (name)
+    if (name && !freeDrive)
       try {
         const r = await fetch("/api/oyunlar/cukur-rallisi/start", {
           method: "POST",
@@ -408,6 +421,7 @@ export default function CukurRallisi() {
     // If the start request is rejected, keep the previous, paused replay
     // intact. Only swap the run ID when we have a new playable session.
     runId.current = nextId;
+    freeDriveRun.current = freeDrive;
     runSeed.current = seed;
     setCode("");
     opponent.current = target ? followChallenge(target) : null;
@@ -415,13 +429,15 @@ export default function CukurRallisi() {
     setSaveStatus(
       target
         ? "idle"
-        : practice
-          ? "test"
-          : offline
-            ? "offline"
-            : name
-              ? "idle"
-              : "guest",
+        : freeDrive
+          ? "free"
+          : locked
+            ? "test"
+            : offline
+              ? "offline"
+              : name
+                ? "idle"
+                : "guest",
     );
     inputs.current = [];
     frameCount.current = 0;
@@ -450,12 +466,12 @@ export default function CukurRallisi() {
       record("gas-on");
       setCruise(true);
     }
-    if (ranked) setNickname(name || "");
+    if (takesNickname) setNickname(name || "");
     setStarting(false);
     if (document.activeElement instanceof HTMLElement)
       document.activeElement.blur();
     try {
-      if (ranked) localStorage.setItem("cukur-nickname", name || "");
+      if (takesNickname) localStorage.setItem("cukur-nickname", name || "");
     } catch {}
     snapshot();
   };
@@ -690,7 +706,13 @@ export default function CukurRallisi() {
         snapshot();
       }
     };
-    const display = createDisplay(c, classic, setGraphics, hide);
+    const display = createDisplay(
+      c,
+      classic,
+      setGraphics,
+      hide,
+      setPreparation,
+    );
     const motion = new MotionFrames();
     let last = 0,
       raf = 0,
@@ -782,6 +804,7 @@ export default function CukurRallisi() {
         if (
           !match &&
           !opponent.current &&
+          !freeDriveRun.current &&
           s.status === "won" &&
           s.stops === 0
         ) {
@@ -936,7 +959,6 @@ export default function CukurRallisi() {
   const active = ui.status === "playing",
     ended = ui.status === "won" || ui.status === "over";
   const checking = isStopped(ui);
-  const locked = vehicleById(vehicle).cost > garagePoints;
   const three = graphics === "webgl";
   const audioOn = !muted;
   const soundButton = (
@@ -1057,7 +1079,7 @@ export default function CukurRallisi() {
             className="fallback"
             aria-label="Klasik yol görünümü"
           />
-          {!session && !three && (
+          {!session && graphics === "canvas" && (
             <Image
               width={480}
               height={240}
@@ -1073,8 +1095,9 @@ export default function CukurRallisi() {
             <small className="classic-note">Klasik görünüm</small>
           )}
         </div>
+        {preparation && !session && <LoadingScreen progress={preparation} />}
         {!session && (
-          <>
+          <div className="garage-ui" inert={graphics === "loading"}>
             <div className="tools">
               <button
                 className="tool duel"
@@ -1171,17 +1194,30 @@ export default function CukurRallisi() {
                 <input
                   id="driver-nickname"
                   name="nickname"
-                  value={locked ? "" : nickname}
-                  disabled={starting || locked}
+                  value={nickname}
+                  disabled={starting}
                   aria-label="Takma adın"
                   aria-describedby="nickname-note"
                   aria-invalid={!!nameError}
                   autoComplete="nickname"
-                  placeholder={locked ? "Puansız tur" : "Takma adın"}
+                  placeholder="Takma adın"
                   maxLength={20}
                   enterKeyHint="go"
                   onChange={(e) => {
-                    setNickname(e.target.value);
+                    const next = e.target.value;
+                    // Leaving free drive on a locked car may lead to a test
+                    // drive, which deliberately does not persist nicknames.
+                    if (access.freeDrive && !isFreeDriveName(next)) {
+                      try {
+                        if (
+                          isFreeDriveName(
+                            localStorage.getItem("cukur-nickname") || "",
+                          )
+                        )
+                          localStorage.removeItem("cukur-nickname");
+                      } catch {}
+                    }
+                    setNickname(next);
                     setNameError("");
                   }}
                 />
@@ -1200,10 +1236,14 @@ export default function CukurRallisi() {
                       : "YOLA ÇIK"}
                 <ChevronsRight size={locked ? 18 : 26} strokeWidth={3} />
               </button>
-              <div id="nickname-note">
+              <div id="nickname-note" aria-live="polite">
                 {nameError ? (
                   <span className="name-error" role="alert">
                     {nameError}
+                  </span>
+                ) : access.freeDrive ? (
+                  <span className="free-drive">
+                    Serbest sürüş · Skor kaydedilmez.
                   </span>
                 ) : locked ? (
                   "Puanlı tur için " +
@@ -1219,22 +1259,23 @@ export default function CukurRallisi() {
                     </>
                   )
                 )}
-                {recordTime > 0 && !nameError && !locked ? (
-                  <b>Temiz tur {formatTime(recordTime)}</b>
-                ) : (
-                  best > 0 &&
-                  !nameError &&
-                  !locked && <b>Rekorun {best.toLocaleString("tr-TR")}</b>
-                )}
+                {!access.freeDrive &&
+                  (recordTime > 0 && !nameError && !locked ? (
+                    <b>Temiz tur {formatTime(recordTime)}</b>
+                  ) : (
+                    best > 0 &&
+                    !nameError &&
+                    !locked && <b>Rekorun {best.toLocaleString("tr-TR")}</b>
+                  ))}
               </div>
             </form>
             <Garage
               selected={vehicle}
               onSelect={selectVehicle}
-              points={garagePoints}
+              access={access}
               disabled={starting}
             />
-          </>
+          </div>
         )}
         {active && !checking && (
           <>
@@ -1243,7 +1284,13 @@ export default function CukurRallisi() {
               cruise={cruise}
               onCruise={toggleCruise}
               onToggle={changeAssist}
-              guest={saveStatus === "guest"}
+              modeLabel={
+                saveStatus === "free"
+                  ? "Serbest sürüş"
+                  : saveStatus === "guest"
+                    ? "Misafir turu"
+                    : undefined
+              }
               duel={
                 duel?.started
                   ? duel
@@ -1387,24 +1434,24 @@ export default function CukurRallisi() {
           />
         )}
       </section>
-      {challenge !== null && !session && !duel && (
+      {challenge !== null && !session && !duel && graphics !== "loading" && (
         <ChallengeLobby
           target={challenge}
           close={exitChallenge}
           accept={() => {
             if (challenge) void start(challenge);
           }}
-          canStart={!starting && graphics !== "loading"}
+          canStart={!starting}
           options={preferences}
           onToggle={changeAssist}
         />
       )}
-      {duel && !duel.started && !session && (
+      {duel && !duel.started && !session && graphics !== "loading" && (
         <DuelLobby
           info={duel}
           close={exitRoom}
           ready={readyToRace}
-          canStart={graphics !== "loading"}
+          canStart={!starting}
           options={preferences}
           onToggle={changeAssist}
         />

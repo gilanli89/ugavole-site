@@ -11,6 +11,7 @@ import css from "./finish.module.css";
 export type SaveStatus =
   | "guest"
   | "test"
+  | "free"
   | "idle"
   | "offline"
   | "saving"
@@ -79,15 +80,17 @@ export default function FinishPanel({
         (challenge.stops
           ? " · " + challenge.stops + " durdurma"
           : " · Temiz tur")
-      : clean
-        ? "En iyi temiz turun " + formatTime(record || time)
-        : won
-          ? "Yolda " +
-            formatTime(s.elapsed - s.waiting) +
-            " · Ceza +" +
-            s.penalty +
-            " sn"
-          : "Araba pes etti. Sen etme.";
+      : clean && status === "free"
+        ? "Serbest sürüşte hiç durdurulmadın."
+        : clean
+          ? "En iyi temiz turun " + formatTime(record || time)
+          : won
+            ? "Yolda " +
+              formatTime(s.elapsed - s.waiting) +
+              " · Ceza +" +
+              s.penalty +
+              " sn"
+            : "Araba pes etti. Sen etme.";
   return (
     <dialog
       ref={dialog}
@@ -177,6 +180,8 @@ export default function FinishPanel({
             ", skorun kaydedildi. Garajında " +
             garage.toLocaleString("tr-TR") +
             " puan var."
+          ) : status === "free" ? (
+            "Serbest sürüş. Skor ve garaj puanı kaydedilmedi."
           ) : status === "test" ? (
             "Test sürüşü tamamlandı. Bu tur garaj puanı kazandırmaz."
           ) : status === "guest" ? (

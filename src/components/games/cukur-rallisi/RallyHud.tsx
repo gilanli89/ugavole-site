@@ -31,14 +31,14 @@ export default function RallyHud({
   state: s,
   cruise,
   onCruise,
-  guest,
+  modeLabel,
   onToggle,
   duel,
 }: {
   state: GameState;
   cruise: boolean;
   onCruise: () => void;
-  guest: boolean;
+  modeLabel?: string;
   onToggle: (a: Assist) => void;
   duel?: { clock: number; km?: number; label: string };
 }) {
@@ -80,7 +80,7 @@ export default function RallyHud({
         <div className="location">
           <MapPin size={15} />
           <b>{stages[stage]}</b>
-          {!duel && guest && <small>Misafir turu</small>}
+          {!duel && modeLabel && <small>{modeLabel}</small>}
           <span>{s.distance.toFixed(1).replace(".", ",")} / 30 km</span>
           <Flag size={14} />
         </div>

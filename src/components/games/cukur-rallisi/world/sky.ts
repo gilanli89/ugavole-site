@@ -17,6 +17,7 @@ export function makeSky(
   const duskSky = new Texture(evening);
   duskSky.colorSpace = SRGBColorSpace;
   duskSky.needsUpdate = true;
+  let daylightReady = false;
   const uniforms = {
     dusk: { value: false },
     panorama: { value: sky },
@@ -130,14 +131,12 @@ export function makeSky(
       distance: number,
       dusk: boolean,
     ) {
-      if (
-        !uniforms.loaded.value &&
-        landscape.complete &&
-        landscape.naturalWidth
-      ) {
+      if (!daylightReady && landscape.complete && landscape.naturalWidth) {
         sky.needsUpdate = true;
-        uniforms.loaded.value = true;
+        daylightReady = true;
       }
+      // The dusk panorama is already available in the starter atlas.
+      uniforms.loaded.value = dusk || daylightReady;
       uniforms.aspect.value = aspect;
       uniforms.horizon.value = horizon;
       uniforms.pan.value = Math.max(-0.088, Math.min(0.088, turn * 0.16));

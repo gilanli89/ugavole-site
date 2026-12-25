@@ -1,4 +1,5 @@
 import { billboardArt, roadsideBoards, type Brand } from "./billboards";
+import { trackPreparation, type Preparation } from "./preparation";
 import type { GameState, Obstacle } from "./game";
 import type { SceneAssets } from "./scene";
 import { loadDetails, loadWorldImages, type WorldImage } from "./world/images";
@@ -103,6 +104,7 @@ export class Resolution {
 function sceneAssets(): SceneAssets {
   const picture = (path: string) => {
     const image = new Image();
+    image.fetchPriority = "low";
     image.src = "/oyunlar/cukur-rallisi/" + path;
     return image;
   };
@@ -110,7 +112,7 @@ function sceneAssets(): SceneAssets {
   for (const [, brand] of roadsideBoards) {
     logos[brand] = picture("brands/" + billboardArt[brand].file);
   }
-  return { landscape: picture("besparmak-v3.webp"), ...logos };
+  return { landscape: new Image(), ...logos };
 }
 
 export function createDisplay(
@@ -118,6 +120,7 @@ export function createDisplay(
   fallback: HTMLCanvasElement,
   ready: (mode: Graphics) => void,
   lost: () => void,
+  progress: (state: Preparation) => void,
 ) {
   const assets = sceneAssets();
   let world: ReturnType<typeof createWorld> | undefined;
@@ -130,6 +133,16 @@ export function createDisplay(
     loadingBackup = false,
     unavailable = false,
     mode: Graphics = "loading";
+  const preparation = trackPreparation((state) => {
+    if (!disposed) progress(state);
+  });
+  // The initial 3D scene uses the evening atlas. Do not compete with it
+  // for bandwidth until the first frame, unless Canvas needs the daytime sky.
+  function daylight() {
+    if (assets.landscape.hasAttribute("src")) return;
+    assets.landscape.fetchPriority = "low";
+    assets.landscape.src = "/oyunlar/cukur-rallisi/besparmak-v3.webp";
+  }
   const quality = new Resolution();
   let width = 0,
     height = 0,
@@ -163,6 +176,7 @@ export function createDisplay(
   const deadline = window.setTimeout(() => {
     if (!world && !buildWorld) void classic(true);
   }, 6500);
+  const retry = window.setTimeout(() => preparation.failed(), 16_000);
   async function classic(temporary = false) {
     if (disposed) return;
     if (!temporary) {
@@ -175,6 +189,8 @@ export function createDisplay(
     }
     if (loadingBackup) return;
     loadingBackup = true;
+    preparation.classic();
+    daylight();
     // The six pre-rendered tree and verge views are only needed on Canvas.
     const trees = (assets.trees = new Image());
     trees.onload = () => {
@@ -184,11 +200,20 @@ export function createDisplay(
     const rear = (assets.rear = new Image());
     rear.onload = trees.onload;
     rear.src = "/oyunlar/cukur-rallisi/arkadan-5.webp";
-    const scene = await import("./scene");
-    if (disposed) return;
-    ctx = fallback.getContext("2d");
-    backup = scene.render;
-    dirty = true;
+    try {
+      const scene = await import("./scene");
+      if (disposed) return;
+      ctx = fallback.getContext("2d");
+      if (!ctx) {
+        preparation.failed();
+        return;
+      }
+      backup = scene.render;
+      preparation.scene();
+      dirty = true;
+    } catch {
+      preparation.failed();
+    }
   }
   const onLost = (event: Event) => {
     event.preventDefault();
@@ -200,6 +225,7 @@ export function createDisplay(
   primary.addEventListener("webglcontextlost", onLost);
   async function load() {
     try {
+      preparation.started();
       if (!window.WebGL2RenderingContext) return classic();
       const context = primary.getContext("webgl2", {
         antialias: true,
@@ -207,14 +233,19 @@ export function createDisplay(
         powerPreference: "high-performance",
       });
       if (!context) return classic();
+      preparation.context();
       const [{ createWorld }, images] = await Promise.all([
-        import("./world"),
-        loadWorldImages(),
+        import("./world").then((module) => {
+          preparation.engine();
+          return module;
+        }),
+        loadWorldImages(preparation.maps),
       ]);
       if (disposed || unavailable) return;
       window.clearTimeout(deadline);
       buildWorld = () => {
         world = createWorld(primary, context, assets, images);
+        preparation.scene();
         startDetails = () =>
           loadDetails(
             images,
@@ -316,6 +347,7 @@ export function createDisplay(
       }
       next = "webgl";
       if (startDetails) {
+        daylight();
         startDetails();
         startDetails = undefined;
       }
@@ -342,6 +374,8 @@ export function createDisplay(
     } else return;
     if (mode !== next) {
       mode = next;
+      window.clearTimeout(retry);
+      preparation.ready();
       ready(mode);
     }
     lastDraw = time;
@@ -353,6 +387,7 @@ export function createDisplay(
     dispose() {
       disposed = true;
       window.clearTimeout(deadline);
+      window.clearTimeout(retry);
       buildWorld = startDetails = undefined;
       pending.length = 0;
       primary.removeEventListener("webglcontextlost", onLost);

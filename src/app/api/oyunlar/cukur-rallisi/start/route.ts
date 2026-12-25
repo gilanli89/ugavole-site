@@ -1,3 +1,4 @@
+import { isFreeDriveName } from "@/components/games/cukur-rallisi/garage-access";
 import { randomInt, randomUUID } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requestFingerprint } from "@/lib/abuse/request-fingerprint";
@@ -25,6 +26,11 @@ export async function POST(request: Request) {
     return noStoreJson(
       { error: "2–20 karakterlik bir takma ad yaz." },
       { status: 400 },
+    );
+  if (isFreeDriveName(nickname))
+    return noStoreJson(
+      { error: "Serbest sürüş sıralamaya girmez." },
+      { status: 403 },
     );
   const legacy = body.version === undefined || body.version === 2;
   if (

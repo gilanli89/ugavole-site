@@ -4,19 +4,21 @@ import {
   ChevronLeft,
   ChevronRight,
   LockKeyhole,
+  LockKeyholeOpen,
   Trophy,
 } from "lucide-react";
+import type { GarageAccess } from "./garage-access";
 import { VEHICLES, vehicleById, type VehicleId } from "./vehicles";
 
 export default function Garage({
   selected,
   onSelect,
-  points,
+  access,
   disabled,
 }: {
   selected: VehicleId;
   onSelect: (id: VehicleId) => void;
-  points: number;
+  access: GarageAccess;
   disabled: boolean;
 }) {
   const car = vehicleById(selected);
@@ -31,13 +33,21 @@ export default function Garage({
             GARAJ <span>{String(index + 1).padStart(2, "0")} / 05</span>
           </h2>
           <span>
-            <Trophy size={14} />
-            {points.toLocaleString("tr-TR")} puan
+            {access.freeDrive ? (
+              <>
+                <LockKeyholeOpen size={14} /> Tüm araçlar açık
+              </>
+            ) : (
+              <>
+                <Trophy size={14} /> {access.points.toLocaleString("tr-TR")}{" "}
+                puan
+              </>
+            )}
           </span>
         </div>
         <div className="vehicle-list">
           {VEHICLES.map((v, i) => {
-            const locked = v.cost > points;
+            const locked = access.isLocked(v);
             return (
               <button
                 key={v.id}
@@ -65,6 +75,7 @@ export default function Garage({
                 <Image
                   draggable={false}
                   loading="eager"
+                  fetchPriority={i === 0 ? "high" : "low"}
                   onLoad={({ currentTarget }) => {
                     currentTarget.dataset.loaded = "true";
                   }}
@@ -96,8 +107,8 @@ export default function Garage({
           <div>
             <h3 data-long={car.name.length > 15}>{car.name}</h3>
             <span>
-              {car.cost > points
-                ? (car.cost - points).toLocaleString("tr-TR") +
+              {access.isLocked(car)
+                ? (car.cost - access.points).toLocaleString("tr-TR") +
                   " puan daha kazan"
                 : car.tag}
             </span>

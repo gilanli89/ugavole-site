@@ -112,8 +112,11 @@
 .root :global(.road-view[data-graphics="canvas"] .fallback) {
   opacity: 1;
 }
-.root :global(.road-view[data-graphics="loading"]) {
-  background: center 38% / cover url("/oyunlar/cukur-rallisi/besparmak-v3.webp");
+.root :global(.garage-ui) {
+  display: contents;
+}
+.root :global(.garage-ui[inert]) {
+  visibility: hidden;
 }
 .root :global(.road-view::after) {
   content: "";
@@ -354,6 +357,10 @@
 }
 .root :global(.launch b) {
   color: var(--gold);
+  font-weight: 750;
+}
+.root :global(.free-drive) {
+  color: #8df4cd;
   font-weight: 750;
 }
 .root :global(.name-error) {

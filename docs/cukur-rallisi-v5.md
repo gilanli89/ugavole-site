@@ -6,6 +6,12 @@ Girne’den çıkıp 30 km’lik parkuru olabildiğince kısa sürede tamamla. �
 
 Parkur, hız bölgeleri ve denetimler oyun için kurgulandı. Gerçek radar konumu, hız sınırı veya para cezası bilgisi içermez.
 
+## Yükleme ve serbest sürüş
+
+Açılıştaki yüzde, grafik motorunun ve yol görüntülerinin hazırlanmasını izler. Oynanabilir ilk kare çizildiğinde %100 olur. Yüksek çözünürlüklü ayrıntılar arka planda yüklenir. 3D görünüm gecikirse oyun klasik görünümde açılabilir. Devam eden bir turda görünüm otomatik olarak 3D’ye geçmez.
+
+[Serbest sürüş için ayrılan takma ad](../src/components/games/cukur-rallisi/garage-access.ts) girildiğinde garajdaki tüm araçlar seçilebilir. Adı silmek ya da değiştirmek normal kilitleri geri getirir. Tur sonucunda puan görünür. Garaj bakiyesi, kişisel rekorlar ve genel sıralama değişmez. Sunucu bu adla puanlı tur başlatma ve bitirme isteklerini reddeder. Skor tablosu önceki kayıtları da süzer.
+
 ## Yol kenarı panoları
 
 Her turda dört ayrı pano yer alır. Sürüş sırasıyla Nethouse 3,8. km’de, Hızlı O Kurye 10,5. km’de, Macro Süpermarket 15,8. km’de ve Ugavole 27,2. km’de görünür. 3D ve klasik görünüm [aynı konum ve logo listesini](../src/components/games/cukur-rallisi/billboards.ts) kullanır.
