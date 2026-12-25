@@ -1,6 +1,91 @@
 {
   "events": [
     {
+      "id": "pano-lefkara-balmumu-susleri-25-aralik-2026",
+      "region": "south",
+      "title": "Lefkara’da balmumundan süs yapımı",
+      "category": "Atölye",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "Wish Park",
+      "startsOn": "2026-12-25",
+      "startsAt": "16:00",
+      "endsAt": "18:00",
+      "description": "Sotiria Panagiotou, Wish Park’ta balmumundan süs yapmayı gösterecek. Bu atölyeye katılım ücretli.",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 9",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/LEFKARA-23_12_2026-EN.pdf#page=9"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "pano-lefkara-hava-akrobasisi-26-aralik-2026",
+      "region": "south",
+      "title": "Okul avlusunda hava akrobasisi ve koro",
+      "category": "Sahne gösterisi",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "İlkokul avlusu",
+      "startsOn": "2026-12-26",
+      "startsAt": "16:00",
+      "endsAt": "18:00",
+      "description": "On Silks ekibi kumaşlarla havada akrobasi yapacak. Saat 16.30’da Synerjoy Korosu sahneye çıkacak, 17.00’de akrobatlar yeniden avluda olacak.",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 9",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/LEFKARA-23_12_2026-EN.pdf#page=9"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "pano-lefkara-jazzaura-27-aralik-2026",
+      "region": "south",
+      "title": "Lefkara’da Jazzaura ile Noel şarkıları",
+      "category": "Müzik",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "Wish Park",
+      "startsOn": "2026-12-27",
+      "startsAt": "15:00",
+      "endsAt": "17:00",
+      "description": "Jazzaura’nın iki saatlik buluşmasında ziyaretçiler de Noel şarkılarına eşlik edebilecek.",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 10",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/LEFKARA-23_12_2026-EN.pdf#page=10"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "pano-lefkara-mozaik-bardak-altligi-28-aralik-2026",
+      "region": "south",
+      "title": "Lefkara’da cam mozaikten bardak altlığı",
+      "category": "Atölye",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "Wish Park",
+      "startsOn": "2026-12-28",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "description": "Giorgos Tziambartas’ın ücretli atölyesinde katılımcılar cam parçalarını bir araya getirerek kendi bardak altlıklarını yapacak.",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 10",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/LEFKARA-23_12_2026-EN.pdf#page=10"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "girne-bliss-yilbasi-31-aralik-2026",
+      "region": "north",
+      "title": "Girne’de Bliss yılbaşı partisi",
+      "category": "DJ performansı",
+      "location": "Girne",
+      "venue": "Bliss Performance Hall",
+      "startsOn": "2026-12-31",
+      "startsAt": "21:00",
+      "scheduleNote": "Kapılar 21.00’de açılacak.",
+      "description": "Yılın son gecesinde kabinde Yanal, Dreama ve Aixa var. Afişte giriş ücreti rezervasyonla 500 TL, kapıda 600 TL olarak belirtiliyor.",
+      "source": {
+        "name": "Gişe Kıbrıs • Bliss yılbaşı partisi",
+        "url": "https://www.gisekibris.com/etkinlikler/bliss-yilbasi-partisi-31-aralik"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
       "id": "lefkosa-ontour-25-aralik-2026",
       "region": "south",
       "title": "OnTour’un Noel konseri",
@@ -1145,14 +1230,14 @@
       "startsOn": "2026-12-24",
       "startsAt": "10:00",
       "endsAt": "20:00",
-      "scheduleNote": "Her gün aynı saatlerde açık.",
-      "description": "Perşembe günü saat 14.00’te belediyenin çocuk ve gençlik korosu sahnede. Noel Baba cumartesi ve pazar saat 13.30’da hediye dağıtacak.",
+      "scheduleNote": "Noel Baba cumartesi ve pazar 13.30’da çocuklara hediye dağıtacak.",
+      "description": "Cumartesi 14.30’da YDÜ Dans Grubu, 15.30’da Serdar Tuksal ve orkestrası sahnede. Pazar 13.30’da VOX AFRICA Korosu, 15.30’da Alper Cengiz ve orkestrası var.",
       "articleSlug": "girne-yeni-yil-pazari-2026",
       "source": {
-        "name": "Girne Belediyesi, etkinlik programı",
-        "url": "https://tak.gov.ct.tr/upload/news/1797855029768Girne%20Yeni%20Y%C4%B1l%20Pazar%C4%B1%20Etkinlik%20Program%C4%B1.png"
+        "name": "Girne Belediyesi • 25–27 Aralık programı",
+        "url": "https://www.girnebelediyesi.com/yeni-yil-pazari-ve-carsi-indirim-soleninin-ilk-gunu-gerceklestirildi/"
       },
-      "verifiedOn": "2026-12-22",
+      "verifiedOn": "2026-12-25",
       "endsOn": "2026-12-27"
     },
     {
@@ -1206,7 +1291,8 @@
         "name": "ARUCAD Müzik ve Sahne Sanatları Fakültesi",
         "url": "https://arucad.edu.tr/event/siradaki-destinasyon-yeni-yil/"
       },
-      "verifiedOn": "2026-12-22"
+      "verifiedOn": "2026-12-25",
+      "articleSlug": "lefkosa-bandabuliya-gidisler-ve-gelisler"
     },
     {
       "id": "agros-gul-fabrikasi-26-aralik-2026",
