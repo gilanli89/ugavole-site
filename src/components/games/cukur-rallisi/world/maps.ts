@@ -13,6 +13,7 @@ import {
 import type { WorldImage, WorldImages } from "./images";
 
 export function materials(images: WorldImages, cache: Set<Texture>) {
+  const slots = new Map<WorldImage, Texture>();
   function texture(name: WorldImage, repeat = 1) {
     const map = new Texture(images[name]);
     map.needsUpdate = true;
@@ -23,6 +24,7 @@ export function materials(images: WorldImages, cache: Set<Texture>) {
     }
     map.anisotropy = name === "yamac-bitkileri" ? 2 : 4;
     cache.add(map);
+    slots.set(name, map);
     return map;
   }
   const face = texture("kirectasi");
@@ -122,7 +124,7 @@ export function materials(images: WorldImages, cache: Set<Texture>) {
     };
     return road;
   };
-  return { stone, soil, leaves, bark, asphalt };
+  return { stone, soil, leaves, bark, asphalt, slots };
 }
 
 export type WorldMaterials = ReturnType<typeof materials>;

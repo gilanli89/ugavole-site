@@ -10,9 +10,9 @@ import {
 } from "three";
 export function makeSky(
   landscape: HTMLImageElement,
-  evening: HTMLImageElement,
+  evening: HTMLImageElement | HTMLCanvasElement,
 ) {
-  const sky = new Texture(landscape);
+  const sky = new Texture<HTMLImageElement | HTMLCanvasElement>(landscape);
   sky.colorSpace = SRGBColorSpace;
   const duskSky = new Texture(evening);
   duskSky.colorSpace = SRGBColorSpace;

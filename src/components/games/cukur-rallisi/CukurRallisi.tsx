@@ -1,5 +1,7 @@
 "use client";
 import Image from "next/image";
+import { preload } from "react-dom";
+import { FIRST_MAPS } from "./world/images";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -78,6 +80,7 @@ const nextCamera = {
 const cameraLabels = { chase: "Takip", cockpit: "Sürücü", bonnet: "Kaput" };
 
 export default function CukurRallisi() {
+  preload(FIRST_MAPS, { as: "image", fetchPriority: "high" });
   const canvas = useRef<HTMLCanvasElement>(null);
   const fallback = useRef<HTMLCanvasElement>(null);
   const view = useRef<Preferences>({

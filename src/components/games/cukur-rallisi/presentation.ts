@@ -1,6 +1,6 @@
 import type { GameState, Obstacle } from "./game";
 import type { SceneAssets } from "./scene";
-import { loadWorldImages } from "./world/images";
+import { loadDetails, loadWorldImages, type WorldImage } from "./world/images";
 import type { View, createWorld } from "./world";
 
 export type Graphics = "loading" | "webgl" | "canvas";
@@ -121,10 +121,14 @@ export function createDisplay(
 ) {
   const assets = sceneAssets();
   let world: ReturnType<typeof createWorld> | undefined;
+  let buildWorld: (() => void) | undefined;
+  let startDetails: (() => void) | undefined;
+  const pending: [WorldImage, HTMLImageElement][] = [];
   let backup: typeof import("./scene").render | undefined;
   let ctx: CanvasRenderingContext2D | null = null;
   let disposed = false,
     loadingBackup = false,
+    unavailable = false,
     mode: Graphics = "loading";
   const quality = new Resolution();
   let width = 0,
@@ -154,11 +158,23 @@ export function createDisplay(
       dirty = true;
     };
 
-  async function classic() {
-    if (disposed || loadingBackup) return;
+  // If even the first renderer chunk stalls, allow play in Canvas while
+  // it arrives. Never initialise a heavy WebGL scene during an active race.
+  const deadline = window.setTimeout(() => {
+    if (!world && !buildWorld) void classic(true);
+  }, 6500);
+  async function classic(temporary = false) {
+    if (disposed) return;
+    if (!temporary) {
+      window.clearTimeout(deadline);
+      unavailable = true;
+      buildWorld = startDetails = undefined;
+      pending.length = 0;
+      world?.dispose();
+      world = undefined;
+    }
+    if (loadingBackup) return;
     loadingBackup = true;
-    world?.dispose();
-    world = undefined;
     // The six pre-rendered tree and verge views are only needed on Canvas.
     const trees = (assets.trees = new Image());
     trees.onload = () => {
@@ -176,8 +192,8 @@ export function createDisplay(
   }
   const onLost = (event: Event) => {
     event.preventDefault();
-    if (!disposed && !loadingBackup) {
-      lost();
+    if (!disposed && !unavailable) {
+      if (world) lost();
       void classic();
     }
   };
@@ -195,8 +211,20 @@ export function createDisplay(
         import("./world"),
         loadWorldImages(),
       ]);
-      if (disposed || loadingBackup) return;
-      world = createWorld(primary, context, assets, images);
+      if (disposed || unavailable) return;
+      window.clearTimeout(deadline);
+      buildWorld = () => {
+        world = createWorld(primary, context, assets, images);
+        startDetails = () =>
+          loadDetails(
+            images,
+            () => !disposed && !unavailable,
+            (name, img) => {
+              pending.push([name, img]);
+              dirty = true;
+            },
+          );
+      };
       dirty = true;
     } catch {
       await classic();
@@ -213,14 +241,17 @@ export function createDisplay(
     time: number,
     dt: number,
   ) {
-    if (
-      !visible ||
-      document.hidden ||
-      width < 1 ||
-      height < 1 ||
-      (!world && !backup)
-    )
-      return;
+    if (!visible || document.hidden || width < 1 || height < 1) return;
+    if (buildWorld && (mode !== "canvas" || state.status === "ready")) {
+      try {
+        buildWorld();
+        buildWorld = undefined;
+        dirty = true;
+      } catch {
+        void classic();
+      }
+    }
+    if (!world && !backup) return;
     const playing = state.status === "playing";
     if (state.status === "won") finishTime ??= time;
     else finishTime = undefined;
@@ -265,6 +296,9 @@ export function createDisplay(
     let next: Graphics;
     if (world) {
       try {
+        // One GPU upload per frame, even if several decodes finish together.
+        const replacement = pending.shift();
+        if (replacement) world.replaceMap(...replacement);
         world.draw(state, {
           ...options,
           finish,
@@ -281,6 +315,10 @@ export function createDisplay(
         return;
       }
       next = "webgl";
+      if (startDetails) {
+        startDetails();
+        startDetails = undefined;
+      }
     } else if (backup && ctx) {
       if (
         fallback.width !== Math.round(width * ratio) ||
@@ -307,13 +345,16 @@ export function createDisplay(
       ready(mode);
     }
     lastDraw = time;
-    dirty = false;
+    dirty = pending.length > 0;
   }
 
   return {
     draw,
     dispose() {
       disposed = true;
+      window.clearTimeout(deadline);
+      buildWorld = startDetails = undefined;
+      pending.length = 0;
       primary.removeEventListener("webglcontextlost", onLost);
       observer.disconnect();
       visibility.disconnect();

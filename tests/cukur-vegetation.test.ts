@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { stat } from "node:fs/promises";
-import { names } from "../src/components/games/cukur-rallisi/world/images";
+import sharp from "sharp";
+import layout from "../src/components/games/cukur-rallisi/world/preview.json";
+import {
+  names,
+  FIRST_MAPS,
+} from "../src/components/games/cukur-rallisi/world/images";
 import {
   plantRoadside,
   woodland,
@@ -73,4 +78,41 @@ test("both renderers have local textures and WebGL skips the Canvas tree sheet",
   for (const file of [...files, "agaclar.webp"]) {
     assert.ok((await stat("public/oyunlar/cukur-rallisi/" + file)).size > 0);
   }
+});
+
+test("starter atlas preserves every map aspect, alpha channel and tile boundary", async () => {
+  const path = "public" + FIRST_MAPS;
+  const atlas = await sharp(path).metadata();
+  assert.ok(atlas.hasAlpha);
+  const used = new Set<number>();
+  for (const name of names) {
+    const [x, y, w, h] = layout[name];
+    const full = await sharp(
+      "public/oyunlar/cukur-rallisi/" + name + ".webp",
+    ).metadata();
+    assert.equal(w * full.height, h * full.width);
+    assert.ok(
+      x >= 0 &&
+        y >= 0 &&
+        w > 0 &&
+        h > 0 &&
+        x + w <= atlas.width &&
+        y + h <= atlas.height,
+    );
+    for (let j = y; j < y + h; j++)
+      for (let i = x; i < x + w; i++) {
+        used.add(j * atlas.width + i);
+      }
+  }
+  assert.equal(
+    used.size,
+    Object.values(layout).reduce((sum, [, , w, h]) => sum + w * h, 0),
+  );
+  const [left, top, width, height] = layout["yamac-bitkileri"];
+  const alpha = await sharp(path)
+    .extract({ left, top, width, height })
+    .extractChannel("alpha")
+    .raw()
+    .toBuffer();
+  assert.ok(alpha.includes(0) && alpha.includes(255));
 });

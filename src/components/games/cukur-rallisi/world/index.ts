@@ -11,13 +11,14 @@ import {
   PCFShadowMap,
   SRGBColorSpace,
   SpotLight,
+  Source,
   type Texture,
 } from "three";
 import type { GameState } from "../game";
 import type { SceneAssets } from "../scene";
 import { VEHICLES, type VehicleId } from "../vehicles";
 import { materials } from "./maps";
-import type { WorldImages } from "./images";
+import type { WorldImage, WorldImages } from "./images";
 import { cityStreets } from "./district";
 import { makeLandscape } from "./landscape";
 import { plantRoadside } from "./vegetation";
@@ -99,6 +100,7 @@ export function createWorld(
   const textures = new Set<Texture>([sky.sky, sky.duskSky]);
   let reflectedLight = -1;
   const maps = materials(images, textures);
+  maps.slots.set("besparmak-aksam", sky.duskSky);
   const planting = plantRoadside();
   const road = makeRoad(scene, finish.matte, maps, planting);
   const streets = cityStreets(scene, finish);
@@ -439,6 +441,15 @@ export function createWorld(
   }
   return {
     draw,
+    replaceMap(name: WorldImage, image: HTMLImageElement) {
+      const texture = maps.slots.get(name);
+      if (!texture) return;
+      // Free immutable GL storage before uploading a different resolution.
+      // Materials, custom uniforms and the sky keep their shared binding.
+      texture.dispose();
+      texture.source = new Source(image);
+      texture.needsUpdate = true;
+    },
     dispose() {
       probe.dispose();
       sun.shadow.dispose();
