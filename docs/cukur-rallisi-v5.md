@@ -49,11 +49,11 @@ Kemer başlangıçta takılı, hız sınırlayıcı kapalıdır. İkisi de garaj
 
 ## Arkadaşla yarış
 
-1. Ev sahibi garajda model seçip **Arkadaşla yarış** düğmesine dokunur ve davet bağlantısını paylaşır.
+1. Ev sahibi garajda model seçip **Arkadaşla yarış** düğmesine dokunur. Bağlantıyı paylaşabilir veya arkadaşına QR kodunu okutabilir. Dar ekranda kodu görmek için davetin yanındaki QR simgesine dokunulur.
 2. Arkadaşı bağlantıyı açar. İki oyuncu **Hazırım** dedikten sonra ortak geri sayım başlar. İki tarayıcı da aynı model ve parkur başlangıç değeri ile yarışır. Kemer, sınırlayıcı ve kamera her sürücünün kendi tercihidir.
 3. Mavi işaretli araç diğer oyuncudur. Çarpışma hesaplarına katılmaz. Molada düello süresi ilerler. Tur bittikten sonra iki taraf isterse aynı odada yeni parkur planıyla rövanş başlar.
 
-[Düello](../src/components/games/cukur-rallisi/duel.ts) iki tarayıcı arasında [Supabase Realtime Broadcast](https://supabase.com/docs/guides/realtime/broadcast) kullanır. `#duello=` davet kodu odanın adresidir. Bağlantıya sahip biri boş kontenjana katılabilir. Genel yayına açık bir kanaldaki bu yarış kimlik doğrulamalı bir turnuva sunmaz. Hareket, süre, ceza, tur ve bağlantı durumu paylaşılır. İletilerde takma ad, garaj kimliği, çerez veya gerçek konum yoktur. Rakipten gelen veri genel tabloya yazılmaz. Karşı bağlantı kesilirse arayüz beklemeyi veya kesintiyi gösterir.
+[Düello](../src/components/games/cukur-rallisi/duel.ts) iki tarayıcı arasında [Supabase Realtime Broadcast](https://supabase.com/docs/guides/realtime/broadcast) kullanır. `#duello=` davet kodu odanın adresidir. Bağlantıya sahip biri boş kontenjana katılabilir. Genel yayına açık bir kanaldaki bu yarış kimlik doğrulamalı bir turnuva sunmaz. Hareket, süre, ceza, tur ve bağlantı durumu paylaşılır. İletilerde takma ad, garaj kimliği, çerez veya gerçek konum yoktur. Rakipten gelen veri genel tabloya yazılmaz. Karşı bağlantı kesilirse arayüz beklemeyi veya kesintiyi gösterir. Yola çıktıktan sonra iki tarayıcı da açık kalırsa üç dakikaya kadar süren veri kesintilerinde durum paylaşımları seyrekleşir ve bağlantı döndüğünde kaldığı yerden yenilenir. Sayfayı kapatmak veya yenilemek aynı sürüşü geri getirmez.
 
 **Meydan oku** tek başına tamamlanan turu farklı zamanda paylaşır. [Tekrar kodu](../src/components/games/cukur-rallisi/challenge.ts) başlangıç değeri, araç, kare sayısı ve sürüş girdilerini `#meydan=` içine kaydeder. Hedef süre ve duruşlar diğer cihazda tekrar simüle edilir. Süreyi doğrudan bağlantıdan kabul etmez. Takma ad içermez. [Kart](../src/components/games/cukur-rallisi/rallyCard.ts) cihazda 1080 × 1350 PNG olarak üretilir. QR kodu 650 karaktere kadar turu açar. Daha uzun bağlantılarda kart oyuna gider ve sürücüye turu ayrıca göndermesi önerilir.
 

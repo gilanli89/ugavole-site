@@ -56,6 +56,7 @@ import {
 } from "../src/components/games/cukur-rallisi/challenge";
 import {
   DuelRoom,
+  duelInterval,
   validRacer,
   resultFor,
   roomCode,
@@ -392,6 +393,19 @@ test("v5 • düello yalnızca geçerli durumları gösterir ve temiz tura önce
   assert.equal(roomCode("#duello=" + id), id);
   assert.equal(roomCode("#duello=" + id + "&"), undefined);
   assert.equal(roomCode("#duello=abc"), undefined);
+});
+
+test("Düello bir telefon kesintisinden sonra iki tarafın da yeniden haber göndermesine izin verir", () => {
+  assert.equal(duelInterval(110, "playing", false, false), 250);
+  assert.equal(duelInterval(110, "paused", false, false), 1050);
+  assert.equal(duelInterval(200, "won", true, false), 2400);
+  assert.equal(duelInterval(200, "over", true, true), 480);
+  for (const age of [8100, 40000, 90000, 179999]) {
+    for (const phase of ["playing", "paused", "won", "over"] as const) {
+      assert.equal(duelInterval(age, phase, false, false), 2000);
+    }
+  }
+  assert.equal(duelInterval(180000, "playing", false, false), null);
 });
 
 test("Davet her iki garajı aynı modelde buluşturur, rövanş da aynı araçladır", () => {

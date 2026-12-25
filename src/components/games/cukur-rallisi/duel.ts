@@ -87,6 +87,23 @@ export function resultFor(self: Racer, other: Racer) {
       : "Rakibin kazandı";
 }
 
+// A tab can sleep or lose coverage while a player answers a call. If both
+// peers stop sending after missing a few ticks neither can see the other
+// return. Keep a low-rate pulse for the same window as the rematch offer.
+const ROOM_GRACE_MS = 180_000;
+export function duelInterval(
+  idle: number,
+  status: GameState["status"],
+  settled: boolean,
+  requested: boolean,
+) {
+  if (idle >= ROOM_GRACE_MS) return null;
+  if (idle >= 8100) return 2000;
+  if (requested) return 480;
+  if (settled) return 2400;
+  return status === "playing" ? 250 : 1050;
+}
+
 // A link is a high-entropy meeting point on a public broadcast transport,
 // not an authenticated competition. No nickname, garage, cookie, exact GPS,
 // database writes, arbitrary text, or competitive score submission.
@@ -386,7 +403,7 @@ export class DuelRoom {
     return true;
   }
   update(s: GameState, now: number) {
-    if (!this.started || this.closed) return;
+    if (!this.started) return;
     const done = s.status === "won" || s.status === "over";
     const lastDone = this.me?.status === "won" || this.me?.status === "over";
     if (!lastDone) {
@@ -407,27 +424,25 @@ export class DuelRoom {
     }
     const settled =
       done && (this.other?.status === "won" || this.other?.status === "over");
-    if (settled) {
-      if (!this.bothFinishedAt) this.bothFinishedAt = now;
-      if (now - this.bothFinishedAt > 180000) {
-        this.gone = true;
-        this.close();
-        return;
-      }
-    }
-    if (!this.online || this.gone || now - this.seen > 35000 || !this.peer)
-      return;
+    // Preserve the local lap clock even when the room has expired.
+    if (this.closed || this.gone || !this.peer) return;
+    if (settled && !this.bothFinishedAt) this.bothFinishedAt = now;
+    const interval = duelInterval(
+      now - this.seen,
+      s.status,
+      settled,
+      this.asked,
+    );
     if (
-      (done && !lastDone) ||
-      now - this.lastSend >=
-        (this.asked
-          ? 480
-          : settled
-            ? 2400
-            : done || s.status === "paused"
-              ? 1050
-              : 250)
+      interval === null ||
+      (settled && now - this.bothFinishedAt >= ROOM_GRACE_MS)
     ) {
+      this.gone = true;
+      this.close();
+      return;
+    }
+    if (!this.online) return;
+    if ((done && !lastDone) || now - this.lastSend >= interval) {
       if (this.me) {
         const dt = now - this.sampleAt;
         this.me.acceleration =

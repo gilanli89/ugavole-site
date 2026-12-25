@@ -1,4 +1,4 @@
-import qrcode from "qrcode-generator";
+import { drawCode } from "./qr";
 import type { VehicleId } from "./vehicles";
 import { vehicleById } from "./vehicles";
 import { formatTime } from "./game";
@@ -89,21 +89,7 @@ export async function rallyCard(
   // For exceptionally long input histories preserve readable module sizes.
   // The full challenge remains available through the separate share button.
   const full = link.length <= 650;
-  const qr = qrcode(0, "M");
-  qr.addData(full ? link : link.split("#")[0]);
-  qr.make();
-  const n = qr.getModuleCount();
-  const unit = Math.floor(315 / (n + 8));
-  const startX = Math.round(867 - (n * unit) / 2),
-    startY = Math.round(1028 - (n * unit) / 2);
-  ctx.fillStyle = "white";
-  ctx.fillRect(710, 871, 315, 315);
-  ctx.fillStyle = ink;
-  for (let i = 0; i < n; i++)
-    for (let j = 0; j < n; j++) {
-      if (qr.isDark(i, j))
-        ctx.fillRect(startX + j * unit, startY + i * unit, unit, unit);
-    }
+  drawCode(ctx, full ? link : link.split("#")[0], 710, 871, 315);
   ctx.textAlign = "right";
   write(
     full ? "KODU OKUT, YARIŞ" : "KODU OKUT, OYNA",

@@ -2101,3 +2101,16 @@
     padding: 3px 7px;
   }
 }
+
+/* Keep the garage usable while a thumbnail is still in flight. */
+@media (max-width: 759px), (max-aspect-ratio: 9/10) {
+  .root :global(.vehicle-card img:not([data-loaded]) + .vehicle-name) {
+    display: grid;
+    align-items: center;
+    inset: 13px 1px 1px;
+    width: auto;
+    overflow-wrap: anywhere;
+    font-size: clamp(9px, 2.5cqw, 11px);
+    line-height: 1.1;
+  }
+}

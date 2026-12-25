@@ -64,7 +64,10 @@ export default function Garage({
                 ) : null}
                 <Image
                   draggable={false}
-                  loading={v === VEHICLES[0] ? "eager" : "lazy"}
+                  loading="eager"
+                  onLoad={({ currentTarget }) => {
+                    currentTarget.dataset.loaded = "true";
+                  }}
                   width={480}
                   height={240}
                   src={"/oyunlar/cukur-rallisi/garaj-" + v.id + ".webp"}
