@@ -39,7 +39,12 @@ const getIcerik = cache(async (slug: string): Promise<{ icerik: Icerik; maddeler
     .eq("slug", slug)
     .eq("aktif", true)
     .maybeSingle();
-  if (error) throw new Error("Liste yüklenemedi.");
+  // The legacy tables are optional. Only render a list if both public reads
+  // succeed. Keep diagnostics in the server log without exposing the query.
+  if (error) {
+    console.warn("Legacy list unavailable", error.code);
+    return null;
+  }
   if (!icerik) return null;
 
   const { data: maddeler, error: itemsError } = await sb
@@ -47,7 +52,11 @@ const getIcerik = cache(async (slug: string): Promise<{ icerik: Icerik; maddeler
     .select("*")
     .eq("icerik_id", icerik.id)
     .order("sira", { ascending: true });
-  if (itemsError) throw new Error("Liste maddeleri yüklenemedi.");
+  if (itemsError) {
+    console.warn("Legacy list items unavailable", itemsError.code);
+    return null;
+  }
+  if (!maddeler?.length) return null;
   const items = (maddeler as Madde[]).filter(item => item.baslik?.trim());
   return items.length ? { icerik, maddeler: items } : null;
 });
