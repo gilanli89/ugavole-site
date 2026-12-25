@@ -4,7 +4,7 @@
 
 Girne’den çıkıp 30 km’lik parkuru olabildiğince kısa sürede tamamla. İki sürücü de bitirirse çevirmesiz bitiren kazanır. İkisinin de durumu aynıysa ceza süreleri eklendikten sonra daha hızlı olan kazanır. Genel puan tablosu ve aynı tarayıcıdaki en hızlı temiz tur ayrı tutulur. “Temiz tur” polis tarafından durdurulmadan varmak demektir.
 
-Parkur, hız bölgeleri ve denetimler oyun için kurgulandı. Gerçek radar konumu, hız sınırı veya para cezası bilgisi içermez.
+Parkur, hız bölgeleri ve radar konumları oyun için kurgulandı. Hız ve kemer ihlallerinin TL karşılığı ile ceza puanı aşağıdaki KKTC cetveline göre hesaplanır. Tutanak sadece oyun içindedir. Gerçek bir ödeme veya ehliyet işlemi yapılmaz.
 
 ## Yükleme ve serbest sürüş
 
@@ -49,6 +49,25 @@ Kemer başlangıçta takılı, hız sınırlayıcı kapalıdır. İkisi de garaj
 ## Çevirmeler
 
 [Denetim planı](../src/components/games/cukur-rallisi/encounters.ts) her turda 4–6 ekip yerleştirir. El radarı, üçayak ve gizli ekiplerin görüşe girdiği mesafe değişir. Mini harita denetim noktalarını önceden göstermez. Oyun hız ile kemer durumunu geçiş anında kaydeder. Sorunsuz geçiş 100 puan kazandırır.
+
+### Trafik cezası
+
+Polis ölçümü anında [hesaplanan ceza](../src/components/games/cukur-rallisi/traffic-fines.ts) evrak istenirken ve tutanakta görünür. Birlikte işlenen hız ve kemer ihlalleri ayrı satırlarda gösterilir. Oyun her çevirmenin tutarını ve ceza puanını tur toplamına bir kez ekler. Daha sonra kemer takmak, evrak yenilemek veya arkadaşını aramak bu değerleri değiştirmez.
+
+Oranlar ve ceza puanları [KKTC Resmî Gazete, 2 Nisan 2025, sayı 68, 16/2025 sayılı değişiklik yasası, madde 5 ek cetvelinde](https://basimevi.gov.ct.tr/Portals/6/2025/68.pdf?ver=2025-03-28-110027-793#page=13) yer alır. TL değerleri [Gelir ve Vergi Dairesinin 1 Temmuz 2026 tarihinden itibaren geçerli 70.893 TL brüt aylık asgari ücret duyurusuna](https://vergi.gov.ct.tr/duyurular/1-temmuz-2026-tarihinden-itibaren-gecerli-olacak-asgari-ucret/) göre hesaplanır.
+
+| Kod | İhlal | Oran | Oyundaki tutar | Ceza puanı |
+| --- | --- | ---: | ---: | ---: |
+| 001 | Hız sınırını 1–20 km/sa aşma | %10 | 7.089,30 TL | 10 |
+| 002 | Hız sınırını 21–40 km/sa aşma | %15 | 10.633,95 TL | 30 |
+| 161 | Hız sınırını 40 km/sa üzerinde aşma | %25 | 17.723,25 TL | 50 |
+| 072 | Kemer takmama | %20 | 14.178,60 TL | 10 |
+
+Hesap, ekranda görülen tam sayı radar ölçümünü kullanır. Toplamlar kuruş cinsinden tutulur. Yeni turda sıfırlanır. Tarife değiştiğinde [hesaplama dosyasını](../src/components/games/cukur-rallisi/traffic-fines.ts) ve [sınır değer testlerini](../tests/cukur-fines.test.ts) birlikte güncelle.
+
+### Oyun puanı ve süre
+
+Tutanaktaki TL tutarı ve trafik ceza puanı sıralamaya veya garaj bakiyesine ek bir kesinti getirmez. Tur puanı ve süre aşağıdaki oyun kurallarına göre değişir.
 
 | Olay | Süreye ek | Puan kesintisi |
 | --- | ---: | ---: |

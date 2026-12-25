@@ -1,3 +1,4 @@
+import { tariff } from "./traffic-fines";
 import { useEffect, useRef } from "react";
 import {
   Check,
@@ -99,6 +100,11 @@ export default function Guide({ close }: { close: () => void }) {
               fren yap. Evrakını göster, gerekiyorsa tur puanınla yenile. Amed
               abi bir kez evrak getirir. İhlal silinmez. Tutanağı alınca yola
               dönersin. Bekleme ve oyun cezaları süreye eklenir.
+            </p>
+            <p>
+              Hız ve kemer cezaları KKTC cetveli ve {tariff.effective} tarihli
+              brüt asgari ücretle hesaplanır. TL tutarı ve ceza puanı yalnızca o
+              turda gösterilir. Ödeme yapılmaz.
             </p>
           </div>
         </li>

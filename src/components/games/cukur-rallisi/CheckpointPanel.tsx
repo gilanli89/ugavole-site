@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   FileText,
   Phone,
+  ReceiptText,
   Wind,
   ShieldCheck,
 } from "lucide-react";
@@ -18,7 +19,43 @@ import {
   type GameState,
 } from "./game";
 import { totalScore, type Action } from "./replay";
+import { formatFine, type TrafficFine } from "./traffic-fines";
 import css from "./stop.module.css";
+
+function FineNotice({ fine }: { fine: TrafficFine }) {
+  const { speeding, belt, kurus, penaltyPoints } = fine;
+  return (
+    <section className={css.fine} aria-label="Trafik cezası">
+      <dl>
+        <div>
+          <dt>
+            <ReceiptText size={15} aria-hidden="true" />
+            Para cezası
+          </dt>
+          <dd>{formatFine(kurus)}</dd>
+        </div>
+        <div>
+          <dt>Ceza puanı</dt>
+          <dd>{penaltyPoints}</dd>
+        </div>
+      </dl>
+      {speeding && belt && (
+        <div className={css.breakdown}>
+          <div>
+            <span>Hız +{fine.excess} km/sa</span>
+            <b>{formatFine(speeding.kurus)}</b>
+            <span>{speeding.penaltyPoints} puan</span>
+          </div>
+          <div>
+            <span>Kemer</span>
+            <b>{formatFine(belt.kurus)}</b>
+            <span>{belt.penaltyPoints} puan</span>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
 
 export default function CheckpointPanel({
   state: s,
@@ -50,7 +87,7 @@ export default function CheckpointPanel({
       </div>
     );
   }
-  const { speed, limit, seconds, points, belted } = incident;
+  const { speed, limit, seconds, points, belted, fine } = incident;
   const variant = checkpointVariant(s);
   const ticket = s.police === "ticket";
   const busy = s.police !== "documents" && !ticket;
@@ -101,7 +138,10 @@ export default function CheckpointPanel({
             <span>KKTC · TRAFİK POLİSİ</span>
             <time>{formatTime(clock ?? clockSeconds(s))}</time>
           </header>
-          <h2 id="traffic-title">{ticket ? "Tutanak hazır" : reason}</h2>
+          <div className={css.title}>
+            <h2 id="traffic-title">{ticket ? "Tutanak hazır" : reason}</h2>
+            {fine.speeding && !fine.belt && <span>+{fine.excess} km/sa</span>}
+          </div>
           <div className={css.reading}>
             <span>
               Ölçüm <b data-red={speed > limit}>{speed} km/sa</b>
@@ -113,24 +153,16 @@ export default function CheckpointPanel({
               Kemer <b data-red={!belted}>{belted ? "Takılı" : "Açık"}</b>
             </span>
           </div>
+          <FineNotice fine={fine} />
           {ticket ? (
             <div className={css.ticket}>
               <div>
                 <strong>{reason}</strong>
-                <span>−{points} puan</span>
+                <span>−{points} oyun puanı</span>
               </div>
               <div>
-                <span>İhlal süresi</span>
-                <b>+{seconds - (incident.braked ? 0 : 3)} sn</b>
-              </div>
-              {!incident.braked && (
-                <div>
-                  <span>Geç fren</span>
-                  <b>+3 sn</b>
-                </div>
-              )}
-              <div>
-                <strong>Süreye eklendi</strong>
+                <strong>Süre cezası</strong>
+                {!incident.braked && <small>Geç fren +3 sn dahil</small>}
                 <strong>+{seconds} sn</strong>
               </div>
             </div>
@@ -161,7 +193,7 @@ export default function CheckpointPanel({
                       onClick={() => onAction(("renew-" + d.id) as Action)}
                     >
                       <FileText size={15} />
-                      {d.name} <b>Yenile · −{d.price}</b>
+                      {d.name} <b>Yenile · −{d.price} puan</b>
                     </button>
                   ) : (
                     <span key={d.id}>
@@ -205,7 +237,7 @@ export default function CheckpointPanel({
                     totalScore(s).toLocaleString("tr-TR") +
                     " puan. "
                   : ""}
-                İşlem sırasında süre devam eder.
+                Oyun içi ceza. Süre işliyor.
               </small>
             </>
           )}
@@ -228,7 +260,7 @@ export default function CheckpointPanel({
               >
                 TUTANAĞI AL VE DEVAM ET <ChevronRight size={21} />
               </button>
-              <small>Oyun içi işlem. Gerçek ceza veya ödeme yok.</small>
+              <small>Oyun içi tutanak. Gerçek ödeme yapılmaz.</small>
             </>
           )}
         </div>

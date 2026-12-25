@@ -3,6 +3,7 @@ import { ArrowRight, Flag, RotateCcw, Trophy, Wrench } from "lucide-react";
 import type { DuelView } from "./duel";
 import { clockSeconds, formatTime, type GameState } from "./game";
 import { challengeResult, type Challenge } from "./challenge";
+import { formatFine } from "./traffic-fines";
 import { totalScore } from "./replay";
 import { vehicleById } from "./vehicles";
 import ShareRun from "./ShareRun";
@@ -143,6 +144,20 @@ export default function FinishPanel({
             Tur gideri <b>{s.spent ? "−" + s.spent : 0} puan</b>
           </span>
         </div>
+        {s.fineKurus > 0 && (
+          <div
+            className={css.fineTotal}
+            role="group"
+            aria-label="Turun trafik cezaları"
+          >
+            <span>
+              Toplam trafik cezası <b>{formatFine(s.fineKurus)}</b>
+            </span>
+            <span>
+              Ceza puanı <b>{s.trafficPoints}</b>
+            </span>
+          </div>
+        )}
       </div>
       <div className={css.footer}>
         {duel && duel.rematch !== "none" && (

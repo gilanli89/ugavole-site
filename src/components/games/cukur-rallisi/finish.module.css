@@ -124,6 +124,24 @@
 .items span:first-child b {
   color: inherit;
 }
+.fineTotal {
+  display: flex;
+  text-align: left;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #ffe1a3;
+  border-top: 1px dashed #ffffff38;
+  padding-top: 7px;
+}
+.fineTotal span:last-child {
+  text-align: right;
+}
+.fineTotal b {
+  display: block;
+  font-size: 15px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
 .share {
   gap: 7px;
 }

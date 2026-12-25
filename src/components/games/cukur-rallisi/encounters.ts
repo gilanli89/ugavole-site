@@ -1,3 +1,5 @@
+import type { TrafficFine } from "./traffic-fines";
+
 export const DOCUMENTS = [
   { id: "ehliyet", name: "Ehliyet", price: 120, validity: 14 },
   { id: "ruhsat", name: "Ruhsat", price: 160, validity: 12 },
@@ -44,7 +46,7 @@ export const CHECKPOINT_VARIANTS: readonly Check[] = [
   },
 ];
 
-// Fictional game zones. No real camera locations, regulations or fines.
+// Fictional route and speed limits. Camera positions do not represent real sites.
 export const ZONES = [
   [0, 70],
   [2.15, 100],
@@ -78,6 +80,7 @@ export type Incident = {
   belted: boolean;
   seconds: number;
   points: number;
+  fine: TrafficFine;
   braked: boolean;
   stopAt: number;
   startSpeed: number;

@@ -1,3 +1,4 @@
+import { trafficFine } from "./traffic-fines";
 import { vehicleById, type VehicleId } from "./vehicles";
 import {
   DOCUMENTS,
@@ -95,6 +96,8 @@ export type GameState = {
   phoneUsed: boolean;
   radarsPassed: number;
   radarTickets: number;
+  fineKurus: number;
+  trafficPoints: number;
 
   radarFlash: number;
 
@@ -149,6 +152,8 @@ export const fresh = (vehicle: VehicleId = "ada"): GameState => ({
   phoneUsed: false,
   radarsPassed: 0,
   radarTickets: 0,
+  fineKurus: 0,
+  trafficPoints: 0,
 
   radarFlash: 0,
 
@@ -345,7 +350,8 @@ export const finishBonus = (s: GameState) =>
 function measure(s: GameState, post: Patrol) {
   const limit = limitAt(post.at);
   const speed = Math.ceil(s.speed);
-  const excess = Math.max(0, speed - limit);
+  const fine = trafficFine(speed, limit, s.belt);
+  const { excess } = fine;
   if (!excess && s.belt) {
     s.score += 100;
     say(s, "Kontrolden geçtin. +100", 1.65);
@@ -359,7 +365,12 @@ function measure(s: GameState, post: Patrol) {
   }
   const seconds = (excess ? (excess > 30 ? 12 : 7) : 0) + (s.belt ? 0 : 6);
   const points = (excess ? RADAR_FINE : 0) + (s.belt ? 0 : BELT_FINE);
+  // A single measurement creates one ticket. Later document handling or a
+  // belt change must never overwrite or reapply it. Race scoring is separate.
+  s.fineKurus += fine.kurus;
+  s.trafficPoints += fine.penaltyPoints;
   s.incident = {
+    fine,
     post,
     speed,
     limit,
