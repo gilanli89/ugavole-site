@@ -62,6 +62,25 @@ test("calendar guidance follows actual date ranges through gaps, then switches t
   assert.equal(calendarLinks(html,events,"2026-12-28"),html.replace("#eleftheria-handmade-27-aralik-2026",""));
 });
 
+test("an opening or single performance does not archive a continuing programme", () => {
+  const shows = [
+    ["lefkosa-harmonia-cypria-yeni-yil-konseri-2026", "2026-12-25", "2026-12-26"],
+    ["fikri-karayel-girne-rocks-lyra-19-aralik-2026", "2026-12-26", "2026-12-27"],
+    ["lefkosa-iplik-pazari-yeni-yil-2026", "2026-12-27", "2026-12-28"],
+    ["lefkosa-belediye-tiyatrosu-aralik-2026", "2027-01-25", "2027-01-26"],
+  ];
+  for (const [slug, last, after] of shows) {
+    const first = { ...events[0], articleSlug: slug, startsOn: "2026-12-19", endsOn: "2026-12-19" };
+    assert.equal(scheduleNotice(slug, [first], last), null);
+    assert.match(scheduleNotice(slug, [first], after)!.note, /^Arşiv · Program/);
+  }
+  for (const slug of ["lefkosa-crossover-ogrenci-sanat-fuari", "girne-cocuk-sanat-atolyeleri-2026"]) {
+    const opening = { ...events[0], articleSlug: slug, startsOn: "2026-12-24", endsOn: "2026-12-24" };
+    assert.match(scheduleNotice(slug, [opening], "2026-12-24")!.href, /^\/etkinlikler#/);
+    assert.equal(scheduleNotice(slug, [opening], "2026-12-25"), null);
+  }
+});
+
 test("older programmes without calendar links expire only after the last announced day", () => {
   const exhibition = "lefkosa-heritage-reimagined-ortak-miras-sergisi-2026";
   assert.equal(scheduleNotice(exhibition, [], "2026-11-30"), null);

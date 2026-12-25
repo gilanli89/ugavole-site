@@ -7,9 +7,9 @@ const weatherArchive = new Map([
   ["girne-saganak-yagis-yol-uyarisi-2-aralik-2026", "2026-12-02"],
 ]);
 
-// Last advertised dates for older programmes without a linked calendar entry.
+// The calendar can list just one date in a longer programme.
 // Never infer an end date from the publication date or the title.
-const archivedProgrammes = new Map([
+const programmeEnds = new Map([
   ["muze-gazhane-sesli-karsilasmalar-atolyesi-22-eylul-2026", "2026-09-22"],
   ["lefkosada-european-researchers-night-2026-bilim-rotasi", "2026-09-25"],
   ["dusler-zamani-japonya-sergisi-27-eylul-2026", "2026-09-27"],
@@ -35,6 +35,16 @@ const archivedProgrammes = new Map([
   ["limasol-flash-festival-2026", "2026-11-29"],
   ["lefkosa-heritage-reimagined-ortak-miras-sergisi-2026", "2026-11-30"],
   ["lefkosa-androulidakis-gitar-resitali", "2026-12-06"],
+  ["lefkosa-harmonia-cypria-yeni-yil-konseri-2026", "2026-12-25"],
+  ["fikri-karayel-girne-rocks-lyra-19-aralik-2026", "2026-12-26"],
+  ["lefkosa-iplik-pazari-yeni-yil-2026", "2026-12-27"],
+  ["lefkosa-belediye-tiyatrosu-aralik-2026", "2027-01-25"],
+]);
+
+// An opening date or a first class cannot establish when the whole series ends.
+const openingOnly = new Set([
+  "lefkosa-crossover-ogrenci-sanat-fuari",
+  "girne-cocuk-sanat-atolyeleri-2026",
 ]);
 
 export function scheduleNotice(slug: string, events: CalendarEvent[], day = getCalendarDay()) {
@@ -53,11 +63,13 @@ export function scheduleNotice(slug: string, events: CalendarEvent[], day = getC
     note: `${formatEventDates(current.startsOn, current.endsOn)} · ${current.venue}`,
     href: `/etkinlikler#${current.id}`, label: "Takvimde saat ve mekân ayrıntıları",
   };
+  if (openingOnly.has(slug)) return null;
   const last = linked.map(event => event.endsOn ?? event.startsOn).sort().at(-1);
-  const end = last ?? archivedProgrammes.get(slug);
+  const announced = programmeEnds.get(slug);
+  const end = announced && (!last || announced > last) ? announced : last;
   if (!end || end >= day) return null;
   return {
-    note: last
+    note: last === end
       ? `Arşiv · Bu yazıyla bağlantılı son takvim kaydı ${formatEventDates(last)} tarihli.`
       : `Arşiv · Program için duyurulan son gün ${formatEventDates(end)}.`,
     href: "/etkinlikler", label: "Yaklaşan etkinliklere bak",
