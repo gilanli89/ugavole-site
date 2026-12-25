@@ -1,3 +1,4 @@
+import type { Brand } from "./billboards";
 import {
   WALK,
   worldDepth,
@@ -8,13 +9,10 @@ import {
 } from "./game";
 import { drawScenery } from "./scenery";
 import { VEHICLES, vehicleById, type Vehicle } from "./vehicles";
-export type SceneAssets = {
+export type SceneAssets = Record<Brand, HTMLImageElement> & {
   landscape: HTMLImageElement;
   trees?: HTMLImageElement;
   rear?: HTMLImageElement;
-  nethouse: HTMLImageElement;
-  zorlu: HTMLImageElement;
-  ugavole: HTMLImageElement;
 };
 type CarLook = {
   color: string;

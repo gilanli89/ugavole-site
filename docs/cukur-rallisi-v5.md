@@ -6,6 +6,12 @@ Girne’den çıkıp 30 km’lik parkuru olabildiğince kısa sürede tamamla. �
 
 Parkur, hız bölgeleri ve denetimler oyun için kurgulandı. Gerçek radar konumu, hız sınırı veya para cezası bilgisi içermez.
 
+## Yol kenarı panoları
+
+Her turda dört ayrı pano yer alır. Sürüş sırasıyla Nethouse 3,8. km’de, Hızlı O Kurye 10,5. km’de, Macro Süpermarket 15,8. km’de ve Ugavole 27,2. km’de görünür. 3D ve klasik görünüm [aynı konum ve logo listesini](../src/components/games/cukur-rallisi/billboards.ts) kullanır.
+
+[Hızlı O’nun logo dosyası](https://www.hizl.io/assets/brand/hizlio-logo.webp) değiştirilmeden oyuna eklendi. Çizim sırasında şeffaf kenar boşlukları dışarıda bırakılır. Macro’nun oyun içi vektör çizimi [Lefkoşa](https://www.discoverkktc.com/details/shopping/408/macro-supermarket) ve [Güzelyurt](https://cyprus-faq.com/tr/north/organizations/shops/food-products/macro-supermarket-guzelyurt/) mağazalarındaki tabelalardan uyarlandı. Oyun tüm logoları kendi sunucusundan yükler.
+
 ## Kontroller
 
 | İşlem | Telefon | Bilgisayar |

@@ -1,3 +1,9 @@
+import {
+  billboardArt,
+  drawBillboardFace,
+  roadsideBoards,
+  type Brand,
+} from "./billboards";
 import { worldDepth, ZONES, type GameState } from "./game";
 import type { SceneAssets } from "./scene";
 type Projection = { x: number; y: number; half: number; t: number };
@@ -31,17 +37,12 @@ const oval = (
   c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
   c.fill();
 };
-const BILLBOARDS = [
-  { at: 3.8, asset: "nethouse", caption: "BAĞLANTI TAM. ASFALT BEKLENİYOR." },
-  { at: 15.8, asset: "zorlu", caption: "YOL ZORLU. TEKNOLOJİN HAZIR." },
-  { at: 27.2, asset: "ugavole", caption: "ADADA NE VARSA. BU ÇUKUR DA DAHİL." },
-] as const;
 
 function billboard(
   c: CanvasRenderingContext2D,
   p: Projection,
   logo: HTMLImageElement,
-  caption: string,
+  brand: Brand,
 ) {
   const bw = p.half * 1.42,
     bh = bw * 0.49,
@@ -121,35 +122,13 @@ function billboard(
     ],
     "#233b34",
   );
-  c.fillStyle = "#fffef8";
-  c.fillRect(x - bw / 2, top, bw, bh);
-  const wash = c.createLinearGradient(x, top, x, bottom);
-  wash.addColorStop(0, "#f6f7ed");
-  wash.addColorStop(0.25, "#ffffff");
-  wash.addColorStop(1, "#ebece0");
-  c.fillStyle = wash;
-  c.fillRect(x - bw / 2, top, bw, bh);
-  if (logo.complete && logo.naturalWidth) {
-    const ratio = Math.min(
-        (bw * 0.86) / logo.naturalWidth,
-        (bh * 0.53) / logo.naturalHeight,
-      ),
-      iw = logo.naturalWidth * ratio,
-      ih = logo.naturalHeight * ratio;
-    c.drawImage(
-      logo,
-      x - iw / 2,
-      top + bh * 0.12 + (bh * 0.53 - ih) / 2,
-      iw,
-      ih,
-    );
-  }
+  drawBillboardFace(c, brand, logo, x - bw / 2, top, bw, bh * 0.79);
   c.fillStyle = "#365749";
   c.fillRect(x - bw / 2, bottom - bh * 0.21, bw, bh * 0.21);
   c.fillStyle = "#f8f2df";
   c.textAlign = "center";
   c.font = `700 ${bw * 0.032}px Arial`;
-  c.fillText(caption, x, bottom - bh * 0.078, bw * 0.93);
+  c.fillText(billboardArt[brand].caption, x, bottom - bh * 0.078, bw * 0.93);
   // Small fixtures sit on the frame rather than casting a disconnected glow.
   for (const off of [-0.28, 0.28]) {
     c.strokeStyle = "#62746a";
@@ -393,6 +372,11 @@ export function drawScenery(
       z = worldDepth(at, s.distance);
     if (z < -0.08 || z > 1) continue;
     for (const side of [-1, 1]) {
+      if (
+        side < 0 &&
+        roadsideBoards.some(([km]) => at >= km - 0.29 && at <= km + 0.06)
+      )
+        continue;
       const id = i * 7 + (side < 0 ? 3 : 7),
         offset = side < 0 ? -(2.05 + hash(id) * 1.4) : 3.7 + hash(id) * 1.6;
       items.push({
@@ -407,12 +391,12 @@ export function drawScenery(
         });
     }
   }
-  for (const board of BILLBOARDS) {
-    const z = worldDepth(board.at, s.distance);
+  for (const [km, brand] of roadsideBoards) {
+    const z = worldDepth(km, s.distance);
     if (z >= -0.1 && z <= 1)
       items.push({
         z,
-        draw: (p) => billboard(c, p, assets[board.asset], board.caption),
+        draw: (p) => billboard(c, p, assets[brand], brand),
       });
   }
   for (const [at, limit] of ZONES) {

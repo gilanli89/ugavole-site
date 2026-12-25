@@ -1,3 +1,4 @@
+import { billboardArt, roadsideBoards, type Brand } from "./billboards";
 import type { GameState, Obstacle } from "./game";
 import type { SceneAssets } from "./scene";
 import { loadDetails, loadWorldImages, type WorldImage } from "./world/images";
@@ -105,12 +106,11 @@ function sceneAssets(): SceneAssets {
     image.src = "/oyunlar/cukur-rallisi/" + path;
     return image;
   };
-  return {
-    landscape: picture("besparmak-v3.webp"),
-    nethouse: picture("brands/nethouse.png"),
-    zorlu: picture("brands/zorlu.png"),
-    ugavole: picture("brands/ugavole.svg"),
-  };
+  const logos = {} as Record<Brand, HTMLImageElement>;
+  for (const [, brand] of roadsideBoards) {
+    logos[brand] = picture("brands/" + billboardArt[brand].file);
+  }
+  return { landscape: picture("besparmak-v3.webp"), ...logos };
 }
 
 export function createDisplay(

@@ -42,6 +42,7 @@ export function woodland(s: number) {
 // and thin soil, with gaps for the road signs on the left.
 export function plantRoadside() {
   const plants: Specimen[] = [];
+  const adverts = roadsideBoards.map(([km]) => km * METRES);
   const shadows = new Map<number, Specimen[]>();
   const cell = (s: number, side: number) =>
     2 * Math.floor(s / 8) + (side === 1 ? 1 : 0);
@@ -53,6 +54,16 @@ export function plantRoadside() {
     size: number,
     angle: number,
   ) {
+    // A wide canopy can cover the whole logo on a portrait screen. Move
+    // the nearest trees back up the bank, keeping the seeded forest intact.
+    if (
+      side < 0 &&
+      d < 11 &&
+      kind !== "mastic" &&
+      kind !== "oats" &&
+      adverts.some((at) => s > at - 51 && s < at + 4)
+    )
+      d += 6;
     if (reservedLot(s, side, d)) return;
     const item = { kind, side, s, d, size, angle };
     plants.push(item);

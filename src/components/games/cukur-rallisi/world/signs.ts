@@ -6,6 +6,7 @@ import {
   type Scene,
   type Texture,
 } from "three";
+import { drawBillboardFace, type Brand } from "../billboards";
 import { ZONES, type GameState } from "../game";
 import type { SceneAssets } from "../scene";
 import { painted, Parts, place } from "./geometry";
@@ -67,11 +68,19 @@ function board(
   w: number,
   h: number,
   base: number,
+  fixtures = false,
 ) {
   const model = new Group(),
     frame = new Parts();
   for (const d of [-1, 1]) {
     const x = d * w * 0.322;
+    if (fixtures) {
+      // Keep both downlights and their brackets in the frame's single mesh.
+      const top = base + h;
+      frame.rod([x, top, 0], [x, top + 0.34, 0.56], 0.038, steel, 6);
+      frame.box(x, top + 0.34, 0.58, 0.7, 0.12, 0.27, "#32424c");
+      frame.box(x, top + 0.27, 0.57, 0.6, 0.03, 0.18, "#fff4ce");
+    }
     frame.box(x, base / 2 - 0.32, 0, 0.136, base + 1, 0.162, steel);
     frame.box(x, 0.051, 0, 0.516, 0.412, 0.41, "#cec3ac");
     frame.rod(
@@ -88,22 +97,20 @@ function board(
   return { model, face };
 }
 
-function brandArt(image: HTMLImageElement) {
-  const map = painted(1024, 378, (c) => {
-    c.fillStyle = "#fffdf7";
-    c.fillRect(0, 0, 1024, 378);
-  });
-  const render = () => {
-    if (!image.naturalWidth) return;
-    const c = map.image.getContext("2d")!;
-    const scale = Math.min(946 / image.naturalWidth, 325 / image.naturalHeight);
-    const w = image.naturalWidth * scale,
-      h = image.naturalHeight * scale;
-    c.drawImage(image, (1024 - w) / 2, (378 - h) / 2, w, h);
-    map.needsUpdate = true;
-  };
-  if (image.complete) render();
-  else image.addEventListener("load", render, { once: true });
+function brandArt(brand: Brand, image: HTMLImageElement) {
+  const paint = (c: CanvasRenderingContext2D) =>
+    drawBillboardFace(c, brand, image, 0, 0, 1024, 378);
+  const map = painted(1024, 378, paint);
+  if (!image.complete) {
+    image.addEventListener(
+      "load",
+      () => {
+        paint(map.image.getContext("2d")!);
+        map.needsUpdate = true;
+      },
+      { once: true },
+    );
+  }
   return map;
 }
 
@@ -229,8 +236,15 @@ export function makeSigns(scene: Scene, finish: Finishes, assets: SceneAssets) {
     fixed(item.model, km * METRES, -8.84, 0.237);
   }
   for (const [km, brand] of roadsideBoards) {
-    const item = board(finish, brandArt(assets[brand]), 6.636, 2.45, 2.124);
-    fixed(item.model, km * METRES, -9.94, 0.355);
+    const item = board(
+      finish,
+      brandArt(brand, assets[brand]),
+      7.25,
+      2.676,
+      3.18,
+      true,
+    );
+    fixed(item.model, km * METRES, -9.82, 0.295);
   }
   const start = new Group();
   grid(start, finish, 0.026, false);

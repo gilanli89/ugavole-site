@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { stat } from "node:fs/promises";
 import sharp from "sharp";
+import { billboardArt } from "../src/components/games/cukur-rallisi/billboards";
 import layout from "../src/components/games/cukur-rallisi/world/preview.json";
 import {
   names,
@@ -69,6 +70,34 @@ test("trees stay off the shoulder, clear of signs and outside of the limestone",
       ),
     );
   }
+});
+
+test("four distinct billboards have local logos and a clear approach", async () => {
+  assert.deepEqual(roadsideBoards, [
+    [3.8, "nethouse"],
+    [10.5, "hizlio"],
+    [15.8, "macro"],
+    [27.2, "ugavole"],
+  ]);
+  const files = new Set<string>();
+  for (const [km, brand] of roadsideBoards) {
+    const { file } = billboardArt[brand];
+    files.add(file);
+    const logo = await sharp(
+      "public/oyunlar/cukur-rallisi/brands/" + file,
+    ).metadata();
+    assert.ok(logo.width > 0 && logo.height > 0);
+    if (brand === "hizlio")
+      assert.deepEqual([logo.width, logo.height], [800, 533]);
+    const at = km * METRES;
+    assert.ok(
+      !trees.some(
+        (p) => p.side < 0 && p.s > at - 51 && p.s < at + 4 && p.d < 11,
+      ),
+      brand,
+    );
+  }
+  assert.equal(files.size, 4);
 });
 
 test("both renderers have local textures and WebGL skips the Canvas tree sheet", async () => {

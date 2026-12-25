@@ -24,11 +24,7 @@ export const directionSigns = [
   [20.6, "GÖNYELİ", 1],
   [26.46, "LEFKOŞA", 3],
 ] as const;
-export const roadsideBoards = [
-  [3.8, "nethouse"],
-  [15.8, "zorlu"],
-  [27.2, "ugavole"],
-] as const;
+export { roadsideBoards } from "../billboards";
 // All set pieces use the same compressed metre scale as the road.
 // A continuous verge around each forecourt keeps trees and rocks out of shops.
 export const shopLots = [
