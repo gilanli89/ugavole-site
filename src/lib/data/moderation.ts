@@ -1,5 +1,7 @@
 import "server-only";
 
+import { blockCopy, hasArticleCopy } from "@/lib/content/article-body";
+import { isContentBlock } from "@/lib/content/ugc";
 import { getStaffSession } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { publishApprovedContent } from "@/lib/social/outbox";
@@ -125,6 +127,21 @@ export async function publishModeratedContent(input: {
 }): Promise<void> {
   const staff = await getStaffSession();
   if (!staff) throw new Error("Unauthorized");
+
+  // Inspect the same approved version the publish RPC locks, before any social work.
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("content_items")
+    .select("title, excerpt, body")
+    .eq("id", input.contentId)
+    .eq("status", "approved")
+    .eq("content_version", input.contentVersion)
+    .single();
+  if (error || !data) throw new Error("Approved version unavailable");
+  const blocks: unknown[] = Array.isArray(data.body?.blocks) ? data.body.blocks : [];
+  if (!hasArticleCopy(blockCopy(blocks.filter(isContentBlock), data))) {
+    throw new Error("article_copy_missing");
+  }
 
   await publishApprovedContent({
     contentId: input.contentId,

@@ -37,6 +37,33 @@ export type ContentBlock =
   | { type: "quote"; text: string; attribution?: string }
   | { type: "image"; url: string; alt: string; credit?: string };
 
+export function isContentBlock(value: unknown): value is ContentBlock {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const block = value as Record<string, unknown>;
+  if (typeof block.type !== "string") return false;
+  if (block.type === "image") {
+    if (
+      typeof block.url !== "string" ||
+      block.url.length > 2_048 ||
+      typeof block.alt !== "string" ||
+      block.alt.length > 500 ||
+      (block.credit !== undefined && typeof block.credit !== "string")
+    ) return false;
+    try {
+      return new URL(block.url).protocol === "https:";
+    } catch {
+      return false;
+    }
+  }
+  if (typeof block.text !== "string") return false;
+  if (block.type === "paragraph") return true;
+  if (block.type === "heading") return block.level === 2 || block.level === 3;
+  if (block.type === "quote") {
+    return block.attribution === undefined || typeof block.attribution === "string";
+  }
+  return false;
+}
+
 type ParseResult =
   | { ok: true; value: UgcInput }
   | { ok: false; error: string };

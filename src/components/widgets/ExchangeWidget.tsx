@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { CURRENCY_FLAGS, EXCHANGE_SOURCE, formatExchangeValidity, type ExchangeBulletin } from "@/lib/exchange";
@@ -34,9 +35,9 @@ export default function ExchangeWidget() {
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading || refreshing ? "animate-spin" : ""}`} />
           </button>
-          <a href="/guncel/doviz" className="text-xs opacity-70 hover:opacity-100 underline">
+          <Link href="/guncel/doviz" className="text-xs opacity-70 hover:opacity-100 underline">
             Tümü →
-          </a>
+          </Link>
         </div>
       </div>
 

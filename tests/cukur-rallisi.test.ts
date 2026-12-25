@@ -1,5 +1,6 @@
 import test from "node:test";
 import { createRequire } from "node:module";
+import { unstable_getResponseFromNextConfig } from "next/experimental/testing/server";
 import type { NextConfig } from "next";
 import assert from "node:assert/strict";
 import {
@@ -195,12 +196,12 @@ test("v4 regression • games route remains reserved from the old WordPress redi
   )("../next.config.ts");
   const config = "default" in loaded ? loaded.default : loaded;
   assert.ok(config.redirects);
-  const routes = await config.redirects();
-  assert.ok(
-    routes
-      .find((r) => r.destination === "/haberler")
-      ?.source.includes("oyunlar"),
-  );
+  for (const path of ["oyunlar", "ads.txt", "googled8f9e2037f4ca682.html", "olmayan-yazi"]) {
+    const response = await unstable_getResponseFromNextConfig({
+      url: "https://ugavole.com/" + path, nextConfig: config,
+    });
+    assert.equal(response.headers.get("location"), null, path);
+  }
 });
 
 test("v4 regression • run plans are seeded, cover six different checks and preserve safe encounter gaps", () => {

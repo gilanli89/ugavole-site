@@ -18,7 +18,9 @@ const EXCLUDED_PATHS = [
   "/iletisim",
   "/gun-batimi",
   "/links",
+  "/haber",
   "/haberler",
+  "/liste",
   "/guncel",
   "/cerez-politikasi",
   "/giris",
@@ -143,6 +145,6 @@ export default function WelcomeWordGameInvite() {
   const pathname = usePathname();
   const consent = useConsent();
   const excluded = EXCLUDED_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
-  if (consent === null || excluded || pathname.startsWith("/liste/cukur-rallisi")) return null;
+  if (consent === null || excluded) return null;
   return <WordGameInvite key={pathname} />;
 }

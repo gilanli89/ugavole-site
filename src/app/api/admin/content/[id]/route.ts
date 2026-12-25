@@ -81,6 +81,9 @@ export async function PATCH(request: Request, { params }: Context) {
     revalidatePath("/admin");
     return noStoreJson({ success: true });
   } catch (error) {
+    if (error instanceof Error && error.message === "article_copy_missing") {
+      return noStoreJson({ error: "Yazıya başlık, özet ve kaynaklar dışında özgün metin ekleyin." }, { status: 422 });
+    }
     if (error instanceof Error && error.message === "Unauthorized") {
       return noStoreJson({ error: "Yetkisiz" }, { status: 401 });
     }

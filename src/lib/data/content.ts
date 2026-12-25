@@ -1,11 +1,12 @@
 import "server-only";
 
 import { eligibleEditorialArticle, eligibleDatabaseArticle } from "@/lib/content/ad-eligibility";
+import { blockCopy, hasArticleCopy } from "@/lib/content/article-body";
 import { cache } from "react";
 import type { Article } from "@/lib/api/news";
 import { LOCAL_ARTICLES } from "@/lib/api/local-articles";
 import { selectRelatedArticles } from "@/lib/content/related";
-import type { ContentBlock } from "@/lib/content/ugc";
+import { isContentBlock } from "@/lib/content/ugc";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -26,33 +27,6 @@ type ContentRow = {
   content_version: number;
   published_at: string;
 };
-
-function isContentBlock(value: unknown): value is ContentBlock {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const block = value as Record<string, unknown>;
-  if (typeof block.type !== "string") return false;
-  if (block.type === "image") {
-    if (
-      typeof block.url !== "string" ||
-      block.url.length > 2_048 ||
-      typeof block.alt !== "string" ||
-      block.alt.length > 500 ||
-      (block.credit !== undefined && typeof block.credit !== "string")
-    ) return false;
-    try {
-      return new URL(block.url).protocol === "https:";
-    } catch {
-      return false;
-    }
-  }
-  if (typeof block.text !== "string") return false;
-  if (block.type === "paragraph") return true;
-  if (block.type === "heading") return block.level === 2 || block.level === 3;
-  if (block.type === "quote") {
-    return block.attribution === undefined || typeof block.attribution === "string";
-  }
-  return false;
-}
 
 function mapRow(row: ContentRow): Article {
   const blocks = Array.isArray(row.body?.blocks)
@@ -82,21 +56,20 @@ function mapRow(row: ContentRow): Article {
     published_at: row.published_at,
     is_ugc: row.origin === "ugc",
     author: row.author_name,
-    ad_eligible: eligibleDatabaseArticle(row.origin, row.ad_status, blocks),
+    ad_eligible: eligibleDatabaseArticle(row.origin, row.ad_status, blocks, row),
     social_ready: row.social_status === "ready",
     content_version: row.content_version,
   };
 }
 
-function localArticles(allowAds: boolean): Article[] {
-  return LOCAL_ARTICLES.map((article) => ({
-    ...article,
-    slug: article.source_url.replace(/\/$/, "").split("/").pop(),
-    ad_eligible: allowAds && eligibleEditorialArticle(article),
-    social_ready: false,
-    content_version: 1,
-  }));
-}
+// Bundled content is immutable until the next deployment. Parse reviewed HTML once.
+const bundledArticles = LOCAL_ARTICLES.map((article) => ({
+  ...article,
+  slug: article.source_url.replace(/\/$/, "").split("/").pop(),
+  ad_eligible: eligibleEditorialArticle(article),
+  social_ready: false,
+  content_version: 1,
+}));
 
 async function fetchRows(limit = 500): Promise<Article[]> {
   if (!hasSupabaseConfig()) return [];
@@ -128,8 +101,15 @@ export const listPublishedArticles = cache(async (): Promise<Article[]> => {
     allowLocalAds = false;
   }
 
+  // A broken remote import must not replace a complete local article with just a lead.
+  // Never re-enable ads on the fallback when a remote decision exists.
+  const overrides = new Set(remote.map(article => article.slug));
+  const local = bundledArticles.map(article =>
+    !allowLocalAds || overrides.has(article.slug) ? { ...article, ad_eligible: false } : article);
+  const complete = remote.filter(article =>
+    hasArticleCopy(blockCopy(article.content_blocks ?? [], article)));
   const seen = new Set<string>();
-  return [...remote, ...localArticles(allowLocalAds)]
+  return [...complete, ...local]
     .filter((article) => {
       const slug = article.slug ?? article.source_url;
       if (seen.has(slug)) return false;

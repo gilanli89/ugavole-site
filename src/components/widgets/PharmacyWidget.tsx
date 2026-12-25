@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Phone, MapPin, Clock, Pill } from "lucide-react";
 import type { PharmacyResponse } from "@/lib/api/pharmacy";
 import { cyprusDay, formatCyprusDay, pharmacyPhones, PHARMACY_REFRESH_SECONDS, PHARMACY_SOURCE_URL } from "@/lib/guncel";
@@ -20,9 +21,9 @@ export default function PharmacyWidget() {
         </div>
         <div className="flex items-center gap-2">
           {today && <span className="text-xs opacity-70">{today}</span>}
-          <a href="/guncel/eczaneler" className="text-xs opacity-70 hover:opacity-100 underline">
+          <Link href="/guncel/eczaneler" className="text-xs opacity-70 hover:opacity-100 underline">
             Tümü →
-          </a>
+          </Link>
         </div>
       </div>
 

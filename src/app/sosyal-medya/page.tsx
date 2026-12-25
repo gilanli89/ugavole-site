@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import FollowUgavoleIcon from "@/components/layout/FollowUgavoleIcon";
 import { socialProfiles } from "@/lib/social-profiles";
@@ -93,12 +94,12 @@ export default function SosyalMedyaPage() {
         <p className="text-ugavole-muted text-sm mb-4">
           Kıbrıs&apos;tan önemli bir gelişme mi var? Editör incelemesine ilet; doğrulanan içerikler Ugavole&apos;de yayımlansın.
         </p>
-        <a
+        <Link
           href="/haber-yukle"
           className="inline-flex items-center gap-2 bg-[#F5C518] hover:bg-[#D4A017] text-black px-6 py-2.5 rounded-full text-sm font-black transition-colors"
         >
           Haber Gönder
-        </a>
+        </Link>
       </div>
     </div>
   );

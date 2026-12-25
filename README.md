@@ -72,7 +72,7 @@ Hostinger zamanlayıcısı imzayı kendisi üretmek için `npm run cron:editoria
 
 ## Reklam ve gizlilik
 
-Ana sayfa, makale, oyun ve quiz için duyarlı manuel reklam birimleri `src/lib/adsense.ts` içinde tanımlıdır. Ugavole için AdSense panelindeki Otomatik reklamlar kapalı tutulur. Oyun ve quiz birimleri etkileşim alanının altında yer alır.
+Ana sayfa, makale, oyun ve quiz için duyarlı manuel reklam birimleri `src/lib/adsense.ts` içinde tanımlıdır. Otomatik reklam ayarı AdSense panelinde ayrıca yönetilir. Açık olduğunda Google, manuel birimlerin dışına da reklam yerleştirebilir. Oyun ve quiz birimleri etkileşim alanının altında yer alır.
 
 Dağıtımda `NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID=ca-pub-7117498587512923` ve `NEXT_PUBLIC_GOOGLE_CERTIFIED_CMP_READY=true` ile reklam betiği ve manuel birimler etkinleşir. Reklam izinlerini Google'ın yayınlanmış sertifikalı CMP mesajı yönetir. Analitik çerez tercihi ayrıca alınır.
 
@@ -92,6 +92,10 @@ Makalelerde reklam varsayılan olarak kapalıdır. Depoda uygunluğu ayrı değe
 Bu hesap ve dış hizmet adımları tamamlanana kadar ilgili özellikler fail-closed kalır.
 
 ## Doğrulama
+
+Her üretim derlemesi önce `npm run archive:check` ile depodaki tüm yazıları denetler. URL, başlık, SEO başlığı ve özetler benzersiz olmalı. Haberlerde dış kaynağın HTTPS adresi metinde açıklayıcı bir bağlantıyla yer almalı. Kaynağa dayanmayan özgün mizah yazıları ayrı değerlendirilir.
+
+Başlık, özet, atıf, alıntı ve kaynak listesi çıkarıldıktan sonra en az 80 karakter ve beş farklı kelime aranır. Beşer kelimelik dizilerin kümeleri arasında Jaccard benzerliği %90 ve üzerine çıktığında derleme durur. Bunlar Ugavole'un teknik kontrolleridir. Editör ayrıca olayın güncelliğini, kaynak güvenilirliğini ve yazının okura ne kattığını denetler. Süresi biten programlarda takvim kaydını veya doğrulanmış son tarihi `src/lib/content/article-schedule.ts` içinde kontrol edin.
 
 Günlük editoryal yayında `src/lib/api/editorial-articles.ts` dosyasına yeni yazıları ve `public/editorial/` altına kapakları ekledikten sonra `npm run editorial:check -- <slug> [<slug> ...]` komutunu çalıştırın. Komut gövde kelime sayısını, başlıkları, özgün metaveriyi, kaynak bağlantısını, iç bağlantıyı ve kapak dosyasını kontrol eder. Yaklaşık 450–650 kelimeyi doğrulanabilir yerel ayrıntılarla hedefleyin. Kaynakta olmayan bilgilerle metni uzatmayın.
 

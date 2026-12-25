@@ -4606,65 +4606,53 @@ export const EDITORIAL_ARTICLES: Article[] = [
   }),
   editorial({
     slug: "tatlisu-plaj-guresleri-harnup-festivali-2026",
-    title: "Tatlısu'da Plaj Güreşleri, İptal Edilen Festivalin Ardından Sembolik Olarak Yapıldı",
-    excerpt: "Tatlısu'daki plaj güreşlerinde 130 sporcu mücadele etti. Harnup Festivali iptal edilirken geleneksel spor etkinliği sembolik olarak sürdü.",
+    title: "Tatlısu’da Harnup Festivali iptal edildi, 130 sporcu kumda güreşti",
+    seo_title: "Tatlısu plaj güreşlerine 130 sporcu katıldı | Eylül 2026",
+    excerpt: "Tatlısu Belediyesi, Harnup Festivali’nin iptalinin ardından Zambak Tatil Köyü’nde plaj güreşlerini sürdürdü. Peki kumda bir maç tek hamlede nasıl bitebilir?",
     category: "Spor",
     published_at: "2026-09-22T16:48:00+03:00",
+    updated_at: "2026-12-25T13:08:27+02:00",
     cover_image: "/editorial/2026-09-22/tatlisu-plaj-guresleri.webp",
-    original_source_url: "https://brtk.net/tatlisu-belediyesi-ile-gures-federasyonu-is-birliginde-plaj-guresleri-duzenlendi/",
+    cover_alt: "Kumda halatla çevrili alanda güreşen iki sporcu ve kenarda bir kupa, temsili görsel",
+    original_source_url: "https://haberkibris.com/tatlisu-belediyesi-ile-gures-federasyonu-is-birliginde-plaj-guresleri-duzenlendi-1001-2026-09-21.html",
     content: `
-<p>Tatlısu Belediyesi ile Güreş Federasyonunun Zambak Tatil Köyü'nde düzenlediği plaj güreşlerinde <strong>130 kız ve erkek sporcu</strong> mücadele etti. Organizasyon, bu yıl Harnup Festivali'nin iptal edilmesinin ardından sembolik olarak yapıldı.</p>
-
-<p>Belediye bilgisini aktaran yerel haberlerde, deniz faciası nedeniyle festivalin planlanan programının iptal edildiği belirtiliyor. Festival kapsamındaki geleneksel plaj güreşleri ise sembolik olarak gerçekleştirildi.</p>
-
-
-<h2>Etkinlikten kısa notlar</h2>
+<p>Tatlısu Belediyesi, deniz faciasının ardından 2026 Harnup Festivali’ni iptal etti. Festivalin geleneksel plaj güreşleri içinse Güreş Federasyonuyla birlikte Zambak Tatil Köyü’nde sembolik bir buluşma düzenledi.</p>
+<h2>Tatlısu’da açıklanan 130 sayısı neyi gösteriyor?</h2>
+<p>Belediyenin 21 Eylül’de basına yansıyan açıklamasındaki <strong>130</strong> sayısı, farklı kategorilerde yarışan kız ve erkek sporcuların toplamı. Dereceye girenlere kupa ve madalya verildi. Açıklamada sıkletlere göre sonuç listesi ya da madalya kazananların sayısı yer almıyor.</p>
+<h2>Plaj güreşinde tek hamle nasıl maçı bitirebilir?</h2>
+<p>Plaj güreşini ilk kez izlerken sporcunun kumla temas ettiği yere ve alanın sınırına dikkat edin. Dünya Güreş Birliğinin (UWW) 2026 uluslararası kurallarında maç üç dakikalık tek devreden oluşuyor. Üç puana ilk ulaşan sporcu süreyi beklemeden kazanıyor.</p>
 <ul>
-  <li>Etkinlik yeri olarak <strong>Zambak Tatil Köyü</strong> belirtildi.</li>
-  <li>130 sporcu karşılaşmalara katıldı.</li>
-  <li>Dereceye giren sporculara kupa ve madalya verildi.</li>
-  <li>Kaynaklarda sıkletler, sonuç tabloları ve kazananların tam listesi paylaşılmadı.</li>
+<li>Rakibini alanın dışına çıkaran güreşçi bir puan alıyor.</li>
+<li>Rakibin dizini kuma değdirmek bir puan getiriyor. Yalnızca elinin kuma değmesi bu puan için yeterli olmuyor.</li>
+<li>Bir atışta rakibin sırtını yere doğru çeviren güreşçi tek seferde üç puan alabiliyor.</li>
 </ul>
-
-<p>Bu nedenle burada bir sonuç sıralaması vermiyoruz. Haberin öne çıkan tarafı, yerel spor geleneğinin festival takvimindeki değişikliğe rağmen kısa bir buluşmayla sürdürülmesi.</p>
-
-<p>KKTC'deki diğer spor gündemlerini <a href="/spor">Spor sayfamızdan</a> takip edebilirsin.</p>
-
-
+<p>Örneğin iki kez rakibini dışarı çıkaran bir güreşçi 2–0 önde olabilir. Rakibi bir sonraki atışta üç puan kazanırsa maçı 3–2 alır. Bu örnek uluslararası puanlamayı anlatıyor. Tatlısu’daki organizasyonun hangi kural setini uyguladığı belediye açıklamasında belirtilmedi.</p>
+<p><a href="/spor">Ugavole spor sayfasında</a> adadaki diğer karşılaşmaların sonuçlarını bulabilirsiniz.</p>
 <h2>Kaynaklar</h2>
-<p>Bilgiler, belediye açıklamasını aktaran <a href="https://haberkibris.com/tatlisu-belediyesi-ile-gures-federasyonu-is-birliginde-plaj-guresleri-duzenlendi-1001-2026-09-21.html" target="_blank" rel="noopener noreferrer">Haber Kıbrıs</a> ve <a href="https://brtk.net/tatlisu-belediyesi-ile-gures-federasyonu-is-birliginde-plaj-guresleri-duzenlendi/" target="_blank" rel="noopener noreferrer">BRTK</a> haberlerinden derlenmiştir.</p>
+<p>Tatlısu Belediyesinin açıklamasını aktaran <a href="https://haberkibris.com/tatlisu-belediyesi-ile-gures-federasyonu-is-birliginde-plaj-guresleri-duzenlendi-1001-2026-09-21.html">Haber Kıbrıs</a> ve <a href="https://brtk.net/tatlisu-belediyesi-ile-gures-federasyonu-is-birliginde-plaj-guresleri-duzenlendi/">BRTK</a> · <a href="https://cdn.uww.org/2026-04/beach_wrestling_rules.pdf#page=8">UWW, 2026 plaj güreşi kuralları, maddeler 10, 13 ve 16 (PDF)</a></p>
     `,
   }),
   editorial({
     slug: "muze-gazhane-sesli-karsilasmalar-atolyesi-22-eylul-2026",
-    title: "Müze Gazhane'de Ücretsiz Sesli Karşılaşmalar Atölyesi Bu Akşam",
-    excerpt: "Sesli Karşılaşmalar atölyesi 22 Eylül saat 19.00'da Müze Gazhane'de ücretsiz gerçekleşecek.",
+    title: "Müze Gazhane’de Sesli Karşılaşmalar’ın 22 Eylül atölyesi",
+    seo_title: "Sesli Karşılaşmalar | Müze Gazhane, 22 Eylül 2026",
+    excerpt: "Müze Gazhane’nin 22 Eylül programında Nazlı Özkan’ın ücretsiz atölyesi vardı. Ekim ve aralık duyurularını bu atölyeden nasıl ayırt edebilirsiniz?",
     category: "Kültür",
     published_at: "2026-09-22T16:47:00+03:00",
+    updated_at: "2026-12-25T13:08:27+02:00",
     cover_image: "/editorial/2026-09-22/muze-gazhane-sesli-karsilasmalar.webp",
-    original_source_url: "https://kultur.istanbul/etkinlik/sesli-karsilasmalar/",
+    cover_alt: "Tuğla kemerlerin önünde oturan bir konuşmacı ve dinleyicileri gösteren temsili çizim",
+    original_source_url: "https://www.maltepe.com.tr/sesli-karsilasmalar",
     content: `
-<p>Kültür.İstanbul'un etkinlik sayfasına göre <strong>Sesli Karşılaşmalar</strong>, 22 Eylül Salı günü saat 19.00'da Müze Gazhane'de yapılacak. Klinik Psikolog Nazlı Özkan eşliğindeki etkinlik, atölye ve eğitim kategorisinde yer alıyor ve ücretsiz olarak duyuruluyor.</p>
-
-<p>Resmî sayfada atölyenin içerik akışı, süresi, kontenjanı ya da kayıt yöntemi yer almıyor. Katılım koşullarını organizatörün güncel duyurusundan kontrol etmek gerekiyor.</p>
-
-
-<h2>Etkinlik bilgileri</h2>
-<ul>
-  <li><strong>Tarih:</strong> 22 Eylül 2026, Salı</li>
-  <li><strong>Saat:</strong> 19.00</li>
-  <li><strong>Yer:</strong> Müze Gazhane, İstanbul</li>
-  <li><strong>Tür:</strong> Atölye ve eğitim</li>
-  <li><strong>Ücret:</strong> Ücretsiz</li>
-</ul>
-
-<p>Müze Gazhane'nin kültür programına aynı gün kısa bir not eklemek isteyenler için bu, akşam ajandasında yer alabilecek bir seçenek. Etkinlik başladıktan sonra güncel bilgi için organizatörün duyurusuna bakmak en sağlıklısı.</p>
-
-<p>Kültür rotaları ve etkinlik seçkileri için <a href="/kategori/kultur">Kültür sayfamıza</a> da uğrayabilirsin.</p>
-
-
-<h2>Kaynak</h2>
-<p>Bilgiler, 15 Eylül 2026'da yayımlanan <a href="https://kultur.istanbul/etkinlik/sesli-karsilasmalar/" target="_blank" rel="noopener noreferrer">Kültür.İstanbul resmî etkinlik sayfasından</a> alınmıştır.</p>
+<p>İstanbul’daki Müze Gazhane, <strong>22 Eylül 2026 Salı saat 19.00</strong> için klinik psikolog Nazlı Özkan eşliğinde ücretsiz bir Sesli Karşılaşmalar atölyesi duyurdu. Eylül duyurusunda atölyenin süresi, kontenjanı ve kayıt yöntemi belirtilmemişti.</p>
+<h2>Aynı isimle karşılaştığınızda hangi programa bakıyorsunuz?</h2>
+<p>Sesli Karşılaşmalar adı sonbahar ve kış aylarında Müze Gazhane’nin programına yeniden girdi. Kayıt koşullarını ararken yalnızca mekânı ve saati karşılaştırmak yanıltıcı olabilir. Eylül, ekim ve aralık duyurularında üç buluşmanın da başlangıç saati 19.00’dı.</p>
+<p><strong>16 Ekim Cuma</strong> programında fotoğrafçı Dilan Bozyel konuk olarak yer aldı. İstanbul Büyükşehir Belediyesi Kültür AŞ, bu buluşmayı ücretsiz olarak ilan etti ve kapasite sınırlı olduğu için katılımcıları Radar Türkiye üzerinden kayıt yaptırmaya yönlendirdi.</p>
+<p><strong>18 Aralık Cuma</strong> için ilan edilen buluşmanın başlığı ise “Yürümek”ti. Haftalık programda katılımcıların bir metnin çağrıştırdığı duygu ve düşünceleri konuşacağı belirtildi.</p>
+<h2>Ücretsiz bir etkinlik için kayıt gerekir mi?</h2>
+<p>Ekim örneğinde hem ücretsiz giriş hem de kayıt koşulu vardı. Eylül duyurusundan aynı sonucu çıkarmak mümkün değil. Yeni bir oturum ararken afişteki etkinlik tarihini, konuk adını ve o güne ait kayıt bağlantısını birlikte kontrol edin. <a href="/haber/koltuk-senin-radar-turkiye-dijital-sira-rehberi">Harbiye’deki Koltuk Senin dijital sırası</a> da Radar Türkiye’de yer alan ayrı bir uygulama. O programın yaş ve konum koşullarını bu atölyeye taşımayın.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.maltepe.com.tr/sesli-karsilasmalar">Maltepe, 22 Eylül atölyesinin tarihli duyurusu</a> · İBB Kültür AŞ’nin <a href="https://kultur.istanbul/bu-hafta-istanbulda-neler-var-86/">12–18 Ekim</a> ve <a href="https://kultur.istanbul/bu-hafta-istanbulda-neler-var-94/">14–20 Aralık</a> haftalarına ait programları</p>
     `,
   }),
   editorial({

@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { load } from "cheerio";
 import sharp from "sharp";
+import { archiveProblems } from "./archive-quality";
 import { LOCAL_ARTICLES } from "../src/lib/api/local-articles";
 import { cleanLegacyHtmlContent } from "../src/lib/content";
 
@@ -116,6 +117,14 @@ async function checkArticle(slug: string) {
 
 async function main() {
   const slugs = [...new Set(process.argv.slice(2))];
+  const problems = archiveProblems(LOCAL_ARTICLES);
+  if (problems.length) {
+    for (const problem of problems) console.error(problem);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(LOCAL_ARTICLES.length + " yazıda metin, kaynak ve tekrar kontrolleri geçti.");
+  if (slugs.length === 1 && slugs[0] === "--archive") return;
   if (!slugs.length) {
     console.error("npm run editorial:check -- <slug> [<slug> ...]");
     process.exitCode = 2;

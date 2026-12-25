@@ -7,6 +7,36 @@ const weatherArchive = new Map([
   ["girne-saganak-yagis-yol-uyarisi-2-aralik-2026", "2026-12-02"],
 ]);
 
+// Last advertised dates for older programmes without a linked calendar entry.
+// Never infer an end date from the publication date or the title.
+const archivedProgrammes = new Map([
+  ["muze-gazhane-sesli-karsilasmalar-atolyesi-22-eylul-2026", "2026-09-22"],
+  ["lefkosada-european-researchers-night-2026-bilim-rotasi", "2026-09-25"],
+  ["dusler-zamani-japonya-sergisi-27-eylul-2026", "2026-09-27"],
+  ["lefkosa-jungle-book-aile-konseri", "2026-11-07"],
+  ["john-cleese-lefkosa-gosteri-bulusma", "2026-11-14"],
+  ["girne-turk-yildizlari-15-kasim-2026", "2026-11-15"],
+  ["lefkosa-boyz-stuff-show-2026", "2026-11-15"],
+  ["selanik-film-festivali-kibris-2026", "2026-11-15"],
+  ["girne-siirden-tuvale-sergisi", "2026-11-16"],
+  ["girne-besder-koro-gunleri-2026", "2026-11-16"],
+  ["ask-icinde-mahpushane-dayanisma-gecesi", "2026-11-18"],
+  ["maria-papageorgiou-rialto-konseri", "2026-11-20"],
+  ["lefkosa-saray-sanat-turu", "2026-11-21"],
+  ["limasol-kitap-fuari-thuram-erikson", "2026-11-22"],
+  ["limasol-pretty-things-seramik-sergisi", "2026-11-22"],
+  ["lefkosa-engelsiz-sanat-gecesi-2026", "2026-11-26"],
+  ["kktc-cso-11-yil-konseri-lefkosa-2026", "2026-11-27"],
+  ["lefkosa-kuss-quartet-konseri-2026", "2026-11-27"],
+  ["the-cut-of-her-jib-kibris-turnesi", "2026-11-28"],
+  ["boeing-boeing-yeni-erenkoy", "2026-11-28"],
+  ["limasol-isik-ve-golge-masal-festivali-2026", "2026-11-29"],
+  ["lefkede-fikret-demirag-siir-festivali-2026", "2026-11-29"],
+  ["limasol-flash-festival-2026", "2026-11-29"],
+  ["lefkosa-heritage-reimagined-ortak-miras-sergisi-2026", "2026-11-30"],
+  ["lefkosa-androulidakis-gitar-resitali", "2026-12-06"],
+]);
+
 export function scheduleNotice(slug: string, events: CalendarEvent[], day = getCalendarDay()) {
   const weather = weatherArchive.get(slug);
   if (weather && weather < day) {
@@ -24,9 +54,12 @@ export function scheduleNotice(slug: string, events: CalendarEvent[], day = getC
     href: `/etkinlikler#${current.id}`, label: "Takvimde saat ve mekân ayrıntıları",
   };
   const last = linked.map(event => event.endsOn ?? event.startsOn).sort().at(-1);
-  if (!last) return null;
+  const end = last ?? archivedProgrammes.get(slug);
+  if (!end || end >= day) return null;
   return {
-    note: `Arşiv · Bu yazıyla bağlantılı son takvim kaydı ${formatEventDates(last)} tarihli.`,
+    note: last
+      ? `Arşiv · Bu yazıyla bağlantılı son takvim kaydı ${formatEventDates(last)} tarihli.`
+      : `Arşiv · Program için duyurulan son gün ${formatEventDates(end)}.`,
     href: "/etkinlikler", label: "Yaklaşan etkinliklere bak",
   };
 }

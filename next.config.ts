@@ -1,51 +1,5 @@
 import type { NextConfig } from "next";
 
-// Mevcut sayfalar — redirect'ten muaf tutulacak
-const RESERVED = [
-  "api",
-  "admin",
-  "giris",
-  "mfa",
-  "haberler",
-  "etkinlikler",
-  "harita",
-  "sozluk",
-  "eczaneler",
-  "doviz",
-  "hava-durumu",
-  "kategori",
-  "haber",
-  "haber-yukle",
-  "hakkimizda",
-  "yayin-ilkeleri",
-  "iletisim",
-  "gizlilik",
-  "kullanim-kosullari",
-  "cerez-politikasi",
-  "gun-batimi",
-  "quiz",
-  "oyunlar",
-  "spor",
-  "secim-sonuclari",
-  "sosyal-medya",
-  "links",
-  "videolar",
-  "guncel",
-  "liste",
-  "_next",
-  "favicon.ico",
-  "ads.txt",
-  "adsense-logo.png",
-  "adsense-logo.svg",
-  "logo.svg",
-  "og.jpg",
-  "og-default.png",
-  "opengraph-image",
-  "icon",
-  "sitemap.xml",
-  "robots.txt",
-];
-
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -82,8 +36,6 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
-    // Regex: rezerve edilmemiş tüm root-level slug'lar → /haberler
-    const reservedPattern = RESERVED.join("|");
     return [
       // www → non-www
       {
@@ -97,11 +49,10 @@ const nextConfig: NextConfig = {
         destination: "/guncel/burclar",
         permanent: true,
       },
-      // Eski WordPress slug'ları → /haberler (302, juice kaybetmez)
       {
-        source: `/:slug((?!${reservedPattern})(?!_)[^/]+)`,
-        destination: "/haberler",
-        permanent: false,
+        source: "/hava-durumu",
+        destination: "/guncel/hava-durumu",
+        permanent: true,
       },
     ];
   },

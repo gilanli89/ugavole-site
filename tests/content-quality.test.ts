@@ -62,6 +62,21 @@ test("calendar guidance follows actual date ranges through gaps, then switches t
   assert.equal(calendarLinks(html,events,"2026-12-28"),html.replace("#eleftheria-handmade-27-aralik-2026",""));
 });
 
+test("older programmes without calendar links expire only after the last announced day", () => {
+  const exhibition = "lefkosa-heritage-reimagined-ortak-miras-sergisi-2026";
+  assert.equal(scheduleNotice(exhibition, [], "2026-11-30"), null);
+  const notice = scheduleNotice(exhibition, [], "2026-12-01");
+  assert.match(notice!.note, /^Arşiv .*30 Kasım 2026/);
+  assert.equal(notice!.href, "/etkinlikler");
+  assert.match(scheduleNotice("the-cut-of-her-jib-kibris-turnesi", [], "2026-12-01")!.note, /28 Kasım 2026/);
+  assert.equal(scheduleNotice("kibris-kahvesi-kulturu", [], "2026-12-25"), null);
+
+  // A later calendar correction must override the archived programme.
+  const later = { ...events[0], articleSlug: exhibition, startsOn: "2026-12-02", endsOn: "2026-12-04" };
+  assert.equal(scheduleNotice(exhibition, [later], "2026-12-03")!.href, "/etkinlikler#" + later.id);
+  assert.match(scheduleNotice(exhibition, [later], "2026-12-05")!.note, /4 Aralık 2026/);
+});
+
 test("article advertising requires an explicit decision, content and correct origin", () => {
   const approved = articles.find(eligibleEditorialArticle);
   assert.ok(approved);
@@ -70,9 +85,13 @@ test("article advertising requires an explicit decision, content and correct ori
   assert.equal(eligibleEditorialArticle({...approved, is_ugc:true,ad_eligible:true}),false);
   assert.equal(eligibleEditorialArticle({...approved, content:"<p>Özet</p>"}),false);
   assert.equal(eligibleEditorialArticle({...approved, content:""}),false);
-  assert.equal(eligibleDatabaseArticle("syndicated","eligible",[{type:"paragraph",text:"Metin"}]),false);
-  assert.equal(eligibleDatabaseArticle("editorial","eligible",[]),false);
-  assert.equal(eligibleDatabaseArticle("editorial","eligible",[{type:"paragraph",text:"Metin"}]),true);
+  const prose = [{type:"paragraph" as const,text:"Otobüs durağı terminalin çıkışında. Bilet alırken kalkış saatini ve dönüş için son seferi birlikte kontrol edin."}];
+  assert.equal(eligibleDatabaseArticle("syndicated","eligible",prose,approved),false);
+  assert.equal(eligibleDatabaseArticle("editorial","eligible",[],approved),false);
+  assert.equal(eligibleDatabaseArticle("editorial","eligible",[{type:"paragraph",text:"Metin"}],approved),false);
+  assert.equal(eligibleDatabaseArticle("editorial","eligible",prose,approved),true);
+  assert.equal(eligibleDatabaseArticle("ugc","off",prose,approved),false);
+  assert.equal(eligibleDatabaseArticle("ugc","eligible",prose,{...approved,excerpt:prose[0].text}),false);
 });
 
 test("sunset uses Cyprus local date and chronological light phases", () => {

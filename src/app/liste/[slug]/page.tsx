@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ShareButtons from "@/components/ShareButtons";
-import AdBanner from "@/components/AdBanner";
+import { cache } from "react";
+import { hasSupabaseConfig } from "@/lib/supabase/config";
 import ListeVote from "./ListeVote";
 
 const BASE = "https://ugavole.com";
@@ -29,28 +30,27 @@ type Icerik = {
   olusturulma: string;
 };
 
-async function getIcerik(slug: string): Promise<{ icerik: Icerik; maddeler: Madde[] } | null> {
-  try {
-    const sb = await createClient();
-    const { data: icerik } = await sb
-      .from("liste_icerikler")
-      .select("*")
-      .eq("slug", slug)
-      .eq("aktif", true)
-      .single();
-    if (!icerik) return null;
+const getIcerik = cache(async (slug: string): Promise<{ icerik: Icerik; maddeler: Madde[] } | null> => {
+  if (!hasSupabaseConfig()) return null;
+  const sb = await createClient();
+  const { data: icerik, error } = await sb
+    .from("liste_icerikler")
+    .select("*")
+    .eq("slug", slug)
+    .eq("aktif", true)
+    .maybeSingle();
+  if (error) throw new Error("Liste yüklenemedi.");
+  if (!icerik) return null;
 
-    const { data: maddeler } = await sb
-      .from("liste_maddeler")
-      .select("*")
-      .eq("icerik_id", icerik.id)
-      .order("sira", { ascending: true });
-
-    return { icerik: icerik as Icerik, maddeler: (maddeler ?? []) as Madde[] };
-  } catch {
-    return null;
-  }
-}
+  const { data: maddeler, error: itemsError } = await sb
+    .from("liste_maddeler")
+    .select("*")
+    .eq("icerik_id", icerik.id)
+    .order("sira", { ascending: true });
+  if (itemsError) throw new Error("Liste maddeleri yüklenemedi.");
+  const items = (maddeler as Madde[]).filter(item => item.baslik?.trim());
+  return items.length ? { icerik, maddeler: items } : null;
+});
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -107,13 +107,8 @@ export default async function ListeIcerikPage({ params }: { params: Promise<{ sl
 
       {/* Maddeler */}
       <div className="space-y-10">
-        {maddeler.map((madde, idx) => (
+        {maddeler.map((madde) => (
           <section key={madde.id}>
-            {/* Her 3 maddede reklam alanı */}
-            {idx > 0 && idx % 3 === 0 && (
-              <AdBanner className="mb-10 rounded-2xl" />
-            )}
-
             {madde.gorsel_url && (
               <div className="relative w-full h-52 md:h-64 rounded-2xl overflow-hidden mb-4">
                 <Image src={madde.gorsel_url} alt={madde.baslik} fill className="object-cover" loading="lazy" sizes="(max-width: 768px) 100vw, 672px" />

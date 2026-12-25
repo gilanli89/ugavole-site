@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Wind, Droplets, Thermometer, MapPin } from "lucide-react";
 import type { WeatherData, City } from "@/lib/api/weather";
@@ -31,9 +32,9 @@ export default function WeatherWidget() {
     <div className="bg-gradient-to-br from-sky-500 to-blue-700 text-white rounded-2xl p-4 shadow-lg">
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-bold text-sm uppercase tracking-wider opacity-80">Hava Durumu</h2>
-        <a href="/guncel/hava-durumu" className="text-xs opacity-70 hover:opacity-100 underline">
+        <Link href="/guncel/hava-durumu" className="text-xs opacity-70 hover:opacity-100 underline">
           Tümü →
-        </a>
+        </Link>
       </div>
 
       {/* Şehir seçici */}

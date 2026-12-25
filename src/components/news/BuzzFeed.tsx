@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, useCallback } from "react";
 import BuzzCard from "./BuzzCard";
 import AdBanner from "@/components/AdBanner";
@@ -124,12 +125,12 @@ export default function BuzzFeed() {
                 Kıbrıs&apos;ta gördüğünü editörlerle paylaş, sesini duyur.
               </p>
             </div>
-            <a
+            <Link
               href="/haber-yukle"
               className="flex-shrink-0 whitespace-nowrap rounded-xl bg-ugavole-yellow px-5 py-2.5 text-xs font-extrabold text-black transition-colors hover:bg-ugavole-yellow-dark"
             >
               Yazını gönder
-            </a>
+            </Link>
           </div>
 
           {/* Reklam — UGC bandı altı */}
