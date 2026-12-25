@@ -167,26 +167,35 @@ export const LOCAL_ARTICLES: Article[] = [
     id: "local-kktc-plajlari-rehberi",
     title: "Kuzey Kıbrıs’ta hangi plaja gitmeli? Dört kumsalın farkı",
     excerpt:
-      "Girne’de Kervansaray ve Alagadi, Mağusa’da Glapsides, Karpaz’da Altınkum. Nerede duş var, nerede hazırlıklı gitmeli, gece gözlemi nasıl yapılır?",
+      "Duş ve kabin için Kervansaray, Mağusa gezisine yakın bir mola için Glapsides. Alagadi’de gözlem tarihleri ve Altınkum’da yuvalama dönemi kuralları.",
     original_source_url: "https://www.visitncy.com/discover/beaches/",
-    updated_at: "2026-12-19T15:53:23Z",
+    updated_at: "2026-12-25T12:47:50+02:00",
+    seo_title: "KKTC plajları | Kervansaray, Glapsides, Alagadi ve Altınkum",
     content: `
-<p>Denizden çıkınca duş almak istiyorsanız Girne’de Kervansaray’ı, havlunuzu serip kendi getirdiğiniz yiyecekle günü geçirmeyi düşünüyorsanız Karpaz’da Altınkum’u değerlendirin. Alagadi içinse önce gideceğiniz saati belirleyin. Kaplumbağaların yuvalama döneminde akşamları plaja serbestçe girilmiyor.</p>
+<p>Girne’de denizden çıkıp doğrudan akşam yemeğine gidecekseniz Kervansaray’ın duş ve soyunma kabinleri işinize yarar. Mağusa’dan çıkıyorsanız Glapsides’te de duş var. Alagadi’de planı kaplumbağaların yuvalama dönemi, Karpaz’daki Altınkum’da ise yanınızda ne götürdüğünüz belirliyor.</p>
 
-<h2>Girne’de duş ve soyunma kabini nerede var?</h2>
-<p><strong>Kervansaray</strong> için Visit North Cyprus’un tesis listesinde duşlar, soyunma kabinleri, şezlong ve şemsiyeler var. Koya tekneler de uğruyor. Yüzme alanını ayıran şamandıralara dikkat edin. Sezon dışında gitmeyi düşünüyorsanız ihtiyaç duyduğunuz hizmetlerin o gün açık olup olmadığını ve ücretleri işletmeden öğrenin.</p>
 
-<h2>Alagadi’de kaplumbağa görmek için ne zaman gidilir?</h2>
-<p>Girne’nin yaklaşık 15 kilometre doğusundaki <strong>Alagadi</strong> için iki farklı program var. SPOT’un haziran ve temmuzdaki gece gözlemlerinde küçük gruplar yetişkin dişileri gözlüyor. Önceden kayıt gerekiyor. Bir kaplumbağanın o gece sahile çıkacağının garantisi yok.</p>
-<p>Yavruların çıkışıyla ilgili etkinliklerin dönemi ise temmuzun ikinci yarısından eylül sonuna kadar uzanabiliyor. Her buluşmanın katılım şekli aynı olmayabilir. <a href="https://cyprusturtles.org/where-to-watch-turtles">SPOT’un gözlem rehberinden</a> ilgili etkinliğin duyurusuna bakın. Gündüz yüzmeye gittiyseniz geceyi sahilde geçirmeyi planlamayın.</p>
+<h2>Kervansaray mı, Glapsides mi?</h2>
+<p><strong>Kervansaray</strong> için Visit North Cyprus’un tesis listesinde duş, soyunma kabini, şezlong, şemsiye ve restoran bulunuyor. Girne Limanı’ndan kalkan tur tekneleri de koya uğruyor. Şamandıralar yüzücülere ayrılan alanın sınırını gösteriyor.</p>
+<p><strong>Glapsides</strong> Mağusa’nın kuzeyinde, kıyısı sığ ve uzun bir kumsal. Turizm rehberinde duş, tuvalet, yiyecek ve içecek imkânları da belirtiliyor. <a href="/haber/magusa-surlaricini-yuruyerek-kesfetme-rehberi">Mağusa Surlariçi yürüyüşünü</a> aynı güne koyduysanız sabah Kara Kapısı ile Namık Kemal Meydanı arasını gezip öğleden sonrayı sahile ayırabilirsiniz.</p>
+<p>Sezon dışında bu iki plaja yürüyüş için de gidebilirsiniz. Üstünüzü değiştirecek bir yere ihtiyacınız varsa yola çıkmadan işletmeye o gün kabinlerin ve duşların açık olup olmadığını sorun. Şezlong ve şemsiye ücretlerini ayrı ayrı öğrenin.</p>
 
-<h2>Mağusa’dan mı çıkıyorsunuz, Karpaz’a mı gidiyorsunuz?</h2>
-<p>Mağusa’nın kuzeyindeki <strong>Glapsides</strong>, uzun kumsal ve sığ kıyı arayanlar için bir seçenek. Surlariçi ile plajı aynı güne koyduysanız <a href="/haber/magusa-surlaricini-yuruyerek-kesfetme-rehberi">Mağusa’daki yürüyüşü</a> kısa tutup sahile geçebilirsiniz. Sığlık, rüzgâr ve dalgaya bakmadan denize girilebileceği anlamına gelmez.</p>
-<p><strong>Altınkum</strong> içinse geziyi başlı başına bir Karpaz günü olarak planlayın. Turizm rehberi burayı tesis bulunmayan bir kıyı olarak anlatıyor. İçme suyu, yiyecek, gölgelik ve dönüşte çöplerinizi taşıyacak bir çanta hazırlayın. <a href="/haber/karpaz-yolculugu-yola-cikmadan-bilmeniz-gerekenler">Karpaz yolculuğu için 12 maddelik liste</a> dönüş saatine kadar neleri hesaba katacağınızı anlatıyor.</p>
+
+<h2>Alagadi’de ne zaman hangi etkinliğe katılabilirsiniz?</h2>
+<p>Girne’nin yaklaşık 15 kilometre doğusundaki <strong>Alagadi</strong> için yazın gündüz plaj ziyaretiyle akşam gözlemini ayrı planlayın. Yuvalama döneminde kumsal geceleri halka kapalı. SPOT’un düzenlediği programlarda ise katılım koşulları etkinliğe göre değişiyor.</p>
+<ul><li><strong>Haziran ve temmuz.</strong> Yetişkin dişileri gözlemek için düzenlenen gece yürüyüşüne önceden kayıt gerekiyor. En yoğun dönem haziran ortası ile temmuz ortası. Her gece kaplumbağa görüleceğinin garantisi yok.</li>
+<li><strong>20 Temmuz’dan eylül sonuna kadar.</strong> Yavruların çıkışından sonra hangi yuvanın ziyaretçilere açık bir çalışmada inceleneceğine ekip aynı gün karar veriyor. Duyuru yapılırsa bu çalışmalar genellikle 16.00 civarında başlıyor.</li>
+<li><strong>Yavruların denize bırakılması.</strong> Hafta içi sınırlı katılımlı akşam etkinlikleri için rezervasyon o gün telefonla alınıyor. Hafta sonu halka açık buluşma olup olmadığını <a href="https://cyprusturtles.org/where-to-watch-turtles">SPOT’un gözlem rehberinden</a> kontrol edin.</li></ul>
+
+
+<h2>Altınkum’a şemsiye götürülür mü?</h2>
+<p>Altınkum’da tesis bulunmadığı için içme suyu, yiyecek ve atıkları geri taşıyacağınız bir çanta hazırlayın. Çevre Koruma Dairesinin yaz duyurusunda hem Altınkum hem Alagadi yuvalama sahilleri arasında. Bu alanlarda kuma şemsiye dikmeyin, şezlong yerleştirmeyin ve kumsala araçla girmeyin. Gölgeye ihtiyaç duyuyorsanız uzun bir deniz günü için tesisli bir kıyı seçin.</p>
+<p>Kısa bir sahil molasıyla manastır gezisini birleştirmek isteyenler <a href="/haber/karpaz-yolculugu-yola-cikmadan-bilmeniz-gerekenler">Karpaz yolculuğu için 12 maddelik listedeki</a> dönüş saati hesabını kullanabilir.</p>
 <p><strong>Düzeltme, 19 Aralık 2026.</strong> Önceki sürümde Escape Beach’in konumu yanlış verilmişti. Bu bilgiyi ve doğrulayamadığımız ücret, sıcaklık ve erişim genellemelerini kaldırdık.</p>
 
+
 <h2>Kaynaklar</h2>
-<p><a href="https://www.visitncy.com/discover/beaches/">Visit North Cyprus, kumsallar ve tesisler</a> · <a href="https://cyprusturtles.org/where-to-watch-turtles">SPOT, Alagadi’de yuvalama dönemi ve ziyaret koşulları</a></p>
+<p><a href="https://www.visitncy.com/discover/beaches/">Visit North Cyprus, kumsallar ve tesisler</a> · <a href="https://cyprusturtles.org/where-to-watch-turtles">SPOT, Alagadi’de yuvalama dönemi ve ziyaret koşulları</a> · <a href="https://cevre.gov.ct.tr/en-us/HABERLER/220lkem%C4%B0zde-bulunan-6-214zel-199evre-koruma-b214lges%C4%B0-%C4%B0le-bazi-214neml%C4%B0-sah%C4%B0llerde-den%C4%B0z-kaplumba%C4%9Falari-220reme-ve-yuvalama-sezonu-ba%C5%9Fladi">Çevre Koruma Dairesi, deniz kaplumbağalarının yuvaladığı sahiller</a></p>
 <p><em>Kapak fotoğrafı temsilidir (Unsplash).</em></p>
     `.trim(),
     cover_image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80",

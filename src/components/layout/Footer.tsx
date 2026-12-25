@@ -84,9 +84,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#2A2A2A] mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+        <div className="border-t border-[#2A2A2A] mt-8 pt-6 text-center text-xs text-gray-400 sm:text-left">
           <p>© {new Date().getFullYear()} ugavole. Tüm hakları saklıdır.</p>
-          <Link href="/yayin-ilkeleri#yapay-zeka" className="hover:text-ugavole-yellow transition-colors">Yapay zekâ kullanımı</Link>
         </div>
       </div>
     </footer>

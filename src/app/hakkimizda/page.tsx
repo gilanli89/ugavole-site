@@ -55,7 +55,6 @@ export default function HakkimizdaPage() {
         <p>
           “Ugavole Editörleri” ve “ugavole” yayının ortak imzaları. Bir haberde bu imzayı gördüğünde
           kaynaklarını metindeki bağlantılardan veya yazının sonundaki kaynak bölümünden inceleyebilirsin.
-          Haber taramasında, yazımda ve temsili kapaklarda yapay zekâdan da yararlanıyoruz.
           Yayın sorumluluğu Ugavole’ye ait.
         </p>
         <p>

@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Yayın ilkeleri ve düzeltme politikası",
-  description: "Ugavole’de haber kaynaklarını, etkinlik tarihlerini ve okur katkılarını nasıl kontrol ediyoruz? Yapay zekâ kullanımı ve hata bildirme yolları.",
+  description: "Ugavole’de haber kaynaklarını, etkinlik tarihlerini ve okur katkılarını nasıl kontrol ediyoruz? Yayın sürecimiz ve hata bildirme yolları.",
   path: "/yayin-ilkeleri",
 });
 
@@ -15,7 +15,7 @@ export default function YayinIlkeleriPage() {
           Yayın ilkeleri ve düzeltme politikası
         </h1>
         <p className="mt-3 text-sm font-semibold text-ugavole-body">
-          Ugavole · <time dateTime="2026-12-19">19 Aralık 2026</time>
+          Ugavole · <time dateTime="2026-12-25">25 Aralık 2026</time>
         </p>
       </header>
       <div className="editorial-prose">
@@ -45,17 +45,12 @@ export default function YayinIlkeleriPage() {
           aynı yöndeki durakları birlikte gezmek isteyenlere önerimiz.
         </p>
 
-        <h2 id="yapay-zeka" className="scroll-mt-24">Yapay zekâyı nasıl kullanıyoruz?</h2>
+        <h2 id="yapay-zeka" className="scroll-mt-24">Metin ve görselleri nasıl hazırlıyoruz?</h2>
         <p>
-          Konu ararken, kaynakları karşılaştırırken, Türkçe haber yazarken ve temsili
-          kapaklar üretirken yapay zekâ kullanıyoruz. Bazı yazılar önceden belirlediğimiz
-          kurallara göre otomatik olarak yayımlanabiliyor.{" "}
-          <Link href="/hakkimizda#yayinci">Ortak imzamız</Link> her yazının bir muhabirin
-          yerinde gözlemine dayandığı anlamına gelmiyor.
-        </p>
-        <p>
-          Yapay zekâ çıktısını haber kaynağı saymıyoruz. Temsili kapaklar konuyu
-          canlandırmak içindir. Olay anını belgeleyen bir fotoğraf yerine kullanılamaz.
+          Kaynak taraması, yazım ve illüstrasyonlarda yapay zekâdan yararlanıyoruz.
+          Bazı içerikler yayın kurallarımıza göre otomatik yayımlanıyor. Haberlerdeki bilgileri
+          bağlantı verdiğimiz kaynaklardan kontrol edebilirsiniz. İllüstrasyonlar konuyu canlandırır.
+          Fotoğraf ve arşiv belgelerinde kaynağı ve varsa lisans bilgisini belirtiyoruz.
         </p>
 
         <h2>Okur katkıları nasıl değerlendiriliyor?</h2>

@@ -25,6 +25,15 @@ test("every local article has a unique URL and title and readable body", () => {
   }
 });
 
+test("article copy keeps credit links without repeating the cover generation note", () => {
+  const boilerplate = /\bKapak(?:taki|ta)?[^<]{0,110}(?:yapay zek[aâ]|ImageGen)/iu;
+  for (const article of articles) {
+    assert.doesNotMatch(article.content ?? "", boilerplate, article.source_url);
+  }
+  const railway = articles.find(item => item.source_url.endsWith("/kibris-demiryolu-duraklari-haritasi"));
+  assert.match(railway?.content ?? "", /commons\.wikimedia\.org/);
+});
+
 test("featured guides and city routes resolve to original articles with sources", () => {
   for (const guide of [...FEATURED_GUIDES, ...Object.values(cityGuides)]) {
     const item = articles.find(article => article.source_url === "https://ugavole.com/haber/" + guide.slug);

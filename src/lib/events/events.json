@@ -2587,14 +2587,14 @@
       "endsOn": "2027-01-01",
       "startsAt": "21:00",
       "endsAt": "04:00",
-      "scheduleNote": "Erkek konukların eşli gelmesi gerekiyor.",
-      "description": "KAPI’nın iki salonunda house ve hard techno çalacak. 31 Aralık gecesi başlayacak programa 20 yaşını dolduranlar katılabiliyor.",
+      "scheduleNote": "Giriş için yaş sınırı 20. Bilet iadesi yapılmıyor.",
+      "description": "KAPI’nın iki salonunda house ve hard techno çalacak. Program 31 Aralık gecesi başlayıp 1 Ocak sabahı bitecek.",
       "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
       "source": {
         "name": "Gişe Kıbrıs • Program ve katılım koşulları",
         "url": "https://www.gisekibris.com/etkinlikler/technoport-nye"
       },
-      "verifiedOn": "2026-12-22"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "lefkosa-famusic-yilbasi-31-aralik-2026",
@@ -2678,13 +2678,13 @@
       "startsOn": "2026-12-31",
       "startsAt": "22:00",
       "scheduleNote": "Giriş için yaş sınırı 18.",
-      "description": "Berkay’ın yılbaşı konseri Bafra Turizm Bölgesi’nde. Bilet sayfasında konserle iki gecelik konaklamayı bir arada sunan paketler listeleniyor.",
+      "description": "Berkay’ın Bafra’daki konseri için ilanda otele giriş 31 Aralık, çıkış 1 Ocak olarak belirtiliyor. Arka bölüm konser bileti pakete dahil.",
       "articleSlug": "kuzey-kibris-yilbasi-programlari-2027",
       "source": {
         "name": "Gişe Kıbrıs • Program ve katılım koşulları",
         "url": "https://www.gisekibris.com/etkinlikler/berkay-31-aralik"
       },
-      "verifiedOn": "2026-12-18"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "agros-gul-urunleri-19-aralik-2026",
