@@ -1,6 +1,180 @@
 {
   "events": [
     {
+      "id": "lefkosa-miltos-paschalidis-26-aralik-2026",
+      "region": "south",
+      "title": "Miltos Paschalidis’ten Lefkoşa’da ek konser",
+      "category": "Canlı müzik",
+      "location": "Lefkoşa",
+      "venue": "DownTown Live, Emmanouil Roidi 2",
+      "startsOn": "2026-12-26",
+      "startsAt": "20:00",
+      "scheduleNote": "Kapı açılışı 19.00, konser başlangıcı 20.00.",
+      "description": "Pazar ve pazartesi konserlerinin biletleri tükenince programa cumartesi akşamı da eklendi. Paschalidis, aynı geceki Prospectus konserinden üç saat önce sahneye çıkacak.",
+      "source": {
+        "name": "DownTown Live • Miltos Paschalidis",
+        "url": "https://downtownnicosia.live/event/miltos-pasxalides-26-27-12-2026/"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "lefkosa-miltos-paschalidis-27-aralik-2026",
+      "region": "south",
+      "title": "Miltos Paschalidis’in pazar konseri",
+      "category": "Canlı müzik",
+      "location": "Lefkoşa",
+      "venue": "DownTown Live, Emmanouil Roidi 2",
+      "startsOn": "2026-12-27",
+      "startsAt": "21:30",
+      "scheduleNote": "Kapı açılışı 20.30, konser başlangıcı 21.30.",
+      "description": "Salon, pazar günü için biletlerin tükendiğini duyurdu. Paschalidis pazar akşamı, cumartesiye kıyasla bir buçuk saat daha geç sahneye çıkacak.",
+      "source": {
+        "name": "DownTown Live • Miltos Paschalidis",
+        "url": "https://downtownnicosia.live/event/miltos-pasxalides-26-27-12-2026/"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "lefkosa-miltos-paschalidis-28-aralik-2026",
+      "region": "south",
+      "title": "Miltos Paschalidis’in pazartesi konseri",
+      "category": "Canlı müzik",
+      "location": "Lefkoşa",
+      "venue": "DownTown Live, Emmanouil Roidi 2",
+      "startsOn": "2026-12-28",
+      "startsAt": "21:30",
+      "scheduleNote": "Kapı açılışı 20.30, konser başlangıcı 21.30.",
+      "description": "Paschalidis’in Lefkoşa’daki üç gecelik programı pazartesi sona eriyor. Salonun duyurusuna göre son gecenin biletleri tükendi.",
+      "source": {
+        "name": "DownTown Live • Miltos Paschalidis",
+        "url": "https://downtownnicosia.live/event/miltos-pasxalides-26-27-12-2026/"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "lefkosa-ethismos-29-aralik-2026",
+      "region": "south",
+      "title": "Ethismos’tan Lefkoşa’da rap konseri",
+      "category": "Canlı müzik",
+      "location": "Lefkoşa",
+      "venue": "DownTown Live, Emmanouil Roidi 2",
+      "startsOn": "2026-12-29",
+      "startsAt": "22:00",
+      "scheduleNote": "Kapı açılışı 21.00, konser başlangıcı 22.00.",
+      "description": "Ethismos, yılın son salı akşamı Lefkoşa’da rap dinleyicileriyle buluşacak. Ön satışta hem ayakta izleme hem de masa için biletler 20 avro.",
+      "source": {
+        "name": "DownTown Live • Ethismos",
+        "url": "https://downtownnicosia.live/event/ethismos_dec_26/"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "pano-lefkara-yilbasi-susleri-30-aralik-2026",
+      "region": "south",
+      "title": "Lefkara’da yılbaşı süsleri atölyesi",
+      "category": "Atölye",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "El Sanatları Merkezi (Handicraft Centre)",
+      "startsOn": "2026-12-30",
+      "startsAt": "11:00",
+      "endsAt": "13:00",
+      "description": "Louiza Konstantinou’nun “Küçük Eller, Sihirli Süsler” atölyesinde yılbaşı süsleri yapılacak. Çalışma köyün el sanatları merkezinde iki saat sürecek.",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 11",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/LEFKARA-23_12_2026-EN.pdf#page=11"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "pano-lefkara-rebetiko-30-aralik-2026",
+      "region": "south",
+      "title": "Okul avlusunda rebetiko akşamı",
+      "category": "Canlı müzik",
+      "location": "Pano Lefkara, Larnaka",
+      "venue": "İlkokul avlusu",
+      "startsOn": "2026-12-30",
+      "startsAt": "17:00",
+      "endsAt": "19:00",
+      "description": "Rebetiki FaTrias, yılın son çarşambasında Pano Lefkara’da sahne alacak. İki saatlik rebetiko konseri köyün ilkokul avlusunda düzenlenecek.",
+      "source": {
+        "name": "Visit Cyprus • SanTa Lefkara programı, s. 11",
+        "url": "https://www.visitcyprus.com/wp-content/uploads/2026/12/LEFKARA-23_12_2026-EN.pdf#page=11"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "yanlislik-lefkosa-15-ocak-2027",
+      "region": "north",
+      "title": "Yanlışlık’ın 15 Ocak temsili",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2027-01-15",
+      "startsAt": "20:00",
+      "scheduleNote": "15 Ocak temsili için bilet fiyatı 210 TL.",
+      "description": "Ailesinden yıllar önce ayrılan bir adam, annesiyle kız kardeşinin işlettiği otele döner. Albert Camus’nün oyununu Nehir Demirel yönetiyor.",
+      "articleSlug": "lefkosa-belediye-tiyatrosu-aralik-2026",
+      "source": {
+        "name": "Gişe Kıbrıs • 15 Ocak seansı",
+        "url": "https://www.gisekibris.com/etkinlikler/yanlislik-15-ocak"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "bir-ihtimal-kabare-lefkosa-18-ocak-2027",
+      "region": "north",
+      "title": "Bir İhtimal Kabare’nin 18 Ocak temsili",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2027-01-18",
+      "startsAt": "20:00",
+      "scheduleNote": "18 Ocak temsili için bilet fiyatı 210 TL.",
+      "description": "Aliye Ummanel’in yazıp yönettiği oyunda, 1958–1963 yıllarının Lefkoşa’sında farklı toplumlardan insanların yolları bir kabarede kesişiyor.",
+      "articleSlug": "lefkosa-belediye-tiyatrosu-aralik-2026",
+      "source": {
+        "name": "Gişe Kıbrıs • 18 Ocak seansı",
+        "url": "https://www.gisekibris.com/etkinlikler/bir-ihtimal-kabare-18-ocak"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "yanlislik-lefkosa-22-ocak-2027",
+      "region": "north",
+      "title": "Kızılbaş’ta Yanlışlık’ın son ocak temsili",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2027-01-22",
+      "startsAt": "20:00",
+      "scheduleNote": "22 Ocak temsili için bilet fiyatı 210 TL.",
+      "description": "Albert Camus’nün oyununda bir otelde yaşanan aile dramı sahneye taşınıyor. Ayberk Erkay’ın Türkçeye çevirdiği eserin bu temsilinde Özgür Oktay ve Hatice Tezcan da oyuncu kadrosunda.",
+      "articleSlug": "lefkosa-belediye-tiyatrosu-aralik-2026",
+      "source": {
+        "name": "Gişe Kıbrıs • 22 Ocak seansı",
+        "url": "https://www.gisekibris.com/etkinlikler/yanlislik-22-ocak"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "bir-ihtimal-kabare-lefkosa-25-ocak-2027",
+      "region": "north",
+      "title": "Bir İhtimal Kabare ocak ayını kapatıyor",
+      "category": "Tiyatro",
+      "location": "Lefkoşa",
+      "venue": "Lefkoşa Belediye Tiyatrosu Kızılbaş Sahnesi",
+      "startsOn": "2027-01-25",
+      "startsAt": "20:00",
+      "scheduleNote": "25 Ocak temsili için bilet fiyatı 210 TL.",
+      "description": "Lefkoşa’da bir arada kalmaya çalışan kabare ekibinin öyküsü, ocak ayının son pazartesi akşamında sahnede. Aliye Ummanel’in oyununda oyunculara dört dansçı eşlik ediyor.",
+      "articleSlug": "lefkosa-belediye-tiyatrosu-aralik-2026",
+      "source": {
+        "name": "Gişe Kıbrıs • 25 Ocak seansı",
+        "url": "https://www.gisekibris.com/etkinlikler/bir-ihtimal-kabare-25-ocak"
+      },
+      "verifiedOn": "2026-12-25"
+    },
+    {
       "id": "pano-lefkara-balmumu-susleri-25-aralik-2026",
       "region": "south",
       "title": "Lefkara’da balmumundan süs yapımı",
