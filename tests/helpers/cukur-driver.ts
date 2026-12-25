@@ -1,10 +1,8 @@
 import {
   createRun,
-  nextCheckpoint,
   checkpointVariant,
   DOCUMENTS,
   isExpired,
-  isStopped,
   step,
   lanePosition,
   type GameState,
@@ -16,12 +14,17 @@ import {
 } from "../../src/components/games/cukur-rallisi/replay";
 import { type VehicleId } from "../../src/components/games/cukur-rallisi/vehicles";
 const dt = 1 / 60;
-// A reactive driver sees the same objects a player sees, brakes at the sign and
+// A reactive driver sees the same objects a player sees, uses the optional limiter and
 // selects a safe lane based on projected collisions, including a short shoulder escape.
 export function drive(
   seed: number,
   vehicle: VehicleId = "ada",
-  options: { phone?: boolean; ignoreRadar?: boolean } = {},
+  options: {
+    phone?: boolean;
+    ignoreRadar?: boolean;
+    noBelt?: boolean;
+    noBrake?: boolean;
+  } = {},
 ) {
   const rng = seededRandom(seed);
   const s: GameState = createRun(vehicle, rng);
@@ -31,28 +34,30 @@ export function drive(
     inputs.push([frame, a]);
     applyInput(s, a);
   };
+  if (!options.ignoreRadar) act("limiter");
+  if (options.noBelt) act("belt");
   for (; frame < 24000 && s.status === "playing"; frame++) {
     if (s.police === "documents") {
-      if (options.phone && !s.phoneUsed) act("call-friend");
       const variant = checkpointVariant(s);
+      if (
+        options.phone &&
+        !s.phoneUsed &&
+        variant.required.some((id) => isExpired(s, id))
+      ) {
+        act("call-friend");
+        step(s, dt, rng);
+        continue;
+      }
       for (const doc of DOCUMENTS)
         if (variant.required.includes(doc.id) && isExpired(s, doc.id))
           act(`renew-${doc.id}`);
       if (variant.task && !s.taskDone) act("inspection");
       else act("documents");
     }
-    if (!isStopped(s)) {
-      const cp = nextCheckpoint(s)?.at,
-        remaining = cp === undefined ? 99 : cp - s.distance;
-      const radarRemaining = (s.plan.radars[s.radarsPassed] ?? 99) - s.distance;
-      const radarCap =
-        !options.ignoreRadar && radarRemaining < 0.38 && radarRemaining >= 0
-          ? 58
-          : 999;
-      const braking =
-        (remaining < 0.25 && s.speed > Math.max(8, remaining * 360)) ||
-        s.speed > radarCap;
-      if (braking !== s.brake) act(braking ? "brake-on" : "brake-off");
+    if (s.police === "ticket") act("accept-ticket");
+    if (s.police === "approach" && !s.brake && !options.noBrake)
+      act("brake-on");
+    if (s.police === "none") {
       if (!s.throttle) act("gas-on");
       const dangers = s.objects
         .filter((o) => !o.done && o.type !== "oncoming" && o.type !== "repair")

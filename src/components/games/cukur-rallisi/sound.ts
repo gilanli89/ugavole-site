@@ -1,6 +1,6 @@
 import type { GameState } from "./game";
 import { vehicleById, type VehicleId } from "./vehicles";
-import { ENGINE_VOICES } from "./engine-voices";
+import { ENGINE_VOICES, transmission } from "./engine-voices";
 
 /** Audio is created only from a user's play / unmute gesture. */
 export class DrivingSound {
@@ -15,8 +15,8 @@ export class DrivingSound {
   private voice: VehicleId | null = null;
   private roadGain: GainNode;
   private brakeGain: GainNode;
-  private siren: OscillatorNode;
-  private sirenGain: GainNode;
+  private clips: Partial<Record<"ikaz" | "kase", AudioBuffer>> = {};
+  private cue?: AudioBufferSourceNode;
   private noise: AudioBuffer;
   private sources: AudioScheduledSourceNode[] = [];
   private muted = false;
@@ -74,15 +74,26 @@ export class DrivingSound {
     };
     this.roadGain = bed(600);
     this.brakeGain = bed(1900);
-    this.siren = a.createOscillator();
-    this.siren.type = "sine";
-    this.siren.frequency.value = 600;
-    this.sirenGain = a.createGain();
-    this.sirenGain.gain.value = 0;
-    this.siren.connect(this.sirenGain);
-    this.sirenGain.connect(this.master);
-    this.siren.start();
-    this.sources.push(this.siren);
+    for (const name of ["ikaz", "kase"] as const) {
+      void fetch("/oyunlar/cukur-rallisi/" + name + ".mp3")
+        .then((response) => response.arrayBuffer())
+        .then((bytes) => a.decodeAudioData(bytes))
+        .then((buffer) => {
+          this.clips[name] = buffer;
+        })
+        .catch(() => {}); // Audio must never block a run.
+    }
+  }
+  patrol(name: "ikaz" | "kase") {
+    const buffer = this.clips[name];
+    if (!buffer || this.muted) return;
+    this.cue?.stop();
+    const source = this.context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(this.master);
+    source.onended = () => source.disconnect();
+    source.start();
+    this.cue = source;
   }
   status() {
     this.meter.getFloatTimeDomainData(this.samples);
@@ -107,13 +118,10 @@ export class DrivingSound {
     if (!muted) this.resume();
   }
   quiet() {
+    this.cue?.stop();
+    this.cue = undefined;
     const t = this.context.currentTime;
-    for (const gain of [
-      this.engineGain,
-      this.roadGain,
-      this.brakeGain,
-      this.sirenGain,
-    ])
+    for (const gain of [this.engineGain, this.roadGain, this.brakeGain])
       gain.gain.setTargetAtTime(0, t, 0.025);
   }
   update(s: GameState) {
@@ -131,8 +139,7 @@ export class DrivingSound {
         this.harmonicGains[i].gain.setTargetAtTime(voice.gains[i], t, 0.04);
       });
     }
-    const gear = Math.min(5, Math.floor(s.speed / voice.gearSpan));
-    const gearSpeed = s.speed - gear * voice.gearSpan;
+    const { gear, gearSpeed } = transmission(s.vehicle, s.speed);
     const rpm =
       voice.base + gearSpeed * voice.rev + gear * 3 + (s.throttle ? 12 : 0);
     this.engine.forEach((o, i) =>
@@ -165,13 +172,6 @@ export class DrivingSound {
       s.brake && s.speed > 32 ? 0.18 : s.throttle ? speed * voice.turbo : 0,
       t,
       0.09,
-    );
-    const checkpoint = s.police === "approach";
-    this.sirenGain.gain.setTargetAtTime(checkpoint ? 0.025 : 0, t, 0.15);
-    this.siren.frequency.setTargetAtTime(
-      630 + Math.sin(s.elapsed * 7) * 150,
-      t,
-      0.035,
     );
   }
   effect(
@@ -260,6 +260,7 @@ export class DrivingSound {
     });
   }
   close() {
+    this.quiet();
     for (const source of this.sources) {
       try {
         source.stop();

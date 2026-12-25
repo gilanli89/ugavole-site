@@ -48,7 +48,7 @@ export default function Garage({
                 aria-label={
                   v.name +
                   (locked
-                    ? " • Kilitli, " +
+                    ? " • Test sürüşü açık. Puanlı tur " +
                       v.cost.toLocaleString("tr-TR") +
                       " puanla açılır"
                     : "")
@@ -64,13 +64,16 @@ export default function Garage({
                 ) : null}
                 <Image
                   draggable={false}
+                  loading={v === VEHICLES[0] ? "eager" : "lazy"}
                   width={480}
                   height={240}
-                  src={"/oyunlar/cukur-rallisi/" + v.id + ".webp"}
+                  src={"/oyunlar/cukur-rallisi/garaj-" + v.id + ".webp"}
                   alt=""
                   unoptimized
                 />
-                <span className="vehicle-name">{v.name}</span>
+                <span className="vehicle-name">
+                  {"card" in v ? v.card : v.name}
+                </span>
               </button>
             );
           })}
@@ -88,7 +91,7 @@ export default function Garage({
             <ChevronLeft />
           </button>
           <div>
-            <h3>{car.name}</h3>
+            <h3 data-long={car.name.length > 15}>{car.name}</h3>
             <span>
               {car.cost > points
                 ? (car.cost - points).toLocaleString("tr-TR") +

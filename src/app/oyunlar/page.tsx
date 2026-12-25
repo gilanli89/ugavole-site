@@ -5,11 +5,11 @@ import "@fontsource/barlow-condensed/latin-900-italic.css";
 import "@fontsource/barlow-condensed/latin-ext-900-italic.css";
 
 export const metadata = buildMetadata({
-  title: "Çukur Rallisi 3D — Oyunlar",
+  title: "Çukur Rallisi 3D | Girne’den Lefkoşa’ya yarış",
   description:
-    "Girne’den Lefkoşa’ya 30 km’lik 3D sürüş oyunu. Aracını seç, gündüz veya gece trafiğe çık, çukurları atlat ve en yüksek skoru yap.",
+    "Girne’den Lefkoşa’ya 30 km. Çukurları atlat, gizli radarlara yakalanmadan süre yap. Telefonda veya bilgisayarda tek başına oyna ya da arkadaşınla canlı yarış.",
   path: "/oyunlar",
-  ogImage: "/oyunlar/cukur-rallisi/ralli-3d.jpg?v=2",
+  ogImage: "/oyunlar/cukur-rallisi/ralli-5.jpg",
 });
 
 export default function GamesPage() {

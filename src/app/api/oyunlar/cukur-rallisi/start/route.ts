@@ -29,7 +29,11 @@ export async function POST(request: Request) {
   const legacy = body.version === undefined || body.version === 2;
   if (
     !legacy &&
-    (!(body.version === 3 || body.version === GAME_VERSION) ||
+    (!(
+      body.version === 3 ||
+      body.version === 4 ||
+      body.version === GAME_VERSION
+    ) ||
       !isVehicleId(body.vehicle) ||
       (body.version === 3 && body.vehicle === "simsek"))
   )
@@ -45,9 +49,10 @@ export async function POST(request: Request) {
       p_seed: seed,
       p_fingerprint: requestFingerprint(request).ipHash,
     };
+    const admin = createAdminClient();
     const { data, error } = legacy
-      ? await createAdminClient().rpc("begin_cukur_rallisi", params)
-      : await createAdminClient().rpc(
+      ? await admin.rpc("begin_cukur_rallisi", params)
+      : await admin.rpc(
           body.version === 3
             ? "begin_cukur_rallisi_v3"
             : "begin_cukur_rallisi_v4",
@@ -68,6 +73,21 @@ export async function POST(request: Request) {
         { status: 403 },
       );
     if (error || !data) throw new Error("run_unavailable");
+    // Keep the atomic v4 garage RPC. Legacy unfinished runs have NULL
+    // distance. v5 begins explicitly at km zero, stamped by the server
+    // before handing out the ID. Finish replaces it with the verified km.
+    if (body.version === 5) {
+      const stamped = await admin
+        .from("cukur_rallisi_runs")
+        .update({ distance: 0 })
+        .eq("id", data)
+        .eq("garage_id", garageId)
+        .eq("version", 4)
+        .is("score", null)
+        .select("id")
+        .single();
+      if (stamped.error || !stamped.data) throw new Error("run_unavailable");
+    }
     const response = noStoreJson({
       id: data,
       seed,

@@ -4,17 +4,22 @@ import {
   CHECKPOINT_VARIANTS,
   makePlan,
   RADAR_FINE,
-  RADAR_LIMIT,
-  RADAR_WARNING_KM,
+  limitAt,
+  nextZone,
+  BELT_FINE,
+  type Incident,
   type DocumentId,
   type RunPlan,
+  type Patrol,
 } from "./encounters";
 export {
   DOCUMENTS,
   CHECKPOINT_VARIANTS,
   RADAR_FINE,
-  RADAR_LIMIT,
-  RADAR_WARNING_KM,
+  limitAt,
+  nextZone,
+  BELT_FINE,
+  ZONES,
   worldDepth,
 } from "./encounters";
 export type { DocumentId } from "./encounters";
@@ -35,7 +40,9 @@ export type Obstacle = {
 };
 export type PolicePhase =
   | "none"
-  | "warning"
+  | "walking"
+  | "ticket"
+  | "leaving"
   | "approach"
   | "documents"
   | "checking"
@@ -46,6 +53,12 @@ export type GameState = {
   vehicle: VehicleId;
   lane: number;
   visualLane: number;
+  laneVelocity: number;
+  belt: boolean;
+  limiter: boolean;
+  penalty: number;
+  stops: number;
+  incident: Incident | null;
   speed: number;
   distance: number;
   health: number;
@@ -54,6 +67,7 @@ export type GameState = {
   holes: number;
   checkpoints: number;
   elapsed: number;
+  waiting: number;
   spawn: number;
   wave: number;
   travel: number;
@@ -71,7 +85,7 @@ export type GameState = {
   checkTime: number;
   oppositeSpawn: number;
   serial: number;
-  flashCount: number;
+
   overtakes: number;
   plan: RunPlan;
   documents: Record<DocumentId, number>;
@@ -81,20 +95,24 @@ export type GameState = {
   phoneUsed: boolean;
   radarsPassed: number;
   radarTickets: number;
-  radarWarning: number;
+
   radarFlash: number;
-  lastRadarSpeed: number;
+
   combo: number;
   bestCombo: number;
   comboPulse: number;
 };
-export const CHECKPOINTS = [7.8, 20.2];
-export const WRONGWAYS = [12, 25.1];
 export const fresh = (vehicle: VehicleId = "ada"): GameState => ({
   status: "ready",
   vehicle,
   lane: 1,
   visualLane: 1,
+  laneVelocity: 0,
+  belt: true,
+  limiter: false,
+  penalty: 0,
+  stops: 0,
+  incident: null,
   speed: 0,
   distance: 0,
   health: vehicleById(vehicle).durability,
@@ -103,6 +121,7 @@ export const fresh = (vehicle: VehicleId = "ada"): GameState => ({
   holes: 0,
   checkpoints: 0,
   elapsed: 0,
+  waiting: 0,
   spawn: 1.4,
   wave: 0,
   travel: 0,
@@ -120,13 +139,9 @@ export const fresh = (vehicle: VehicleId = "ada"): GameState => ({
   checkTime: 0,
   oppositeSpawn: 0,
   serial: 0,
-  flashCount: 0,
+
   overtakes: 0,
-  plan: {
-    checkpoints: CHECKPOINTS.map((at, variant) => ({ at, variant })),
-    wrongways: [...WRONGWAYS],
-    radars: [4, 15.5, 22.5],
-  },
+  plan: { patrols: [], wrongways: [] },
   documents: { ehliyet: 4, ruhsat: 4, sigorta: 4 },
   spent: 0,
   renewals: 0,
@@ -134,9 +149,9 @@ export const fresh = (vehicle: VehicleId = "ada"): GameState => ({
   phoneUsed: false,
   radarsPassed: 0,
   radarTickets: 0,
-  radarWarning: -1,
+
   radarFlash: 0,
-  lastRadarSpeed: 0,
+
   combo: 0,
   bestCombo: 0,
   comboPulse: 0,
@@ -148,12 +163,37 @@ export function createRun(vehicle: VehicleId, random: () => number): GameState {
   s.status = "playing";
   return s;
 }
-export const nextCheckpoint = (s: GameState) =>
-  s.plan.checkpoints[s.checkpoints];
 export const checkpointVariant = (s: GameState) =>
-  CHECKPOINT_VARIANTS[nextCheckpoint(s)?.variant ?? 0];
+  CHECKPOINT_VARIANTS[s.incident?.post.variant ?? 0];
 export const isStopped = (s: GameState) =>
-  ["documents", "checking", "task", "calling"].includes(s.police);
+  s.police !== "none" && s.police !== "approach";
+export const clockSeconds = (s: GameState) => s.elapsed - s.waiting + s.penalty;
+export const formatTime = (seconds: number) => {
+  const ticks = Math.max(0, Math.round(seconds * 100));
+  const padded = (i: number) => String(i).padStart(2, "0");
+  return (
+    padded(Math.floor(ticks / 6000)) +
+    ":" +
+    padded(Math.floor(ticks / 100) % 60) +
+    "," +
+    padded(ticks % 100)
+  );
+};
+export const APPROACH = 2.42;
+export const WALK = 1.95;
+export const LEAVE = 1.25;
+export function signTicket(s: GameState) {
+  if (s.status !== "playing" || s.police !== "ticket") return;
+  s.checkTime = 0;
+  s.police = "leaving";
+}
+export function toggleBelt(s: GameState) {
+  if (s.status === "playing" && (s.police === "none" || s.police === "ticket"))
+    s.belt = !s.belt;
+}
+export function toggleLimiter(s: GameState) {
+  if (s.status === "playing" && s.police === "none") s.limiter = !s.limiter;
+}
 export const isExpired = (s: GameState, id: DocumentId) =>
   s.documents[id] <= s.distance;
 export const canShowDocuments = (s: GameState) =>
@@ -185,24 +225,32 @@ export function doInspection(s: GameState) {
   s.checkTime = 0;
 }
 export function callFriend(s: GameState) {
-  if (s.status !== "playing" || s.police !== "documents" || s.phoneUsed) return;
+  if (
+    s.status !== "playing" ||
+    s.police !== "documents" ||
+    s.phoneUsed ||
+    !checkpointVariant(s).required.some((id) => isExpired(s, id))
+  )
+    return;
   s.phoneUsed = true;
   s.police = "calling";
   s.checkTime = 0;
 }
-function releaseCheckpoint(s: GameState, phone = false) {
+function releaseCheckpoint(s: GameState) {
   s.checkpoints++;
   s.police = "none";
-  s.score += phone ? 75 : 250;
-  s.objects = [];
-  s.spawn = 2.5;
+  s.incident = null;
+  s.checkTime = 0;
+  s.lane = 1;
+  s.shoulderTime = 0;
+  s.spawn = 1.55;
   s.taskDone = false;
   say(
     s,
-    phone
-      ? "Amed abi aradı. ‘Tamam abim, iyi yolculuklar.’ +75"
-      : "Kontrol tamam. Yolun dosyası hâlâ incelemede. +250",
-    4,
+    s.belt
+      ? "Kontrol bitti. Lefkoşa’ya devam!"
+      : "Kontrol bitti. Kemerin hâlâ açık.",
+    2,
   );
 }
 export const stages = [
@@ -218,7 +266,7 @@ export const difficulty = (d: number, vehicle: VehicleId = "ada") => ({
   level: Math.min(4, 1 + Math.floor(d / 8)),
   maxSpeed: Math.min(
     vehicleById(vehicle).speed,
-    vehicle === "simsek" ? 122 + d * 3.4 : 88 + d * 2.7,
+    vehicle === "simsek" ? 133 + d * 3.65 : 104 + d * 2.1,
   ),
   spawnDelay: Math.max(2, 3.8 - d * 0.058),
 });
@@ -227,7 +275,7 @@ export const roadDepth = (offset: number, travel: number) =>
 export const lanePosition = (lane: number) =>
   lane <= 1 ? -1.24 + lane * 0.74 : -0.5 + (lane - 1);
 export function move(s: GameState, dir: number) {
-  if (s.status === "playing" && !isStopped(s))
+  if (s.status === "playing" && s.police === "none")
     s.lane = Math.max(0, Math.min(2, s.lane + Math.sign(dir)));
 }
 export function showDocuments(s: GameState) {
@@ -249,7 +297,7 @@ function say(s: GameState, message: string, duration = 3) {
 function damage(s: GameState, amount: number, message: string) {
   if (s.hit > 0) return;
   s.combo = 0;
-  s.health = Math.max(0, s.health - amount);
+  s.health = Math.max(0, s.health - Math.ceil(amount * (s.belt ? 1 : 1.4)));
   s.hit = 0.85;
   s.speed *= 0.58;
   say(s, message);
@@ -258,6 +306,151 @@ const trafficColors = ["#e8e5d8", "#697e93", "#ab5848", "#68755b", "#b9b6ad"];
 function add(s: GameState, o: Omit<Obstacle, "id">) {
   s.objects.push({ id: ++s.serial, ...o });
 }
+
+// Integrate a critically damped spring exactly. Reversing a lane change
+// preserves lateral velocity. Working in road space avoids a steering kink
+// at the transition between the narrow shoulder and the traffic lanes.
+export function steerLane(s: GameState, dt: number) {
+  const target = lanePosition(s.lane);
+  const error = lanePosition(s.visualLane) - target;
+  const omega = 14.4 - Math.min(3.2, s.speed * 0.016);
+  const factor = Math.exp(-omega * dt);
+  const v = s.laneVelocity + omega * error;
+  const x = target + (error + v * dt) * factor;
+  s.laneVelocity = (s.laneVelocity - omega * v * dt) * factor;
+  s.visualLane = Math.max(
+    0,
+    Math.min(2, x < -0.5 ? (x + 1.24) / 0.74 : x + 1.5),
+  );
+  if (Math.abs(x - target) < 0.0001 && Math.abs(s.laneVelocity) < 0.005) {
+    s.visualLane = s.lane;
+    s.laneVelocity = 0;
+  }
+}
+
+export function assistedSpeed(km: number) {
+  const limit = limitAt(km),
+    next = nextZone(km);
+  if (!next || next[1] >= limit) return limit;
+  // v² = u² + 2as. Leave a small margin for the last fixed step.
+  return Math.min(
+    limit,
+    Math.sqrt(next[1] ** 2 + Math.max(0, next[0] - km - 0.018) * 600 * 72),
+  );
+}
+export const finishBonus = (s: GameState) =>
+  (s.stops === 0 ? 1000 : 0) +
+  Math.max(0, Math.round((165 - clockSeconds(s)) * 19));
+
+function measure(s: GameState, post: Patrol) {
+  const limit = limitAt(post.at);
+  const speed = Math.ceil(s.speed);
+  const excess = Math.max(0, speed - limit);
+  if (!excess && s.belt) {
+    s.score += 100;
+    say(s, "Kontrolden geçtin. +100", 1.65);
+    return false;
+  }
+  s.stops++;
+  s.combo = 0;
+  if (excess) {
+    s.radarTickets++;
+    s.radarFlash = 0.23;
+  }
+  const seconds = (excess ? (excess > 30 ? 12 : 7) : 0) + (s.belt ? 0 : 6);
+  const points = (excess ? RADAR_FINE : 0) + (s.belt ? 0 : BELT_FINE);
+  s.incident = {
+    post,
+    speed,
+    limit,
+    seconds,
+    points,
+    braked: s.brake,
+    belted: s.belt,
+    startSpeed: s.speed,
+    startLane: s.visualLane,
+    stopAt: s.distance + (s.speed * APPROACH) / 600,
+  };
+  s.score -= points;
+  s.spent += points;
+  s.penalty += seconds;
+  s.checkTime = 0;
+  s.police = "approach";
+  s.laneVelocity = 0;
+  s.lane = 0;
+  s.messageTime = 0;
+  return true;
+}
+
+function processStop(s: GameState, dt: number) {
+  const incident = s.incident!;
+  s.checkTime += dt;
+  const before = s.distance;
+  if (s.police === "approach") {
+    if (s.brake && s.checkTime < APPROACH - 0.15) incident.braked = true;
+    const t = Math.min(s.checkTime / APPROACH, 1);
+    const ease = t * t * (3 - 2 * t);
+    s.visualLane = incident.startLane * (1 - ease);
+    s.speed = incident.startSpeed * (1 - t);
+    s.distance =
+      incident.stopAt - ((incident.startSpeed * APPROACH) / 600) * (1 - t) ** 2;
+    s.travel += (s.distance - before) * 2.5;
+    if (t >= 1) {
+      if (!incident.braked) {
+        s.penalty += 3;
+        incident.seconds += 3;
+      }
+      s.police = "walking";
+      s.checkTime = 0;
+      s.throttle = s.brake = false;
+    }
+  } else {
+    s.speed = 0;
+    s.throttle = s.brake = false;
+    if (s.police === "walking" && s.checkTime >= WALK) {
+      s.police = "documents";
+      s.checkTime = 0;
+    } else if (s.police === "calling" && s.checkTime >= 2.1) {
+      for (const id of checkpointVariant(s).required) {
+        // The phone provides copies for this inspection, never a permanent renewal.
+        if (isExpired(s, id)) s.documents[id] = s.distance + 0.01;
+      }
+      s.police = "documents";
+      s.checkTime = 0;
+    } else if (
+      s.police === "checking" &&
+      s.checkTime >= checkpointVariant(s).duration
+    ) {
+      s.police = "ticket";
+      s.checkTime = 0;
+    } else if (s.police === "task" && s.checkTime >= 1.35) {
+      s.taskDone = true;
+      s.police = "documents";
+      s.checkTime = 0;
+    } else if (s.police === "leaving" && s.checkTime >= LEAVE)
+      releaseCheckpoint(s);
+  }
+  for (const o of s.objects) {
+    const movement =
+      o.type === "traffic"
+        ? o.speed
+        : o.type === "oncoming" || o.type === "wrongway"
+          ? -o.speed
+          : 0;
+    o.z += (movement * dt - (s.distance - before) * 300) / 340;
+  }
+  // Cars keep passing while the officer is at the window. Remove hazards
+  // that would coincide with a scripted pull-over or the subsequent merge.
+  s.objects = s.objects.filter(
+    (o) => o.z < 1.4 && (o.type === "oncoming" ? o.z > -0.22 : o.z > 0.42),
+  );
+  s.oppositeSpawn -= dt;
+  if (s.oppositeSpawn <= 0) {
+    s.oppositeSpawn = 3;
+    add(s, { type: "oncoming", lane: 3, z: 1.04, speed: 78, color: "#898c99" });
+  }
+}
+
 /** Fixed-step, seeded simulation shared by the canvas client and the score verifier. */
 export function step(
   s: GameState,
@@ -270,95 +463,35 @@ export function step(
   s.messageTime = Math.max(0, s.messageTime - dt);
   s.radarFlash = Math.max(0, s.radarFlash - dt);
   s.comboPulse = Math.max(0, s.comboPulse - dt);
-  if (isStopped(s)) {
-    s.speed = 0;
-    s.throttle = false;
-    s.brake = false;
-    s.checkTime += dt;
-    if (s.police === "checking" && s.checkTime >= checkpointVariant(s).duration)
-      releaseCheckpoint(s);
-    else if (s.police === "calling" && s.checkTime >= 2.4)
-      releaseCheckpoint(s, true);
-    else if (s.police === "task" && s.checkTime >= 1.6) {
-      s.taskDone = true;
-      s.police = "documents";
-      s.checkTime = 0;
-    }
+  if (s.police !== "none") {
+    processStop(s, dt);
     return;
   }
-  const car = vehicleById(s.vehicle),
-    cp = nextCheckpoint(s)?.at;
-  if (cp !== undefined) {
-    if (s.distance >= cp - 2.2 && s.police === "none") {
-      s.police = "warning";
-      s.flashCount++;
-      say(s, "Karşıdaki araç selektör yaptı. İleride kontrol var!", 4);
-      add(s, {
-        type: "oncoming",
-        lane: 3,
-        z: 0.92,
-        speed: 85,
-        color: "#e5e3d9",
-        flash: true,
-      });
-    }
-    if (s.distance >= cp - 1) s.police = "approach";
+  if (s.distance === 0 && s.speed === 0 && (!s.throttle || s.brake)) {
+    s.waiting += dt;
+    return;
   }
+  const car = vehicleById(s.vehicle);
+  steerLane(s, dt);
   const shoulder = s.visualLane < 0.45;
   s.shoulderTime = shoulder ? s.shoulderTime + dt : 0;
-  const cap = difficulty(s.distance, s.vehicle).maxSpeed * (shoulder ? 0.7 : 1);
+  const cap =
+    difficulty(s.distance, s.vehicle).maxSpeed * (shoulder ? 0.67 : 1);
+  const nextSpeed =
+    s.speed + dt * (s.brake ? -100 : s.throttle ? car.acceleration : -12);
+  const top = s.limiter ? Math.min(cap, assistedSpeed(s.distance)) : cap;
+  // Applying a limiter at speed takes braking distance. No instantaneous speed cuts.
   s.speed = Math.max(
     0,
-    Math.min(
-      cap,
-      s.speed + dt * (s.brake ? -100 : s.throttle ? car.acceleration : -10),
-    ),
+    Math.min(nextSpeed, Math.max(top, s.speed - dt * (s.limiter ? 88 : 52))),
   );
-  s.visualLane += (s.lane - s.visualLane) * Math.min(1, dt * 11);
   const previousDistance = s.distance;
   s.distance = Math.min(30, s.distance + (s.speed * dt) / 300);
-  if (
-    cp !== undefined &&
-    (s.distance >= cp || (s.distance >= cp - 0.16 && s.speed < 1))
-  ) {
-    s.distance = cp;
-    if (s.speed > 45)
-      damage(s, 20, "Son anda fren! Memur pek etkilenmedi. −20 sağlamlık");
-    s.speed = 0;
-    s.throttle = false;
-    s.brake = false;
-    s.police = "documents";
-    s.objects = [];
-  }
   s.travel += ((s.distance - previousDistance) * 300) / 120;
-  const radar = s.plan.radars[s.radarsPassed];
-  if (radar !== undefined) {
-    if (
-      s.distance >= radar - RADAR_WARNING_KM &&
-      s.radarWarning !== s.radarsPassed
-    ) {
-      s.radarWarning = s.radarsPassed;
-      say(s, "Sabit radar ileride. Limit 60. Fotoğraf çekimi ücretli.", 3);
-    }
-    if (s.distance >= radar) {
-      s.radarsPassed++;
-      s.lastRadarSpeed = s.speed;
-      if (s.speed > RADAR_LIMIT) {
-        s.radarTickets++;
-        s.radarFlash = 0.24;
-        s.score -= RADAR_FINE;
-        s.spent += RADAR_FINE;
-        s.combo = 0;
-        say(
-          s,
-          `RADAR: ${Math.ceil(s.speed)} km/sa. Hatıra fotoğrafı −${RADAR_FINE} puan.`,
-          4,
-        );
-      } else {
-        s.score += 75;
-        say(s, "Radar 60 altında. Cüzdan da rahatladı. +75", 2.5);
-      }
-    }
+  const post = s.plan.patrols[s.radarsPassed];
+  if (post && s.distance >= post.at) {
+    s.radarsPassed++;
+    if (measure(s, post)) return;
   }
   if (s.shoulderTime > 7) {
     s.health = Math.max(0, s.health - dt * 4);
@@ -379,13 +512,12 @@ export function step(
     });
     say(s, "TERS YÖN! Navigasyon “yeniden hesaplanıyor” dedi.", 4.5);
   }
-  const controlNear = cp !== undefined && s.distance > cp - 1.7;
   const wrongNear =
     s.plan.wrongways.some(
       (at) => s.distance > at - 3.2 && s.distance < at + 0.2,
     ) || s.objects.some((o) => o.type === "wrongway" && !o.done);
   s.spawn -= (dt * s.speed) / 90;
-  if (s.spawn <= 0 && !controlNear && !wrongNear) {
+  if (s.spawn <= 0 && !wrongNear) {
     s.wave++;
     s.spawn = difficulty(s.distance, s.vehicle).spawnDelay;
     const lane = random() < 0.5 ? 1 : 2;
@@ -421,7 +553,7 @@ export function step(
       z: 1.04,
       speed: 75 + random() * 20,
       color: trafficColors[Math.floor(random() * trafficColors.length)],
-      flash: s.police === "warning",
+      flash: false,
     });
   }
   for (const o of s.objects) {
@@ -519,9 +651,9 @@ export function step(
     s.status = "over";
     s.brake = false;
     s.throttle = false;
-  } else if (s.distance >= 30 && s.checkpoints === s.plan.checkpoints.length) {
+  } else if (s.distance >= 30) {
     s.status = "won";
-    s.score += Math.round(s.health * 4) + 750;
+    s.score += Math.round(s.health * 4) + 750 + finishBonus(s);
     s.brake = false;
     s.throttle = false;
   }

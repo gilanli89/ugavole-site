@@ -21,6 +21,7 @@ function losingRun(seed: number) {
   const random = seededRandom(seed);
   const state: GameState = createRun("ada", random);
   const inputs: ReplayInput[] = [
+    [0, "limiter"],
     [0, "gas-on"],
     [120, "left"],
   ];

@@ -5,6 +5,7 @@ import {
   totalScore,
   validateReplay,
 } from "@/components/games/cukur-rallisi/replay";
+import * as legacy4 from "@/components/games/cukur-rallisi/legacy-v4-replay";
 import * as legacy3 from "@/components/games/cukur-rallisi/legacy-v3-replay";
 import * as legacy from "@/components/games/cukur-rallisi/legacy-replay";
 import {
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
     const admin = createAdminClient();
     const { data: run, error } = await admin
       .from("cukur_rallisi_runs")
-      .select("id,seed,version,started_at,score,garage_id,vehicle_id")
+      .select("id,seed,version,started_at,score,distance,garage_id,vehicle_id")
       .eq("id", runId)
       .maybeSingle();
     if (error) throw error;
@@ -54,12 +55,15 @@ export async function POST(request: Request) {
       });
     }
     const age = (Date.now() - Date.parse(run.started_at)) / 1000;
+    const previous = run.version === 4 && run.distance === null;
     const replay =
       run.version === 2
         ? legacy.validateReplay(payload)
         : run.version === 3
           ? legacy3.validateReplay(payload)
-          : validateReplay(payload);
+          : previous
+            ? legacy4.validateReplay(payload)
+            : validateReplay(payload);
     if (!replay || age > 7200 || replay.frames / 60 > age + 3)
       return noStoreJson(
         { error: "Tur süresi doğrulanamadı." },
@@ -79,12 +83,19 @@ export async function POST(request: Request) {
               replay.inputs as legacy3.ReplayInput[],
               vehicleById(run.vehicle_id).id,
             )
-          : replayRun(
-              Number(run.seed),
-              replay.frames,
-              replay.inputs as Parameters<typeof replayRun>[2],
-              vehicleById(run.vehicle_id).id,
-            );
+          : previous
+            ? legacy4.replayRun(
+                Number(run.seed),
+                replay.frames,
+                replay.inputs as legacy4.ReplayInput[],
+                vehicleById(run.vehicle_id).id,
+              )
+            : replayRun(
+                Number(run.seed),
+                replay.frames,
+                replay.inputs as Parameters<typeof replayRun>[2],
+                vehicleById(run.vehicle_id).id,
+              );
     if (!state)
       return noStoreJson(
         { error: "Tur tamamlanmamış. Skor kaydedilemedi." },
@@ -97,7 +108,11 @@ export async function POST(request: Request) {
           ? legacy3.totalScore(
               state as Parameters<typeof legacy3.totalScore>[0],
             )
-          : totalScore(state as Parameters<typeof totalScore>[0]);
+          : previous
+            ? legacy4.totalScore(
+                state as Parameters<typeof legacy4.totalScore>[0],
+              )
+            : totalScore(state as Parameters<typeof totalScore>[0]);
     if (run.version >= 3) {
       const { data, error: finishError } = await admin.rpc(
         run.version === 3

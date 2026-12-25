@@ -1,24 +1,27 @@
 import {
-  Camera,
+  Siren,
   Check,
   CircleGauge,
   Flag,
   MapPin,
   Shield,
-  ShieldCheck,
+  Timer,
   TriangleAlert,
 } from "lucide-react";
 import {
   difficulty,
-  nextCheckpoint,
-  RADAR_LIMIT,
-  RADAR_WARNING_KM,
+  clockSeconds,
+  formatTime,
+  limitAt,
+  nextZone,
   stageIndex,
   stages,
   type GameState,
 } from "./game";
 import { totalScore } from "./replay";
 import { vehicleById } from "./vehicles";
+import AssistButtons, { type Assist } from "./AssistButtons";
+import css from "./instruments.module.css";
 import RouteMap from "./RouteMap";
 
 const route = ["Girne", "Boğaz", "Dağdan iniş", "Gönyeli", "Lefkoşa"];
@@ -29,35 +32,39 @@ export default function RallyHud({
   cruise,
   onCruise,
   guest,
+  onToggle,
+  duel,
 }: {
   state: GameState;
   cruise: boolean;
   onCruise: () => void;
   guest: boolean;
+  onToggle: (a: Assist) => void;
+  duel?: { clock: number; km?: number; label: string };
 }) {
   const stage = stageIndex(s.distance),
     car = vehicleById(s.vehicle);
-  const police = s.police === "warning" || s.police === "approach";
-  const radarDistance = (s.plan.radars[s.radarsPassed] ?? 99) - s.distance;
-  const radar = radarDistance >= 0 && radarDistance <= RADAR_WARNING_KM;
-  const speeding = s.speed > RADAR_LIMIT;
-  const checkpoint = (nextCheckpoint(s)?.at ?? 30) - s.distance;
+  const police = s.police === "approach";
+  const limit = limitAt(s.distance),
+    next = nextZone(s.distance);
+  const zone = next && next[0] - s.distance < 0.92 && next[1] < limit;
+  const speeding = Math.ceil(s.speed) > limit;
   const standing = s.speed < 1 && !s.throttle && !s.brake;
   const hazard = s.objects.find((o) => o.type === "wrongway" && !o.done);
-  const message =
-    s.messageTime > 0 &&
-    !s.message.startsWith("Sabit radar") &&
-    !s.message.startsWith("Karşıdaki araç") &&
-    !s.message.startsWith("TERS YÖN");
+  const message = s.messageTime > 0 && !s.message.startsWith("TERS YÖN");
   const health = Math.ceil(s.health);
   const level = difficulty(s.distance, car.id);
-  const braking = (s.speed * s.speed) / 60000;
+
   return (
     <>
       <div className="hud-score">
-        <div>
-          <strong>{totalScore(s).toLocaleString("tr-TR")}</strong>
-          <span>PUAN</span>
+        <div className={css.clock}>
+          <Timer size={19} />
+          <strong>{formatTime(duel?.clock ?? clockSeconds(s))}</strong>
+        </div>
+        <div className={css.tally}>
+          <b>{totalScore(s).toLocaleString("tr-TR")} P</b>
+          {s.penalty > 0 ? <em>+{s.penalty} sn</em> : <i>Temiz tur</i>}
         </div>
         <label data-critical={health < car.durability * 0.32}>
           <Shield size={15} />
@@ -73,7 +80,7 @@ export default function RallyHud({
         <div className="location">
           <MapPin size={15} />
           <b>{stages[stage]}</b>
-          {guest && <small>Misafir turu</small>}
+          {!duel && guest && <small>Misafir turu</small>}
           <span>{s.distance.toFixed(1).replace(".", ",")} / 30 km</span>
           <Flag size={14} />
         </div>
@@ -89,9 +96,30 @@ export default function RallyHud({
           ))}
         </div>
       </div>
-      <RouteMap distance={s.distance} />
+      <RouteMap state={s} rival={duel?.km} />
+      <AssistButtons
+        belt={s.belt}
+        limiter={s.limiter}
+        onToggle={onToggle}
+        limit={limit}
+        over={speeding}
+        locked={police}
+      />
+      {duel && <div className={css.gap}>{duel.label}</div>}
       <div className="alert-stack" role="status">
-        {hazard ? (
+        {police ? (
+          <div className={css.stop} data-braked={s.incident?.braked}>
+            <Siren size={27} />
+            <span>
+              POLİS · SOLA ÇEK
+              <small>
+                {s.incident?.braked
+                  ? "Fren tamam, araç duruyor"
+                  : "FRENE BAS · Geç fren +3 sn"}
+              </small>
+            </span>
+          </div>
+        ) : hazard ? (
           <div className="alert danger">
             <TriangleAlert />
             <span>
@@ -99,32 +127,16 @@ export default function RallyHud({
               <small>{hazard.lane === 1 ? "Sol" : "Sağ"} şeridi boşalt</small>
             </span>
           </div>
-        ) : police ? (
-          <div className={"alert " + (s.police === "warning" ? "" : "danger")}>
-            <ShieldCheck />
+        ) : zone ? (
+          <div className="alert">
+            <span className="speed-limit">{next[1]}</span>
             <span>
-              {s.police === "warning"
-                ? "Selektör var, kontrol yakın"
-                : "Polis kontrolü"}
+              Sınır değişiyor
               <small>
-                {Math.max(0, Math.round(checkpoint * 1000))} m ·{" "}
-                {checkpoint < braking + 0.145 && s.speed > 2
-                  ? "Şimdi fren yap"
-                  : "Bariyerde tam dur"}
+                {Math.ceil((next[0] - s.distance) * 1000)} m sonra ·{" "}
+                {s.limiter ? "Otomatik fren" : "Yavaşla"}
               </small>
             </span>
-          </div>
-        ) : radar ? (
-          <div className={"alert " + (speeding ? "danger" : "safe")}>
-            <span className="speed-limit">60</span>
-            <span>
-              Sabit radar
-              <small>
-                {Math.max(0, Math.ceil(radarDistance * 1000))} m ·{" "}
-                {speeding ? "60’a yavaşla" : "Hızın uygun"}
-              </small>
-            </span>
-            <Camera size={20} />
           </div>
         ) : message && !standing ? (
           <div className="alert message">{s.message}</div>
@@ -142,7 +154,7 @@ export default function RallyHud({
           </div>
         ) : null}
       </div>
-      {standing && !police && !radar && (
+      {standing && !police && !zone && (
         <div className="gas-hint">
           <b className="keys">GAZ’a basılı tut</b>
           <b className="touch-hint">GAZ’a dokun</b>
@@ -150,12 +162,12 @@ export default function RallyHud({
           <span className="touch-hint">Şerit değiştirmek için yana kaydır</span>
         </div>
       )}
-      {cruise && s.elapsed < 4 && !message && (
+      {cruise && s.elapsed < 4 && !message && !police && (
         <div className="touch-tutorial">
           Yana kaydır veya yolun sağına, soluna dokun
         </div>
       )}
-      {s.combo >= 3 && (
+      {s.combo >= 3 && !police && !duel && (
         <div className="combo" data-pulse={s.comboPulse > 0}>
           <b>×{s.combo}</b> Temiz geçiş
         </div>
@@ -166,9 +178,9 @@ export default function RallyHud({
         aria-pressed={cruise}
         aria-keyshortcuts="G"
         className="speed"
-        disabled={s.brake}
+        disabled={s.brake || police}
         onClick={onCruise}
-        data-brake={s.brake || (radar && speeding)}
+        data-brake={s.brake || speeding}
       >
         <div className="dial">
           <svg viewBox="0 0 144 120" aria-hidden="true">
@@ -204,6 +216,7 @@ export default function RallyHud({
         className="drive-effects"
         style={{ opacity: Math.min(0.9, s.hit) }}
       />
+      {police && <div className={css.pursuit} />}
       {s.radarFlash > 0 && (
         <div className="flash" style={{ opacity: s.radarFlash * 1.68 }} />
       )}

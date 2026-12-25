@@ -1,11 +1,12 @@
 import { seededRandom } from "../replay";
 import {
   METRES,
+  reservedLot,
   ROAD_END,
   directionSigns,
   roadsideBoards,
   NEAR_EDGE,
-  FAR_EDGE,
+  farEdge,
   pointAt,
 } from "./track";
 
@@ -52,6 +53,7 @@ export function plantRoadside() {
     size: number,
     angle: number,
   ) {
+    if (reservedLot(s, side, d)) return;
     const item = { kind, side, s, d, size, angle };
     plants.push(item);
     if (kind === "oats") return;
@@ -198,11 +200,37 @@ export function plantRoadside() {
       }
     }
   }
+  // A windbreak along the lower pass, just beyond the guardrail. Keep
+  // gaps around the boards, and leave space for the mobile patrol to emerge.
+  const thicket = seededRandom(1782);
+  for (const side of [-1, 1]) {
+    for (let s = 1250; s < 1675; s += 1.65 + thicket() * 2.17) {
+      if (side < 0 && signs.some((at) => s > at - 15 && s < at + 4)) continue;
+      const tall = 0.25 * Math.sin(s / 9) + thicket() * 0.83;
+      put(
+        "mastic",
+        side,
+        s,
+        2.8 + thicket() * 1.5,
+        1.26 + tall,
+        thicket() * 6.28,
+      );
+      if (thicket() < 0.27)
+        put(
+          "olive",
+          side,
+          s,
+          5.4 + thicket() * 1.9,
+          0.61 + thicket() * 0.33,
+          thicket() * 6.28,
+        );
+    }
+  }
   // A rotated limestone outcrop extends up to 2.54 model units.
   // Measure the real clearance on the inside and outside of each bend.
   function rockSize(s: number, side: number, d: number, requested: number) {
     const id = cell(s, side);
-    const edge = side < 0 ? NEAR_EDGE : FAR_EDGE;
+    const edge = side < 0 ? NEAR_EDGE : farEdge(s);
     const rock = pointAt(s, edge + side * d);
     let room = Math.min(requested * 2.54, d - 0.95);
     for (let i = id - 6; i <= id + 6; i += 2) {
@@ -210,7 +238,10 @@ export function plantRoadside() {
       if (!group) continue;
       for (const tree of group) {
         if (tree.kind === "mastic") continue;
-        const pos = pointAt(tree.s, edge + side * tree.d);
+        const pos = pointAt(
+          tree.s,
+          (side < 0 ? NEAR_EDGE : farEdge(tree.s)) + side * tree.d,
+        );
         room = Math.min(
           room,
           Math.hypot(pos.x - rock.x, pos.z - rock.z) - 0.49 * tree.size,

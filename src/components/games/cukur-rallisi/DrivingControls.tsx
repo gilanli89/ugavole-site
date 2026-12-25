@@ -40,7 +40,7 @@ export default function DrivingControls({
               className="steer-button"
               aria-label={direction < 0 ? "Sola geç" : "Sağa geç"}
               aria-keyshortcuts={direction < 0 ? "ArrowLeft A" : "ArrowRight D"}
-              disabled={!active}
+              disabled={!active || state.police === "approach"}
               onPointerDown={(event) => {
                 if (event.pointerType === "mouse" && event.button !== 0) return;
                 event.preventDefault();
@@ -80,7 +80,9 @@ export default function DrivingControls({
                 pedal === "brake" ? "ArrowDown S Space" : "ArrowUp W"
               }
               aria-pressed={state[pedal]}
-              disabled={!active}
+              disabled={
+                !active || (state.police === "approach" && pedal === "throttle")
+              }
               onPointerDown={(event) => {
                 if (event.pointerType === "mouse" && event.button !== 0) return;
                 event.preventDefault();

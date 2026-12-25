@@ -4,7 +4,10 @@ import { loadWorldImages } from "./world/images";
 import type { View, createWorld } from "./world";
 
 export type Graphics = "loading" | "webgl" | "canvas";
-export type Preferences = Pick<View, "night" | "bonnet" | "angle">;
+export type Preferences = Pick<
+  View,
+  "night" | "dusk" | "camera" | "angle" | "rival"
+>;
 
 // A 60 Hz replay is authoritative on both client and server. Keep the previous
 // transforms for the renderer only, including traffic on high-refresh screens.
@@ -86,13 +89,13 @@ export class Resolution {
     if (fps > 57) this.scale = Math.min(1, this.scale + 0.05);
     this.frames = this.seconds = 0;
   }
-  ratio(width: number, height: number, dpr: number) {
+  ratio(width: number, height: number, dpr: number, still = false) {
     const high = Math.min(
       1.8,
       dpr,
       Math.sqrt(2_300_000 / Math.max(1, width * height)),
     );
-    return this.scale * high;
+    return (still ? 1 : this.scale) * high;
   }
 }
 
@@ -129,6 +132,7 @@ export function createDisplay(
     visible = true,
     dirty = true,
     lastDraw = 0,
+    finishTime: number | undefined,
     previous = "";
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function size() {
@@ -161,6 +165,9 @@ export function createDisplay(
       dirty = true;
     };
     trees.src = "/oyunlar/cukur-rallisi/agaclar.webp";
+    const rear = (assets.rear = new Image());
+    rear.onload = trees.onload;
+    rear.src = "/oyunlar/cukur-rallisi/arkadan-5.webp";
     const scene = await import("./scene");
     if (disposed) return;
     ctx = fallback.getContext("2d");
@@ -215,13 +222,23 @@ export function createDisplay(
     )
       return;
     const playing = state.status === "playing";
+    if (state.status === "won") finishTime ??= time;
+    else finishTime = undefined;
+    const finish =
+      finishTime === undefined
+        ? 0
+        : motion.matches
+          ? 1
+          : Math.min(1, (time - finishTime) / 2.28);
     if (!playing) {
       const key = [
         state.status,
         state.vehicle,
         options.night,
-        options.bonnet,
+        options.dusk,
+        options.camera,
         options.angle,
+        finish,
       ].join(":");
       // A parked car needs no continuous rendering outside the small idle pan.
       if (
@@ -238,12 +255,19 @@ export function createDisplay(
       previous = "";
       quality.measure(dt);
     }
-    const ratio = quality.ratio(width, height, window.devicePixelRatio || 1);
+    // Resolve the last frame at full detail after the animated camera settles.
+    const ratio = quality.ratio(
+      width,
+      height,
+      window.devicePixelRatio || 1,
+      finish === 1,
+    );
     let next: Graphics;
     if (world) {
       try {
         world.draw(state, {
           ...options,
+          finish,
           width,
           height,
           time,
@@ -266,7 +290,16 @@ export function createDisplay(
         fallback.height = Math.round(height * ratio);
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       }
-      backup(ctx, width, height, state, assets, time, motion.matches);
+      backup(
+        ctx,
+        width,
+        height,
+        state,
+        assets,
+        time,
+        motion.matches,
+        options.rival,
+      );
       next = "canvas";
     } else return;
     if (mode !== next) {

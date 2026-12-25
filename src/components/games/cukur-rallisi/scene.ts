@@ -1,6 +1,5 @@
 import {
-  nextCheckpoint,
-  checkpointVariant,
+  WALK,
   worldDepth,
   lanePosition,
   roadDepth,
@@ -8,10 +7,11 @@ import {
   type Obstacle,
 } from "./game";
 import { drawScenery } from "./scenery";
-import { vehicleById, type Vehicle } from "./vehicles";
+import { VEHICLES, vehicleById, type Vehicle } from "./vehicles";
 export type SceneAssets = {
   landscape: HTMLImageElement;
   trees?: HTMLImageElement;
+  rear?: HTMLImageElement;
   nethouse: HTMLImageElement;
   zorlu: HTMLImageElement;
   ugavole: HTMLImageElement;
@@ -263,6 +263,7 @@ export function render(
   assets: SceneAssets,
   time: number,
   reducedMotion = false,
+  rival?: import("./duel").Ghost,
 ) {
   c.imageSmoothingEnabled = true;
   c.imageSmoothingQuality = "high";
@@ -516,88 +517,67 @@ export function render(
   c.fillText("NICOSIA", sx, sy - sh * 0.4, sw - 12);
   c.font = `700 ${sw * 0.11}px Arial`;
   c.fillText(`${Math.ceil(30 - s.distance)} km`, sx, sy - sh * 0.15, sw - 12);
-  const cp = nextCheckpoint(s)?.at;
-  const variant = checkpointVariant(s);
-  if (cp !== undefined) {
-    const z = worldDepth(cp, s.distance);
-    if (z >= 0.05 && z < 1) {
+  const post = s.incident?.post ?? s.plan.patrols[s.radarsPassed];
+  if (post && post.at - s.distance <= post.reveal) {
+    const z = worldDepth(s.incident?.stopAt ?? post.at, s.distance);
+    if (z >= 0.04 && z < 1.08) {
       const p = project(z),
-        sz = p.half * 0.5;
-      drawVehicle(
-        c,
-        p.x - p.half * 1.97,
-        p.y,
-        sz,
-        { color: "#e7eee7", front: true, police: true, plate: "POLİS" },
-        time,
-      );
-      c.fillStyle = "#f0e8c9";
-      c.fillRect(p.x - p.half * 1.44, p.y, p.half * 2.44, Math.max(2, p.t * 5));
-      for (const lane of [0, 1, 2]) {
-        const x = p.x + lanePosition(lane) * p.half;
-        poly(
-          [x - sz * 0.09, p.y, x + sz * 0.09, p.y, x, p.y - sz * 0.35],
-          "#ef893d",
+        sz = p.half * 0.49;
+      if (s.incident) {
+        const far = project(z + 0.09);
+        drawVehicle(
+          c,
+          far.x - far.half * 1.325,
+          far.y,
+          far.half * 0.495,
+          { color: "#f4f6fb", police: true, plate: "POLİS" },
+          time,
         );
       }
-      const barY = p.y - sz * 0.54;
-      c.fillStyle = "#fbedd1";
-      c.fillRect(p.x - p.half, barY, p.half * 2, sz * 0.1);
-      c.fillStyle = "#d7674c";
-      for (let j = 0; j < 7; j++)
-        c.fillRect(
-          p.x - p.half + (j * p.half * 2) / 7,
-          barY,
-          p.half * 0.14,
-          sz * 0.1,
-        );
-      c.fillStyle = variant.color;
-      c.fillRect(
-        p.x - p.half * 0.57,
-        barY - sz * 0.38,
-        p.half * 1.14,
-        sz * 0.3,
-      );
-      c.fillStyle = "#fff7df";
-      c.textAlign = "center";
-      c.font = `700 ${Math.max(5, sz * 0.16)}px Arial`;
-      c.fillText(variant.sign, p.x, barY - sz * 0.16, p.half);
-      if ((nextCheckpoint(s)?.variant ?? 0) % 2 === 1) {
-        // A different arrangement: inspection awning and roadside desk.
-        const tx = p.x - p.half * 2.55,
-          ty = p.y - sz * 0.95;
-        c.fillStyle = "#777d67";
-        c.fillRect(tx - sz * 0.8, ty, sz * 0.055, sz * 0.95);
-        c.fillRect(tx + sz * 0.8, ty, sz * 0.055, sz * 0.95);
-        poly(
-          [
-            tx - sz,
-            ty,
-            tx + sz,
-            ty,
-            tx + sz * 0.6,
-            ty - sz * 0.45,
-            tx - sz * 0.6,
-            ty - sz * 0.45,
-          ],
-          variant.color,
-        );
-        c.fillStyle = "#ddd8c4";
-        c.fillRect(tx - sz * 0.4, p.y - sz * 0.3, sz * 0.8, sz * 0.1);
-      }
-      // Memur at the shoulder edge, next to the barrier.
-      const ox = p.x - p.half * 1.35,
+      const walk =
+        s.police === "walking"
+          ? Math.min(1, s.checkTime / WALK)
+          : s.police === "approach"
+            ? 0
+            : 1;
+      const ox = p.x - p.half * (s.incident ? 1.03 - walk * 0.24 : 1.607),
         oy = p.y;
-      c.fillStyle = "#263e49";
-      c.fillRect(ox - sz * 0.07, oy - sz * 0.42, sz * 0.14, sz * 0.24);
-      c.fillRect(ox - sz * 0.065, oy - sz * 0.19, sz * 0.05, sz * 0.19);
-      c.fillRect(ox + sz * 0.015, oy - sz * 0.19, sz * 0.05, sz * 0.19);
-      c.fillStyle = "#e7bc91";
+      c.save();
+      c.translate(ox, oy);
+      c.scale(sz, sz);
+      c.fillStyle = "#172239";
+      for (const d of [-1, 1])
+        c.fillRect(0.057 * d - 0.033, -0.395, 0.066, 0.395);
+      c.fillRect(-0.139, -0.677, 0.278, 0.26);
+      c.fillStyle = "#dfff34";
+      c.fillRect(-0.103, -0.693, 0.206, 0.237);
+      c.fillStyle = "#eef3ec";
+      c.fillRect(-0.103, -0.547, 0.206, 0.038);
+      c.fillStyle = "#b57756";
       c.beginPath();
-      c.arc(ox, oy - sz * 0.49, sz * 0.06, 0, Math.PI * 2);
+      c.arc(0, -0.78, 0.084, 0, Math.PI * 2);
       c.fill();
-      c.fillStyle = "#263e49";
-      c.fillRect(ox - sz * 0.075, oy - sz * 0.57, sz * 0.15, sz * 0.04);
+      c.fillStyle = "#fff";
+      c.fillRect(-0.089, -0.89, 0.178, 0.068);
+      c.fillRect(-0.1, -0.84, 0.2, 0.025);
+      if (s.incident && walk < 0.5) {
+        c.fillRect(-0.187, -0.807, 0.021, 0.29);
+        c.fillStyle = "#cf2624";
+        c.beginPath();
+        c.arc(-0.18, -0.811, 0.113, 0, 2 * Math.PI);
+        c.fill();
+        c.strokeStyle = "#fff";
+        c.lineWidth = 0.013;
+        c.stroke();
+        c.fillStyle = "#fff";
+        c.font = "900 .071px Arial";
+        c.textAlign = "center";
+        c.fillText("DUR", -0.18, -0.79);
+      } else {
+        c.fillStyle = "#121525";
+        c.fillRect(-0.17, -0.642, 0.188, 0.091);
+      }
+      c.restore();
     }
   }
   const preview: Obstacle[] = [
@@ -691,6 +671,28 @@ export function render(
     }
   }
   if (s.status === "ready") return;
+  if (rival) {
+    const depth = worldDepth(rival.km, s.distance);
+    if (depth > 0.02 && depth < 1) {
+      const r = project(depth),
+        x = r.x + lanePosition(rival.lane) * r.half;
+      const width = Math.min(107, r.half * 0.53);
+      drawVehicle(
+        c,
+        x,
+        r.y,
+        width,
+        { color: "#11bff2", plate: "UG 002", brake: rival.brake },
+        time,
+      );
+      c.fillStyle = "#003753";
+      c.fillRect(x - 22, r.y - width - 20, 44, 18);
+      c.fillStyle = "#7cf5ff";
+      c.font = "900 11px Arial";
+      c.textAlign = "center";
+      c.fillText("RAKİP", x, r.y - width - 7);
+    }
+  }
   const p = project(0.08),
     car = vehicleById(s.vehicle),
     cx = p.x + lanePosition(s.visualLane) * p.half,
@@ -747,24 +749,32 @@ export function render(
       c.fill();
     }
   }
-  drawVehicle(
-    c,
-    0,
-    Math.sin(time * 16) * (s.speed > 0 && !reducedMotion ? 0.5 : 0),
-    cw,
-    {
-      color: car.color,
-      shape: car.shape,
-      brake: s.brake,
-      plate:
-        car.id === "simsek"
-          ? "R 220"
-          : car.id === "gecit"
-            ? "GT 074"
-            : "GRN 001",
-    },
-    time,
-  );
+  const bump = Math.sin(time * 16) * (s.speed > 0 && !reducedMotion ? 0.5 : 0);
+  const braking = s.brake || s.police === "approach";
+  if (assets.rear?.complete && assets.rear.naturalWidth) {
+    // Rows follow the garage order. The second column shows the brake lights.
+    const size = cw * 1.49;
+    c.drawImage(
+      assets.rear,
+      braking ? 320 : 0,
+      VEHICLES.indexOf(car) * 320,
+      320,
+      320,
+      -size / 2,
+      bump - size * 0.92,
+      size,
+      size,
+    );
+  } else {
+    drawVehicle(
+      c,
+      0,
+      bump,
+      cw,
+      { color: car.color, shape: car.shape, brake: braking, plate: "UG 001" },
+      time,
+    );
+  }
   c.restore();
   const shade = c.createLinearGradient(0, h * 0.8, 0, h);
   shade.addColorStop(0, "#16382d00");

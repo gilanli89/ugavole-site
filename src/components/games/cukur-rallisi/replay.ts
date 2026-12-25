@@ -6,11 +6,14 @@ import {
   renewDocument,
   callFriend,
   doInspection,
+  toggleBelt,
+  toggleLimiter,
+  signTicket,
   type GameState,
 } from "./game";
 
 import { type VehicleId } from "./vehicles";
-export const GAME_VERSION = 4;
+export const GAME_VERSION = 5;
 export const FIXED_STEP = 1 / 60;
 export const MAX_FRAMES = 72_000;
 export const MAX_INPUTS = 2_400;
@@ -26,6 +29,9 @@ export type Action =
   | "renew-ruhsat"
   | "renew-sigorta"
   | "inspection"
+  | "belt"
+  | "limiter"
+  | "accept-ticket"
   | "call-friend";
 export type ReplayInput = [frame: number, action: Action];
 const actions = new Set([
@@ -41,6 +47,9 @@ const actions = new Set([
   "renew-sigorta",
   "inspection",
   "call-friend",
+  "belt",
+  "limiter",
+  "accept-ticket",
 ]);
 
 export function seededRandom(seed: number) {
@@ -104,6 +113,9 @@ export function applyInput(state: GameState, action: Action) {
   else if (action === "renew-sigorta") renewDocument(state, "sigorta");
   else if (action === "inspection") doInspection(state);
   else if (action === "call-friend") callFriend(state);
+  else if (action === "accept-ticket") signTicket(state);
+  else if (action === "belt") toggleBelt(state);
+  else if (action === "limiter") toggleLimiter(state);
   else state.brake = action === "brake-on";
 }
 

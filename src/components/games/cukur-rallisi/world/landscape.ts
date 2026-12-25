@@ -1,3 +1,4 @@
+import { reservedLot } from "./track";
 import {
   DoubleSide,
   Group,
@@ -13,7 +14,8 @@ import { seededRandom } from "../replay";
 import { Parts } from "./geometry";
 import {
   ROAD_END,
-  FAR_EDGE,
+  farEdge,
+  reservation,
   NEAR_EDGE,
   pointAt,
   lampPositions,
@@ -308,11 +310,25 @@ export function makeLandscape(
     posts = new Grove(lamp(), 182);
   const layers = [...Object.values(plants), rocks, homes, city, posts];
   for (const { kind, side, s, d, size, angle } of planting.plants) {
-    const edge = side < 0 ? NEAR_EDGE : FAR_EDGE;
+    const edge = side < 0 ? NEAR_EDGE : farEdge(s);
     plants[kind].add(s, edge + d * side, groundAt(s, side, d), size, angle);
   }
+  // Low lentisk in the central reservation. Keep it off the carriageway
+  // and below the turn signs on the near side of the steel beam.
+  const hedge = seededRandom(761);
+  for (let at = 1210; at < 1660; at += 1.63 + hedge() * 2.18) {
+    const width = reservation(at);
+    if (width < 2.25 || hedge() < 0.09) continue;
+    const scale = Math.min(width * 0.315, 0.78 + 0.84 * hedge());
+    plants.mastic.add(
+      at,
+      MEDIAN + width * (0.46 + 0.14 * hedge()),
+      0.105,
+      scale,
+      hedge() * 6.28,
+    );
+  }
   for (const side of [-1, 1]) {
-    const edge = side < 0 ? NEAR_EDGE : FAR_EDGE;
     const add = (
       group: Grove,
       s: number,
@@ -320,9 +336,11 @@ export function makeLandscape(
       size: number,
       angle = random() * Math.PI * 2,
     ) => {
+      if (reservedLot(s, side, d)) return;
       const scale =
         group === rocks ? planting.rockSize(s, side, d, size) : size;
       if (scale < 0.29) return;
+      const edge = side < 0 ? NEAR_EDGE : farEdge(s);
       group.add(s, edge + d * side, groundAt(s, side, d), scale, angle);
     };
     for (let s = -14; s < ROAD_END; s += 2.8 + random() * 3.3) {

@@ -1,212 +1,237 @@
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import {
-  FileCheck2,
-  Phone,
-  ShieldCheck,
-  Wind,
   Check,
-  LockKeyhole,
-  Coins,
+  ChevronRight,
+  ClipboardCheck,
+  FileText,
+  Phone,
+  Wind,
+  ShieldCheck,
 } from "lucide-react";
 import {
   DOCUMENTS,
   checkpointVariant,
-  canShowDocuments,
   isExpired,
+  formatTime,
+  clockSeconds,
   type GameState,
 } from "./game";
 import { totalScore, type Action } from "./replay";
+import css from "./stop.module.css";
 
 export default function CheckpointPanel({
   state: s,
   onAction,
+  night,
+  clock,
 }: {
   state: GameState;
+  night: boolean;
+  clock?: number;
   onAction: (action: Action) => void;
 }) {
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     panel.current?.scrollTo({ top: 0 });
+    panel.current?.focus({ preventScroll: true });
   }, [s.police]);
+  const incident = s.incident;
+  if (!incident) return null;
+  if (s.police === "walking" || s.police === "leaving") {
+    return (
+      <div className={css.scene} role="status">
+        <span>KKTC TRAFİK POLİSİ</span>
+        <b>
+          {s.police === "walking"
+            ? "Sürücü camını açın lütfen."
+            : "İşlem tamam. İyi yolculuklar."}
+        </b>
+      </div>
+    );
+  }
+  const { speed, limit, seconds, points, belted } = incident;
   const variant = checkpointVariant(s);
-  const busy = s.police !== "documents";
-  const calling = s.police === "calling";
-  const ready = canShowDocuments(s);
-  const requiredExpired = variant.required.some((id) => isExpired(s, id));
+  const ticket = s.police === "ticket";
+  const busy = s.police !== "documents" && !ticket;
+  const docs = DOCUMENTS.filter((d) => variant.required.includes(d.id));
+  const missing = docs.filter((d) => isExpired(s, d.id));
+  const reason =
+    speed > limit
+      ? belted
+        ? "Hız ihlali"
+        : "Hız ve kemer ihlali"
+      : "Kemer ihlali";
+  const pending =
+    s.police === "task"
+      ? "Alkol testi yapılıyor…"
+      : s.police === "calling"
+        ? "Amed abi evrakları getiriyor…"
+        : "Memur tutanağı yazıyor…";
   return (
-    <div className="shade checkpoint-shade">
+    <div className={css.overlay}>
       <section
-        className="checkpoint-card"
+        className={css.panel}
         ref={panel}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="checkpoint-title"
+        tabIndex={-1}
+        aria-labelledby="traffic-title"
+        data-phase={s.police}
       >
-        <header className="checkpoint-header">
-          <span className="checkpoint-emblem">
-            <ShieldCheck size={24} />
-          </span>
-          <span>
-            <small>
-              KONTROL {s.checkpoints + 1} / {s.plan.checkpoints.length}
-            </small>
-            <h2 id="checkpoint-title">
-              {calling ? "Amed abi aranıyor…" : variant.name}
-            </h2>
-          </span>
-          <span className="checkpoint-wallet">
-            <Coins size={16} />
-            {totalScore(s).toLocaleString("tr-TR")}
-            <small>PUAN</small>
-          </span>
-        </header>
-        <p className="officer-quote">
-          “
-          {calling
-            ? "Memur bey, bir saniye. Telefonu size vereyim…"
-            : variant.quote}
-          ”
-        </p>
-        {busy ? (
-          <div
-            className={`inspection-progress ${calling ? "is-calling" : ""}`}
-            role="status"
-          >
-            {calling ? (
-              <Phone size={36} />
-            ) : s.police === "task" && variant.task === "breath" ? (
-              <Wind size={36} />
-            ) : (
-              <FileCheck2 size={36} />
-            )}
-            <strong>
-              {calling
-                ? "Çalıyor… Açtı. ‘Ver memura.’"
-                : s.police === "checking"
-                  ? "Evraklar inceleniyor…"
-                  : variant.task === "breath"
-                    ? "Üfleniyor…"
-                    : "Kemer takılıyor…"}
-            </strong>
-            <progress
-              aria-label="Kontrol ilerlemesi"
-              value={s.checkTime}
-              max={calling ? 2.4 : s.police === "task" ? 1.6 : variant.duration}
-            />
-            <small>
-              {calling
-                ? "Telefon jokeri kullanıldı · Bu tur bir kez"
-                : "Birazdan yola devam."}
-            </small>
+        <div className={css.portrait}>
+          <Image
+            src={
+              night
+                ? "/oyunlar/cukur-rallisi/trafik-polisi-gece.webp"
+                : "/oyunlar/cukur-rallisi/trafik-polisi.webp"
+            }
+            alt="Beyaz şapkalı ve reflektörlü yelekli KKTC trafik polisi"
+            width={640}
+            height={800}
+            unoptimized
+            priority
+          />
+          <b>
+            <ShieldCheck size={16} /> TRAFİK EKİBİ
+          </b>
+        </div>
+        <div className={css.body}>
+          <header>
+            <span>KKTC · TRAFİK POLİSİ</span>
+            <time>{formatTime(clock ?? clockSeconds(s))}</time>
+          </header>
+          <h2 id="traffic-title">{ticket ? "Tutanak hazır" : reason}</h2>
+          <div className={css.reading}>
+            <span>
+              Ölçüm <b data-red={speed > limit}>{speed} km/sa</b>
+            </span>
+            <span>
+              Sınır <b>{limit} km/sa</b>
+            </span>
+            <span>
+              Kemer <b data-red={!belted}>{belted ? "Takılı" : "Açık"}</b>
+            </span>
           </div>
-        ) : (
-          <>
-            <div className="paperwork-heading">
-              <span>EVRAK CÜZDANI</span>
-              <small>Süreler bu turdaki km’ye göre işler.</small>
+          {ticket ? (
+            <div className={css.ticket}>
+              <div>
+                <strong>{reason}</strong>
+                <span>−{points} puan</span>
+              </div>
+              <div>
+                <span>İhlal süresi</span>
+                <b>+{seconds - (incident.braked ? 0 : 3)} sn</b>
+              </div>
+              {!incident.braked && (
+                <div>
+                  <span>Geç fren</span>
+                  <b>+3 sn</b>
+                </div>
+              )}
+              <div>
+                <strong>Süreye eklendi</strong>
+                <strong>+{seconds} sn</strong>
+              </div>
             </div>
-            <div className="paperwork-list">
-              {DOCUMENTS.map((doc) => {
-                const expired = isExpired(s, doc.id);
-                const required = variant.required.includes(doc.id);
-                return (
-                  <div
-                    className="paperwork-item"
-                    key={doc.id}
-                    data-expired={expired}
+          ) : busy ? (
+            <div className={css.progress} role="status">
+              <ClipboardCheck size={26} />
+              <strong>{pending}</strong>
+              <progress
+                max={
+                  s.police === "calling"
+                    ? 2.1
+                    : s.police === "task"
+                      ? 1.35
+                      : variant.duration
+                }
+                value={s.checkTime}
+              />
+            </div>
+          ) : (
+            <>
+              <p>“{variant.quote}”</p>
+              <div className={css.docs}>
+                {docs.map((d) =>
+                  isExpired(s, d.id) ? (
+                    <button
+                      type="button"
+                      key={d.id}
+                      onClick={() => onAction(("renew-" + d.id) as Action)}
+                    >
+                      <FileText size={15} />
+                      {d.name} <b>Yenile · −{d.price}</b>
+                    </button>
+                  ) : (
+                    <span key={d.id}>
+                      <Check size={16} />
+                      {d.name} geçerli
+                    </span>
+                  ),
+                )}
+              </div>
+              {missing.length === 0 &&
+                (variant.task && !s.taskDone ? (
+                  <button
+                    type="button"
+                    className={css.approve}
+                    onClick={() => onAction("inspection")}
                   >
-                    <span className="paperwork-icon">
-                      <FileCheck2 size={19} />
-                    </span>
-                    <span className="paperwork-detail">
-                      <strong>
-                        {doc.name}
-                        {required && <i>İSTENİYOR</i>}
-                      </strong>
-                      <small>
-                        {expired
-                          ? "Süresi doldu"
-                          : `${(s.documents[doc.id] - s.distance).toFixed(1).replace(".", ",")} km geçerli`}
-                      </small>
-                    </span>
-                    {expired ? (
-                      <button
-                        type="button"
-                        className="renew-button"
-                        onClick={() => onAction(`renew-${doc.id}`)}
-                        aria-label={`${doc.name} yenile, ${doc.price} puan`}
-                      >
-                        <b>{doc.price} puan</b>
-                        <span>YENİLE</span>
-                      </button>
-                    ) : (
-                      <span className="valid-document">
-                        <Check size={16} /> Geçerli
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-            <small className="paperwork-note">
-              Yenileme ücreti tur puanından düşülür. Yalnızca istenen evrakı
-              yenilemen yeterli.
-            </small>
-            {variant.task && (
+                    <Wind size={22} /> TESTE ÜFLE
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className={css.approve}
+                    onClick={() => onAction("documents")}
+                  >
+                    EVRAKI UZAT <ChevronRight />
+                  </button>
+                ))}
+              {missing.length > 0 && !s.phoneUsed && (
+                <button
+                  type="button"
+                  className={css.friend}
+                  onClick={() => onAction("call-friend")}
+                >
+                  <Phone size={15} /> Amed abiden evrak iste{" "}
+                  <small>1 hak</small>
+                </button>
+              )}
+              <small>
+                {missing.length > 0
+                  ? "Tur bakiyesi " +
+                    totalScore(s).toLocaleString("tr-TR") +
+                    " puan. "
+                  : ""}
+                İşlem sırasında süre devam eder.
+              </small>
+            </>
+          )}
+          {ticket && (
+            <>
+              {!belted && (
+                <button
+                  className={css.belt}
+                  aria-pressed={s.belt}
+                  onClick={() => onAction("belt")}
+                >
+                  {s.belt ? "Kemer takıldı ✓" : "Yola dönmeden kemeri tak"}{" "}
+                  <kbd>K</kbd>
+                </button>
+              )}
               <button
                 type="button"
-                className="inspection-task"
-                disabled={s.taskDone}
-                onClick={() => onAction("inspection")}
+                className={css.approve}
+                onClick={() => onAction("accept-ticket")}
               >
-                {s.taskDone ? (
-                  <Check size={18} />
-                ) : variant.task === "breath" ? (
-                  <Wind size={18} />
-                ) : (
-                  <LockKeyhole size={18} />
-                )}
-                {s.taskDone
-                  ? variant.task === "breath"
-                    ? "0.00 promil · Kontrol tamam"
-                    : "Kemer takılı · Kontrol tamam"
-                  : variant.task === "breath"
-                    ? "Üfle · Alkol kontrolünü tamamla"
-                    : "Emniyet kemerini tak"}
+                TUTANAĞI AL VE DEVAM ET <ChevronRight size={21} />
               </button>
-            )}
-            <button
-              className="start-button paperwork-submit"
-              disabled={!ready}
-              onClick={() => onAction("documents")}
-            >
-              {ready
-                ? "EVRAKLARI GÖSTER · +250"
-                : requiredExpired
-                  ? "İSTENEN EVRAKLARI YENİLE"
-                  : "ÖNCE KONTROLÜ TAMAMLA"}
-              <FileCheck2 size={19} />
-            </button>
-            <div className="phone-joker-row">
-              <button
-                className="phone-joker"
-                disabled={s.phoneUsed}
-                onClick={() => onAction("call-friend")}
-              >
-                <Phone size={20} />
-                <span>
-                  <strong>amed abiyi tanıng?</strong>
-                  <small>
-                    {s.phoneUsed
-                      ? "Bu turdaki hakkın kullanıldı"
-                      : "Ara, kontrolü geç · 1 telefon jokeri"}
-                  </small>
-                </span>
-                <b>{s.phoneUsed ? "0/1" : "1/1"}</b>
-              </button>
-            </div>
-          </>
-        )}
+              <small>Oyun içi işlem. Gerçek ceza veya ödeme yok.</small>
+            </>
+          )}
+        </div>
       </section>
     </div>
   );

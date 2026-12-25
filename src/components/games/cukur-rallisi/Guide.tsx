@@ -2,7 +2,10 @@ import { useEffect, useRef } from "react";
 import {
   Check,
   Camera,
+  Car,
   CircleHelp,
+  UsersRound,
+  Share2,
   ShieldCheck,
   X,
   Wrench,
@@ -40,8 +43,8 @@ export default function Guide({ close }: { close: () => void }) {
         </button>
       </div>
       <p>
-        Girne’den çık, 30 km boyunca aracını sağlam tut ve Lefkoşa’ya ulaş. Her
-        turun trafiği ve kontrolleri farklı.
+        Girne’den Lefkoşa’ya 30 km. Durdurulmadan en kısa sürede bitir. Temiz
+        turun süresi bu tarayıcıda saklanır.
       </p>
       <ul>
         <li>
@@ -79,10 +82,57 @@ export default function Guide({ close }: { close: () => void }) {
         <li>
           <ShieldCheck />
           <div>
-            <b>Radarda 60, kontrolde tam dur</b>
+            <b>Kemer ve hız senin elinde</b>
             <p>
-              Polis kontrolünde istenen evrakı oyun puanıyla yenile. Amed abiyi
-              tur başına bir kez arayabilirsin.
+              K ile kemeri tak veya çıkar. Kemersiz çarpışmalar daha çok hasar
+              verir. L ile hız sınırlayıcıyı aç ya da serbest hıza geç.
+              Telefonda aynı düğmelere dokun. Hız sınırı yol boyunca değişir.
+            </p>
+          </div>
+        </li>
+        <li>
+          <ShieldCheck />
+          <div>
+            <b>Gizli radar ve trafik ekibi</b>
+            <p>
+              Ekip ölçüm anındaki hızı ve kemeri kaydeder. Durdurulursan hemen
+              fren yap. Evrakını göster, gerekiyorsa tur puanınla yenile. Amed
+              abi bir kez evrak getirir. İhlal silinmez. Tutanağı alınca yola
+              dönersin. Bekleme ve oyun cezaları süreye eklenir.
+            </p>
+          </div>
+        </li>
+        <li>
+          <Car />
+          <div>
+            <b>Garaj ve test sürüşü</b>
+            <p>
+              Swift ve Şahin ile takma adını yazarak garaj puanı kazan. Kilitli
+              modelleri test sürüşünde ve arkadaş yarışında hemen
+              kullanabilirsin. Bu turlar puan kazandırmaz.
+            </p>
+          </div>
+        </li>
+        <li>
+          <UsersRound />
+          <div>
+            <b>Canlı düello</b>
+            <p>
+              Garajda aracı seç, Arkadaşla yarış’a dokun ve daveti gönder.
+              İkiniz de seçtiğin modelle aynı anda yola çıkarsınız.
+              Durdurulmadan bitiren öncelikli, ardından süre belirleyicidir.
+              Molada düello saati işler.
+            </p>
+          </div>
+        </li>
+        <li>
+          <Share2 />
+          <div>
+            <b>Arkadaşının turuna karşı yarış</b>
+            <p>
+              Tek kişilik turu bitirince Meydan oku ile sürüşünü bağlantı olarak
+              paylaş veya QR kodlu kartını indir. Mavi araçla çarpışmazsın. Özel
+              yarışlar genel sıralamaya girmez.
             </p>
           </div>
         </li>
@@ -91,8 +141,8 @@ export default function Guide({ close }: { close: () => void }) {
           <div>
             <b>Kamera ve mola</b>
             <p>
-              C ile kaput ve takip kamerası arasında geç. P veya Esc ile
-              duraklat. Ses için M’yi kullan.
+              Kamera düğmesi veya C ile takip, sürücü ve kaput görünümü arasında
+              geç. P veya Esc ile duraklat. Ses için M’yi kullan.
             </p>
           </div>
         </li>

@@ -1,5 +1,7 @@
 # Çukur Rallisi 3D
 
+> Bu sayfa ilk 3D sürümün arşividir. Güncel araçlar, kameralar, polis ve arkadaş yarışı için [v5 oyun kılavuzuna](./cukur-rallisi-v5.md) bakın.
+
 Oyun [Ugavole Oyunlar](https://ugavole.com/oyunlar) sayfasında çalışır. Görüntü sürümünü `public/oyunlar/cukur-rallisi/build.json` belirler. Bu değişiklik [v4 sürüş kurallarını](./cukur-rallisi-v4.md), skor tablosunu ve kayıtlı araç haklarını korur. Veritabanı değişikliği gerekmez.
 
 ## Sürüş

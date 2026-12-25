@@ -3,24 +3,22 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
-  Flag,
   Pause,
   Play,
   RotateCcw,
   Sun,
+  Sunset,
   Moon,
   Volume2,
   VolumeX,
   Trophy,
   CircleHelp,
   UserRound,
+  UsersRound,
   ChevronsRight,
   Rotate3D,
-  LockKeyhole,
   X,
   Video,
-  Wrench,
-  CarFront,
 } from "lucide-react";
 import styles from "./cukur-rallisi.module.css";
 import { DrivingSound } from "./sound";
@@ -28,7 +26,18 @@ import DrivingControls, { type Pedal } from "./DrivingControls";
 import Leaderboard from "./Leaderboard";
 import Garage from "./Garage";
 import CheckpointPanel from "./CheckpointPanel";
+import { DuelRoom, roomCode, type DuelView } from "./duel";
+import DuelLobby from "./DuelLobby";
+import ChallengeLobby from "./ChallengeLobby";
+import FinishPanel, { type SaveStatus } from "./FinishPanel";
+import {
+  decodeChallenge,
+  encodeChallenge,
+  followChallenge,
+  type Challenge,
+} from "./challenge";
 import Guide from "./Guide";
+import AssistButtons, { type Assist } from "./AssistButtons";
 import RallyHud from "./RallyHud";
 import { vehicleById, type VehicleId } from "./vehicles";
 import {
@@ -52,6 +61,8 @@ import {
 } from "./replay";
 import {
   fresh,
+  formatTime,
+  clockSeconds,
   move,
   createRun,
   isStopped,
@@ -59,14 +70,44 @@ import {
   type GameState,
 } from "./game";
 
+const nextCamera = {
+  chase: "cockpit",
+  cockpit: "bonnet",
+  bonnet: "chase",
+} as const;
+const cameraLabels = { chase: "Takip", cockpit: "Sürücü", bonnet: "Kaput" };
+
 export default function CukurRallisi() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const fallback = useRef<HTMLCanvasElement>(null);
-  const view = useRef<Preferences>({ night: false, bonnet: false, angle: 0 });
+  const view = useRef<Preferences>({
+    night: false,
+    dusk: true,
+    camera: "chase",
+    angle: 0,
+  });
   const [graphics, setGraphics] = useState<Graphics>("loading");
+  const [dusk, setDusk] = useState(true);
   const [night, setNight] = useState(false);
-  const [bonnet, setBonnet] = useState(false);
+  const [camera, setCamera] = useState<Preferences["camera"]>("chase");
   const [guideOpen, setGuideOpen] = useState(false);
+  const [preferences, setPreferences] = useState({
+    belt: true,
+    limiter: false,
+  });
+  const room = useRef<DuelRoom | null>(null);
+  const raceChoices = useRef({ belt: true, limiter: false });
+  const [duel, setDuel] = useState<DuelView | null>(null);
+  const [challenge, setChallenge] = useState<Challenge | null | false>(null);
+  const [code, setCode] = useState("");
+  const [targetHUD, setTargetHUD] = useState<{
+    km: number;
+    label: string;
+  } | null>(null);
+  const opponent = useRef<ReturnType<typeof followChallenge> | null>(null);
+  const runSeed = useRef(0);
+  const [recordTime, setRecordTime] = useState(0);
+  const autoResume = useRef(false);
   const [cruise, setCruise] = useState(false);
   const game = useRef(fresh());
   const [ui, setUi] = useState<GameState>(fresh());
@@ -87,18 +128,28 @@ export default function CukurRallisi() {
   const [garagePoints, setGaragePoints] = useState(0);
   const [garageNotice, setGarageNotice] = useState("");
   const selectVehicle = (id: VehicleId) => {
+    setNameError("");
     view.current.angle = 0;
     setVehicle(id);
     game.current = fresh(id);
     setUi({ ...game.current });
+    // On a short phone the garage can scroll past the car. Bring the
+    // selected body and the launch button back into view together.
+    const box = canvas.current?.getBoundingClientRect();
+    if (box && box.top + box.height * 0.25 < 69 && innerHeight < 790) {
+      window.scrollBy({
+        top: box.top + box.height * 0.25 - 77,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
   };
   const [nickname, setNickname] = useState("");
   const [nameError, setNameError] = useState("");
   const [starting, setStarting] = useState(false);
   const [scoresOpen, setScoresOpen] = useState(false);
-  const [saveStatus, setSaveStatus] = useState<
-    "guest" | "idle" | "offline" | "saving" | "saved" | "error"
-  >("idle");
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const runId = useRef<string | null>(null);
   const inputs = useRef<ReplayInput[]>([]);
   const frameCount = useRef(0);
@@ -145,10 +196,10 @@ export default function CukurRallisi() {
   const [audioState, setAudioState] = useState("ready");
   const [audioLevel, setAudioLevel] = useState(0);
   const [updateAvailable, setUpdateAvailable] = useState(false);
-  const snapshot = useCallback(
-    () => setUi({ ...game.current, objects: [...game.current.objects] }),
-    [],
-  );
+  const snapshot = useCallback(() => {
+    setUi({ ...game.current, objects: [...game.current.objects] });
+    if (opponent.current) setTargetHUD(opponent.current.read());
+  }, []);
   const unlockSound = useCallback(() => {
     if (mutedRef.current) return;
     try {
@@ -171,11 +222,13 @@ export default function CukurRallisi() {
     setAudioState(mute ? "muted" : audio.current?.status().state || "ready");
   }, [unlockSound]);
   const toggleCamera = useCallback(() => {
-    view.current.bonnet = !view.current.bonnet;
-    setBonnet(view.current.bonnet);
+    view.current.camera = nextCamera[view.current.camera];
+    setCamera(view.current.camera);
   }, []);
   const toggleNight = () => {
-    view.current.night = !view.current.night;
+    view.current.night = dusk;
+    view.current.dusk = !night && !dusk;
+    setDusk(view.current.dusk);
     setNight(view.current.night);
   };
   const releaseControls = useCallback(() => {
@@ -188,15 +241,121 @@ export default function CukurRallisi() {
     game.current.throttle = false;
     touch.current = null;
   }, [record]);
-  const start = async () => {
-    if (
-      starting ||
-      graphics === "loading" ||
-      vehicleById(vehicle).cost > garagePoints
-    )
-      return;
-    const name = parseNickname(nickname);
-    if (nickname.trim() && !name) {
+  const changeAssist = useCallback(
+    (action: Assist) => {
+      const s = game.current;
+      if (s.status === "ready") {
+        setPreferences((p) => ({ ...p, [action]: !p[action] }));
+        return;
+      }
+      if (
+        s.status !== "playing" ||
+        (s.police !== "none" && !(s.police === "ticket" && action === "belt"))
+      )
+        return;
+      record(action);
+      applyInput(s, action);
+      snapshot();
+    },
+    [record, snapshot],
+  );
+  const enterRoom = useCallback((invite?: string, model?: VehicleId) => {
+    if (game.current.status !== "ready" || room.current) return;
+    const m = new DuelRoom(invite, model);
+    room.current = m;
+    setDuel(m.view(performance.now()));
+    void m.connect();
+  }, []);
+  const exitRoom = useCallback(() => {
+    room.current?.close();
+    room.current = null;
+    setDuel(null);
+    if (game.current.status === "ready" && game.current.vehicle !== vehicle) {
+      game.current = fresh(vehicle);
+      snapshot();
+    }
+    view.current.rival = undefined;
+    if (roomCode(location.hash))
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
+  }, [vehicle, snapshot]);
+  const exitChallenge = () => {
+    setChallenge(null);
+    setTargetHUD(null);
+    opponent.current = null;
+    view.current.rival = undefined;
+    if (location.hash.startsWith("#meydan="))
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
+  };
+  useEffect(() => {
+    const readInvite = () => {
+      if (game.current.status !== "ready" || room.current) return;
+      const invite = roomCode(location.hash);
+      if (invite) {
+        setChallenge(null);
+        enterRoom(invite);
+      } else if (location.hash.startsWith("#meydan=")) {
+        setChallenge(
+          decodeChallenge(location.hash.slice("#meydan=".length)) || false,
+        );
+      } else setChallenge(null);
+    };
+    const request = requestAnimationFrame(readInvite);
+    window.addEventListener("hashchange", readInvite);
+    return () => {
+      cancelAnimationFrame(request);
+      window.removeEventListener("hashchange", readInvite);
+      room.current?.close();
+      room.current = null;
+    };
+  }, [enterRoom]);
+  const readyToRace = () => {
+    raceChoices.current = { ...preferences };
+    unlockSound();
+    room.current?.setReady();
+  };
+  const startRace = useCallback(
+    (m: DuelRoom) => {
+      runId.current = null;
+      setCode("");
+      releaseControls();
+      setSaveStatus("idle");
+      inputs.current = [];
+      frameCount.current = 0;
+      replayOverflow.current = false;
+      random.current = seededRandom(m.seed);
+      const car = createRun(m.vehicle, random.current);
+      car.lane = car.visualLane = m.host ? 1 : 2;
+      car.belt = raceChoices.current.belt;
+      car.limiter = raceChoices.current.limiter;
+      game.current = car;
+      autoResume.current = false;
+      if (document.hidden) car.status = "paused";
+      else {
+        heldPedals.current.throttle.add("cruise");
+        car.throttle = true;
+        setCruise(true);
+        audio.current?.effect("start");
+      }
+      snapshot();
+    },
+    [releaseControls, snapshot],
+  );
+  const start = async (target?: Challenge) => {
+    if (starting || room.current || graphics === "loading") return;
+    // Test drives and link races never open a scored run or touch the
+    // stored nickname. Points and ranked unlocks remain server-checked.
+    const practice = !target && vehicleById(vehicle).cost > garagePoints;
+    const ranked = !target && !practice;
+    const name = ranked ? parseNickname(nickname) : null;
+    if (ranked && nickname.trim() && !name) {
       setNameError("2–20 karakterlik bir takma ad yaz.");
       return;
     }
@@ -208,10 +367,12 @@ export default function CukurRallisi() {
     audio.current?.effect("start");
     releaseControls();
     const automatic =
-      touchLaunch.current || window.matchMedia("(pointer: coarse)").matches;
+      !!target ||
+      touchLaunch.current ||
+      window.matchMedia("(pointer: coarse)").matches;
     touchLaunch.current = false;
     let offline = false;
-    let seed = crypto.getRandomValues(new Uint32Array(1))[0];
+    let seed = target?.seed ?? crypto.getRandomValues(new Uint32Array(1))[0];
     let nextId: string | null = null;
     if (name)
       try {
@@ -244,16 +405,39 @@ export default function CukurRallisi() {
     // If the start request is rejected, keep the previous, paused replay
     // intact. Only swap the run ID when we have a new playable session.
     runId.current = nextId;
-    setSaveStatus(offline ? "offline" : name ? "idle" : "guest");
+    runSeed.current = seed;
+    setCode("");
+    opponent.current = target ? followChallenge(target) : null;
+    view.current.rival = opponent.current?.ghost();
+    setSaveStatus(
+      target
+        ? "idle"
+        : practice
+          ? "test"
+          : offline
+            ? "offline"
+            : name
+              ? "idle"
+              : "guest",
+    );
     inputs.current = [];
     frameCount.current = 0;
     replayOverflow.current = false;
     random.current = seededRandom(seed);
     game.current = {
-      ...createRun(vehicle, random.current),
+      ...createRun(target?.vehicle ?? vehicle, random.current),
       message: offline ? "Çevrimdışı tur • Skorun kaydedilmeyecek." : "",
       messageTime: offline ? 5 : 0,
     };
+    autoResume.current = false;
+    if (!preferences.belt) {
+      record("belt");
+      applyInput(game.current, "belt");
+    }
+    if (preferences.limiter) {
+      record("limiter");
+      applyInput(game.current, "limiter");
+    }
     if (document.hidden) {
       game.current.status = "paused";
       audio.current?.quiet();
@@ -263,12 +447,12 @@ export default function CukurRallisi() {
       record("gas-on");
       setCruise(true);
     }
-    setNickname(name || "");
+    if (ranked) setNickname(name || "");
     setStarting(false);
     if (document.activeElement instanceof HTMLElement)
       document.activeElement.blur();
     try {
-      localStorage.setItem("cukur-nickname", name || "");
+      if (ranked) localStorage.setItem("cukur-nickname", name || "");
     } catch {}
     snapshot();
   };
@@ -276,16 +460,21 @@ export default function CukurRallisi() {
     releaseControls();
     record(action);
     applyInput(game.current, action);
-    audio.current?.effect(
-      action === "call-friend"
-        ? "phone"
-        : action.startsWith("renew-")
-          ? "purchase"
-          : "paper",
-    );
+    if (action === "accept-ticket") audio.current?.patrol("kase");
+    else
+      audio.current?.effect(
+        action === "call-friend"
+          ? "phone"
+          : action.startsWith("renew-")
+            ? "purchase"
+            : "paper",
+      );
     snapshot();
   };
   const leave = () => {
+    exitRoom();
+    exitChallenge();
+    setCode("");
     releaseControls();
     game.current = fresh(vehicle);
     runId.current = null;
@@ -305,7 +494,8 @@ export default function CukurRallisi() {
   }, [snapshot, unlockSound, releaseControls]);
   const steer = useCallback(
     (d: number) => {
-      if (game.current.status !== "playing" || isStopped(game.current)) return;
+      if (game.current.status !== "playing" || game.current.police !== "none")
+        return;
       if (
         (game.current.lane === 0 && d < 0) ||
         (game.current.lane === 2 && d > 0)
@@ -473,6 +663,8 @@ export default function CukurRallisi() {
     const restoreName = requestAnimationFrame(() => {
       try {
         setBest(bestRef.current);
+        const prior = Number(localStorage.getItem("cukur-clean-time"));
+        if (Number.isFinite(prior) && prior > 0) setRecordTime(prior);
         setNickname(
           parseNickname(localStorage.getItem("cukur-nickname")) || "",
         );
@@ -500,11 +692,22 @@ export default function CukurRallisi() {
     let last = 0,
       raf = 0,
       uiTime = 0,
+      roomTime = 0,
       accumulator = 0;
     let previous: GameState | null = null;
     const frame = (t: number) => {
       const dt = last ? Math.min(0.125, Math.max(0, (t - last) / 1000)) : 0;
       last = t;
+      const match = room.current;
+      const rematch = match?.restart(t);
+      if (rematch && match) {
+        game.current = fresh(match.vehicle);
+        setScoresOpen(false);
+        setGuideOpen(false);
+        snapshot();
+      }
+      const launch = match?.launch(t);
+      if (launch && match) startRace(match);
       const s = game.current;
       if (s !== previous) {
         accumulator = 0;
@@ -513,7 +716,7 @@ export default function CukurRallisi() {
       const hp = s.health,
         points = s.score,
         checks = s.checkpoints,
-        flashes = s.flashCount,
+        stops = s.stops,
         dodges = s.overtakes,
         wrong = s.wrongways,
         tickets = s.radarTickets,
@@ -521,10 +724,11 @@ export default function CukurRallisi() {
         police = s.police;
       const old = s.status;
       if (s.status === "playing") {
-        accumulator += dt;
+        accumulator += launch ? 0 : dt;
         while (accumulator >= FIXED_STEP && s.status === "playing") {
           motion.capture(s);
           step(s, FIXED_STEP, random.current);
+          if (opponent.current && s.distance > 0) opponent.current.step();
           frameCount.current++;
           accumulator -= FIXED_STEP;
           if (frameCount.current >= MAX_FRAMES && s.status === "playing") {
@@ -533,10 +737,24 @@ export default function CukurRallisi() {
           }
         }
       } else accumulator = 0;
+      if (s.stops > stops) {
+        autoResume.current = heldPedals.current.throttle.has("cruise");
+        audio.current?.patrol("ikaz");
+        const photo = new window.Image();
+        photo.src =
+          "/oyunlar/cukur-rallisi/trafik-polisi" +
+          (view.current.night ? "-gece" : "") +
+          ".webp";
+      }
       if (!stopped && isStopped(s)) releaseControls();
+      if (s.checkpoints > checks && autoResume.current) {
+        autoResume.current = false;
+        pedal("throttle", true, "cruise");
+        setCruise(true);
+      }
       if (old === "playing") audio.current?.update(s);
       if (s.radarTickets > tickets) audio.current?.effect("radar");
-      if (s.flashCount > flashes) audio.current?.effect("flash");
+
       if (s.wrongways > wrong) audio.current?.effect("horn");
       if (s.overtakes > dodges) audio.current?.effect("whoosh");
       if (s.health < hp && hp - s.health > 1) audio.current?.effect("hit");
@@ -548,6 +766,30 @@ export default function CukurRallisi() {
         audio.current?.effect("lose");
       if (old === "playing" && (s.status === "over" || s.status === "won")) {
         if (runId.current) void submitScore();
+        if (!match && s.status === "won" && !replayOverflow.current) {
+          setCode(
+            encodeChallenge(
+              runSeed.current,
+              s.vehicle,
+              frameCount.current,
+              inputs.current,
+            ),
+          );
+        }
+        if (
+          !match &&
+          !opponent.current &&
+          s.status === "won" &&
+          s.stops === 0
+        ) {
+          const clock = clockSeconds(s);
+          setRecordTime((p) => (p > 0 ? Math.min(clock, p) : clock));
+          try {
+            const oldClock = Number(localStorage.getItem("cukur-clean-time"));
+            if (!(oldClock > 0) || clock < oldClock)
+              localStorage.setItem("cukur-clean-time", String(clock));
+          } catch {}
+        }
         const score = totalScore(s);
         if (runId.current && score > bestRef.current) {
           bestRef.current = score;
@@ -557,6 +799,25 @@ export default function CukurRallisi() {
           } catch {}
         }
       }
+      if (match) {
+        match.update(s, t);
+        view.current.rival = match.ghost(t);
+        if (
+          rematch ||
+          launch ||
+          old !== s.status ||
+          t - roomTime >
+            (s.status === "won" || s.status === "over"
+              ? 320
+              : match.started
+                ? 120
+                : 160)
+        ) {
+          roomTime = t;
+          setDuel(match.view(t));
+        }
+      } else if (opponent.current)
+        view.current.rival = opponent.current.ghost();
       display.draw(
         motion.sample(s, accumulator / FIXED_STEP),
         view.current,
@@ -607,6 +868,8 @@ export default function CukurRallisi() {
           "g",
           "c",
           "m",
+          "k",
+          "l",
           "escape",
         ].includes(key)
       )
@@ -626,6 +889,8 @@ export default function CukurRallisi() {
         toggleCamera();
       if (key === "m") toggleSound();
       if (key === "g") toggleCruise();
+      if (key === "k") changeAssist("belt");
+      if (key === "l") changeAssist("limiter");
       if (key === "arrowleft" || key === "a") steer(-1);
       if (key === "arrowright" || key === "d") steer(1);
       if (key === "p" || key === "escape") pause();
@@ -662,11 +927,12 @@ export default function CukurRallisi() {
     toggleCruise,
     toggleCamera,
     toggleSound,
+    changeAssist,
+    startRace,
   ]);
   const active = ui.status === "playing",
     ended = ui.status === "won" || ui.status === "over";
   const checking = isStopped(ui);
-  const score = totalScore(ui);
   const locked = vehicleById(vehicle).cost > garagePoints;
   const three = graphics === "webgl";
   const audioOn = !muted;
@@ -704,8 +970,15 @@ export default function CukurRallisi() {
       id="cukur-rallisi"
       className={styles.root}
       data-session={session}
+      data-camera={three ? camera : "chase"}
       data-status={ui.status}
+      data-vehicle={ui.vehicle}
       data-mode={graphics}
+      data-duel={!!duel?.started || !!targetHUD}
+      data-challenge={!!targetHUD}
+      data-police={ui.police}
+      data-belt={ui.belt}
+      data-limiter={ui.limiter}
     >
       <section
         className="game-shell"
@@ -790,7 +1063,7 @@ export default function CukurRallisi() {
               draggable={false}
               className="parked"
               alt=""
-              src={"/oyunlar/cukur-rallisi/" + vehicle + ".webp"}
+              src={"/oyunlar/cukur-rallisi/garaj-" + vehicle + ".webp"}
             />
           )}
           {!session && graphics === "canvas" && (
@@ -800,6 +1073,16 @@ export default function CukurRallisi() {
         {!session && (
           <>
             <div className="tools">
+              <button
+                className="tool duel"
+                type="button"
+                aria-label="Arkadaşla yarış"
+                disabled={starting || graphics === "loading"}
+                onClick={() => enterRoom(undefined, vehicle)}
+              >
+                <UsersRound size={19} /> <span>Arkadaşla yarış</span>
+                <b>1’e 1</b>
+              </button>
               {scoresButton}
               <button
                 className="tool help"
@@ -815,14 +1098,29 @@ export default function CukurRallisi() {
                 <button
                   className="tool light"
                   type="button"
-                  aria-pressed={night}
                   aria-label={
-                    night ? "Gündüz sürüşüne geç" : "Gece sürüşüne geç"
+                    night
+                      ? "Gündüz sürüşüne geç"
+                      : dusk
+                        ? "Gece sürüşüne geç"
+                        : "Gün batımına geç"
                   }
-                  title={night ? "Gündüz sürüşü" : "Gece sürüşü"}
+                  title={
+                    night
+                      ? "Gündüz sürüşü"
+                      : dusk
+                        ? "Gece sürüşü"
+                        : "Gün batımı"
+                  }
                   onClick={toggleNight}
                 >
-                  {night ? <Sun size={21} /> : <Moon size={20} />}
+                  {night ? (
+                    <Sun size={21} />
+                  ) : dusk ? (
+                    <Moon size={20} />
+                  ) : (
+                    <Sunset size={21} />
+                  )}
                 </button>
               )}
               {soundButton}
@@ -835,7 +1133,7 @@ export default function CukurRallisi() {
               <h1>
                 ÇUKUR <em>RALLİSİ</em>
               </h1>
-              <p>Manzara şahane. Altyapı efsane.</p>
+              <p>Polise yakalanmadan Lefkoşa’ya en hızlı sen ulaş.</p>
             </div>
             {three && (
               <button
@@ -860,18 +1158,23 @@ export default function CukurRallisi() {
                 touchLaunch.current = e.pointerType === "touch";
               }}
             >
+              <AssistButtons
+                {...preferences}
+                onToggle={changeAssist}
+                locked={starting}
+              />
               <label htmlFor="driver-nickname">
                 <UserRound size={20} />
                 <input
                   id="driver-nickname"
                   name="nickname"
-                  value={nickname}
-                  disabled={starting}
+                  value={locked ? "" : nickname}
+                  disabled={starting || locked}
                   aria-label="Takma adın"
                   aria-describedby="nickname-note"
                   aria-invalid={!!nameError}
                   autoComplete="nickname"
-                  placeholder="Takma adın"
+                  placeholder={locked ? "Puansız tur" : "Takma adın"}
                   maxLength={20}
                   enterKeyHint="go"
                   onChange={(e) => {
@@ -880,42 +1183,29 @@ export default function CukurRallisi() {
                   }}
                 />
               </label>
-              {locked ? (
-                <button
-                  type="button"
-                  key="unlock"
-                  className="start-button locked"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    selectVehicle("ada");
-                  }}
-                >
-                  <LockKeyhole size={20} /> ADA MİNİ’YE DÖN
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  key="launch"
-                  className="start-button"
-                  disabled={starting || graphics === "loading"}
-                >
-                  {graphics === "loading"
-                    ? "YÜKLENİYOR…"
-                    : starting
-                      ? "HAZIRLANIYOR…"
+              <button
+                type="submit"
+                className={"start-button" + (locked ? " locked" : "")}
+                disabled={starting || graphics === "loading"}
+              >
+                {graphics === "loading"
+                  ? "YÜKLENİYOR…"
+                  : starting
+                    ? "HAZIRLANIYOR…"
+                    : locked
+                      ? "TEST SÜRÜŞÜ"
                       : "YOLA ÇIK"}
-                  <ChevronsRight size={26} strokeWidth={3} />
-                </button>
-              )}
+                <ChevronsRight size={locked ? 18 : 26} strokeWidth={3} />
+              </button>
               <div id="nickname-note">
                 {nameError ? (
                   <span className="name-error" role="alert">
                     {nameError}
                   </span>
                 ) : locked ? (
-                  "Bu araç " +
+                  "Puanlı tur için " +
                   vehicleById(vehicle).cost.toLocaleString("tr-TR") +
-                  " garaj puanıyla açılır."
+                  " garaj puanı gerekir."
                 ) : (
                   garageNotice || (
                     <>
@@ -926,8 +1216,12 @@ export default function CukurRallisi() {
                     </>
                   )
                 )}
-                {best > 0 && !nameError && !locked && (
-                  <b>Rekorun {best.toLocaleString("tr-TR")}</b>
+                {recordTime > 0 && !nameError && !locked ? (
+                  <b>Temiz tur {formatTime(recordTime)}</b>
+                ) : (
+                  best > 0 &&
+                  !nameError &&
+                  !locked && <b>Rekorun {best.toLocaleString("tr-TR")}</b>
                 )}
               </div>
             </form>
@@ -945,21 +1239,39 @@ export default function CukurRallisi() {
               state={ui}
               cruise={cruise}
               onCruise={toggleCruise}
+              onToggle={changeAssist}
               guest={saveStatus === "guest"}
+              duel={
+                duel?.started
+                  ? duel
+                  : targetHUD
+                    ? { ...targetHUD, clock: clockSeconds(ui) }
+                    : undefined
+              }
             />
             <div className="tools">
               {three && (
                 <button
                   className="tool cam"
-                  aria-pressed={bonnet}
+                  aria-pressed={camera !== "chase"}
                   aria-label={
-                    bonnet ? "Takip kamerasına geç" : "Kaput kamerasına geç"
+                    cameraLabels[nextCamera[camera]] + " kamerasına geç"
                   }
                   aria-keyshortcuts="C"
-                  title="Kamerayı değiştir (C)"
+                  title={
+                    cameraLabels[camera] +
+                    " kamerası · " +
+                    cameraLabels[nextCamera[camera]] +
+                    " kamerasına geç (C)"
+                  }
                   onClick={toggleCamera}
                 >
-                  <Video size={21} />
+                  <Video size={19} />
+                  <span className="camera-index" aria-hidden="true">
+                    {Object.keys(cameraLabels).map((id) => (
+                      <i key={id} data-selected={id === camera} />
+                    ))}
+                  </span>
                 </button>
               )}
               {soundButton}
@@ -984,7 +1296,12 @@ export default function CukurRallisi() {
           </>
         )}
         {active && checking && (
-          <CheckpointPanel state={ui} onAction={checkpointAction} />
+          <CheckpointPanel
+            night={night && three}
+            clock={duel?.clock}
+            state={ui}
+            onAction={checkpointAction}
+          />
         )}
         {ui.status === "paused" && (
           <div
@@ -999,7 +1316,9 @@ export default function CukurRallisi() {
               </span>
               <h2>Bir nefes al.</h2>
               <p>
-                Çukurlar bir yere gitmiyor. Kaldığın yerden devam edebilirsin.
+                {duel
+                  ? "Düello süresi devam ediyor. " + duel.label
+                  : "Çukurlar bir yere gitmiyor. Kaldığın yerden devam edebilirsin."}
               </p>
               {nameError && (
                 <p className="name-error" role="alert">
@@ -1015,14 +1334,16 @@ export default function CukurRallisi() {
                 DEVAM ET <Play size={20} />
               </button>
               <div className="pause-options">
-                <button
-                  type="button"
-                  className="text-button"
-                  disabled={starting}
-                  onClick={() => void start()}
-                >
-                  <RotateCcw size={16} /> Baştan başla
-                </button>
+                {!duel && (
+                  <button
+                    type="button"
+                    className="text-button"
+                    disabled={starting}
+                    onClick={() => void start(challenge || undefined)}
+                  >
+                    <RotateCcw size={16} /> Baştan başla
+                  </button>
+                )}
                 <button
                   type="button"
                   className="text-button"
@@ -1043,98 +1364,48 @@ export default function CukurRallisi() {
           </div>
         )}
         {ended && (
-          <div
-            className="shade"
-            role="dialog"
-            aria-label="Tur sonucu"
-            aria-modal="true"
-          >
-            <div className="result-panel finish-panel">
-              <span className="result-icon">
-                {ui.status === "won" ? <Flag /> : <Wrench />}
-              </span>
-              <div className="eyebrow">
-                {ui.status === "won"
-                  ? "LEFKOŞA’YA HOŞ GELDİN"
-                  : "SANAYİ MOLASI"}
-              </div>
-              <h2>
-                {ui.status === "won"
-                  ? "Yol bitti. Tebrikler!"
-                  : "Yol 1, amortisör 0."}
-              </h2>
-              <p>
-                {ui.status === "won"
-                  ? "Bu yolculuğun en güzel yanı, varabilmek."
-                  : "Araba pes etti. Sen etme."}
-              </p>
-              <strong className="result-score">
-                {score.toLocaleString("tr-TR")} <small>PUAN</small>
-              </strong>
-              <div className="score-save" role="status">
-                {saveStatus === "saving" ? (
-                  "Skorun kaydediliyor…"
-                ) : saveStatus === "saved" ? (
-                  `${nickname}, skorun kaydedildi.`
-                ) : saveStatus === "guest" ? (
-                  "Misafir turu. Puan kazanmak için takma adınla oyna."
-                ) : saveStatus === "offline" ? (
-                  "Bu tur çevrimdışı oynandı. Skor tablosuna eklenemedi."
-                ) : saveStatus === "error" ? (
-                  <button
-                    className="text-button"
-                    onClick={() => void submitScore()}
-                  >
-                    Skoru kaydetmeyi tekrar dene
-                  </button>
-                ) : null}
-              </div>
-              <button
-                className="leaderboard-link"
-                onClick={() => setScoresOpen(true)}
-              >
-                <Trophy size={16} /> Skor tablosu
-              </button>
-              <div className="result-stats">
-                <span>
-                  <b>{ui.distance.toFixed(1).replace(".", ",")}</b> km yol
-                </span>
-                <span>
-                  <b>{ui.dodged}</b> engel aşıldı
-                </span>
-                <span>
-                  <b>{ui.checkpoints}</b> güvenli kontrol
-                </span>
-              </div>
-              <div className="run-receipt">
-                <span>
-                  Radar cezası <b>{ui.radarTickets}</b>
-                </span>
-                <span>
-                  Evrak yenileme <b>{ui.renewals}</b>
-                </span>
-                <span>
-                  Tur giderleri <b>−{ui.spent} puan</b>
-                </span>
-                <span>
-                  En iyi seri <b>{ui.bestCombo}</b>
-                </span>
-              </div>
-
-              <div className="earned-points">
-                <CarFront size={17} />
-                <span>
-                  Garajında <b>{garagePoints.toLocaleString("tr-TR")} puan</b>
-                  <small>1.800 → GT · 5.000 → 4×4 · 9.000 → Şimşek R</small>
-                </span>
-              </div>
-              <button className="start-button" onClick={leave}>
-                GARAJA DÖN <ArrowRight size={20} />
-              </button>
-            </div>
-          </div>
+          <FinishPanel
+            state={ui}
+            duel={duel}
+            challenge={challenge || null}
+            code={code}
+            record={recordTime}
+            nickname={nickname}
+            status={saveStatus}
+            garage={garagePoints}
+            leave={leave}
+            scores={() => setScoresOpen(true)}
+            save={() => void submitScore()}
+            again={() =>
+              duel
+                ? room.current?.requestRematch()
+                : void start(challenge || undefined)
+            }
+          />
         )}
       </section>
+      {challenge !== null && !session && !duel && (
+        <ChallengeLobby
+          target={challenge}
+          close={exitChallenge}
+          accept={() => {
+            if (challenge) void start(challenge);
+          }}
+          canStart={!starting && graphics !== "loading"}
+          options={preferences}
+          onToggle={changeAssist}
+        />
+      )}
+      {duel && !duel.started && !session && (
+        <DuelLobby
+          info={duel}
+          close={exitRoom}
+          ready={readyToRace}
+          canStart={graphics !== "loading"}
+          options={preferences}
+          onToggle={changeAssist}
+        />
+      )}
       {guideOpen && <Guide close={() => setGuideOpen(false)} />}
       {scoresOpen && (
         <Leaderboard onClose={() => setScoresOpen(false)} player={nickname} />
@@ -1150,9 +1421,9 @@ export default function CukurRallisi() {
           Çukurları oyunda atlatıyoruz. Gerçekte çözülmesini istiyoruz.
         </span>
         <span>
-          Gerçek yol fotoğrafları ve rotadan esinlenildi. Mesafe ve olaylar
-          oyunlaştırıldı. Panolar marka görselleridir. Sponsorluk iddiası
-          içermez.{" "}
+          Gerçek yol fotoğrafları ve rotadan esinlenildi. Mesafe, denetimler,
+          hız sınırları ve cezalar oyun için kurgulandı. Panolar marka
+          görselleridir. Sponsorluk iddiası içermez.{" "}
           <a
             href="https://bub.gov.ct.tr/DA%C4%B0RE-VE-KURUMLAR/G%C4%B0RNE-L%C4%B0MAN-BA%C5%9EKANLI%C4%9EI/lefko%C5%9Fa-g%C4%B0rne-yolu-%C4%B0le-lefko%C5%9Fa-kuzey-199evre-yolunun-kes%C4%B0%C5%9Ft%C4%B0%C4%9F%C4%B0-noktada-%C4%B0n%C5%9Fa-ed%C4%B0lecek-olan-yonca-kav%C5%9Fa%C4%9Fin-yapim-199ali%C5%9Fmalari-ba%C5%9Fliyor"
             target="_blank"

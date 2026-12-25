@@ -16,7 +16,7 @@ export type EngineVoice = {
 /** Distinct synthesized voices, with gear changes and throttle-dependent timbre. */
 export const ENGINE_VOICES: Record<VehicleId, EngineVoice> = {
   ada: {
-    name: "Mini · ince dört silindir",
+    name: "Swift · ince dört silindir",
     base: 54,
     rev: 1.15,
     gearSpan: 38,
@@ -30,7 +30,7 @@ export const ENGINE_VOICES: Record<VehicleId, EngineVoice> = {
     gains: [0.28, 0.09, 0.05],
   },
   aile: {
-    name: "Vagon · tok ve sakin",
+    name: "Şahin · tok ve sakin",
     base: 34,
     rev: 0.8,
     gearSpan: 35,
@@ -44,7 +44,7 @@ export const ENGINE_VOICES: Record<VehicleId, EngineVoice> = {
     gains: [0.3, 0.14, 0.045],
   },
   gecit: {
-    name: "GT · sportif turbo",
+    name: "M3 · sportif",
     base: 62,
     rev: 1.65,
     gearSpan: 38,
@@ -58,7 +58,7 @@ export const ENGINE_VOICES: Record<VehicleId, EngineVoice> = {
     gains: [0.2, 0.12, 0.035],
   },
   mesarya: {
-    name: "4×4 · dizel homurtu",
+    name: "G 63 · derin homurtu",
     base: 25,
     rev: 0.65,
     gearSpan: 32,
@@ -86,3 +86,13 @@ export const ENGINE_VOICES: Record<VehicleId, EngineVoice> = {
     gains: [0.2, 0.1, 0.025],
   },
 };
+
+// The instrument needles and the synthesizer change gear on the same tick.
+export function transmission(id: VehicleId, speed: number) {
+  const span = ENGINE_VOICES[id].gearSpan;
+  const gear = Math.min(5, Math.floor(speed / span));
+  const gearSpeed = speed - gear * span;
+  const revs =
+    (gear ? 2450 : 860) + Math.min(1, gearSpeed / span) * (gear ? 4200 : 5790);
+  return { gear, gearSpeed, revs };
+}

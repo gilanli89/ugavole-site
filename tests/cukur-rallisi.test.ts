@@ -22,18 +22,18 @@ import {
   CHECKPOINTS,
   lanePosition,
   type GameState,
-} from "../src/components/games/cukur-rallisi/game";
+} from "../src/components/games/cukur-rallisi/legacy-v4-game";
 import {
   replayRun,
   seededRandom,
   totalScore,
-} from "../src/components/games/cukur-rallisi/replay";
+} from "../src/components/games/cukur-rallisi/legacy-v4-replay";
 import {
   VEHICLES,
   unlockedVehicles,
   type VehicleId,
 } from "../src/components/games/cukur-rallisi/vehicles";
-import { drive } from "./helpers/cukur-driver";
+import { drive } from "./helpers/legacy-v4-driver";
 const dt = 1 / 60;
 const running = (vehicle: VehicleId = "ada"): GameState => ({
   ...fresh(vehicle),
@@ -43,14 +43,14 @@ const running = (vehicle: VehicleId = "ada"): GameState => ({
   spawn: 999,
   oppositeSpawn: 999,
 });
-test("road markings approach the camera at the stationary obstacle velocity", () => {
+test("v4 regression • road markings approach the camera at the stationary obstacle velocity", () => {
   const s = running();
   s.objects = [{ id: 1, lane: 1, z: 0.7, type: "hole", speed: 0 }];
   step(s, 0.03);
   assert.ok(roadDepth(0.7, s.travel) < 0.7);
   assert.ok(Math.abs(roadDepth(0.7, s.travel) - s.objects[0].z) < 1e-10);
 });
-test("two road lanes and the narrower left shoulder are reachable, the median is not", () => {
+test("v4 regression • two road lanes and the narrower left shoulder are reachable, the median is not", () => {
   const s = running();
   move(s, -1);
   assert.equal(s.lane, 0);
@@ -65,7 +65,7 @@ test("two road lanes and the narrower left shoulder are reachable, the median is
   assert.equal(lanePosition(1), -0.5);
   assert.equal(lanePosition(2), 0.5);
 });
-test("gas, coasting, brake priority and pausing work", () => {
+test("v4 regression • gas, coasting, brake priority and pausing work", () => {
   const s = running();
   s.speed = 0;
   s.throttle = false;
@@ -87,7 +87,7 @@ test("gas, coasting, brake priority and pausing work", () => {
   step(s, 1);
   assert.deepEqual(s, frozen);
 });
-test("brief shoulder escapes are safe; camping there reduces speed and durability", () => {
+test("v4 regression • brief shoulder escapes are safe; camping there reduces speed and durability", () => {
   const s = running();
   s.lane = 0;
   s.visualLane = 0;
@@ -100,7 +100,7 @@ test("brief shoulder escapes are safe; camping there reduces speed and durabilit
   for (let i = 0; i < 90; i++) step(s, dt);
   assert.equal(s.shoulderTime, 0);
 });
-test("five vehicles have real performance differences and three unlock thresholds", () => {
+test("v4 regression • five vehicles have real performance differences and three unlock thresholds", () => {
   assert.deepEqual(unlockedVehicles(0), ["ada", "aile"]);
   assert.deepEqual(unlockedVehicles(1799), ["ada", "aile"]);
   assert.equal(unlockedVehicles(1800).length, 3);
@@ -116,7 +116,7 @@ test("five vehicles have real performance differences and three unlock threshold
   });
   assert.ok(speeds[2] > speeds[0] && speeds[0] > speeds[1]);
 });
-test("police is announced by actual oncoming flashers, requires a stop and document check on every lane", () => {
+test("v4 regression • police is announced by actual oncoming flashers, requires a stop and document check on every lane", () => {
   for (const lane of [0, 1, 2]) {
     const s = running();
     s.distance = CHECKPOINTS[0] - 2.2;
@@ -150,7 +150,7 @@ test("police is announced by actual oncoming flashers, requires a stop and docum
     assert.ok(s.speed > 0);
   }
 });
-test("separated opposing traffic cannot collide; wrong-way cars can, and NPCs signal before merging", () => {
+test("v4 regression • separated opposing traffic cannot collide; wrong-way cars can, and NPCs signal before merging", () => {
   const s = running();
   s.objects = [{ id: 1, type: "oncoming", lane: 3, z: 0.081, speed: 80 }];
   step(s, dt);
@@ -168,7 +168,7 @@ test("separated opposing traffic cannot collide; wrong-way cars can, and NPCs si
   for (let i = 0; i < 90; i++) step(other, dt);
   assert.ok(other.objects[0].lane < 2);
 });
-test("reactive driving can win across twenty seeds with both controls and scripted incidents verified by replay", () => {
+test("v4 regression • reactive driving can win across twenty seeds with both controls and scripted incidents verified by replay", () => {
   for (let seed = 1; seed <= 20; seed++) {
     const vehicle = VEHICLES[(seed - 1) % VEHICLES.length].id;
     const { s, frame, inputs } = drive(seed, vehicle);
@@ -188,10 +188,11 @@ test("reactive driving can win across twenty seeds with both controls and script
     assert.equal(verified.health, s.health);
   }
 });
-test("games route remains reserved from the old WordPress redirect", async () => {
+test("v4 regression • games route remains reserved from the old WordPress redirect", async () => {
   // The build host may expose the config as CommonJS instead of an ESM default.
-  const loaded: NextConfig | { default: NextConfig } =
-    createRequire(import.meta.url)("../next.config.ts");
+  const loaded: NextConfig | { default: NextConfig } = createRequire(
+    import.meta.url,
+  )("../next.config.ts");
   const config = "default" in loaded ? loaded.default : loaded;
   assert.ok(config.redirects);
   const routes = await config.redirects();
@@ -202,7 +203,7 @@ test("games route remains reserved from the old WordPress redirect", async () =>
   );
 });
 
-test("run plans are seeded, cover six different checks and preserve safe encounter gaps", () => {
+test("v4 regression • run plans are seeded, cover six different checks and preserve safe encounter gaps", () => {
   const variants = new Set<number>(),
     plans = new Set<string>();
   for (let seed = 1; seed <= 80; seed++) {
@@ -225,7 +226,7 @@ test("run plans are seeded, cover six different checks and preserve safe encount
   assert.equal(plans.size, 80);
 });
 
-test("expired papers must be purchased; renewals charge exactly once and expire again", () => {
+test("v4 regression • expired papers must be purchased; renewals charge exactly once and expire again", () => {
   const s = running();
   s.distance = 8;
   s.police = "documents";
@@ -256,7 +257,7 @@ test("expired papers must be purchased; renewals charge exactly once and expire 
   assert.equal(totalScore(s), 0);
 });
 
-test("every checkpoint variant enforces its task, and one fictional phone call releases any check", () => {
+test("v4 regression • every checkpoint variant enforces its task, and one fictional phone call releases any check", () => {
   for (let variant = 0; variant < CHECKPOINT_VARIANTS.length; variant++) {
     const s = running();
     s.plan.checkpoints[0].variant = variant;
@@ -297,7 +298,7 @@ test("every checkpoint variant enforces its task, and one fictional phone call r
   }
 });
 
-test("fixed cameras warn early and charge once above, but never at, 60 km/h in any lane", () => {
+test("v4 regression • fixed cameras warn early and charge once above, but never at, 60 km/h in any lane", () => {
   for (const lane of [0, 1, 2])
     for (const speed of [60, 60.01]) {
       const s = running();
@@ -323,7 +324,7 @@ test("fixed cameras warn early and charge once above, but never at, 60 km/h in a
     }
 });
 
-test("world signs and billboards share obstacle velocity and never move backwards", () => {
+test("v4 regression • world signs and billboards share obstacle velocity and never move backwards", () => {
   const s = running();
   const at = 0.8;
   s.objects = [
@@ -334,7 +335,7 @@ test("world signs and billboards share obstacle velocity and never move backward
   assert.equal(worldDepth(8, 8), 0.08);
 });
 
-test("a full tour with the phone joker, renewals and radar tickets remains server-verifiable", () => {
+test("v4 regression • a full tour with the phone joker, renewals and radar tickets remains server-verifiable", () => {
   const { s, frame, inputs } = drive(918273, "aile", {
     phone: true,
     ignoreRadar: true,
@@ -351,16 +352,32 @@ test("a full tour with the phone joker, renewals and radar tickets remains serve
   assert.equal(verified.spent, s.spent);
 });
 
-
-test("the red flagship is fastest throughout the journey, and each engine has a distinct voice", async () => {
-  const supercar=VEHICLES.find(v=>v.id==="simsek")!;
-  assert.equal(supercar.cost,9000);assert.equal(supercar.speed,220);assert.equal(supercar.acceleration,80);
-  for(const d of [0,8,16,24,30]) for(const v of VEHICLES.filter(v=>v.id!=="simsek")) assert.ok(difficulty(d,"simsek").maxSpeed > difficulty(d,v.id).maxSpeed);
-  const {ENGINE_VOICES}=await import("../src/components/games/cukur-rallisi/engine-voices");
-  assert.equal(new Set(Object.values(ENGINE_VOICES).map(v=>JSON.stringify([v.base,v.filter,v.waves,v.harmonics]))).size,5);
-  for (const seed of [42,1337,918273,4294967295]) {
-    const {s,frame,inputs}=drive(seed,"simsek",{phone:true});
-    assert.equal(s.status,"won",`supercar seed ${seed}`);
-    const verified=replayRun(seed,frame,inputs,"simsek");assert.ok(verified);assert.equal(totalScore(verified),totalScore(s));
+test("v4 regression • the red flagship is fastest throughout the journey, and each engine has a distinct voice", async () => {
+  const supercar = VEHICLES.find((v) => v.id === "simsek")!;
+  assert.equal(supercar.cost, 9000);
+  assert.equal(supercar.speed, 220);
+  assert.equal(supercar.acceleration, 80);
+  for (const d of [0, 8, 16, 24, 30])
+    for (const v of VEHICLES.filter((v) => v.id !== "simsek"))
+      assert.ok(
+        difficulty(d, "simsek").maxSpeed > difficulty(d, v.id).maxSpeed,
+      );
+  const { ENGINE_VOICES } = await import(
+    "../src/components/games/cukur-rallisi/engine-voices"
+  );
+  assert.equal(
+    new Set(
+      Object.values(ENGINE_VOICES).map((v) =>
+        JSON.stringify([v.base, v.filter, v.waves, v.harmonics]),
+      ),
+    ).size,
+    5,
+  );
+  for (const seed of [42, 1337, 918273, 4294967295]) {
+    const { s, frame, inputs } = drive(seed, "simsek", { phone: true });
+    assert.equal(s.status, "won", `supercar seed ${seed}`);
+    const verified = replayRun(seed, frame, inputs, "simsek");
+    assert.ok(verified);
+    assert.equal(totalScore(verified), totalScore(s));
   }
 });

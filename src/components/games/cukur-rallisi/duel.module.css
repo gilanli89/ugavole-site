@@ -1,0 +1,192 @@
+.lobby {
+  width: min(92vw, 490px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 20px;
+  margin: auto;
+  border: 1px solid #ffffff3d;
+  padding: clamp(18px, 4vw, 32px);
+  background:
+    radial-gradient(ellipse at 93% -20%, #1f5265, transparent 55%), #101622;
+  box-shadow: 0 28px 90px #03081bae;
+  color: #faffff;
+}
+.lobby[open] {
+  display: grid;
+  gap: 17px;
+}
+.lobby::backdrop {
+  background: #020915ad;
+  backdrop-filter: blur(8px);
+}
+.lobby header,
+.lobby header span,
+.invite div,
+.grid div,
+.invite button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.lobby header {
+  justify-content: space-between;
+  font-weight: 850;
+  color: #5ee6ff;
+  letter-spacing: 0.13em;
+  font-size: 11px;
+}
+.lobby header button {
+  display: grid;
+  place-items: center;
+  background: #ffffff16;
+  border-radius: 10px;
+  color: white;
+  width: 44px;
+  height: 44px;
+}
+.lobby h2 {
+  font: italic 900 48px/0.94 var(--display);
+  margin: 0;
+}
+.lobby p {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0;
+  color: #dee6fa;
+}
+.invite {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.invite div {
+  background: #060d19;
+  padding: 5px 5px 5px 12px;
+  border: 1px solid #ffffff33;
+  border-radius: 12px;
+}
+.invite input {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.invite button {
+  font-size: 13px;
+  color: #091121;
+  background: #6fe9ff;
+  padding: 9px;
+  border-radius: 8px;
+  font-weight: 800;
+  min-height: 42px;
+}
+.lobby small {
+  font-size: 12px;
+  line-height: 1.42;
+  color: #becae4;
+}
+.grid {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.grid div {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #030a1557;
+}
+.grid b {
+  margin-left: auto;
+  font-size: 12px;
+}
+.grid i {
+  background: var(--gold);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.grid div + div i {
+  background: #40dbff;
+}
+.count {
+  display: grid;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.count b {
+  font: italic 900 clamp(92px, 25vh, 185px) / 1.15 var(--display);
+  color: var(--gold);
+}
+@media (max-height: 640px) {
+  .lobby[open] {
+    gap: 9px;
+    padding: 14px 18px;
+  }
+  .lobby h2 {
+    font-size: 35px;
+  }
+  .lobby p {
+    font-size: 13px;
+  }
+  .grid div {
+    padding: 6px 8px;
+  }
+}
+@media (max-height: 480px) and (min-width: 680px) {
+  .lobby[open] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 18px;
+    width: min(95vw, 780px);
+  }
+  .lobby header {
+    grid-column: 1/-1;
+  }
+  .lobby h2 {
+    grid-column: 1;
+  }
+  .lobby p {
+    grid-column: 1;
+  }
+  .invite,
+  .grid {
+    grid-column: 2;
+  }
+  .invite {
+    grid-row: 2/4;
+  }
+  .lobby small,
+  .count {
+    grid-column: 1/-1;
+  }
+}
+
+.target {
+  background: #06131d;
+  border: 1px solid #64e4ff40;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  color: #5ee6ff;
+}
+.target b {
+  font: italic 900 clamp(30px, 8vw, 44px) / 1 var(--display);
+  letter-spacing: 0.03em;
+}
+.target span {
+  margin-left: auto;
+  color: #e8fcff;
+  font-size: 13px;
+  font-weight: 740;
+  text-align: right;
+}
+@media (max-height: 480px) and (min-width: 680px) {
+  .target {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

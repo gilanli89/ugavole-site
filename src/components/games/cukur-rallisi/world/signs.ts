@@ -6,16 +6,11 @@ import {
   type Scene,
   type Texture,
 } from "three";
-import {
-  nextCheckpoint,
-  RADAR_WARNING_KM,
-  CHECKPOINT_VARIANTS,
-  type GameState,
-} from "../game";
+import { ZONES, type GameState } from "../game";
 import type { SceneAssets } from "../scene";
 import { painted, Parts, place } from "./geometry";
-import { barricade } from "./obstacles";
-import { FINISH, METRES, roadX, directionSigns, roadsideBoards } from "./track";
+
+import { FINISH, METRES, directionSigns, roadsideBoards } from "./track";
 import type { Finishes } from "./vehicles";
 
 const steel = "#667684",
@@ -112,11 +107,11 @@ function brandArt(image: HTMLImageElement) {
   return map;
 }
 
-function radarSign(finish: Finishes) {
-  const art = painted(384, 512, (c) => {
+function limitSign(finish: Finishes, limit: number) {
+  const art = painted(384, 384, (c) => {
     c.fillStyle = white;
     c.beginPath();
-    c.arc(192, 192, 187, 0, Math.PI * 2);
+    c.arc(192, 192, 174, 0, Math.PI * 2);
     c.fill();
     c.strokeStyle = red;
     c.lineWidth = 32;
@@ -124,32 +119,13 @@ function radarSign(finish: Finishes) {
     c.fillStyle = black;
     c.textAlign = "center";
     c.font = "bold 189px Arial";
-    c.fillText("60", 192, 257);
-    c.fillStyle = white;
-    c.fillRect(8, 399, 368, 113);
-    c.font = "bold 83px Arial";
-    c.fillStyle = black;
-    c.fillText("RADAR", 192, 486);
+    c.fillText(String(limit), 192, 257, 268);
   });
   const model = new Group(),
     p = new Parts();
   p.box(0, 1.33, 0, 0.12, 3.02, 0.1, steel);
   p.attach(model, finish.matte);
-  panel(model, art, 1.52, 2.03, 2.51, 0.066);
-  return model;
-}
-
-function cameraBox(finish: Finishes) {
-  const model = new Group(),
-    p = new Parts();
-  p.box(0, 1.83, 0, 0.192, 3.66, 0.19, steel);
-  p.box(0, 3.501, 0, 0.86, 1.203, 0.671, gold);
-  p.box(0, 3.499, 0.359, 0.69, 1, 0.096, black);
-  for (const h of [3.304, 3.702]) {
-    p.rod([0, h, 0.391], [0, h, 0.424], 0.161, "#80929e", 10);
-    p.rod([0, h, 0.431], [0, h, 0.45], 0.122, "#121526", 10);
-  }
-  p.attach(model, finish.matte);
+  panel(model, art, 1.34, 1.34, 2.32, 0.066);
   return model;
 }
 
@@ -181,80 +157,33 @@ function grid(parent: Group, finish: Finishes, y: number, vertical: boolean) {
   p.attach(parent, finish.matte, false);
 }
 
-function gate(finish: Finishes, police: boolean) {
+function finishGate(finish: Finishes) {
   const model = new Group(),
-    p = new Parts(),
-    flash = new Parts();
+    p = new Parts();
   for (const sign of [-1, 1]) {
     p.box(sign * 5.146, 2.57, 0, 0.268, 5.35, 0.316, steel);
     p.box(sign * 5.146, 0.53, 0, 0.56, 1.62, 0.56, "#c5c5bf");
     p.rod([sign * 5.146, 3.633, 0], [sign * 3.92, 4.98, 0], 0.076, steel, 8);
-    if (police) {
-      for (let i = 0; i < 5; i++) {
-        const x = sign * 4.6;
-        p.box(x, 0.054, i * 2.82, 0.522, 0.103, 0.522, black);
-        p.rod(
-          [x, 0.115, i * 2.82],
-          [x, 0.84, i * 2.82],
-          0.241,
-          "#f75b22",
-          8,
-          0.071,
-        );
-        p.rod(
-          [x, 0.368, i * 2.82],
-          [x, 0.57, i * 2.82],
-          0.195,
-          white,
-          8,
-          0.139,
-        );
-      }
-      flash.box(
-        sign * 3.692,
-        5.411,
-        0.171,
-        0.626,
-        0.297,
-        0.104,
-        sign === 1 ? red : "#328aff",
-      );
-    }
   }
-  p.box(0, 5.336, 0, 10.575, 1.44, 0.215, police ? "#194994" : black);
+  p.box(0, 5.336, 0, 10.575, 1.44, 0.215, black);
   p.attach(model, finish.matte);
-  const blink = police ? flash.attach(model, finish.lamps, false) : null;
-  if (!police) grid(model, finish, 4.823, true);
+  grid(model, finish, 4.823, true);
+  const rear = new Group();
+  grid(rear, finish, 4.823, true);
+  rear.rotation.y = Math.PI;
+  model.add(rear);
+  grid(model, finish, 0.036, false);
   const art = painted(1024, 184, (c) => {
-    c.fillStyle = police ? "#194994" : gold;
+    c.fillStyle = gold;
     c.fillRect(0, 0, 1024, 184);
     c.font = "italic bold 129px Arial";
-    c.fillStyle = police ? white : black;
+    c.fillStyle = black;
     c.textAlign = "center";
-    c.fillText(police ? "POLİS  •  DUR" : "LEFKOŞA", 512, 137, 947);
+    c.fillText("LEFKOŞA", 512, 137, 947);
   });
-  panel(
-    model,
-    art,
-    police ? 5.8 : 5.07,
-    police ? 1.08 : 0.9,
-    police ? 5.36 : 5.617,
-    0.147,
-  );
-  const sign = board(finish, routeArt("DUR", 0), 3.47, 1.145, 1.54);
-  if (police) {
-    sign.model.position.x = -6.814;
-    sign.model.position.z = 3.74;
-    model.add(sign.model);
-    for (let i = 0; i < 3; i++) {
-      const { model: item } = barricade(finish);
-      item.position.set(roadX(i) + 0.92, 0, 0);
-      model.add(item);
-    }
-  } else {
-    grid(model, finish, 0.036, false);
-  }
-  return { model, blink, sign: sign.face };
+  panel(model, art, 5.07, 0.9, 5.617, 0.147);
+  panel(model, art, 5.07, 0.9, 5.617, -0.147).rotation.y = Math.PI;
+  return model;
 }
 
 function pennant(finish: Finishes) {
@@ -280,15 +209,13 @@ function pennant(finish: Finishes) {
     c.fillText("ugavole", 0, 31);
   });
   panel(model, map, 0.894, 4.194, 3.016, 0.046).position.x = 0.48;
+  const rear = panel(model, map, 0.894, 4.194, 3.016, -0.046);
+  rear.position.x = 0.48;
+  rear.rotation.y = Math.PI;
   return model;
 }
 
-export function makeSigns(
-  scene: Scene,
-  finish: Finishes,
-  assets: SceneAssets,
-  textures: Set<Texture>,
-) {
+export function makeSigns(scene: Scene, finish: Finishes, assets: SceneAssets) {
   const stationary: { model: Group; at: number }[] = [];
   const fixed = (model: Group, at: number, offset: number, turn = 0) => {
     scene.add(model);
@@ -313,49 +240,21 @@ export function makeSigns(
     for (const x of [-7.426, 4.24])
       fixed(flag.clone(), s, x, x < 0 ? 0.09 : -0.085);
   }
-  const finishLine = gate(finish, false);
-  fixed(finishLine.model, FINISH + 1.18, -0.92);
-  const warning = radarSign(finish),
-    camera = cameraBox(finish);
-  const control = gate(finish, true);
-  scene.add(warning, camera, control.model);
-  const signNames = CHECKPOINT_VARIANTS.map((variant) =>
-    painted(768, 256, (c) => {
-      c.fillStyle = variant.color;
-      c.fillRect(0, 0, 768, 256);
-      c.lineWidth = 11;
-      c.strokeStyle = white;
-      c.strokeRect(12, 12, 744, 232);
-      c.fillStyle = white;
-      c.textAlign = "center";
-      c.font = "bold 83px Arial";
-      c.fillText(variant.sign, 384, 161, 703);
-    }),
-  );
-  for (const tex of signNames) textures.add(tex);
-  textures.add(control.sign.material.map!);
-  return (s: number, state: GameState, reduced: boolean) => {
+  fixed(finishGate(finish), FINISH + 1.18, -0.92);
+  for (const [at, limit] of ZONES) {
+    const code = limitSign(finish, limit);
+    const distance = at === 0 ? 14.4 : at * METRES;
+    if (at !== 0) fixed(code, distance, -6.27, 0.126);
+    fixed(code.clone(), distance, 4.12, -0.106);
+  }
+  return (s: number, state: GameState, narrowMenu: boolean) => {
     for (const { at, model } of stationary) {
-      const startFlag = at === 4.5;
+      const startFlag = at === 4.5 || at === 14.4;
       model.visible =
         at >= s - 12 &&
         at < s + 173 &&
-        !(startFlag && state.status === "ready");
+        !(startFlag && state.status === "ready") &&
+        !(narrowMenu && at === directionSigns[0][0] * METRES);
     }
-    const cp = nextCheckpoint(state);
-    control.model.visible = !!cp && cp.at * METRES - s < 158;
-    if (cp && control.model.visible) {
-      place(control.model, cp.at * METRES + 5.117, -0.92);
-      control.sign.material.map = signNames[cp.variant];
-      if (control.blink)
-        control.blink.visible = reduced || state.elapsed % 0.69 < 0.398;
-    }
-    const at = state.plan.radars.find((km) => km * METRES > s - 11);
-    const cam = (at ?? 99) * METRES;
-    camera.visible = cam - s < 155;
-    if (camera.visible) place(camera, cam, -6.154);
-    const signAt = cam - RADAR_WARNING_KM * METRES;
-    warning.visible = signAt >= s - 12 && signAt < s + 156;
-    if (warning.visible) place(warning, signAt, -6.918);
   };
 }

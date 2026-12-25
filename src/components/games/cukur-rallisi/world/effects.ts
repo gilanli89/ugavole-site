@@ -65,7 +65,8 @@ function lampPools(scene: Scene) {
   return pools;
 }
 
-const amber = new Color("#ffbc65"),
+const blue = new Color("#136aff"),
+  amber = new Color("#ffbc65"),
   red = new Color("#fc1e0c"),
   white = new Color("#ffedce");
 const dust = new Color("#c69867"),
@@ -182,10 +183,11 @@ export function makeEffects(scene: Scene) {
     }
   }
   return {
-    begin(dark: boolean, distance: number) {
+    begin(dark: boolean, distance: number, dusk: boolean) {
       night = dark;
-      pools.visible = night;
-      if (!night) return;
+      pools.visible = night || dusk;
+      pools.material.opacity = night ? 1 : 0.23;
+      if (!night && !dusk) return;
       for (const lamp of lamps) {
         if (lamp.s < distance - 9 || lamp.s > distance + 116) continue;
         for (const d of [-1, 1]) {
@@ -195,7 +197,7 @@ export function makeEffects(scene: Scene) {
             lamp.z,
             2.65,
             amber,
-            0.825,
+            night ? 0.825 : 0.35,
           );
           bloom.add(
             lamp.x + 1.95 * d,
@@ -203,10 +205,22 @@ export function makeEffects(scene: Scene) {
             lamp.z,
             0.96,
             white,
-            0.984,
+            night ? 0.984 : 0.75,
           );
         }
       }
+    },
+    beacon(model: Object3D, side: number, strength: number) {
+      light.set(side * 0.472, 1.672, 0.244).applyMatrix4(model.matrixWorld);
+      bloom.add(
+        light.x,
+        light.y,
+        light.z,
+        night ? 2.48 : 1.7,
+        side > 0 ? blue : red,
+        strength * 1.98,
+      );
+      bloom.add(light.x, light.y, light.z, 0.43, white, strength * 1.21);
     },
     traffic(model: Object3D, oncoming: boolean) {
       carLamps(model, 0.568, 0.768, oncoming ? -2.174 : 2.131, false);
@@ -220,14 +234,14 @@ export function makeEffects(scene: Scene) {
       belt: number,
       reduced: boolean,
     ) {
-      if (state.status === "ready")
+      if (state.status === "ready" || state.status === "won")
         carLamps(body, 0.67 * w, belt - 0.29, -l - 0.14, false);
       carLamps(
         body,
         0.67 * w,
         belt - 0.162,
         l + 0.119,
-        state.brake && state.speed > 1,
+        (state.brake || state.police === "approach") && state.speed > 1,
       );
       const grit = state.visualLane < 0.45;
       if (

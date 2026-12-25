@@ -15,6 +15,7 @@ import {
   FAR_EDGE,
   LANE,
   MEDIAN,
+  reservation,
   METRES,
   ROAD_END,
   pointAt,
@@ -112,7 +113,7 @@ function asphalt() {
 }
 
 function cross(s: number, x: number, h: number): XYZ {
-  const p = pointAt(s, x);
+  const p = pointAt(s, x + (x > MEDIAN + 0.26 ? reservation(s) : 0));
   return [p.x, p.y + h, p.z];
 }
 
@@ -122,9 +123,16 @@ function ribbon(start: number, end: number, material: MeshPhongMaterial) {
     indices: number[] = [];
   for (let s = start; s <= end; s++) {
     const i = coords.length / 3;
-    coords.push(...cross(s, NEAR_EDGE, 0), ...cross(s, FAR_EDGE, 0));
-    uv.push(0, s / 24, 1, s / 24);
-    if (s !== end) indices.push(i, i + 1, i + 2, i + 2, i + 1, i + 3);
+    // Stretch only the buried seam under the island. Lane paint and the
+    // opposite stream of cars retain their real widths all the way through.
+    for (const x of [NEAR_EDGE, MEDIAN + 0.24, MEDIAN + 0.28, FAR_EDGE]) {
+      coords.push(...cross(s, x, 0));
+      uv.push((x - NEAR_EDGE) / (FAR_EDGE - NEAR_EDGE), s / 24);
+    }
+    if (s !== end) {
+      for (let j = i; j < i + 3; j++)
+        indices.push(j, j + 1, j + 4, j + 4, j + 1, j + 5);
+    }
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(coords, 3));
@@ -233,14 +241,54 @@ function embankment(
   return g;
 }
 
+// Retroreflective red-and-white arrows follow the outside of the bend.
+// Batch them into the existing guardrail draw instead of one mesh per sign.
+function bendMarker(parts: Parts, s: number, left: boolean) {
+  const side = left ? 1 : -1;
+  const p = pointAt(s, left ? MEDIAN + 0.06 : NEAR_EDGE - 0.42);
+  const yaw = p.yaw + side * 0.147;
+  const dx = Math.cos(yaw),
+    dz = Math.sin(yaw);
+  const pos = (x: number, y: number, front: number): XYZ => [
+    p.x + side * x * dx - front * dz,
+    p.y + 1.38 + y,
+    p.z + side * x * dz + front * dx,
+  ];
+  parts.box(p.x, p.y + 0.64, p.z, 0.074, 1.42, 0.074, "#898b8d", yaw);
+  parts.box(p.x, p.y + 1.38, p.z, 0.86, 0.816, 0.088, "#757b80", yaw);
+  const rect = (
+    a: number,
+    b: number,
+    c: number,
+    d: number,
+    y: number,
+    z: number,
+    tone: string,
+  ) =>
+    parts.quad(pos(a, -y, z), pos(b, -y, z), pos(c, y, z), pos(d, y, z), tone);
+  rect(-0.419, 0.419, 0.419, -0.419, 0.398, 0.047, "#fffff7");
+  for (const y of [-0.376, 0.376]) {
+    parts.quad(
+      pos(-0.285, 0, 0.052),
+      pos(0.038, 0, 0.052),
+      pos(0.338, y, 0.052),
+      pos(0.011, y, 0.052),
+      "#dc2635",
+    );
+  }
+}
+
 function guardRails(parts: Parts, start: number, end: number) {
   for (let s = start; s < end; s += 4) {
-    const mountain = s > METRES * 4 && s < METRES * 18;
+    const mountain = s > METRES * 4 && s < METRES * 20;
+    if (s >= 1260 && s < 1540 && s % 24 === 0 && s !== 1344)
+      bendMarker(parts, s, true);
+    if (s >= 1635 && s < 1700 && s % 24 === 0) bendMarker(parts, s, false);
     const rails = mountain
       ? [MEDIAN, NEAR_EDGE - 0.36, FAR_EDGE + 0.36]
       : [MEDIAN];
     for (const x of rails) {
-      const p = pointAt(s, x);
+      const p = pointAt(s, x + (x > MEDIAN ? reservation(s) : 0));
       parts.box(p.x, p.y + 0.39, p.z, 0.135, 0.84, 0.145, "#858993", p.yaw);
       for (const dir of x === MEDIAN ? [-1, 1] : [x < 0 ? 1 : -1]) {
         const v = (d: number, h: number, w: number) =>
@@ -270,7 +318,7 @@ function guardRails(parts: Parts, start: number, end: number) {
       if (s % 12 === 0)
         parts.box(p.x, p.y + 0.824, p.z, 0.144, 0.082, 0.13, "#ff9d24", p.yaw);
     }
-    for (const x of [MEDIAN - 0.26, MEDIAN + 0.26]) {
+    for (const x of [MEDIAN - 0.26, MEDIAN + 0.28]) {
       const color = s % 8 ? "#e0dfda" : "#2c3035";
       parts.quad(
         cross(s, x, 0),
@@ -283,9 +331,9 @@ function guardRails(parts: Parts, start: number, end: number) {
     parts.quad(
       cross(s, MEDIAN - 0.26, 0.128),
       cross(s + 4, MEDIAN - 0.26, 0.128),
-      cross(s + 4, MEDIAN + 0.26, 0.128),
-      cross(s, MEDIAN + 0.26, 0.128),
-      s % 8 ? "#edebe4" : "#37393b",
+      cross(s + 4, MEDIAN + 0.28, 0.128),
+      cross(s, MEDIAN + 0.28, 0.128),
+      reservation(s) > 0.31 ? "#958767" : s % 8 ? "#edebe4" : "#37393b",
     );
     if (!mountain && s % 12 === 0) {
       const p = pointAt(s, NEAR_EDGE - 0.42);

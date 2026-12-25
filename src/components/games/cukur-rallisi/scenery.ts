@@ -1,4 +1,4 @@
-import { worldDepth, RADAR_WARNING_KM, type GameState } from "./game";
+import { worldDepth, ZONES, type GameState } from "./game";
 import type { SceneAssets } from "./scene";
 type Projection = { x: number; y: number; half: number; t: number };
 type Project = (z: number) => Projection;
@@ -363,42 +363,19 @@ function plant(
   }
 }
 
-function radar(c: CanvasRenderingContext2D, p: Projection, warning: boolean) {
-  const sz = p.half * 0.38,
-    x = p.x - p.half * 1.82,
-    y = p.y;
-  if (sz < 1) return;
-  oval(c, x + sz * 0.4, y, sz * 0.5, sz * 0.12, "#3b4d3e35");
-  c.fillStyle = "#8c9b92";
-  c.fillRect(x - sz * 0.035, y - sz * 2.2, sz * 0.07, sz * 2.2);
-  c.fillStyle = "#c8c7b5";
-  c.fillRect(x - sz * 0.17, y - sz * 0.07, sz * 0.34, sz * 0.08);
-  if (warning) {
-    oval(c, x, y - sz * 2.05, sz * 0.54, sz * 0.54, "#c85e49");
-    oval(c, x, y - sz * 2.05, sz * 0.42, sz * 0.42, "#fff9e9");
-    c.fillStyle = "#2b3f36";
-    c.textAlign = "center";
-    c.font = `800 ${sz * 0.5}px Arial`;
-    c.fillText("60", x, y - sz * 1.88);
-    c.fillStyle = "#f3e9cc";
-    c.fillRect(x - sz * 0.75, y - sz * 1.43, sz * 1.5, sz * 0.57);
-    c.fillStyle = "#385747";
-    c.font = `700 ${sz * 0.2}px Arial`;
-    c.fillText("SABİT RADAR", x, y - sz * 1.19, sz * 1.36);
-    c.font = `${sz * 0.16}px Arial`;
-    c.fillText("1.200 m", x, y - sz * 0.98);
-  } else {
-    c.fillStyle = "#e9d997";
-    c.fillRect(x - sz * 0.37, y - sz * 2.65, sz * 0.74, sz * 0.97);
-    c.fillStyle = "#627365";
-    c.fillRect(x - sz * 0.42, y - sz * 2.72, sz * 0.84, sz * 0.1);
-    c.fillStyle = "#263936";
-    c.fillRect(x - sz * 0.25, y - sz * 2.51, sz * 0.5, sz * 0.68);
-    oval(c, x, y - sz * 2.31, sz * 0.14, sz * 0.14, "#112929");
-    oval(c, x - sz * 0.035, y - sz * 2.35, sz * 0.055, sz * 0.055, "#8dabaa");
-    c.fillStyle = "#c6d3bd";
-    c.fillRect(x - sz * 0.13, y - sz * 2.04, sz * 0.26, sz * 0.1);
-  }
+function speedSign(c: CanvasRenderingContext2D, p: Projection, limit: number) {
+  const r = p.half * 0.174;
+  if (r < 0.6) return;
+  const x = p.x - 1.72 * p.half;
+  c.fillStyle = "#778489";
+  c.fillRect(x - r * 0.06, p.y - r * 3.5, r * 0.12, r * 3.5);
+  const y = p.y - r * 3.4;
+  oval(c, x, y, r, r, "#cc291b");
+  oval(c, x, y, r * 0.81, r * 0.81, "#fffffa");
+  c.fillStyle = "#171b28";
+  c.textAlign = "center";
+  c.font = "900 " + r + "px Arial";
+  c.fillText(String(limit), x, y + r * 0.36, r * 1.39);
 }
 
 /** Scenery shares a fixed world grid and is painted far-to-near, including signs and boards. */
@@ -438,12 +415,11 @@ export function drawScenery(
         draw: (p) => billboard(c, p, assets[board.asset], board.caption),
       });
   }
-  for (const at of s.plan.radars)
-    for (const warning of [true, false]) {
-      const z = worldDepth(at - (warning ? RADAR_WARNING_KM : 0), s.distance);
-      if (z >= -0.1 && z <= 1)
-        items.push({ z, draw: (p) => radar(c, p, warning) });
-    }
+  for (const [at, limit] of ZONES) {
+    const z = worldDepth(at || 0.16, s.distance);
+    if (s.status !== "ready" && z >= -0.1 && z <= 1)
+      items.push({ z, draw: (p) => speedSign(c, p, limit) });
+  }
   for (const item of items.sort((a, b) => b.z - a.z)) {
     const p = project(item.z);
     c.save();

@@ -1,6 +1,7 @@
 // Keep this manifest independent of Three.js so network requests for maps
 // can run alongside the lazy-loaded renderer on a cold mobile page.
 export const names = [
+  "besparmak-aksam",
   "yamac-bitkileri",
   "cam-kabugu",
   "kuru-ot",

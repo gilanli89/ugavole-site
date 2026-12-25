@@ -8,14 +8,15 @@ import {
 } from "three";
 import type { Effects } from "./effects";
 import { Parts, place, type XYZ } from "./geometry";
-import { obstacleMetres, roadX } from "./track";
+import { commuter, styles } from "./commuters";
+import { obstacleMetres, reservation, roadX } from "./track";
 import { plateArt, shadowPatch, type Finishes } from "./vehicles";
 import type { GameState, Obstacle } from "../game";
 
 const black = "#131620",
   silver = "#b7bbbe";
 
-function traffic(finish: Finishes, wrong: boolean) {
+export function traffic(finish: Finishes, wrong: boolean) {
   const car = new Group(),
     body = new Parts(),
     metal = new Parts(),
@@ -361,20 +362,26 @@ export function makeObstacles(
     oncoming: () => traffic(finish, false),
     wrongway: () => traffic(finish, true),
   };
-  function rent(type: Obstacle["type"]) {
-    const list = pool.get(type) || [];
-    const count = used.get(type) || 0;
-    used.set(type, count + 1);
+  function rent(type: Obstacle["type"], id = 0) {
+    const style =
+      type === "traffic" || type === "oncoming"
+        ? styles[id % (styles.length + 1)]
+        : undefined;
+    const key = style ?? type;
+    const list = pool.get(key) || [];
+    const count = used.get(key) || 0;
+    used.set(key, count + 1);
     if (count === list.length) {
-      const entry = factories[type]();
+      const entry = style ? commuter(finish, style) : factories[type]();
       list.push(entry);
-      pool.set(type, list);
+      pool.set(key, list);
       scene.add(entry.model);
     }
     return list[count];
   }
   // Prepare all common materials before the start, reuse them across runs.
   for (const type of Object.keys(factories) as Obstacle["type"][]) rent(type);
+  for (let i = 1; i <= styles.length; i++) rent("traffic", i);
   const struck = new Set<number>();
   let previous = 0;
   return (s: number, state: GameState, reduced: boolean) => {
@@ -384,6 +391,7 @@ export function makeObstacles(
     for (const list of pool.values())
       for (const { model } of list) model.visible = false;
     for (const a of arrows) a.group.visible = false;
+    if (state.status === "won") return;
     let nextArrow = 0;
     for (const o of state.objects) {
       const dist = obstacleMetres(o);
@@ -393,12 +401,12 @@ export function makeObstacles(
         struck.add(o.id);
         continue;
       }
-      const instance = rent(o.type);
+      const instance = rent(o.type, o.id);
       instance.model.visible = true;
       place(
         instance.model,
         s + dist,
-        roadX(o.lane),
+        roadX(o.lane) + (o.type === "oncoming" ? reservation(s + dist) : 0),
         0,
         o.type === "oncoming" || o.type === "wrongway",
       );

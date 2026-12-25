@@ -10,13 +10,15 @@ import {
   type CubeTexture,
 } from "three";
 import { VEHICLES, type VehicleId } from "../vehicles";
+import { rightWindow } from "./cabin";
+import { fitBody } from "./coachwork";
 import { painted, Parts, type XYZ } from "./geometry";
 
 export const paints: Record<VehicleId, string> = {
-  ada: "#ffb900",
-  aile: "#23b8ad",
-  gecit: "#ff5a25",
-  mesarya: "#91a277",
+  ada: "#ffd619",
+  aile: "#f5f3e7",
+  gecit: "#1873cc",
+  mesarya: "#191e2a",
   simsek: "#f41e35",
 };
 
@@ -94,10 +96,10 @@ export function shadowPatch(
 
 const specs = {
   // Half width, half length, belt, roof, tyre, windshield foot, rear window foot, roof ends.
-  ada: [0.865, 1.87, 1.015, 1.55, 0.344, -0.49, 0.91, -0.195, 0.69],
-  aile: [0.924, 2.3, 1.04, 1.59, 0.355, -0.48, 0.944, -0.174, 0.77],
-  gecit: [0.96, 2.16, 0.94, 1.38, 0.354, -0.45, 0.79, -0.11, 0.41],
-  mesarya: [1.01, 2.25, 1.22, 1.93, 0.433, -0.505, 0.965, -0.29, 0.856],
+  ada: [0.878, 1.945, 1.037, 1.487, 0.321, -0.488, 0.933, -0.111, 0.746],
+  aile: [0.843, 2.155, 0.946, 1.396, 0.302, -0.423, 0.66, -0.178, 0.414],
+  gecit: [0.922, 2.238, 0.956, 1.357, 0.34, -0.401, 0.68, -0.084, 0.34],
+  mesarya: [0.964, 2.294, 1.275, 1.945, 0.411, -0.429, 0.982, -0.301, 0.921],
   simsek: [1.04, 2.29, 0.848, 1.23, 0.358, -0.59, 0.716, -0.1, 0.29],
 } as const;
 const rubber = "#101219",
@@ -151,11 +153,14 @@ export function plateArt(label: string, yellow = false) {
   });
 }
 
-function wheel(radius: number, suv: boolean, finish: Finishes) {
+function wheel(radius: number, id: VehicleId, finish: Finishes) {
+  const suv = id === "mesarya",
+    classic = id === "aile";
+  const spokes = id === "gecit" ? 10 : id === "simsek" ? 9 : 5;
   const rim = new Parts(),
     tire = new Parts();
   const n = 32,
-    inner = radius * (suv ? 0.556 : 0.69);
+    inner = radius * (suv ? 0.702 : classic ? 0.625 : 0.723);
   tire.rod([-0.146, 0, 0], [0.146, 0, 0], radius, rubber, n);
   for (const x of [-0.12, -0.06, 0.06, 0.12]) {
     tire.rod(
@@ -175,24 +180,33 @@ function wheel(radius: number, suv: boolean, finish: Finishes) {
   tire.rod([0.153, 0, 0], [0.16, 0, 0], radius * 0.9, rubber, n, radius * 0.89);
   ring(0.16, 0.164, inner + 0.014, "#49515a");
   ring(0.165, 0.169, inner, chrome);
-  ring(0.17, 0.174, inner * 0.936, dark);
-  ring(0.175, 0.178, inner * 0.78, "#515457");
-  ring(0.179, 0.18, inner * 0.65, "#202129");
+  tire.rod([0.168, 0, 0], [0.174, 0, 0], inner * 0.926, rubber, n);
+  tire.rod([0.175, 0, 0], [0.179, 0, 0], inner * 0.745, "#363944", n);
+  tire.rod([0.179, 0, 0], [0.18, 0, 0], inner * 0.44, "#171b23", n);
   ring(0.184, 0.206, inner * 0.26, chrome);
   ring(0.206, 0.21, inner * 0.19, satin);
-  for (let i = 0; i < (suv ? 6 : 9); i++) {
-    const a = (Math.PI * 2 * i) / (suv ? 6 : 9);
+  for (let i = 0; i < spokes; i++) {
+    const a = (Math.PI * 2 * i) / spokes;
     const pt = (t: number, d: number, x: number): XYZ => [
       x,
       Math.cos(a + d) * inner * t,
       Math.sin(a + d) * inner * t,
     ];
+    if (!classic && id !== "simsek") {
+      rim.quad(
+        pt(0.27, -0.121, 0.204),
+        pt(0.28, 0.085, 0.204),
+        pt(0.96, 0.295, 0.186),
+        pt(0.99, 0.182, 0.186),
+        suv ? "#7f8b94" : chrome,
+      );
+    }
     rim.quad(
       pt(0.22, -0.2, 0.206),
       pt(0.22, 0.2, 0.206),
       pt(0.97, 0.14, 0.184),
       pt(0.97, -0.095, 0.184),
-      suv ? satin : "#979eab",
+      suv ? satin : classic ? "#e6e2da" : "#979eab",
     );
     rim.quad(
       pt(0.31, -0.22, 0.207),
@@ -208,39 +222,7 @@ function wheel(radius: number, suv: boolean, finish: Finishes) {
   return group;
 }
 
-function roundLamp(
-  x: number,
-  y: number,
-  z: number,
-  r: number,
-  body: Parts,
-  metal: Parts,
-  lights: Parts,
-) {
-  const face = (at: number, d: number): XYZ => [
-    x + Math.cos(at) * d,
-    y + Math.sin(at) * d,
-    z - 0.077,
-  ];
-  body.rod([x, y, z + 0.081], [x, y, z - 0.031], r * 1.18, dark, 24);
-  metal.rod([x, y, z - 0.031], [x, y, z - 0.049], r * 1.07, chrome, 24, r);
-  body.rod([x, y, z - 0.05], [x, y, z - 0.06], r * 0.96, satin, 22);
-  for (let j = 0; j < 20; j++) {
-    const a = (j * Math.PI) / 10,
-      b = ((j + 1) * Math.PI) / 10;
-    lights.quad(
-      face(a, r * 0.86),
-      face(a, r * 0.71),
-      face(b, r * 0.71),
-      face(b, r * 0.86),
-      "#fff6df",
-    );
-  }
-  metal.rod([x, y, z - 0.061], [x, y, z - 0.074], r * 0.58, "#bccad2", 18);
-  lights.rod([x, y, z - 0.075], [x, y, z - 0.084], r * 0.36, white, 16);
-}
-
-export function buildCar(id: VehicleId, finish: Finishes) {
+export function buildCar(id: VehicleId, finish: Finishes, rival = false) {
   const group = new Group(),
     spring = new Group();
   const shell = new Parts(),
@@ -250,25 +232,32 @@ export function buildCar(id: VehicleId, finish: Finishes) {
     lights = new Parts(),
     tail = new Parts();
   const [w, l, belt, roof, r, foot, back, roofStart, roofEnd] = specs[id];
-  const paint = paints[id],
-    mini = id === "ada",
+  const paint = rival ? "#0fbdea" : paints[id],
+    swift = id === "ada",
     suv = id === "mesarya",
     exotic = id === "simsek";
   const sport = exotic || id === "gecit",
-    estate = id === "aile";
-  const skirt = suv ? 0.329 : sport ? 0.15 : 0.209;
-  const wheelZ = [-l * 0.625, l * 0.626],
+    sedan = id === "aile";
+  const skirt = suv ? 0.308 : sport ? 0.15 : sedan ? 0.194 : 0.162;
+  const wheelZ = swift
+      ? [-1.224, 1.236]
+      : sedan
+        ? [-1.29, 1.197]
+        : id === "gecit"
+          ? [-1.369, 1.361]
+          : [-l * 0.625, l * 0.626],
     archRadius = r + 0.056;
-  const wheelModel = wheel(r, suv, finish);
+  const wheelModel = wheel(r, id, finish);
   const wheels: Group[] = [];
   group.add(spring);
   shadowPatch(group, finish, w * 3.46, l * 3.04);
-  const stripe = suv || estate ? "#f8efdb" : "#161a25";
+  const stripe = "#161a25";
   for (const z of wheelZ) {
     for (const d of [-1, 1]) {
       const tyre = wheelModel.clone();
-      tyre.position.set(d * (w - 0.117), r, z);
-      tyre.scale.x = d;
+      tyre.position.set(d * (w - (suv ? 0.119 : sedan ? 0.186 : 0.158)), r, z);
+      tyre.scale.x = sedan ? 0.76 : 0.94;
+      tyre.scale.x *= d;
       wheels.push(tyre);
       group.add(tyre);
       shadowPatch(group, finish, 0.74, 1.16, 0.024).position.set(
@@ -301,9 +290,14 @@ export function buildCar(id: VehicleId, finish: Finishes) {
   const top = (z: number) =>
     belt -
     (z < 0
-      ? (exotic ? 0.32 : suv ? 0.105 : 0.164) * Math.pow(-z / l, 3.55)
-      : 0.05 * Math.pow(z / l, 5));
-  const width = (z: number) => w * (1 - 0.203 * Math.pow(Math.abs(z / l), 13));
+      ? (exotic ? 0.32 : suv ? 0.035 : sedan ? 0.101 : swift ? 0.22 : 0.17) *
+        Math.pow(-z / l, 3.55)
+      : (suv ? 0.008 : sedan ? 0.032 : 0.05) * Math.pow(z / l, 5));
+  const width = (z: number) =>
+    w *
+    (1 -
+      (suv ? 0.032 : sedan ? 0.036 : swift ? 0.183 : 0.162) *
+        Math.pow(Math.abs(z / l), suv || sedan ? 24 : 12));
   const section = (d: number, z: number): XYZ[] => {
     const x = width(z),
       h = top(z);
@@ -339,7 +333,7 @@ export function buildCar(id: VehicleId, finish: Finishes) {
     for (let i = 1; i < stations.length; i++) {
       const a = stations[i - 1],
         b = stations[i];
-      if (!suv) {
+      if (exotic) {
         shell.quad(
           [d * 0.038, top(a) + 0.03, a],
           [d * 0.174, top(a) + 0.03, a],
@@ -367,12 +361,12 @@ export function buildCar(id: VehicleId, finish: Finishes) {
         ];
       };
       for (let i = 0; i < 16; i++) {
-        trim.quad(
+        (suv || exotic ? trim : shell).quad(
           archPoint(i, 0, 0.015),
-          archPoint(i, 0.055, 0.023),
-          archPoint(i + 1, 0.055, 0.023),
+          archPoint(i, suv ? 0.087 : exotic ? 0.055 : 0.032, 0.023),
+          archPoint(i + 1, suv ? 0.087 : exotic ? 0.055 : 0.032, 0.023),
           archPoint(i + 1, 0, 0.015),
-          dark,
+          suv || exotic ? dark : paint,
         );
         trim.quad(
           archPoint(i, 0, 0.018),
@@ -391,54 +385,93 @@ export function buildCar(id: VehicleId, finish: Finishes) {
     }
     const sill = wheelZ[1] - archRadius - 0.045;
     trim.box(d * w, skirt + 0.045, 0, 0.083, 0.093, 2 * sill, rubber);
-    shell.box(
-      d * (w + 0.019),
-      skirt + 0.103,
-      0,
-      0.026,
-      0.024,
-      2 * sill,
-      stripe,
-    );
-    trim.box(d * (w + 0.008), belt - 0.143, 0.305, 0.038, 0.04, 0.173, dark);
+
+    if (exotic)
+      shell.box(
+        d * (w + 0.019),
+        skirt + 0.103,
+        0,
+        0.026,
+        0.024,
+        2 * sill,
+        stripe,
+      );
+
+    const handle = id === "gecit" ? 0.491 : swift ? 0.122 : 0.057;
+    trim.box(d * (w + 0.008), belt - 0.143, handle, 0.038, 0.04, 0.173, dark);
     metal.box(
       d * (w + 0.005),
       belt - 0.129,
-      0.317,
+      handle + 0.012,
       0.041,
       0.016,
       0.171,
       chrome,
     );
-    for (const z of [Math.max(-sill + 0.03, foot * l * 0.72), 0.44]) {
-      const start: XYZ = [d * (w - 0.014), skirt + 0.132, z];
-      const end: XYZ = [d * width(z), belt - 0.181, z];
-      trim.rod(start, end, 0.005, satin, 4);
-      trim.rod(end, [d * (width(z) - 0.034), belt - 0.044, z], 0.005, satin, 4);
-    }
-    // Door crease and a checkered rally strip at the rocker.
-    for (const side of [-1, 1]) {
-      const end = sill * side;
+
+    if (suv)
+      trim.box(d * (w + 0.01), belt - 0.143, 0.895, 0.058, 0.053, 0.184, dark);
+    const seam = suv
+      ? "#101319"
+      : sedan
+        ? "#787975"
+        : swift
+          ? "#93671c"
+          : "#122d52";
+    const door = (z: number, low: number, hi: number) => {
+      const x = d * (width(z) + 0.0055);
+      trim.rod([x, low, z], [x, hi, z], 0.006, seam, 5);
+      trim.rod([x, hi, z], [x - d * 0.009, belt - 0.092, z], 0.006, seam, 5);
       trim.rod(
-        [d * (w + 0.003), belt - 0.209, 0],
-        [d * (width(end) + 0.002), belt - 0.209, end],
+        [x - d * 0.009, belt - 0.092, z],
+        [x - d * 0.054, belt - 0.018, z],
         0.005,
-        satin,
-        4,
+        seam,
+        5,
+      );
+    };
+    const frontDoor = Math.max(-sill + 0.026, foot * l * 0.882);
+    const lower = skirt + 0.119;
+    door(frontDoor, lower, belt - 0.181);
+    door(handle + 0.105, lower, belt - 0.181);
+    let end = handle + 0.105;
+    if (!sport) {
+      end = sill - 0.043;
+      const rearTop = swift ? 1.18 : sedan ? 1.09 : 1.218;
+      door(rearTop, r * 2 + 0.116, belt - 0.181);
+      const at = (z: number, y: number): XYZ => [d * (width(z) + 0.008), y, z];
+      trim.rod(at(rearTop, r * 2 + 0.116), at(end, r + 0.194), 0.006, seam, 5);
+      trim.rod(at(end, r + 0.194), at(end, lower), 0.006, seam, 5);
+    }
+    trim.rod([d * w, lower, frontDoor], [d * w, lower, end], 0.006, seam, 5);
+    if (!suv && !sedan) {
+      const line: XYZ[] = [
+        [-1.72, 0.01],
+        [-1.23, 0.014],
+        [-0.92, 0],
+        [0.5, 0],
+        [1.21, 0.02],
+        [1.55, 0.04],
+      ].map(([z, h]) => [d * (width(z) + 0.007), belt - 0.174 + h, z]);
+      shell.grid(
+        [line, line.map(([x, y, z]): XYZ => [x + d * 0.006, y + 0.023, z])],
+        paint,
       );
     }
-    for (let i = 0; i < 10; i++) {
-      trim.box(
-        d * (w + 0.034),
-        skirt + 0.044 + (i % 2) * 0.036,
-        sill - 0.091 - i * 0.041,
-        0.016,
-        0.04,
-        0.04,
-        white,
-      );
-    }
-    if (sport) {
+    if (exotic)
+      for (let i = 0; i < 10; i++) {
+        trim.box(
+          d * (w + 0.034),
+          skirt + 0.044 + (i % 2) * 0.036,
+          sill - 0.091 - i * 0.041,
+          0.016,
+          0.04,
+          0.04,
+          white,
+        );
+      }
+
+    if (exotic) {
       trim.quad(
         [d * (w + 0.008), skirt + 0.23, 0.53],
         [d * (w + 0.008), skirt + 0.18, 0.76],
@@ -461,6 +494,19 @@ export function buildCar(id: VehicleId, finish: Finishes) {
       0.086,
       paint,
     );
+    if (suv || sedan) {
+      trim.bezel(
+        0,
+        skirt + 0.046,
+        z - d * 0.027,
+        w * 1.96,
+        0.116,
+        0.128,
+        0.028,
+        rubber,
+      );
+      continue;
+    }
     trim.bezel(
       0,
       skirt + 0.04,
@@ -519,7 +565,7 @@ export function buildCar(id: VehicleId, finish: Finishes) {
     }
   }
   // Glazed cabin. Raked windscreens, roof rails, pillars and two-piece side windows.
-  const roofW = w * (exotic ? 0.685 : suv ? 0.89 : 0.797),
+  const roofW = w * (exotic ? 0.685 : suv ? 0.89 : sedan ? 0.837 : 0.797),
     baseW = w * 0.929;
   const A = foot * l,
     B = roofStart * l,
@@ -527,6 +573,8 @@ export function buildCar(id: VehicleId, finish: Finishes) {
     D = back * l;
   const glassLow = belt - 0.013,
     glassHigh = roof - 0.068;
+  let openWindow: ReturnType<typeof rightWindow> | undefined;
+  const mid = id === "gecit" ? 0.548 : exotic ? 0.255 : swift ? 0.175 : 0.096;
   for (const side of [-1, 1]) {
     const a: XYZ = [side * baseW, glassLow, A],
       b: XYZ = [side * roofW, glassHigh, B],
@@ -540,10 +588,29 @@ export function buildCar(id: VehicleId, finish: Finishes) {
       glassLow + (glassHigh - glassLow) * v,
       (A + (B - A) * v) * (1 - u) + (D + (C - D) * v) * u,
     ];
+    const moving = !rival && side > 0;
+    const split = (v: number) => {
+      const z = A + (B - A) * v;
+      return (mid + 0.03 + 0.075 * v - z) / (D + (C - D) * v - z);
+    };
+    if (moving)
+      openWindow = rightWindow(
+        spring,
+        finish,
+        sidePoint,
+        split,
+        w,
+        glassLow,
+        glassHigh,
+        mid,
+      );
     windows.grid(
-      Array.from({ length: 5 }, (_, i) =>
-        Array.from({ length: 9 }, (_, j) => sidePoint(j / 8, i / 4)),
-      ),
+      Array.from({ length: 5 }, (_, i) => {
+        const first = moving ? split(i / 4) : 0;
+        return Array.from({ length: 9 }, (_, j) =>
+          sidePoint(first + ((1 - first) * j) / 8, i / 4),
+        );
+      }),
       lens,
     );
     metal.rod(
@@ -553,7 +620,6 @@ export function buildCar(id: VehicleId, finish: Finishes) {
       "#8996a0",
       6,
     );
-    const mid = sport ? 0.255 : 0.325;
     const pillar = (z: number, t: number, slant: number): XYZ => [
       side *
         ((1 - t) * baseW + t * roofW + 0.018 + 0.032 * Math.sin(t * Math.PI)),
@@ -569,37 +635,55 @@ export function buildCar(id: VehicleId, finish: Finishes) {
     );
     trim.rod(a, d, 0.032, dark, 7);
     trim.rod(b, c, 0.037, dark, 7);
-    trim.rod(a, b, 0.05, dark, 7);
-    shell.rod(c, d, sport ? 0.062 : 0.079, suv || estate ? paint : dark, 12);
-    if (estate || suv)
-      trim.rod(
-        pillar(l * 0.615, 0, 0),
-        pillar(l * 0.615, 1, 0),
-        0.031,
-        dark,
-        7,
-      );
-    if (estate || suv) {
-      trim.box(
-        side * (roofW - 0.086),
-        roof + 0.091,
-        (B + C) / 2,
-        0.062,
-        0.068,
-        (C - B) * 0.94,
-        satin,
-      );
-      for (const f of [0.1, 0.9])
-        trim.box(
-          side * (roofW - 0.086),
-          roof + 0.035,
-          B + (C - B) * f,
-          0.075,
-          0.12,
-          0.129,
-          dark,
-        );
+    if (exotic) trim.rod(a, b, 0.05, dark, 7);
+    shell.rod(
+      c,
+      d,
+      suv ? 0.064 : swift ? 0.075 : 0.059,
+      swift || exotic ? dark : paint,
+      12,
+    );
+    if (!exotic) {
+      // Broader C-pillars on the sedans and the Swift's black floating roof.
+      const ci: XYZ = [
+        c[0] + side * 0.018,
+        c[1],
+        c[2] - (suv ? 0.077 : swift ? 0.18 : 0.223),
+      ];
+      const di: XYZ = [
+        d[0] + side * 0.019,
+        d[1],
+        d[2] - (suv ? 0.098 : swift ? 0.3 : 0.38),
+      ];
+      shell.quad(ci, c, d, di, swift ? dark : paint);
+      shell.rod(a, b, 0.051, swift ? dark : paint, 9);
+      shell.rod(b, c, 0.04, swift ? dark : paint, 8);
     }
+
+    if (suv || sedan) {
+      for (const z of suv ? [0.162, 1.201] : [1.024]) {
+        const span = suv ? 0.079 : 0.029;
+        const rail = (x: number, v: number): XYZ =>
+          pillar(x, v, suv ? 0 : -0.067);
+        shell.grid(
+          [0, 0.16, 0.53, 0.89, 1].map((t) => [
+            rail(z - span, t),
+            rail(z + span, t),
+          ]),
+          suv ? "#12141a" : dark,
+        );
+        trim.rod(rail(z - span, 0), rail(z - span, 1), 0.012, "#070a0d", 6);
+      }
+    }
+    if (swift) {
+      const edge = (t: number): XYZ => pillar(1.011, t, 0.255);
+      trim.grid(
+        [0, 0.25, 0.5, 0.75, 1].map((t) => [edge(t), pillar(1.21, t, 0.169)]),
+        dark,
+      );
+      trim.rod(edge(0), edge(1), 0.015, rubber, 6);
+    }
+
     const at = A + 0.169;
     trim.rod(
       [side * (baseW - 0.03), belt + 0.032, at],
@@ -694,7 +778,7 @@ export function buildCar(id: VehicleId, finish: Finishes) {
       }
     }
   }
-  const roofTint = mini || suv || exotic ? dark : paint;
+  const roofTint = swift || exotic ? dark : paint;
   const roofTop = (u: number, v: number, t = 0): XYZ => [
     u * (roofW + 0.016),
     roof + 0.028 - 0.039 * Math.pow(u, 4) - 0.052 * Math.pow(v, 6) + t,
@@ -713,7 +797,7 @@ export function buildCar(id: VehicleId, finish: Finishes) {
       roofSections.map((v) => [roofTop(d, v), roofTop(d, v, -0.066)]),
       dark,
     );
-    if (!suv && !mini)
+    if (exotic)
       shell.grid(
         roofSections.map((v) => [
           roofTop((d * 0.04) / roofW, v, 0.007),
@@ -722,26 +806,30 @@ export function buildCar(id: VehicleId, finish: Finishes) {
         stripe,
       );
   }
-  if (mini) {
-    shell.grid(
-      roofSections.map((v) => [
-        roofTop(-0.056, v, 0.006),
-        roofTop(0.056, v, 0.006),
-      ]),
-      paint,
-    );
+
+  if (swift) {
     trim.rod(
       [0, roof, C - 0.12],
-      [0, roof + 0.184, C + 0.074],
+      [0, roof + 0.164, C + 0.074],
       0.012,
       rubber,
       5,
       0.007,
     );
-    trim.box(0, roof - 0.055, C + 0.078, roofW * 2.12, 0.085, 0.239, satin);
+    shell.bezel(
+      0,
+      roof - 0.018,
+      C + 0.089,
+      roofW * 2.16,
+      0.069,
+      0.291,
+      0.032,
+      paint,
+    );
+    trim.box(0, roof - 0.053, C + 0.16, roofW * 2.1, 0.038, 0.183, rubber);
   }
-  if (sport) {
-    const wingHeight = exotic ? 1.238 : 1.185;
+  if (exotic) {
+    const wingHeight = 1.238;
     for (const side of [-1, 1]) {
       trim.box(
         side * w * 0.57,
@@ -766,64 +854,55 @@ export function buildCar(id: VehicleId, finish: Finishes) {
     shell.box(0, wingHeight + 0.032, l - 0.059, w * 1.92, 0.024, 0.054, paint);
   }
 
-  // Front fascia, grille and auxiliary rally lights.
-  const frontY = top(-l),
-    rearY = top(l);
-  const grillWidth = sport ? 1.56 : 0.89;
-  const grillY = skirt + 0.155;
-  trim.bezel(0, grillY, -l - 0.032, grillWidth, 0.247, 0.07, 0.062, rubber);
-  for (let i = 0; i < 4; i++)
-    trim.box(
-      0,
-      grillY - 0.084 + 0.055 * i,
-      -l - 0.071,
-      grillWidth - 0.06,
-      0.013,
-      0.014,
-      satin,
-    );
-  if (!sport) {
-    metal.bezel(
-      0,
-      frontY - 0.139,
-      -l - 0.024,
-      0.86,
-      0.228,
-      0.069,
-      0.081,
-      "#99a0a5",
-    );
-    trim.bezel(0, frontY - 0.139, -l - 0.049, 0.829, 0.202, 0.056, 0.066, dark);
-    for (let i = 0; i < (suv ? 7 : 4); i++) {
-      if (suv)
-        metal.box(
-          (i - 3) * 0.11,
-          frontY - 0.135,
-          -l - 0.081,
-          0.037,
-          0.17,
-          0.017,
-          chrome,
-        );
-      else
-        metal.box(
-          0,
-          frontY - 0.206 + i * 0.047,
-          -l - 0.079,
-          0.762,
-          0.016,
-          0.014,
-          "#8c98a5",
-        );
-    }
-  }
-  for (const side of [-1, 1]) {
-    const dx = w * 0.671 * side;
-    if (mini || suv) {
-      roundLamp(dx, frontY - 0.125, -l + 0.016, 0.131, trim, metal, lights);
-      trim.bezel(dx, grillY, -l + 0.004, 0.257, 0.189, 0.108, 0.078, satin);
-      roundLamp(dx, grillY, -l - 0.012, 0.071, trim, metal, lights);
-    } else {
+  trim.bezel(0, glassHigh - 0.023, C + 0.09, 0.56, 0.07, 0.048, 0.02, rubber);
+  tail.bezel(
+    0,
+    glassHigh - 0.024,
+    C + 0.112,
+    0.47,
+    0.03,
+    0.023,
+    0.013,
+    "#ef1b33",
+  );
+
+  const kit = {
+    id,
+    spring,
+    shell,
+    trim,
+    metal,
+    lights,
+    tail,
+    l,
+    w,
+    belt,
+    paint,
+  };
+  const plateHeights = exotic
+    ? { front: skirt + 0.155, back: top(l) - 0.241, tip: 0.087 }
+    : fitBody(kit);
+  if (exotic) {
+    // Front fascia, grille and auxiliary rally lights.
+    const frontY = top(-l),
+      rearY = top(l);
+    const grillWidth = 1.56;
+    const grillY = skirt + 0.155;
+    trim.bezel(0, grillY, -l - 0.032, grillWidth, 0.247, 0.07, 0.062, rubber);
+    for (let i = 0; i < 4; i++)
+      trim.box(
+        0,
+        grillY - 0.084 + 0.055 * i,
+        -l - 0.071,
+        grillWidth - 0.06,
+        0.013,
+        0.014,
+        satin,
+      );
+
+    for (const side of [-1, 1]) {
+      const dx = w * 0.671 * side;
+
       trim.bezel(
         dx,
         frontY - 0.091,
@@ -846,8 +925,7 @@ export function buildCar(id: VehicleId, finish: Finishes) {
         );
       }
       lights.box(dx, frontY - 0.144, -l - 0.07, 0.381, 0.019, 0.043, "#ffe6ba");
-    }
-    if (!suv)
+
       trim.box(
         side * 0.105,
         frontY - 0.011,
@@ -857,21 +935,21 @@ export function buildCar(id: VehicleId, finish: Finishes) {
         0.021,
         stripe,
       );
-    const tailY = rearY - 0.122;
-    const width = sport ? 0.484 : 0.251,
-      height = sport ? 0.147 : 0.228;
-    trim.bezel(
-      dx,
-      tailY,
-      l + 0.004,
-      width + 0.063,
-      height + 0.045,
-      0.121,
-      0.061,
-      dark,
-    );
-    trim.bezel(dx, tailY, l + 0.065, width, height, 0.031, 0.044, "#871020");
-    if (sport) {
+      const tailY = rearY - 0.122;
+      const width = 0.484,
+        height = 0.147;
+      trim.bezel(
+        dx,
+        tailY,
+        l + 0.004,
+        width + 0.063,
+        height + 0.045,
+        0.121,
+        0.061,
+        dark,
+      );
+      trim.bezel(dx, tailY, l + 0.065, width, height, 0.031, 0.044, "#871020");
+
       for (let j = 0; j < 3; j++) {
         const x = dx + side * (j - 1) * 0.137;
         tail.bezel(
@@ -895,49 +973,7 @@ export function buildCar(id: VehicleId, finish: Finishes) {
         0.009,
         "#ff2939",
       );
-    } else {
-      tail.bezel(
-        dx,
-        tailY + 0.021,
-        l + 0.082,
-        width - 0.028,
-        0.126,
-        0.022,
-        0.047,
-        "#ff1934",
-      );
-      trim.bezel(
-        dx,
-        tailY + 0.021,
-        l + 0.091,
-        width - 0.081,
-        0.073,
-        0.018,
-        0.026,
-        "#8b1121",
-      );
-      tail.bezel(
-        dx,
-        tailY + 0.021,
-        l + 0.103,
-        width - 0.118,
-        0.029,
-        0.013,
-        0.012,
-        "#ff4559",
-      );
-      lights.bezel(
-        dx,
-        tailY - 0.078,
-        l + 0.086,
-        width - 0.052,
-        0.026,
-        0.022,
-        0.01,
-        "#ffe6c0",
-      );
-    }
-    if (!suv)
+
       trim.box(
         side * 0.105,
         rearY - 0.06,
@@ -947,36 +983,36 @@ export function buildCar(id: VehicleId, finish: Finishes) {
         0.018,
         stripe,
       );
-    trim.box(
-      side * w * 0.462,
-      rearY - 0.26,
-      l + 0.012,
-      0.013,
-      0.143,
-      0.013,
-      satin,
-    );
-    trim.bezel(
-      side * w * 0.602,
-      skirt + 0.15,
-      l + 0.053,
-      0.262,
-      0.066,
-      0.035,
-      0.028,
-      dark,
-    );
-    tail.bezel(
-      side * w * 0.602,
-      skirt + 0.15,
-      l + 0.076,
-      0.178,
-      0.025,
-      0.018,
-      0.012,
-      "#f52d26",
-    );
-    if (sport || side === -1) {
+      trim.box(
+        side * w * 0.462,
+        rearY - 0.26,
+        l + 0.012,
+        0.013,
+        0.143,
+        0.013,
+        satin,
+      );
+      trim.bezel(
+        side * w * 0.602,
+        skirt + 0.15,
+        l + 0.053,
+        0.262,
+        0.066,
+        0.035,
+        0.028,
+        dark,
+      );
+      tail.bezel(
+        side * w * 0.602,
+        skirt + 0.15,
+        l + 0.076,
+        0.178,
+        0.025,
+        0.018,
+        0.012,
+        "#f52d26",
+      );
+
       const pipeX = side * w * 0.705;
       metal.rod(
         [pipeX, skirt + 0.054, l + 0.011],
@@ -993,85 +1029,96 @@ export function buildCar(id: VehicleId, finish: Finishes) {
         12,
       );
     }
-  }
-  trim.bezel(0, glassHigh - 0.023, C + 0.09, 0.56, 0.07, 0.048, 0.02, rubber);
-  tail.bezel(
-    0,
-    glassHigh - 0.024,
-    C + 0.112,
-    0.47,
-    0.03,
-    0.023,
-    0.013,
-    "#ef1b33",
-  );
-  trim.bezel(
-    0,
-    skirt + 0.046,
-    l + 0.063,
-    w * 0.994,
-    0.126,
-    0.056,
-    0.038,
-    rubber,
-  );
-  for (let i = -2; i <= 2; i++)
-    trim.box(w * i * 0.18, skirt + 0.024, l + 0.072, 0.024, 0.09, 0.096, satin);
-  if (sport)
+    trim.bezel(
+      0,
+      skirt + 0.046,
+      l + 0.063,
+      w * 0.994,
+      0.126,
+      0.056,
+      0.038,
+      rubber,
+    );
+    for (let i = -2; i <= 2; i++)
+      trim.box(
+        w * i * 0.18,
+        skirt + 0.024,
+        l + 0.072,
+        0.024,
+        0.09,
+        0.096,
+        satin,
+      );
+
     tail.box(0, rearY - 0.083, l + 0.043, w * 0.97, 0.027, 0.059, "#ff2342");
-  trim.bezel(0, rearY - 0.241, l + 0.023, 0.793, 0.216, 0.083, 0.055, dark);
-  metal.bezel(0, rearY - 0.134, l + 0.056, 0.721, 0.028, 0.044, 0.013, satin);
-  metal.bezel(0, rearY - 0.083, l + 0.043, 0.093, 0.068, 0.031, 0.033, chrome);
-  trim.bezel(0, rearY - 0.083, l + 0.061, 0.061, 0.041, 0.016, 0.02, dark);
-  metal.bezel(
-    0,
-    frontY - 0.072,
-    -l - 0.083,
-    0.078,
-    0.053,
-    0.027,
-    0.024,
-    chrome,
-  );
-  trim.bezel(0, frontY - 0.072, -l - 0.099, 0.052, 0.031, 0.02, 0.014, dark);
-  trim.bezel(
-    0,
-    rearY - 0.344,
-    l + 0.026,
-    w * 0.923,
-    0.012,
-    0.056,
-    0.006,
-    satin,
-  );
+    trim.bezel(0, rearY - 0.241, l + 0.023, 0.793, 0.216, 0.083, 0.055, dark);
+    metal.bezel(0, rearY - 0.134, l + 0.056, 0.721, 0.028, 0.044, 0.013, satin);
+    metal.bezel(
+      0,
+      rearY - 0.083,
+      l + 0.043,
+      0.093,
+      0.068,
+      0.031,
+      0.033,
+      chrome,
+    );
+    trim.bezel(0, rearY - 0.083, l + 0.061, 0.061, 0.041, 0.016, 0.02, dark);
+    metal.bezel(
+      0,
+      frontY - 0.072,
+      -l - 0.083,
+      0.078,
+      0.053,
+      0.027,
+      0.024,
+      chrome,
+    );
+    trim.bezel(0, frontY - 0.072, -l - 0.099, 0.052, 0.031, 0.02, 0.014, dark);
+    trim.bezel(
+      0,
+      rearY - 0.344,
+      l + 0.026,
+      w * 0.923,
+      0.012,
+      0.056,
+      0.006,
+      satin,
+    );
+  }
   const plaque = new MeshBasicMaterial({
     map: plateArt(
-      "UG " +
-        ["007", "012", "039", "044", "001"][
-          VEHICLES.findIndex((v) => v.id === id)
-        ],
+      rival
+        ? "UG 002"
+        : "UG " +
+            ["007", "012", "039", "044", "001"][
+              VEHICLES.findIndex((v) => v.id === id)
+            ],
     ),
   });
   for (const sign of [-1, 1]) {
     const plate = new Mesh(new PlaneGeometry(0.616, 0.134), plaque);
     plate.position.set(
       0,
-      sign > 0 ? rearY - 0.241 : grillY,
-      sign * (l + 0.087),
+      sign > 0 ? plateHeights.back : plateHeights.front,
+      sign * (l + (sign > 0 && suv ? 0.186 : plateHeights.tip)),
     );
     if (sign < 0) plate.rotation.y = Math.PI;
     spring.add(plate);
   }
-  const decal = new MeshLambertMaterial({
-    map: raceGraphic(id),
-    alphaTest: 0.5,
-  });
-  for (const sign of [-1, 1]) {
-    const size = sport ? 0.415 : suv ? 0.564 : 0.48;
-    const door = new Mesh(new PlaneGeometry(size, size), decal);
-    door.rotation.y = (Math.PI * sign) / 2;
-    door.position.set(sign * (w + 0.009), (belt + skirt) / 2 - 0.02, -0.071);
-    spring.add(door);
+
+  if (exotic) {
+    const decal = new MeshLambertMaterial({
+      map: raceGraphic(id),
+      alphaTest: 0.5,
+    });
+    for (const sign of [-1, 1]) {
+      const size = 0.415;
+      const door = new Mesh(new PlaneGeometry(size, size), decal);
+      door.rotation.y = (Math.PI * sign) / 2;
+      door.position.set(sign * (w + 0.009), (belt + skirt) / 2 - 0.02, -0.071);
+      spring.add(door);
+    }
   }
   shell.attach(spring, finish.lacquer);
   trim.attach(spring, finish.matte);
@@ -1090,6 +1137,7 @@ export function buildCar(id: VehicleId, finish: Finishes) {
     hood: belt,
     length: l,
     width: w,
+    openWindow,
     update(metres: number, braking: boolean, steer: number, night: boolean) {
       rearLamps.color.setScalar(braking ? 2.55 : night ? 1.2 : 0.54);
       for (let i = 0; i < wheels.length; i++) {
