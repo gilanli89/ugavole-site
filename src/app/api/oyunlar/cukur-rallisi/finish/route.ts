@@ -24,14 +24,14 @@ export async function POST(request: Request) {
     return noStoreJson({ error: "Tur verisi geçersiz." }, { status: 400 });
   }
   const runId = (payload as { runId?: unknown } | null)?.runId;
-  if (!isUuid(runId) || !validateReplay(payload))
+  if (!isUuid(runId) || !validateReplay(payload, "any"))
     return noStoreJson({ error: "Tur verisi geçersiz." }, { status: 400 });
   try {
     const admin = createAdminClient();
     const { data: run, error } = await admin
       .from("cukur_rallisi_runs")
       .select(
-        "id,nickname,seed,version,started_at,score,distance,garage_id,vehicle_id",
+        "id,nickname,seed,version,started_at,score,distance,won,garage_id,vehicle_id",
       )
       .eq("id", runId)
       .maybeSingle();
@@ -66,6 +66,7 @@ export async function POST(request: Request) {
     }
     const age = (Date.now() - Date.parse(run.started_at)) / 1000;
     const previous = run.version === 4 && run.distance === null;
+    const rules = run.won === false ? 6 : 5;
     const replay =
       run.version === 2
         ? legacy.validateReplay(payload)
@@ -73,7 +74,7 @@ export async function POST(request: Request) {
           ? legacy3.validateReplay(payload)
           : previous
             ? legacy4.validateReplay(payload)
-            : validateReplay(payload);
+            : validateReplay(payload, rules);
     if (!replay || age > 7200 || replay.frames / 60 > age + 3)
       return noStoreJson(
         { error: "Tur süresi doğrulanamadı." },
@@ -105,6 +106,7 @@ export async function POST(request: Request) {
                 replay.frames,
                 replay.inputs as Parameters<typeof replayRun>[2],
                 vehicleById(run.vehicle_id).id,
+                rules,
               );
     if (!state)
       return noStoreJson(

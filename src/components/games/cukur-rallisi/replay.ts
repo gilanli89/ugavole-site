@@ -4,16 +4,18 @@ import {
   step,
   showDocuments,
   renewDocument,
-  callFriend,
+  replayLegacyCall,
   doInspection,
   toggleBelt,
   toggleLimiter,
   signTicket,
+  setBrake,
   type GameState,
 } from "./game";
 
+import { beginVideo, earnVideoReward } from "./wallet";
 import { type VehicleId } from "./vehicles";
-export const GAME_VERSION = 5;
+export const GAME_VERSION = 6;
 export const FIXED_STEP = 1 / 60;
 export const MAX_FRAMES = 72_000;
 export const MAX_INPUTS = 2_400;
@@ -32,7 +34,9 @@ export type Action =
   | "belt"
   | "limiter"
   | "accept-ticket"
-  | "call-friend";
+  | "call-friend"
+  | "watch-video"
+  | "claim-video";
 export type ReplayInput = [frame: number, action: Action];
 const actions = new Set([
   "left",
@@ -50,6 +54,8 @@ const actions = new Set([
   "belt",
   "limiter",
   "accept-ticket",
+  "watch-video",
+  "claim-video",
 ]);
 
 export function seededRandom(seed: number) {
@@ -65,6 +71,10 @@ export function seededRandom(seed: number) {
 export const totalScore = (state: GameState) =>
   Math.max(0, Math.floor(state.score + state.distance * 100));
 
+// The trip bonus is visible in game, never in a leaderboard or garage RPC.
+export const playScore = (state: GameState) =>
+  totalScore(state) + state.bonusPoints;
+
 export function parseNickname(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const name = value.normalize("NFC").trim().replace(/\s+/g, " ");
@@ -75,6 +85,7 @@ export function parseNickname(value: unknown): string | null {
 
 export function validateReplay(
   value: unknown,
+  rules: 5 | 6 | "any" = GAME_VERSION,
 ): { frames: number; inputs: ReplayInput[] } | null {
   if (!value || typeof value !== "object") return null;
   const { frames, inputs } = value as { frames?: unknown; inputs?: unknown };
@@ -94,7 +105,10 @@ export function validateReplay(
       !Number.isInteger(input[0]) ||
       input[0] < previous ||
       input[0] >= Number(frames) ||
-      !actions.has(input[1])
+      !actions.has(input[1]) ||
+      (rules === 6 && input[1] === "call-friend") ||
+      (rules === 5 &&
+        (input[1] === "watch-video" || input[1] === "claim-video"))
     )
       return null;
     previous = input[0];
@@ -112,11 +126,13 @@ export function applyInput(state: GameState, action: Action) {
   else if (action === "renew-ruhsat") renewDocument(state, "ruhsat");
   else if (action === "renew-sigorta") renewDocument(state, "sigorta");
   else if (action === "inspection") doInspection(state);
-  else if (action === "call-friend") callFriend(state);
+  else if (action === "call-friend") replayLegacyCall(state);
+  else if (action === "watch-video") beginVideo(state);
+  else if (action === "claim-video") earnVideoReward(state);
   else if (action === "accept-ticket") signTicket(state);
   else if (action === "belt") toggleBelt(state);
   else if (action === "limiter") toggleLimiter(state);
-  else state.brake = action === "brake-on";
+  else setBrake(state, action === "brake-on");
 }
 
 /** Recompute the run on the server. Scores supplied by the browser are never trusted. */
@@ -125,9 +141,10 @@ export function replayRun(
   frames: number,
   inputs: ReplayInput[],
   vehicle: VehicleId = "ada",
+  rules: 5 | 6 = GAME_VERSION,
 ) {
   const random = seededRandom(seed);
-  const state = createRun(vehicle, random);
+  const state = createRun(vehicle, random, rules);
   let next = 0;
   for (let frame = 0; frame < frames; frame++) {
     if (state.status !== "playing") return null;

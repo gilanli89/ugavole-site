@@ -52,7 +52,7 @@ Kemer başlangıçta takılı, hız sınırlayıcı kapalıdır. İkisi de garaj
 
 ### Trafik cezası
 
-Polis ölçümü anında [hesaplanan ceza](../src/components/games/cukur-rallisi/traffic-fines.ts) evrak istenirken ve tutanakta görünür. Birlikte işlenen hız ve kemer ihlalleri ayrı satırlarda gösterilir. Oyun her çevirmenin tutarını ve ceza puanını tur toplamına bir kez ekler. Daha sonra kemer takmak, evrak yenilemek veya arkadaşını aramak bu değerleri değiştirmez.
+Polis ölçümü anında [hesaplanan ceza](../src/components/games/cukur-rallisi/traffic-fines.ts) evrak istenirken ve tutanakta görünür. Birlikte işlenen hız ve kemer ihlalleri ayrı satırlarda gösterilir. Oyun her çevirmenin tutarını ve ceza puanını tur toplamına bir kez ekler. Daha sonra kemer takmak, evrak yenilemek veya reklam izlemek bu değerleri değiştirmez.
 
 Oranlar ve ceza puanları [KKTC Resmî Gazete, 2 Nisan 2025, sayı 68, 16/2025 sayılı değişiklik yasası, madde 5 ek cetvelinde](https://basimevi.gov.ct.tr/Portals/6/2025/68.pdf?ver=2025-03-28-110027-793#page=13) yer alır. TL değerleri [Gelir ve Vergi Dairesinin 1 Temmuz 2026 tarihinden itibaren geçerli 70.893 TL brüt aylık asgari ücret duyurusuna](https://vergi.gov.ct.tr/duyurular/1-temmuz-2026-tarihinden-itibaren-gecerli-olacak-asgari-ucret/) göre hesaplanır.
 
@@ -76,7 +76,21 @@ Tutanaktaki TL tutarı ve trafik ceza puanı sıralamaya veya garaj bakiyesine e
 | Kemersiz geçiş | 6 sn | 120 |
 | Dur ihtarında geç fren | 3 sn | 0 |
 
-İhlaller toplanır. Sola çekme sırasında fren yap. Memur camına gelince istenen belgeleri göster, gerekirse tur puanınla yenile ve istenirse üfleme düğmesine bas. Amed abi bir kere eksik belgeyi getirir. İhlal ve süre korunur. Tutanağı alırken kemeri takabilirsin. İşlem süresince saat işler. Duruş öncesi sabit gaz etkinse çıkışta yeniden etkinleşir.
+İhlaller toplanır. Sola çekme sırasında fren yap. Memur camına gelince istenen belgeleri göster, gerekirse tur puanınla yenile ve istenirse üfleme düğmesine bas. Eksik belgeleri telefonla getirtme seçeneği kaldırıldı. Tutanağı alırken kemeri takabilirsin. İşlem süresince saat işler. Duruş öncesi sabit gaz etkinse çıkışta yeniden etkinleşir.
+
+### Tur cüzdanı ve nezarethane
+
+[Oyun kuralları](../src/components/games/cukur-rallisi/wallet.ts) her sürücüye tur başında 15.000 TL verir. Yeterli bakiyede **Öde ve devam et** tutarı kuruşu kuruşuna düşer. Tutar bir kuruş bile eksikse memur karakola gidişi bildirir. Nezarethanede 20 saniye dolduğunda **Ücretsiz çık** açılır. Bu sürede tur saati ilerler. Oyunu duraklatmak tahliye süresini de durdurur. Bekleyerek çıkmak bakiyeyi tüketmez. Tutanak toplamı ile ödenen tutar tur sonunda ayrı görünür.
+
+Bakiye, nezarethane ve erken tahliye tamamen oyun kurgusudur. Gerçek bir tahsilat, para ödülü veya yasal işlem yoktur. Arkadaş yarışları dahil her yeni turda cüzdan, trafik ceza puanı, ödemeler ve ödüller sıfırlanır.
+
+### Ödüllü tanıtım
+
+Her tutanakta bir kez **Reklam izle** ile 8 saniyelik bir Ugavole tanıtımı izlenebilir. [Kıbrıslıca kelime testi](https://ugavole.com/quiz/kibrislica) için hazırlanmış üç sessiz film sırasıyla gancelli, pirilli ve garavulli sözcüklerini gösterir. Videolar isteğe bağlıdır ve yalnızca düğmeye dokununca aynı alan adından yüklenir. Standart AdSense alanlarıyla veya ücretli reklam ağıyla bağlantısı yoktur.
+
+[Video bileşeni](../src/components/games/cukur-rallisi/RewardVideo.tsx) tam oynatımı, normal hızı, geçen zamanı ve gerçek bitiş olayını kontrol eder. İleri sarma, sekmeyi gizleme, erken kapatma veya yükleme hatasında ödül verilmez. Aynı tutanakta tekrar denenebilir. Sunucu tekrar oynatırken başlangıç, süre, tutanak ve tek ödül koşullarını doğrular. Tarayıcı dışındaki bir reklam ağından izlenme doğrulaması alınmaz.
+
+Ödül 32.000 oyun TL’si ve 500 oyun puanıdır. Ödeme için yeterli bakiyeye ulaştığında **Öde ve çık** ile erken ayrılabilirsin. Film oynarken süre dolarsa bakiyen korunur. Bonus oyun puanı turda gösterilir. Genel sıralama, garaj ve kişisel rekor için yalnızca sunucunun hesapladığı sürüş puanı kullanılır.
 
 ## Arkadaşla yarış
 
@@ -94,14 +108,14 @@ Tutanaktaki TL tutarı ve trafik ceza puanı sıralamaya veya garaj bakiyesine e
 - [Kokpit](../src/components/games/cukur-rallisi/world/cockpit.ts) ilk seçimde kurulur. Direksiyon hem yolun eğrisine hem şerit değişimine tepki verir. İbreler ile motor sesi aynı vites hesabını kullanır. Cam kenarında hafif yansıma vardır. Çevirmede kamera memurun tarafına geçer.
 - İlk 3D görüntüde [dokuz dokunun küçük sürümleri](../src/components/games/cukur-rallisi/world/preview.json) tek bir WebP dosyasından okunur. Yüksek çözünürlüklü dokular arka planda indirilir ve kare başına bir doku yenilenir. Doku kaynakları değişince `node scripts/cukur-preview.mjs` komutuyla `ilk-5.webp` dosyasını yeniden oluştur. İlk paket veya 3D kodu 6,5 saniyede yüklenmezse klasik görünüm de hazırlanır. Klasik görünümde başlayan bir sürüşte 3D’ye geçiş garaja dönene kadar bekler.
 - Mobilde çizim çözünürlüğü kare süresine uyarlanır. WebGL 2 olmayan cihazlarda klasik Canvas çizimi kullanılır. Bu görünümde kamera ve ışık seçimi yoktur. Grafik bağlamı kaybolursa sürüş duraklar. Sistem hareket azaltma tercihi kamera salınımını ve sarsıntıları sınırlar.
-- Araç, görevli, bina, refüj ve trafik geometrileri projede üretilir. Motor ve yol sesi Web Audio ile çalışır. `ikaz.mp3` ve `kase.mp3` Sound ile oluşturulan kısa efektlerdir. Oyun müzik örneği içermez.
+- Araç, görevli, bina, refüj ve trafik geometrileri projede üretilir. Motor ve yol sesi Web Audio ile çalışır. `ikaz.mp3`, `kase.mp3` ve `kilit.mp3` Sound ile oluşturulan kısa efektlerdir. Oyun müzik örneği içermez.
 
 ## Yayın ve skor uyumluluğu
 
 İstemci derlemesi, oyuncu bağlantısı için mevcut `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_ANON_KEY` ortam değişkenlerini kullanır. Yönetici anahtarı yalnızca sunucu tarafındadır. Bu sürüm için veritabanı şeması değişmez. 006–009 arası mevcut Çukur Rallisi geçişleri ve hizmet rolüne açık garaj işlevleri kullanılır.
 
-- [Başlatma](../src/app/api/oyunlar/cukur-rallisi/start/route.ts) geçerli takma ad, araç ve sürüm alır. Sunucu v5 için mevcut v4 garaj işlevinden sonra, yanıt dönmeden önce bitmemiş kayda `distance=0` yazar. Yanıtta `id`, `seed` ve `version` döner. Eski v4 turlarında bitişe kadar mesafe boştur.
-- [Bitiş](../src/app/api/oyunlar/cukur-rallisi/finish/route.ts) `runId`, `frames`, `inputs` alır. Sunucu başlangıç kaydından kuralları seçer. v2–v4 tekrarları eski kurallarla çalışır. 60 Hz simülasyonda sınır 72.000 kare ve 2.400 girdidir. Garaj, süre ve bitiş doğrulanır. Sunucu puanı yeniden hesaplar, önceden tamamlanan istek ikinci defa kazanç üretmez. Biten satırda mesafe doğrulanmış kilometre ile değiştirilir. Biten v4 ve v5 turları aynı puan tablosundadır.
+- [Başlatma](../src/app/api/oyunlar/cukur-rallisi/start/route.ts) geçerli takma ad, araç ve sürüm alır. Mevcut v4 garaj işleviyle açılan bitmemiş kayıtta v4 için mesafe boştur. Sunucu v5 için `distance=0`, v6 için `distance=0, won=false` yazar. Yanıtta `id`, `seed` ve `version` döner.
+- [Bitiş](../src/app/api/oyunlar/cukur-rallisi/finish/route.ts) `runId`, `frames`, `inputs` alır. Sunucu başlangıç kaydından kuralları seçer. v2–v5 tekrarları ve v5 davetleri eski kurallarla çalışır. v6’da telefon komutu reddedilir. Davetteki 11 ve 15 numaralı komutlar, videonun başlatıldığı ve ödülün alındığı kareleri kaydeder. 60 Hz simülasyonda sınır 72.000 kare ve 2.400 girdidir. Garaj, süre ve bitiş doğrulanır. Sunucu puanı yeniden hesaplar, önceden tamamlanan istek ikinci defa kazanç üretmez. Tur tamamlandığında mesafe, bitiş durumu ve puan tek işlemde yazılır. Biten v4, v5 ve v6 turları aynı puan tablosundadır. [Cüzdan testleri](../tests/cukur-wallet.test.ts) tahliye, tam bakiye, yarım video, tekrar ve eski bağlantıları kapsar.
 - `public/oyunlar/cukur-rallisi/build.json` yayımdaki sürümü belirtir. Test oturumları genel skor tablosuna yazmadan misafir, test sürüşü ve arkadaş modu ile açılabilir.
 
 ```sh

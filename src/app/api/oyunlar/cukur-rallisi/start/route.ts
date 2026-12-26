@@ -38,6 +38,7 @@ export async function POST(request: Request) {
     (!(
       body.version === 3 ||
       body.version === 4 ||
+      body.version === 5 ||
       body.version === GAME_VERSION
     ) ||
       !isVehicleId(body.vehicle) ||
@@ -79,13 +80,16 @@ export async function POST(request: Request) {
         { status: 403 },
       );
     if (error || !data) throw new Error("run_unavailable");
-    // Keep the atomic v4 garage RPC. Legacy unfinished runs have NULL
-    // distance. v5 begins explicitly at km zero, stamped by the server
-    // before handing out the ID. Finish replaces it with the verified km.
-    if (body.version === 5) {
+    // Unfinished v4: NULL distance. v5: 0 km. v6: 0 km and explicitly
+    // not yet won. The v4 RPC atomically replaces both fields at finish.
+    if (body.version === 5 || body.version === GAME_VERSION) {
       const stamped = await admin
         .from("cukur_rallisi_runs")
-        .update({ distance: 0 })
+        .update(
+          body.version === GAME_VERSION
+            ? { distance: 0, won: false }
+            : { distance: 0 },
+        )
         .eq("id", data)
         .eq("garage_id", garageId)
         .eq("version", 4)

@@ -1972,7 +1972,7 @@
   }
 }
 .root[data-session="true"] :global(.combo) {
-  top: 136px;
+  top: 158px;
 }
 .root[data-session="true"][data-duel="true"] :global(.alert-stack) {
   margin-top: 33px;

@@ -392,3 +392,37 @@
     width: clamp(54px, 17vw, 78px);
   }
 }
+.money {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #0b1422cc;
+  width: fit-content;
+  color: #a2f4c6;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 750;
+  margin-top: 5px;
+  line-height: 1.2;
+}
+@media (max-width: 640px), (max-height: 500px) {
+  .money {
+    font-size: 10px;
+    padding: 3px 6px;
+    margin-top: 4px;
+  }
+  .money svg {
+    width: 11px;
+  }
+}
+@media (max-width: 675px) and (min-height: 541px) {
+  /* The next row belongs to the route on phones. Share the health row. */
+  .money {
+    position: absolute;
+    left: calc(100% + 6px);
+    bottom: 0;
+    margin-top: 0;
+    white-space: nowrap;
+  }
+}

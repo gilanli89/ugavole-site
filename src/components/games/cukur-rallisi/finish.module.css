@@ -125,7 +125,9 @@
   color: inherit;
 }
 .fineTotal {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
   text-align: left;
   justify-content: space-between;
   font-size: 11px;
@@ -133,7 +135,7 @@
   border-top: 1px dashed #ffffff38;
   padding-top: 7px;
 }
-.fineTotal span:last-child {
+.fineTotal span:nth-child(even) {
   text-align: right;
 }
 .fineTotal b {

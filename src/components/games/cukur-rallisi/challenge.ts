@@ -1,6 +1,7 @@
 import { VEHICLES, type VehicleId } from "./vehicles";
 import {
   FIXED_STEP,
+  GAME_VERSION,
   MAX_INPUTS,
   applyInput,
   replayRun,
@@ -18,7 +19,8 @@ import {
 } from "./game";
 import type { Ghost } from "./duel";
 
-// Stable v5 wire order. A challenge contains only the seed, vehicle and
+// Four bits per action. v6 reuses the retired v5 phone slot and adds slot 15.
+// A challenge contains only the seed, vehicle and
 // input timings. The friend's time and stops are derived by local replay.
 const actions: Action[] = [
   "left",
@@ -32,12 +34,14 @@ const actions: Action[] = [
   "renew-ruhsat",
   "renew-sigorta",
   "inspection",
-  "call-friend",
+  "watch-video",
   "belt",
   "limiter",
   "accept-ticket",
+  "claim-video",
 ];
 export type Challenge = {
+  rules: 5 | 6;
   seed: number;
   vehicle: VehicleId;
   inputs: ReplayInput[];
@@ -54,7 +58,7 @@ export function encodeChallenge(
 ) {
   if (!validateReplay({ frames, inputs })) return "";
   const bytes = [
-    5,
+    GAME_VERSION,
     VEHICLES.findIndex((v) => v.id === vehicle),
     seed >>> 24,
     (seed >>> 16) & 255,
@@ -85,7 +89,8 @@ export function decodeChallenge(text: string): Challenge | null {
   try {
     const raw = atob(text.replaceAll("-", "+").replaceAll("_", "/"));
     const vehicle = VEHICLES[raw.charCodeAt(1)]?.id;
-    if (!vehicle || raw.charCodeAt(0) !== 5) return null;
+    const rules = raw.charCodeAt(0);
+    if (!vehicle || (rules !== 5 && rules !== GAME_VERSION)) return null;
     let seed = 0;
     for (let i = 2; i < 6; i++) seed = seed * 256 + raw.charCodeAt(i);
     let index = 6;
@@ -104,14 +109,17 @@ export function decodeChallenge(text: string): Challenge | null {
     while (index < raw.length) {
       const code = unpack();
       at += code >>> 4;
-      const action = actions[code & 15];
+      const index = code & 15;
+      const action =
+        rules === 5 && index === 11 ? "call-friend" : actions[index];
       if (!action || inputs.length >= MAX_INPUTS) return null;
       inputs.push([at, action]);
     }
-    if (!validateReplay({ frames, inputs })) return null;
-    const state = replayRun(seed, frames, inputs, vehicle);
+    if (!validateReplay({ frames, inputs }, rules)) return null;
+    const state = replayRun(seed, frames, inputs, vehicle, rules);
     if (state?.status !== "won") return null;
     return {
+      rules,
       vehicle,
       seed,
       frames,
@@ -139,7 +147,7 @@ export function challengeResult(c: Challenge, s: GameState) {
 
 export function followChallenge(c: Challenge) {
   const random = seededRandom(c.seed);
-  const other = createRun(c.vehicle, random);
+  const other = createRun(c.vehicle, random, c.rules);
   let frame = 0,
     next = 0;
   function advance() {

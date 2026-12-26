@@ -64,7 +64,7 @@ import {
 } from "../src/components/games/cukur-rallisi/duel";
 
 function cross(speed: number, belt: boolean, variant = 0, at = 1.8) {
-  const s = createRun("simsek", seededRandom(123));
+  const s = createRun("simsek", seededRandom(123), 5);
   s.plan = {
     patrols: [{ at, variant, reveal: 0.33, kind: "handheld" }],
     wrongways: [],
@@ -288,14 +288,17 @@ test("v5 • beş araçta kurallı ve ihlalli sürüşlerin tamamı sunucuda ayn
       { noBelt: true },
       { ignoreRadar: true, noBrake: true },
     ]) {
-      const { s, inputs, frame } = drive(seed, vehicle, options);
+      const { s, inputs, frame } = drive(seed, vehicle, {
+        ...options,
+        rules: 5,
+      });
       assert.equal(s.status, "won", String(seed) + " " + vehicle);
       assert.equal(s.radarsPassed, s.plan.patrols.length);
       assert.equal(s.stops, s.checkpoints);
       if (!options.ignoreRadar) assert.equal(s.radarTickets, 0);
       if (options.noBelt) assert.equal(s.stops, s.plan.patrols.length);
       else if (!options.ignoreRadar) assert.equal(s.stops, 0);
-      const replay = replayRun(seed, frame, inputs, vehicle);
+      const replay = replayRun(seed, frame, inputs, vehicle, 5);
       assert.deepEqual(replay, s);
       assert.equal(totalScore(replay!), totalScore(s));
     }

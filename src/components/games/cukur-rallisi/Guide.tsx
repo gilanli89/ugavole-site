@@ -1,4 +1,5 @@
 import { tariff } from "./traffic-fines";
+import { START_KURUS, HOLD_SECONDS, VIDEO } from "./wallet";
 import { useEffect, useRef } from "react";
 import {
   Check,
@@ -97,14 +98,23 @@ export default function Guide({ close }: { close: () => void }) {
             <b>Gizli radar ve trafik ekibi</b>
             <p>
               Ekip ölçüm anındaki hızı ve kemeri kaydeder. Durdurulursan hemen
-              fren yap. Evrakını göster, gerekiyorsa tur puanınla yenile. Amed
-              abi bir kez evrak getirir. İhlal silinmez. Tutanağı alınca yola
-              dönersin. Bekleme ve oyun cezaları süreye eklenir.
+              fren yap. Evrakını göster, gerekirse oyun puanınla yenile. Hız ve
+              kemer cezaları KKTC cetveli ve {tariff.effective} tarihli brüt
+              asgari ücretle hesaplanır. Trafik ceza puanı, oyun puanı kesintisi
+              ve gecikme tutanağa yazılır.
             </p>
             <p>
-              Hız ve kemer cezaları KKTC cetveli ve {tariff.effective} tarihli
-              brüt asgari ücretle hesaplanır. TL tutarı ve ceza puanı yalnızca o
-              turda gösterilir. Ödeme yapılmaz.
+              Her tura {(START_KURUS / 100).toLocaleString("tr-TR")} TL ile
+              başlarsın. Cezayı karşılayamazsan nezarethanede {HOLD_SECONDS}{" "}
+              saniye bekleyip ücretsiz çıkabilirsin. Tur saati işler. Para ve
+              nezarethane yalnızca oyunda geçerli.
+            </p>
+            <p>
+              Her tutanakta bir kez {VIDEO.seconds} saniyelik reklamın tamamını
+              izleyerek {(VIDEO.kurus / 100).toLocaleString("tr-TR")} TL ve{" "}
+              {VIDEO.points} oyun puanı kazanabilirsin. Cezayı ödeyip erken
+              çıkabilirsin. Bonus, ceza puanını silmez ve garaja veya sıralamaya
+              eklenmez.
             </p>
           </div>
         </li>

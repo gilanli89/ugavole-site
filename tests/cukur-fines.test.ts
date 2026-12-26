@@ -9,7 +9,6 @@ import {
   step,
   signTicket,
   showDocuments,
-  callFriend,
   toggleBelt,
   renewDocument,
   type GameState,
@@ -55,7 +54,7 @@ function atCheckpoint(
   step(s, dt, () => 0.55);
 }
 function reach(s: GameState, phase: GameState["police"]) {
-  for (let i = 0; i < 310 && s.police !== phase; i++) step(s, dt, () => 0.55);
+  for (let i = 0; i < 375 && s.police !== phase; i++) step(s, dt, () => 0.55);
   assert.equal(s.police, phase);
 }
 
@@ -82,16 +81,23 @@ test("the two photographed stops retain the radar speed, fine and points from do
       renewDocument(s, "sigorta");
       assert.equal(s.spent, 500);
     } else {
-      callFriend(s);
-      reach(s, "documents");
-      assert.equal(s.spent, 180);
+      renewDocument(s, "ruhsat");
+      assert.equal(s.spent, 340);
     }
     showDocuments(s);
-    reach(s, "ticket");
+    reach(s, variant === 1 ? "ticket" : "custody");
     assert.equal(formatFine(s.incident!.fine.kurus), amount);
     assert.equal(s.penalty, 15);
+    const before = s.cashKurus;
     signTicket(s);
+    if (variant === 2) {
+      assert.equal(s.police, "custody");
+      assert.equal(s.cashKurus, before);
+      for (let i = 0; i < 1200; i++) step(s, dt, () => 0.55);
+      signTicket(s);
+    }
     signTicket(s);
+    assert.equal(s.cashKurus, before - (variant === 1 ? data.fine.kurus : 0));
     reach(s, "none");
     assert.equal(s.incident, null);
     assert.equal(formatFine(s.fineKurus), amount);
@@ -115,10 +121,10 @@ test("a late belt change cannot erase a fine and new races start with no outstan
   reach(s, "documents");
   assert.equal(formatFine(s.incident!.fine.kurus), "24.812,55 TL");
   assert.equal(s.incident!.fine.penaltyPoints, 40);
-  callFriend(s);
-  reach(s, "documents");
+  renewDocument(s, "ehliyet");
+  renewDocument(s, "sigorta");
   showDocuments(s);
-  reach(s, "ticket");
+  reach(s, "custody");
   toggleBelt(s);
   assert.equal(s.belt, true);
   assert.equal(s.incident!.belted, false);

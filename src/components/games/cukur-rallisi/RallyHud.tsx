@@ -1,5 +1,6 @@
 import {
   Siren,
+  Wallet,
   Check,
   CircleGauge,
   Flag,
@@ -18,7 +19,8 @@ import {
   stages,
   type GameState,
 } from "./game";
-import { totalScore } from "./replay";
+import { playScore } from "./replay";
+import { formatFine } from "./traffic-fines";
 import { vehicleById } from "./vehicles";
 import AssistButtons, { type Assist } from "./AssistButtons";
 import css from "./instruments.module.css";
@@ -63,7 +65,7 @@ export default function RallyHud({
           <strong>{formatTime(duel?.clock ?? clockSeconds(s))}</strong>
         </div>
         <div className={css.tally}>
-          <b>{totalScore(s).toLocaleString("tr-TR")} P</b>
+          <b>{playScore(s).toLocaleString("tr-TR")} P</b>
           {s.penalty > 0 ? <em>+{s.penalty} sn</em> : <i>Temiz tur</i>}
         </div>
         <label data-critical={health < car.durability * 0.32}>
@@ -75,6 +77,9 @@ export default function RallyHud({
           />
           <b>{health}</b>
         </label>
+        <span className={css.money} aria-label="Tur cüzdanı">
+          <Wallet size={13} /> {formatFine(s.cashKurus)}
+        </span>
       </div>
       <div className="journey" aria-label="Lefkoşa yolculuğu">
         <div className="location">

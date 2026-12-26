@@ -255,13 +255,11 @@
 .body .approve:hover {
   background: #ffdf70;
 }
-.friend,
 .belt {
   border: 1px solid #47526b;
   font-size: 13px;
 }
-.body kbd,
-.friend small {
+.body kbd {
   font-size: 11px;
   color: var(--gold);
 }
@@ -284,7 +282,7 @@
   display: grid;
   gap: 8px;
   font-variant-numeric: tabular-nums;
-  font-size: 14px;
+  font-size: 13px;
 }
 .ticket div {
   display: flex;
@@ -292,10 +290,10 @@
   gap: 4px;
   justify-content: space-between;
 }
-.ticket div:last-child {
-  border-top: 1px dashed #ffffff42;
-  padding-top: 10px;
-  color: #ffe282;
+.ticket div > span {
+  color: #ffd990;
+  font-weight: 700;
+  white-space: nowrap;
 }
 @media (max-width: 1120px) {
   .panel {
@@ -502,7 +500,6 @@
   }
   .body .approve,
   .docs button,
-  .friend,
   .belt {
     min-height: 40px;
   }
@@ -522,9 +519,6 @@
   }
   .ticket {
     gap: 5px;
-  }
-  .ticket div:last-child {
-    padding-top: 5px;
   }
 }
 @media (max-width: 678px) and (max-height: 500px) {
@@ -561,9 +555,6 @@
   .ticket {
     gap: 3px;
   }
-  .ticket div:last-child {
-    padding-top: 3px;
-  }
 }
 @media (max-width: 385px) and (max-height: 500px) {
   .panel {
@@ -571,5 +562,391 @@
   }
   .portrait {
     display: none;
+  }
+}
+
+.balance,
+.balance span,
+.wallet div,
+.wallet span,
+.custodyTitle,
+.custodyTitle div,
+.earned {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.balance,
+.wallet div,
+.custodyTitle {
+  justify-content: space-between;
+}
+.balance,
+.wallet {
+  font-variant-numeric: tabular-nums;
+}
+.body .balance {
+  font-size: 12px;
+  font-weight: 680;
+}
+.balance svg,
+.wallet svg {
+  color: #8ce8bd;
+}
+.wallet {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #050c18a3;
+  border: 1px solid #ffffff1c;
+  color: #c5cede;
+  font-size: 13px;
+}
+.wallet b {
+  color: white;
+  font-size: 14px;
+}
+.wallet div + div {
+  border-top: 1px dashed #e4eeff38;
+  padding-top: 6px;
+}
+.wallet div + div b {
+  color: #89efbe;
+}
+.wallet div[data-short="true"] b {
+  color: #ff947e;
+}
+.body .watch,
+.earned {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #f4fff9;
+  background: #17322f;
+  border-radius: 10px;
+  border: 1px solid #76dfab65;
+  text-align: left;
+}
+.body .watch:hover {
+  background: #184b3d;
+}
+.watch svg,
+.earned svg,
+.watch b,
+.earned b {
+  color: #92f7c1;
+}
+.watch span,
+.earned span {
+  display: grid;
+  gap: 2px;
+}
+.watch b,
+.earned b {
+  font-size: 14px;
+  font-weight: 780;
+}
+.earned {
+  font-weight: 660;
+}
+.overlay[data-cell="true"] {
+  background: #070e19;
+  isolation: isolate;
+}
+.cell,
+.cell::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.cell {
+  overflow: hidden;
+}
+.cell img {
+  object-fit: cover;
+  object-position: 60% 45%;
+}
+.cell::after {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(90deg, #07101c15 25%, #060b12b0 84%, #060b12d9);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cell img {
+    animation: enterCell 0.65s cubic-bezier(0.22, 0.75, 0.31, 1);
+  }
+  @keyframes enterCell {
+    from {
+      transform: scale(1.09);
+      filter: brightness(0.46);
+    }
+    to {
+      transform: scale(1);
+      filter: brightness(1);
+    }
+  }
+}
+.panel[data-phase="custody"] {
+  width: min(100%, 442px);
+  grid-template-columns: 100%;
+  grid-template-rows: auto;
+  background: #0e1622f5;
+  border-color: #efdcbc4a;
+}
+.custodyTitle h2 {
+  margin-bottom: 0;
+}
+.custodyTitle div {
+  color: #ffa48b;
+  font-variant-numeric: tabular-nums;
+  font-weight: 860;
+  font-size: 23px;
+  letter-spacing: -0.035em;
+}
+.custodyTitle[data-open="true"] div {
+  color: #9ae5b2;
+}
+.countdown {
+  background: #ffffff26;
+  height: 4px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.countdown i {
+  display: block;
+  background: #ff8a66;
+  height: 100%;
+}
+.panel[data-phase="ticket"] .body,
+.panel[data-phase="custody"] .body {
+  gap: 10px;
+  padding: clamp(15px, 1.7vw, 25px);
+}
+@media (min-width: 871px) {
+  .panel[data-phase="ticket"] {
+    grid-template-columns: minmax(0, 0.83fr) minmax(328px, 1.24fr);
+  }
+  .overlay[data-cell="true"] {
+    padding-right: clamp(35px, 7vw, 144px);
+  }
+  .cell {
+    right: 16%;
+  }
+  .cell::after {
+    background: linear-gradient(90deg, #08102115 21%, #070e1920 60%, #070e19);
+  }
+}
+@media (max-width: 870px) and (min-height: 501px) {
+  .overlay[data-cell="true"] {
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .cell {
+    bottom: clamp(150px, 32vh, 350px);
+  }
+  .cell img {
+    object-position: 50% 47%;
+  }
+  .cell::after {
+    background: linear-gradient(0deg, #070e19, transparent 63%);
+  }
+  .panel[data-phase="custody"] {
+    width: min(100%, 508px);
+  }
+}
+@media (max-width: 625px) and (min-height: 501px) {
+  .panel[data-phase="ticket"] {
+    grid-template-rows: clamp(105px, 100dvh - 585px, 24dvh) auto;
+  }
+  .panel[data-phase="ticket"] .portrait img {
+    object-position: 50% 10%;
+  }
+  .panel[data-phase="ticket"] .body,
+  .panel[data-phase="custody"] .body {
+    padding: 15px;
+    gap: 9px;
+  }
+  .cell {
+    bottom: clamp(210px, 41vh, 420px);
+  }
+}
+@media (max-height: 770px) {
+  .panel[data-phase="ticket"] .body,
+  .panel[data-phase="custody"] .body {
+    padding: 12px 14px;
+    gap: 7px;
+  }
+  .ticket {
+    gap: 4px;
+  }
+  .wallet {
+    padding: 7px 10px;
+    gap: 4px;
+  }
+  .wallet div + div {
+    padding-top: 4px;
+  }
+  .body .watch,
+  .earned {
+    padding: 6px 12px;
+  }
+}
+@media (max-height: 658px), (max-width: 360px) {
+  .panel[data-phase="ticket"] .body,
+  .panel[data-phase="custody"] .body {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .panel[data-phase="ticket"] .portrait img {
+    object-position: 50% 19%;
+  }
+  .ticket {
+    font-size: 12px;
+  }
+  .wallet {
+    font-size: 12px;
+  }
+  .wallet b,
+  .watch b,
+  .earned b {
+    font-size: 13px;
+  }
+  .custodyTitle div {
+    font-size: 20px;
+  }
+  .body .balance {
+    font-size: 11px;
+  }
+  .body .watch,
+  .earned {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .body .watch {
+    min-height: 44px;
+  }
+  .watch span,
+  .earned span {
+    gap: 0;
+  }
+}
+@media (max-height: 500px) {
+  .overlay[data-cell="true"] {
+    justify-content: flex-end;
+  }
+  .panel[data-phase="custody"] {
+    width: min(100%, 420px);
+  }
+  .panel[data-phase="ticket"] .body,
+  .panel[data-phase="custody"] .body {
+    gap: 5px;
+    padding: 8px 12px;
+  }
+  .panel[data-phase="ticket"] .reading span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+  }
+  .panel[data-phase="ticket"] .reading b {
+    font-size: 11px;
+  }
+  .panel[data-phase="ticket"] .reading {
+    padding-block: 5px;
+  }
+  .wallet {
+    display: flex;
+    justify-content: space-around;
+    gap: 4px;
+    padding: 5px 8px;
+    align-items: center;
+  }
+  .wallet div {
+    display: grid;
+    gap: 0;
+    font-size: 10px;
+  }
+  .wallet div + div {
+    border-top: 0;
+    border-left: 1px dashed #ffffff2b;
+    padding: 0 0 0 18px;
+  }
+  .wallet b {
+    font-size: 12px;
+  }
+  .wallet svg {
+    display: none;
+  }
+  .body .watch,
+  .earned {
+    min-height: 40px;
+    padding: 6px 8px;
+    justify-content: center;
+    gap: 6px;
+  }
+  .body .watch span,
+  .earned span {
+    display: flex;
+    gap: 7px;
+    font-size: 11px;
+  }
+  .body .watch b,
+  .earned b {
+    font-size: 11px;
+  }
+  .body .watch svg,
+  .earned svg {
+    width: 14px;
+  }
+  .body .belt {
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .body .approve {
+    min-height: 40px;
+  }
+  .body small {
+    font-size: 10px;
+  }
+  .body p {
+    margin: 0;
+  }
+}
+@media (max-width: 740px) and (max-height: 500px) {
+  .panel[data-phase="ticket"] {
+    grid-template-columns: minmax(0, 0.62fr) minmax(min(312px, 100%), 1.35fr);
+  }
+}
+@media (max-height: 405px) {
+  /* The per-offence rows remain available at the document check. */
+  .panel[data-phase="custody"] .breakdown {
+    display: none;
+  }
+  .panel[data-phase="custody"] .body {
+    gap: 4px;
+  }
+  .panel[data-phase="custody"] .earned {
+    min-height: 28px;
+    padding: 3px 6px;
+  }
+}
+@media (max-height: 350px) {
+  .panel[data-phase="custody"] .ticket small {
+    display: none;
+  }
+  .panel[data-phase="custody"] .body {
+    gap: 3px;
+    padding-block: 6px;
+  }
+  .panel[data-phase="custody"] .body p {
+    font-size: 12px;
+  }
+  .panel[data-phase="custody"] .wallet {
+    padding-block: 3px;
   }
 }

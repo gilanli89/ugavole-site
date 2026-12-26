@@ -4,7 +4,7 @@ import type { DuelView } from "./duel";
 import { clockSeconds, formatTime, type GameState } from "./game";
 import { challengeResult, type Challenge } from "./challenge";
 import { formatFine } from "./traffic-fines";
-import { totalScore } from "./replay";
+import { playScore, totalScore } from "./replay";
 import { vehicleById } from "./vehicles";
 import ShareRun from "./ShareRun";
 import css from "./finish.module.css";
@@ -129,8 +129,20 @@ export default function FinishPanel({
         <div className={css.items}>
           <span>
             {vehicleById(s.vehicle).name}
-            <b>{totalScore(s).toLocaleString("tr-TR")} puan</b>
+            <b>{playScore(s).toLocaleString("tr-TR")} puan</b>
           </span>
+          {s.bonusPoints > 0 && (
+            <>
+              <span>
+                Reklam bonusu{" "}
+                <b>+{s.bonusPoints.toLocaleString("tr-TR")} puan</b>
+              </span>
+              <span>
+                Bonussuz skor{" "}
+                <b>{totalScore(s).toLocaleString("tr-TR")} puan</b>
+              </span>
+            </>
+          )}
           <span>
             Hız ihlali <b>{s.radarTickets}</b>
           </span>
@@ -156,6 +168,22 @@ export default function FinishPanel({
             <span>
               Ceza puanı <b>{s.trafficPoints}</b>
             </span>
+            <span>
+              Ödenen <b>{formatFine(s.paidKurus)}</b>
+            </span>
+            <span>
+              Kalan bakiye <b>{formatFine(s.cashKurus)}</b>
+            </span>
+            {s.detentions > 0 && (
+              <>
+                <span>
+                  Nezarethane <b>{s.detentions} kez</b>
+                </span>
+                <span>
+                  Ücretsiz tahliye <b>{s.served} kez</b>
+                </span>
+              </>
+            )}
           </div>
         )}
       </div>

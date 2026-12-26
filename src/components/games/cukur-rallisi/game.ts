@@ -1,3 +1,10 @@
+import {
+  atTicket,
+  insufficientFunds,
+  startWallet,
+  writeTicket,
+} from "./wallet";
+export { settleTicket as signTicket } from "./wallet";
 import { trafficFine } from "./traffic-fines";
 import { vehicleById, type VehicleId } from "./vehicles";
 import {
@@ -43,13 +50,15 @@ export type PolicePhase =
   | "none"
   | "walking"
   | "ticket"
+  | "custody"
   | "leaving"
   | "approach"
   | "documents"
   | "checking"
   | "task"
   | "calling";
-export type GameState = {
+export type GameState = ReturnType<typeof startWallet> & {
+  rules: 5 | 6;
   status: Status;
   vehicle: VehicleId;
   lane: number;
@@ -106,6 +115,8 @@ export type GameState = {
   comboPulse: number;
 };
 export const fresh = (vehicle: VehicleId = "ada"): GameState => ({
+  ...startWallet(),
+  rules: 6,
   status: "ready",
   vehicle,
   lane: 1,
@@ -161,8 +172,13 @@ export const fresh = (vehicle: VehicleId = "ada"): GameState => ({
   bestCombo: 0,
   comboPulse: 0,
 });
-export function createRun(vehicle: VehicleId, random: () => number): GameState {
+export function createRun(
+  vehicle: VehicleId,
+  random: () => number,
+  rules: 5 | 6 = 6,
+): GameState {
   const s = fresh(vehicle);
+  s.rules = rules;
   s.plan = makePlan(random);
   for (const doc of DOCUMENTS) s.documents[doc.id] = 3.5 + random() * 1.5;
   s.status = "playing";
@@ -170,6 +186,8 @@ export function createRun(vehicle: VehicleId, random: () => number): GameState {
 }
 export const checkpointVariant = (s: GameState) =>
   CHECKPOINT_VARIANTS[s.incident?.post.variant ?? 0];
+export const checkDuration = (s: GameState) =>
+  insufficientFunds(s) ? 2.15 : checkpointVariant(s).duration;
 export const isStopped = (s: GameState) =>
   s.police !== "none" && s.police !== "approach";
 export const clockSeconds = (s: GameState) => s.elapsed - s.waiting + s.penalty;
@@ -187,13 +205,23 @@ export const formatTime = (seconds: number) => {
 export const APPROACH = 2.42;
 export const WALK = 1.95;
 export const LEAVE = 1.25;
-export function signTicket(s: GameState) {
-  if (s.status !== "playing" || s.police !== "ticket") return;
-  s.checkTime = 0;
-  s.police = "leaving";
+const BRAKE_DEADLINE = APPROACH - 0.15;
+
+export function setBrake(s: GameState, down: boolean) {
+  s.brake = down;
+  // A phone tap may begin and end between two fixed simulation ticks.
+  if (
+    down &&
+    s.rules === 6 &&
+    s.status === "playing" &&
+    s.police === "approach" &&
+    s.checkTime < BRAKE_DEADLINE &&
+    s.incident
+  )
+    s.incident.braked = true;
 }
 export function toggleBelt(s: GameState) {
-  if (s.status === "playing" && (s.police === "none" || s.police === "ticket"))
+  if (s.status === "playing" && (s.police === "none" || atTicket(s)))
     s.belt = !s.belt;
 }
 export function toggleLimiter(s: GameState) {
@@ -229,8 +257,10 @@ export function doInspection(s: GameState) {
   s.police = "task";
   s.checkTime = 0;
 }
-export function callFriend(s: GameState) {
+// Only v5 replays and old shared challenge links contain this action.
+export function replayLegacyCall(s: GameState) {
   if (
+    s.rules !== 5 ||
     s.status !== "playing" ||
     s.police !== "documents" ||
     s.phoneUsed ||
@@ -398,7 +428,7 @@ function processStop(s: GameState, dt: number) {
   s.checkTime += dt;
   const before = s.distance;
   if (s.police === "approach") {
-    if (s.brake && s.checkTime < APPROACH - 0.15) incident.braked = true;
+    if (s.brake && s.checkTime < BRAKE_DEADLINE) incident.braked = true;
     const t = Math.min(s.checkTime / APPROACH, 1);
     const ease = t * t * (3 - 2 * t);
     s.visualLane = incident.startLane * (1 - ease);
@@ -428,12 +458,8 @@ function processStop(s: GameState, dt: number) {
       }
       s.police = "documents";
       s.checkTime = 0;
-    } else if (
-      s.police === "checking" &&
-      s.checkTime >= checkpointVariant(s).duration
-    ) {
-      s.police = "ticket";
-      s.checkTime = 0;
+    } else if (s.police === "checking" && s.checkTime >= checkDuration(s)) {
+      writeTicket(s);
     } else if (s.police === "task" && s.checkTime >= 1.35) {
       s.taskDone = true;
       s.police = "documents";

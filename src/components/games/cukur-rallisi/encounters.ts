@@ -81,6 +81,7 @@ export type Incident = {
   seconds: number;
   points: number;
   fine: TrafficFine;
+  settlement?: "paid" | "served";
   braked: boolean;
   stopAt: number;
   startSpeed: number;

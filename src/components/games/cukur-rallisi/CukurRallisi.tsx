@@ -31,6 +31,7 @@ import LoadingScreen from "./LoadingScreen";
 import { opening, type Preparation } from "./preparation";
 import { garageAccess, isFreeDriveName } from "./garage-access";
 import CheckpointPanel from "./CheckpointPanel";
+import { atTicket, insufficientFunds } from "./wallet";
 import { DuelRoom, roomCode, type DuelView } from "./duel";
 import DuelLobby from "./DuelLobby";
 import ChallengeLobby from "./ChallengeLobby";
@@ -266,7 +267,7 @@ export default function CukurRallisi() {
       }
       if (
         s.status !== "playing" ||
-        (s.police !== "none" && !(s.police === "ticket" && action === "belt"))
+        (s.police !== "none" && !(atTicket(s) && action === "belt"))
       )
         return;
       record(action);
@@ -479,15 +480,17 @@ export default function CukurRallisi() {
     releaseControls();
     record(action);
     applyInput(game.current, action);
-    if (action === "accept-ticket") audio.current?.patrol("kase");
-    else
+    if (action === "accept-ticket") {
+      if (game.current.police === "leaving") audio.current?.patrol("kase");
+    } else if (action === "documents" && insufficientFunds(game.current)) {
+      audio.current?.patrol("kase");
+    } else if (action !== "watch-video") {
       audio.current?.effect(
-        action === "call-friend"
-          ? "phone"
-          : action.startsWith("renew-")
-            ? "purchase"
-            : "paper",
+        action.startsWith("renew-") || action === "claim-video"
+          ? "purchase"
+          : "paper",
       );
+    }
     snapshot();
   };
   const leave = () => {
@@ -553,16 +556,16 @@ export default function CukurRallisi() {
         !isStopped(game.current) &&
         held.size > 0;
       if (next === game.current[name]) return;
-      record(
+      const action =
         name === "brake"
           ? next
             ? "brake-on"
             : "brake-off"
           : next
             ? "gas-on"
-            : "gas-off",
-      );
-      game.current[name] = next;
+            : "gas-off";
+      record(action);
+      applyInput(game.current, action);
       snapshot();
     },
     [snapshot, record],
@@ -770,7 +773,13 @@ export default function CukurRallisi() {
           "/oyunlar/cukur-rallisi/trafik-polisi" +
           (view.current.night ? "-gece" : "") +
           ".webp";
+        if (insufficientFunds(s)) {
+          const cell = new window.Image();
+          cell.src = "/oyunlar/cukur-rallisi/nezarethane.webp";
+        }
       }
+      if (police !== "custody" && s.police === "custody")
+        audio.current?.patrol("kilit");
       if (!stopped && isStopped(s)) releaseControls();
       if (s.checkpoints > checks && autoResume.current) {
         autoResume.current = false;
@@ -844,12 +853,14 @@ export default function CukurRallisi() {
         }
       } else if (opponent.current)
         view.current.rival = opponent.current.ghost();
-      display.draw(
-        motion.sample(s, accumulator / FIXED_STEP),
-        view.current,
-        t / 1000,
-        dt,
-      );
+      // The opaque jail scene covers the road. Leave the GPU free for video.
+      if (s.police !== "custody")
+        display.draw(
+          motion.sample(s, accumulator / FIXED_STEP),
+          view.current,
+          t / 1000,
+          dt,
+        );
       if (
         old === "playing" &&
         (t - uiTime > 73 ||

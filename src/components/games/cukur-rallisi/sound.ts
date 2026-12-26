@@ -15,7 +15,7 @@ export class DrivingSound {
   private voice: VehicleId | null = null;
   private roadGain: GainNode;
   private brakeGain: GainNode;
-  private clips: Partial<Record<"ikaz" | "kase", AudioBuffer>> = {};
+  private clips: Partial<Record<"ikaz" | "kase" | "kilit", AudioBuffer>> = {};
   private cue?: AudioBufferSourceNode;
   private noise: AudioBuffer;
   private sources: AudioScheduledSourceNode[] = [];
@@ -74,7 +74,7 @@ export class DrivingSound {
     };
     this.roadGain = bed(600);
     this.brakeGain = bed(1900);
-    for (const name of ["ikaz", "kase"] as const) {
+    for (const name of ["ikaz", "kase", "kilit"] as const) {
       void fetch("/oyunlar/cukur-rallisi/" + name + ".mp3")
         .then((response) => response.arrayBuffer())
         .then((bytes) => a.decodeAudioData(bytes))
@@ -84,7 +84,7 @@ export class DrivingSound {
         .catch(() => {}); // Audio must never block a run.
     }
   }
-  patrol(name: "ikaz" | "kase") {
+  patrol(name: "ikaz" | "kase" | "kilit") {
     const buffer = this.clips[name];
     if (!buffer || this.muted) return;
     this.cue?.stop();
@@ -130,6 +130,11 @@ export class DrivingSound {
       return;
     }
     const t = this.context.currentTime;
+    if (s.police === "custody") {
+      for (const gain of [this.engineGain, this.roadGain, this.brakeGain])
+        gain.gain.setTargetAtTime(0, t, 0.035);
+      return;
+    }
     const speed = s.speed / vehicleById(s.vehicle).speed;
     const voice = ENGINE_VOICES[s.vehicle];
     if (this.voice !== s.vehicle) {
@@ -186,7 +191,6 @@ export class DrivingSound {
       | "horn"
       | "paper"
       | "whoosh"
-      | "phone"
       | "purchase"
       | "radar",
   ) {
@@ -217,29 +221,27 @@ export class DrivingSound {
       };
     }
     const notes =
-      kind === "phone"
-        ? [440, 480, 440, 480, 440, 480]
-        : kind === "purchase"
-          ? [880, 1175]
-          : kind === "radar"
-            ? [1500, 740]
-            : kind === "whoosh" || kind === "paper"
-              ? []
-              : kind === "horn"
-                ? [330, 260, 330]
-                : kind === "flash"
-                  ? [740, 740]
-                  : kind === "win"
-                    ? [392, 494, 587, 784]
-                    : kind === "repair"
-                      ? [660, 880]
-                      : kind === "checkpoint"
-                        ? [440, 660]
-                        : kind === "lose"
-                          ? [220, 165, 110]
-                          : kind === "hit"
-                            ? [75, 42]
-                            : [196, 294, 392];
+      kind === "purchase"
+        ? [880, 1175]
+        : kind === "radar"
+          ? [1500, 740]
+          : kind === "whoosh" || kind === "paper"
+            ? []
+            : kind === "horn"
+              ? [330, 260, 330]
+              : kind === "flash"
+                ? [740, 740]
+                : kind === "win"
+                  ? [392, 494, 587, 784]
+                  : kind === "repair"
+                    ? [660, 880]
+                    : kind === "checkpoint"
+                      ? [440, 660]
+                      : kind === "lose"
+                        ? [220, 165, 110]
+                        : kind === "hit"
+                          ? [75, 42]
+                          : [196, 294, 392];
     notes.forEach((f, i) => {
       const o = a.createOscillator(),
         g = a.createGain(),

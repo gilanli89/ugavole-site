@@ -32,11 +32,12 @@ type Run = {
   version: number;
   vehicle_id: string;
   distance: number | null;
+  won: boolean | null;
   score: number | null;
   started_at: string;
 };
 
-test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız puan", async (t) => {
+test("Çukur Rallisi • v4/v5/v6 kayıtları için garaj, doğrulama ve tekrarsız puan", async (t) => {
   const env = { ...process.env };
   Object.assign(process.env, {
     NEXT_PUBLIC_SUPABASE_URL: origin,
@@ -74,6 +75,7 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
         started_at: new Date(Date.now() - 600000).toISOString(),
         score: null,
         distance: null,
+        won: null,
       });
       return Response.json(id);
     }
@@ -84,12 +86,18 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
         assert.equal(q.get("garage_id"), "eq." + run.garage_id);
         assert.equal(q.get("version"), "eq.4");
         assert.equal(q.get("score"), "is.null");
-        assert.deepEqual(await req.json(), { distance: 0 });
+        const fields = await req.json();
+        assert.deepEqual(
+          fields,
+          stamps === 0 ? { distance: 0 } : { distance: 0, won: false },
+        );
+        run.won = fields.won ?? null;
         run.distance = 0;
         stamps++;
         return Response.json({ id: run.id });
       }
       assert.ok(q.get("select")?.split(",").includes("nickname"));
+      assert.ok(q.get("select")?.split(",").includes("won"));
       return Response.json(run ? [run] : []);
     }
     if (path === "rpc/finish_cukur_rallisi_v4") {
@@ -116,7 +124,7 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
     if (path === "cukur_rallisi_garages") return Response.json([{ points }]);
     throw Error("unexpected path " + path);
   };
-  for (const version of [undefined, 2, 3, 4, 5]) {
+  for (const version of [undefined, 2, 3, 4, 5, 6]) {
     for (const nickname of ["juju26", " JuJu26 "]) {
       const response = await begin(
         request("start", { nickname, vehicle: "ada", version }),
@@ -148,7 +156,7 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
     ).status,
     400,
   );
-  for (const version of [4, 5]) {
+  for (const version of [4, 5, 6]) {
     const started = await begin(
       request("start", { nickname: name, vehicle: "aile", version }),
     );
@@ -157,13 +165,15 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
     const cookie = started.headers.get("set-cookie")!.split(";")[0];
     const run = runs.get(data.id)!;
     assert.equal(data.version, version);
-    assert.equal(run.distance, version === 5 ? 0 : null);
+    assert.equal(run.distance, version >= 5 ? 0 : null);
     const route =
-      version === 5
-        ? drive(data.seed, "aile", { noBelt: true, phone: true })
-        : drive4(data.seed, "aile");
+      version === 6
+        ? drive(data.seed, "aile", { noBelt: true, reward: true })
+        : version === 5
+          ? drive(data.seed, "aile", { noBelt: true, phone: true, rules: 5 })
+          : drive4(data.seed, "aile");
     const expected =
-      version === 5
+      version >= 5
         ? totalScore(route.s as Parameters<typeof totalScore>[0])
         : score4(route.s as Parameters<typeof score4>[0]);
     const body = {
@@ -200,6 +210,24 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
     assert.equal(run.score, null);
     assert.equal(points, earned);
     run.nickname = name;
+    if (version === 6) {
+      assert.equal(run.won, false);
+      assert.ok("bonusPoints" in route.s && route.s.bonusPoints > 0);
+      const retired = { ...body, inputs: [[0, "call-friend"], ...body.inputs] };
+      assert.equal(
+        (await finish(request("finish", retired, cookie))).status,
+        400,
+      );
+      const skipped = {
+        ...body,
+        inputs: body.inputs.filter(([, action]) => action !== "watch-video"),
+      };
+      assert.equal(
+        (await finish(request("finish", skipped, cookie))).status,
+        400,
+      );
+      assert.equal(points, earned);
+    }
     const result = await finish(request("finish", body, cookie));
     assert.equal(result.status, 200);
     const saved = await result.json();
@@ -207,6 +235,6 @@ test("Çukur Rallisi • v4/v5 kayıtları için garaj, doğrulama ve tekrarsız
     const again = await finish(request("finish", body, cookie));
     assert.deepEqual(await again.json(), saved);
   }
-  assert.equal(stamps, 1);
-  assert.equal(finishes, 2);
+  assert.equal(stamps, 2);
+  assert.equal(finishes, 3);
 });

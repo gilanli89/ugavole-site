@@ -13,6 +13,12 @@ import {
   type ReplayInput,
 } from "../../src/components/games/cukur-rallisi/replay";
 import { type VehicleId } from "../../src/components/games/cukur-rallisi/vehicles";
+import {
+  atTicket,
+  canWatch,
+  holdLeft,
+  watchedLongEnough,
+} from "../../src/components/games/cukur-rallisi/wallet";
 const dt = 1 / 60;
 // A reactive driver sees the same objects a player sees, uses the optional limiter and
 // selects a safe lane based on projected collisions, including a short shoulder escape.
@@ -21,13 +27,15 @@ export function drive(
   vehicle: VehicleId = "ada",
   options: {
     phone?: boolean;
+    reward?: boolean;
+    rules?: 5 | 6;
     ignoreRadar?: boolean;
     noBelt?: boolean;
     noBrake?: boolean;
   } = {},
 ) {
   const rng = seededRandom(seed);
-  const s: GameState = createRun(vehicle, rng);
+  const s: GameState = createRun(vehicle, rng, options.rules);
   const inputs: ReplayInput[] = [];
   let frame = 0;
   const act = (a: ReplayInput[1]) => {
@@ -40,6 +48,7 @@ export function drive(
     if (s.police === "documents") {
       const variant = checkpointVariant(s);
       if (
+        s.rules === 5 &&
         options.phone &&
         !s.phoneUsed &&
         variant.required.some((id) => isExpired(s, id))
@@ -54,7 +63,17 @@ export function drive(
       if (variant.task && !s.taskDone) act("inspection");
       else act("documents");
     }
-    if (s.police === "ticket") act("accept-ticket");
+    if (atTicket(s)) {
+      if (options.reward && canWatch(s)) {
+        if (s.videoStart < 0) act("watch-video");
+        if (watchedLongEnough(s)) act("claim-video");
+      }
+      if (
+        (!options.reward || !canWatch(s)) &&
+        (s.cashKurus >= s.incident!.fine.kurus || !holdLeft(s))
+      )
+        act("accept-ticket");
+    }
     if (s.police === "approach" && !s.brake && !options.noBrake)
       act("brake-on");
     if (s.police === "none") {
